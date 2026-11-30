@@ -63,8 +63,12 @@
   text-align: center;
 }
 
+/* Remplit la hauteur du Page.Body (qui doit avoir une hauteur résolue : Page en
+   `height`, pas en `minHeight`). Retrait bas = retrait haut du Body, pour un
+   placeholder centré dans l'espace disponible. */
 .fill {
-  min-height: calc(100vh - var(--size3200));
+  height: calc(100% - var(--page-spacing-body-padding-top));
+  min-height: 0;
 }
 
 /* Stories « Layout » : padding vertical seulement (voir withBlockPadding). */

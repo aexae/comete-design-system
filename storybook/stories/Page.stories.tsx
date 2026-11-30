@@ -77,9 +77,10 @@ type Story = StoryObj<typeof Page>;
 // -----------------------------------------------------------------------
 // Helpers
 
-function Gutters({ children }: { children: React.ReactNode }) {
-  return <div style={{ paddingInline: "var(--space300)", minHeight: "100vh" }}>{children}</div>;
-}
+// Hauteur de la Page dans les stories : tout le viewport Storybook (layout fullscreen).
+// Une hauteur DÉFINIE (et non `minHeight`) donne au Page.Body (flex 1) une hauteur
+// résolue, que le placeholder `fill` peut remplir.
+const FULL_HEIGHT = { height: "100vh" } as const;
 
 // -----------------------------------------------------------------------
 // Stories
@@ -95,65 +96,63 @@ export const Default: Story = {
     const [f, setF] = useState<Filters>(emptyFilters);
     const { views, save, remove } = useSavedViews();
     return (
-      <Gutters>
-        <Page globalActions={<PageGlobalActions />}>
-          <Page.Bar title="Agents" />
-          <Page.Toolbar
-            search={
-              <SearchField
-                aria-label="Rechercher"
-                placeholder="Rechercher un agent"
-                value={f.nameQuery}
-                onChange={(v) => setF({ ...f, nameQuery: v })}
-              />
-            }
-            filters={
-              <FiltresPanel
-                filters={f}
-                onChange={setF}
-                views={views}
-                onSaveView={(name) => save(name, f)}
-                scrollClassName={filtresCss["scroll"]}
-                textActionClassName={filtresCss["textAction"]}
-              />
-            }
-            end={
-              <Cluster gap="100">
-                <SavedSearchesMenu
-                  views={views}
-                  current={f}
-                  onApply={(v) => setF(v.filters)}
-                  onDelete={remove}
-                />
-                <ButtonGroup>
-                  <Button
-                    color="comete"
-                    iconBefore="Add"
-                    collapseLabel
-                    shape="square"
-                    aria-label="Nouvel agent"
-                  >
-                    Nouvel agent
-                  </Button>
-                  <Button className={css["hideUnderCompact"]}>Exporter</Button>
-                  <Button shape="square" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
-                </ButtonGroup>
-              </Cluster>
-            }
-          />
-          {/* Tags des critères actifs, sous la barre. */}
-          <div style={{ paddingInline: "var(--page-gutter)" }}>
-            <ActiveFilterTags
+      <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+        <Page.Bar title="Agents" />
+        <Page.Toolbar
+          search={
+            <SearchField
+              aria-label="Rechercher"
+              placeholder="Rechercher un agent"
+              value={f.nameQuery}
+              onChange={(v) => setF({ ...f, nameQuery: v })}
+            />
+          }
+          filters={
+            <FiltresPanel
               filters={f}
               onChange={setF}
+              views={views}
+              onSaveView={(name) => save(name, f)}
+              scrollClassName={filtresCss["scroll"]}
               textActionClassName={filtresCss["textAction"]}
             />
-          </div>
-          <Page.Body>
-            <ContentPlaceholder />
-          </Page.Body>
-        </Page>
-      </Gutters>
+          }
+          end={
+            <Cluster gap="100">
+              <SavedSearchesMenu
+                views={views}
+                current={f}
+                onApply={(v) => setF(v.filters)}
+                onDelete={remove}
+              />
+              <ButtonGroup>
+                <Button
+                  color="comete"
+                  iconBefore="Add"
+                  collapseLabel
+                  shape="square"
+                  aria-label="Nouvel agent"
+                >
+                  Nouvel agent
+                </Button>
+                <Button className={css["hideUnderCompact"]}>Exporter</Button>
+                <Button shape="square" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
+              </ButtonGroup>
+            </Cluster>
+          }
+        />
+        {/* Tags des critères actifs, sous la barre. */}
+        <div style={{ paddingInline: "var(--page-gutter)" }}>
+          <ActiveFilterTags
+            filters={f}
+            onChange={setF}
+            textActionClassName={filtresCss["textAction"]}
+          />
+        </div>
+        <Page.Body>
+          <ContentPlaceholder fill />
+        </Page.Body>
+      </Page>
     );
   },
 };
@@ -162,14 +161,12 @@ export const Default: Story = {
 export const LongTitle: Story = {
   name: "Long title",
   render: () => (
-    <Gutters>
-      <Page globalActions={<PageGlobalActions />}>
-        <Page.Bar title="Un titre de page extrêmement long qui doit être tronqué avec une ellipse quand l'espace disponible n'est pas suffisant" />
-        <Page.Body>
-          <ContentPlaceholder />
-        </Page.Body>
-      </Page>
-    </Gutters>
+    <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+      <Page.Bar title="Un titre de page extrêmement long qui doit être tronqué avec une ellipse quand l'espace disponible n'est pas suffisant" />
+      <Page.Body>
+        <ContentPlaceholder fill />
+      </Page.Body>
+    </Page>
   ),
 };
 
@@ -195,7 +192,7 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
   const [f, setF] = useState<Filters>(emptyFilters);
   const { views, save, remove } = useSavedViews();
   return (
-    <Page globalActions={<PageGlobalActions />} style={{ minHeight: "100vh" }}>
+    <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
       <Page.Bar title="Agents" leading={leading} />
       <Page.Toolbar
         /* Slot dédié : le layout borne le champ entre
@@ -360,7 +357,7 @@ export const Mobile: Story = {
     const [f, setF] = useState<Filters>(emptyFilters);
     const { views, save } = useSavedViews();
     return (
-      <Page globalActions={<PageGlobalActions />} style={{ minHeight: "100vh" }}>
+      <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
         <Page.Bar title="Agents" leading={NAV_OPEN} />
         <Page.Toolbar
           search={
