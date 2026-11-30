@@ -2,17 +2,16 @@
 //
 // Barre de page unifiée (remplace TopNav + Page.Header). En usage réel, le
 // consommateur ne passe QUE `title` — la variante (large/compact) est choisie
-// par la largeur de la Page (container query). Les stories forcent `size` uniquement
-// pour afficher chaque variante de façon déterministe (indépendante de la
-// largeur du canvas Storybook).
+// par la largeur de la Page (container query). Présentation façon Figma (nœud
+// 21140:1244) : la barre posée sur le voile de présentation, centrée. Une story par
+// « sticker » Figma (nœud 18638:10881).
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ReactNode } from "react";
 import { within, expect } from "storybook/test";
-import { Page, Button, SearchField } from "@aexae/comete-design-system/components";
+import { Page, Button, Logo } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { PageGlobalActions } from "./_pageChrome";
-import css from "./PageBar.stories.module.css";
+import { ComponentStage } from "./_stage";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -57,8 +56,8 @@ const meta = {
         />
       ),
     },
-    layout: "fullscreen",
-    design: { type: "figma", url: figmaUrl("4559:6656") },
+    layout: "centered",
+    design: { type: "figma", url: figmaUrl("21140:1244") },
   },
 } satisfies Meta<typeof Page>;
 
@@ -68,126 +67,137 @@ type Story = StoryObj<typeof Page>;
 // -----------------------------------------------------------------------
 // Helpers
 
-/** Cadre borné + contenu long, pour visualiser l'épinglage (sticky) de la compacte. */
-function ScrollFrame({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        height: 420,
-        overflow: "hidden",
-        border: "1px solid var(--border-subtle)",
-        borderRadius: "var(--radius200)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Gutters({ children }: { children: ReactNode }) {
-  return <div style={{ paddingInline: "var(--space300)" }}>{children}</div>;
-}
-
-const barFiller = Array.from({ length: 24 }, (_, i) => (
-  <p
-    key={i}
-    style={{
-      margin: "0 0 var(--space200)",
-      fontFamily: "var(--font-family-primary)",
-      fontSize: "var(--font-size-ui-s)",
-      color: "var(--text-default-default)",
-    }}
-  >
-    Ligne de contenu {i + 1}
-  </p>
-));
+const BACK = <Button appearance="subtle" iconBefore="ChevronLeft" aria-label="Retour" />;
+const NAV_OPEN = (
+  <Button appearance="subtle" iconBefore="LeftPanelOpen" aria-label="Ouvrir la navigation" />
+);
+const stickerDesign = (nodeId: string) => ({ design: { type: "figma", url: figmaUrl(nodeId) } });
 
 // -----------------------------------------------------------------------
-// Stories
+// Stories — une par « sticker » Figma (nœud 18638:10881)
 
 /**
- * **Bar — large** : titre 32px + actions globales (notifications, réglages,
- * avatar). Variante desktop/tablette.
- *
- * La barre large n'a pas de filet par défaut ; la compacte (épinglée) a un `border-bottom`.
- * Ici la story ajoute le même filet sous la large (`--border-subtle`, via `className`) pour
- * comparer les deux variantes côte à côte avec la story « Compact ».
+ * **Large** : titre 32 px + actions globales (recherche, notifications, avatar).
+ * Variante desktop et tablette, sans affordance de navigation (SideNav visible).
  */
 export const Large: Story = {
+  parameters: stickerDesign("18638:10882"),
   render: () => (
-    <Gutters>
+    <ComponentStage width="desktop">
       <Page globalActions={<PageGlobalActions />}>
-        <Page.Bar size="large" title="Accueil" className={css["barBordered"]} />
-        <Page.Body>
-          <p>Contenu de la page…</p>
-        </Page.Body>
+        <Page.Bar size="large" title="Titre de la page" />
       </Page>
-    </Gutters>
+    </ComponentStage>
   ),
   // Le titre est rendu dans un `<h1>` unique (repère de titre de page).
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const h1s = canvas.getAllByRole("heading", { level: 1 });
     await expect(h1s).toHaveLength(1);
-    await expect(h1s[0]).toHaveTextContent("Accueil");
+    await expect(h1s[0]).toHaveTextContent("Titre de la page");
   },
 };
 
 /**
- * **Bar — compacte (épinglée)** : barre 56px `sticky` en haut ; le contenu
- * défile dessous, la barre reste visible.
+ * **Avec retour** : page de détail. Le bouton retour occupe `leading`, seule
+ * affordance de navigation de la barre.
+ */
+export const WithBack: Story = {
+  name: "With back",
+  parameters: stickerDesign("18638:10885"),
+  render: () => (
+    <ComponentStage width="desktop">
+      <Page globalActions={<PageGlobalActions />}>
+        <Page.Bar size="large" title="Titre de la page" leading={BACK} />
+      </Page>
+    </ComponentStage>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("button", { name: "Retour" })).toBeInTheDocument();
+  },
+};
+
+/**
+ * **Compacte** : barre de 56 px épinglée, titre tronqué, bouton `LeftPanelOpen` qui ouvre la
+ * navigation. Ici la variante n'est **pas forcée** : la Page fait la largeur d'un téléphone
+ * (sous `BREAKPOINTS.tablet`), la barre passe d'elle-même en compacte (container query).
  */
 export const Compact: Story = {
+  parameters: stickerDesign("18638:10883"),
   render: () => (
-    <ScrollFrame>
-      <Page globalActions={<PageGlobalActions />} style={{ height: "100%" }}>
-        <Page.Bar
-          size="compact"
-          title="Fiche agent"
-          leading={<Button appearance="subtle" iconBefore="ChevronLeft" aria-label="Retour" />}
-        />
-        <Page.Body>{barFiller}</Page.Body>
+    <ComponentStage width="phone">
+      <Page globalActions={<PageGlobalActions />}>
+        <Page.Bar title="Titre de la page" leading={NAV_OPEN} />
       </Page>
-    </ScrollFrame>
+    </ComponentStage>
   ),
-  // Les zones `leading` (retour) et `trailing` (actions globales injectées par
-  // le layout Page) sont bien rendues de part et d'autre du titre.
+  // `leading` (ouverture de la nav) et `trailing` (actions globales injectées par le
+  // layout Page) sont rendus de part et d'autre du titre.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // leading
-    await expect(canvas.getByRole("button", { name: "Retour" })).toBeInTheDocument();
-    // trailing (globalActions) : la loupe précède les notifications, et il n'y
-    // a plus de bouton « Réglages » — remplacé par la recherche globale.
+    await expect(canvas.getByRole("button", { name: "Ouvrir la navigation" })).toBeInTheDocument();
     await expect(canvas.getByRole("button", { name: "Recherche globale" })).toBeInTheDocument();
     await expect(canvas.getByRole("button", { name: "Notifications" })).toBeInTheDocument();
-    await expect(canvas.queryByRole("button", { name: "Réglages" })).toBeNull();
+    // Variante choisie par la largeur de la Page : barre compacte épinglée.
+    const bar = canvasElement.querySelector("header");
+    await expect(bar && getComputedStyle(bar).position).toBe("sticky");
   },
 };
 
 /**
- * **Bar — titre long tronqué** (compacte) : le titre s'ellipse sur une ligne
- * sans pousser les actions trailing.
+ * **Avec logo** : écran sans navigation (kiosque, parcours agent) : le logo du produit
+ * tient lieu de titre (son `aria-label` donne le nom du `<h1>`) et une seule action,
+ * « Quitter », remplace les actions globales.
+ *
+ * Écart Figma : le ❖ PageBar a une propriété `logo` ; le code n'a pas de slot dédié, le
+ * logo passe par `title`.
+ */
+export const WithLogo: Story = {
+  name: "With logo",
+  parameters: stickerDesign("18638:10884"),
+  render: () => (
+    <ComponentStage width="desktop">
+      <Page globalActions={null}>
+        <Page.Bar
+          size="large"
+          title={<Logo entity="mce" format="logo" size={24} aria-label="Comète MCE" />}
+          trailing={
+            <Button appearance="subtle" iconBefore="Logout">
+              Quitter
+            </Button>
+          }
+        />
+      </Page>
+    </ComponentStage>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { level: 1 })).toHaveAccessibleName("Comète MCE");
+    await expect(canvas.getByRole("button", { name: "Quitter" })).toBeInTheDocument();
+  },
+};
+
+/**
+ * **Titre long tronqué** (compacte) : le titre s'ellipse sur une ligne sans pousser les
+ * actions.
  *
  * Le nom accessible reste complet par construction (le `<h1>` contient tout le texte), mais
  * aucun attribut `title` n'est posé : un utilisateur voyant ne peut pas lire la fin du titre.
  */
 // REASON: le titre doit déborder la boîte du <h1> quelle que soit la largeur de la
-// Bar et la métrique de police du navigateur de test (en CI, Chromium rendait un
-// titre de ~100 caractères à 1030 px, soit exactement la largeur de la boîte, et
-// l'assertion scrollWidth > clientWidth tombait en cas limite). Une longueur très
-// supérieure à toute largeur de Bar rend le débordement non ambigu.
+// Bar et la métrique de police du navigateur de test. Une longueur très supérieure à
+// toute largeur de Bar rend le débordement non ambigu.
 const LONG_TITLE =
   "Un titre de page extrêmement long qui doit être tronqué avec une ellipse quand l'espace disponible n'est pas suffisant, et qui continue encore bien au-delà de la largeur de n'importe quelle barre de page afin que le débordement soit garanti quelle que soit la taille de la fenêtre et la métrique de la police";
 
 export const LongTitle: Story = {
   name: "Long title",
   render: () => (
-    <ScrollFrame>
-      <Page globalActions={<PageGlobalActions />} style={{ height: "100%" }}>
-        <Page.Bar size="compact" title={LONG_TITLE} />
-        <Page.Body>{barFiller}</Page.Body>
+    <ComponentStage width="desktop">
+      <Page globalActions={<PageGlobalActions />}>
+        <Page.Bar size="compact" title={LONG_TITLE} leading={NAV_OPEN} />
       </Page>
-    </ScrollFrame>
+    </ComponentStage>
   ),
   // En compact, le titre long est tronqué (ellipsis sur une ligne) tout en
   // conservant son nom accessible complet.
@@ -204,30 +214,4 @@ export const LongTitle: Story = {
     // Nom accessible complet préservé malgré la coupe visuelle.
     await expect(h1).toHaveTextContent("Un titre de page extrêmement long qui doit être tronqué");
   },
-};
-
-/**
- * **Bar — avec Toolbar** : variante responsive (le consommateur ne passe que
- * `title`). La Toolbar est composée par le gabarit, inchangée.
- */
-export const WithToolbar: Story = {
-  name: "With toolbar",
-  render: () => (
-    <Gutters>
-      <Page globalActions={<PageGlobalActions />}>
-        <Page.Bar size="large" title="Agents" />
-        <Page.Toolbar
-          start={<SearchField aria-label="Rechercher" placeholder="Rechercher un agent…" />}
-          end={
-            <Button color="comete" iconBefore="Add">
-              Nouvel agent
-            </Button>
-          }
-        />
-        <Page.Body>
-          <p>Liste des agents…</p>
-        </Page.Body>
-      </Page>
-    </Gutters>
-  ),
 };

@@ -21,6 +21,7 @@ import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import css from "./BottomNav.stories.module.css";
 import { QuickActionsMenuDemo } from "./_quickActionsMenuDemo";
+import { ComponentStage } from "./_stage";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -180,6 +181,27 @@ function PhoneScreen({
   );
 }
 
+/**
+ * Présentation façon Figma (nœud 21140:1176) : la barre seule, à la largeur d'un
+ * téléphone, posée sur le voile de présentation et centrée dans le viewport. Le home
+ * indicator iOS est dessiné dans la safe-area basse de la barre.
+ */
+function NavStage({ children }: { children: ReactNode }): ReactNode {
+  return (
+    <ComponentStage width="phone">
+      {children}
+      <div aria-hidden className={css["homeIndicator"]} />
+    </ComponentStage>
+  );
+}
+
+/** Paramètres communs des barres présentées sur la scène (sans le cadre de 402 px). */
+const STAGE_PARAMETERS = {
+  noFrame: true,
+  layout: "centered",
+  design: { type: "figma", url: figmaUrl("21140:1176") },
+} as const;
+
 // Destinations RÉELLES de Link (comete_webapp : navConfig.js, locales/fr/mce.json).
 // Ces libellés sont plus longs que de simples exemples : ils révèlent la
 // troncature à 10 px, et la barre de Link porte jusqu'à SIX emplacements
@@ -224,16 +246,16 @@ export const FourItems: NavStory = {
   name: "Four items",
   parameters: {
     controls: { include: ["active"] },
-    design: { type: "figma", url: figmaUrl("2524:18591") },
+    ...STAGE_PARAMETERS,
   },
   argTypes: {
     active: { name: "Item actif", control: "radio", options: MANAGER_ITEMS.map((i) => i.label) },
   },
   args: { active: "Accueil" },
   render: (args) => (
-    <PhoneScreen>
+    <NavStage>
       <InteractiveBottomNav items={MANAGER_ITEMS} active={args.active} />
-    </PhoneScreen>
+    </NavStage>
   ),
 };
 
@@ -242,16 +264,16 @@ export const FiveItems: NavStory = {
   name: "Five items",
   parameters: {
     controls: { include: ["active"] },
-    design: { type: "figma", url: figmaUrl("2524:18591") },
+    ...STAGE_PARAMETERS,
   },
   argTypes: {
     active: { name: "Item actif", control: "radio", options: AGENT_ITEMS.map((i) => i.label) },
   },
   args: { active: "Accueil" },
   render: (args) => (
-    <PhoneScreen>
+    <NavStage>
       <InteractiveBottomNav items={AGENT_ITEMS} active={args.active} />
-    </PhoneScreen>
+    </NavStage>
   ),
 };
 
@@ -270,16 +292,16 @@ const LONG_LABEL_ITEMS: NavItemDef[] = [
 export const LongLabel: NavStory = {
   parameters: {
     controls: { include: ["active"] },
-    design: { type: "figma", url: figmaUrl("2524:18591") },
+    ...STAGE_PARAMETERS,
   },
   argTypes: {
     active: { name: "Item actif", control: "radio", options: LONG_LABEL_ITEMS.map((i) => i.label) },
   },
   args: { active: "Accueil" },
   render: (args) => (
-    <PhoneScreen>
+    <NavStage>
       <InteractiveBottomNav items={LONG_LABEL_ITEMS} active={args.active} />
-    </PhoneScreen>
+    </NavStage>
   ),
 };
 

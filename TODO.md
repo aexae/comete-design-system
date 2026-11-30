@@ -552,3 +552,28 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
   l'en-tête (`SideNav.Header onClose` en code) ; aucun exemple ne le montre aujourd'hui.
 - **Applications** : remplacer l'icône `Menu` du bouton d'ouverture de la nav par
   `LeftPanelOpen`, et `showToggle={false}` par `onClose` dans le Drawer.
+
+## Animations, stories de page, Grid (2026-11-30)
+
+- **Garde tokens ↔ DS** : une fois les tokens 0.52.0 publiés (PR tokens #11), monter le peer et
+  ajouter dans `breakpoints.test.ts` la vérification `--breakpoint-*` == `BREAKPOINTS`.
+- **PageToolbar compacte** : pas de variante compacte en code (Figma : `size=compact`, actions
+  secondaires en icône seule). Seuls les boutons `collapseLabel` se réduisent. À décider : variante
+  ou réduction automatique des boutons de la toolbar (exige un `aria-label` sur chacun).
+- **`--page-gutter`** suit l'écran (`@media` laptop) alors que la barre et les boutons suivent la
+  Page (`@container`) : basculer la gouttière en container query.
+- **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
+  (plancher 160). À traiter avec la variante compacte.
+- **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).
+- **SideNav** : `shortTitle` et le contenu `rail` des sections changent de texte sans morph ;
+  l'indicateur de sélection peut avoir une image de retard (ResizeObserver).
+- **Drawer** : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
+  `bottom` reposent sur la même règle. Revue visuelle humaine à faire.
+- **Grid** : pas de gouttière par breakpoint ni de préréglage « grille de mise en page »
+  4 / 8 / 12 colonnes (gouttières 16 / 24 / 32, Figma) ; la story force `column-gap` en CSS.
+  Proposition : `columnGap` responsive et un préréglage `layout`.
+- **Figma, styles de grille** : relier colonnes et gouttières à des variables locales (liens vers
+  des collections absentes « Tokens », « Measurements »), corriger le nombre de colonnes
+  `desktop` lié à `size150`, renommer `desktop` en `laptop`.
+- **Figma, Page.Bar** : icône réglages présente dans Figma, absente des actions globales des
+  stories.

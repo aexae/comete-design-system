@@ -2,6 +2,21 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-11-30 — Animations Drawer et SideNav, présentation des stories
+
+- **Drawer** (Axel) : apparition depuis l'extérieur de l'écran, du côté du `placement`, comme le
+  drawer MUI. Asymétrie Material : entrée `slow` qui décélère, sortie `normal` qui accélère.
+  Mobbin n'a fourni que des écrans fixes (AWS, Contra, n8n, Particle News), pas de durées.
+- **SideNav** (Axel) : morph des dimensions et positions entre déployé et rail, fondu pour le
+  logo. Technique : transitions CSS sur une structure DOM identique dans les deux modes. FLIP
+  écarté (correction d'échelle image par image du contenu), View Transitions écarté
+  (transition au niveau du document, à ne pas imposer à l'application).
+- **Stories** (Axel) : BottomNav, PageBar, PageToolbar dans un cadre centré façon Figma
+  (`_stage`) ; corps des pages en placeholder sauf la story qui vérifie le comportement sticky ;
+  stories PageBar alignées sur les stickers Figma.
+- **Rattrapage** : les PR #396 (DS) et #10 (tokens) ont été mergées avant leurs derniers commits.
+  Réappliqués sur `breakpoints-navigation` (alpha.207) et `breakpoints-named` (tokens 0.52.0).
+
 ## 2026-11-27 — Icône d'ouverture / fermeture de la navigation
 
 - **Décision** (Axel) : plus d'icône hamburger (`Menu`). À toutes les largeurs, l'icône montre

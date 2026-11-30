@@ -1,6 +1,19 @@
 // Grid — stories Storybook
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Grid, Card } from "@aexae/comete-design-system/components";
+import type { ReactNode } from "react";
+import {
+  Button,
+  Card,
+  Field,
+  Grid,
+  Heading,
+  Logo,
+  SectionMessage,
+  Stack,
+  Text,
+  TextField,
+} from "@aexae/comete-design-system/components";
+import styles from "./Grid.stories.module.css";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
@@ -191,5 +204,202 @@ export const SidebarLayout: Story = {
         <Cell>Main content</Cell>
       </Grid.Col>
     </Grid>
+  ),
+};
+
+// -----------------------------------------------------------------------
+// Grille de mise en page visible (styles de grille Figma)
+
+/** Colonnes de la grille de mise en page par breakpoint (styles Figma mobile / tablet / desktop). */
+const LAYOUT_COLUMNS = { mobile: 4, tablet: 8, laptop: 12 } as const;
+
+/**
+ * Cadre d'écran avec la grille de mise en page **visible** : marges de Page,
+ * 4 / 8 / 12 colonnes et gouttières 16 / 24 / 32 px selon le breakpoint. La
+ * surimpression rose est posée au-dessus du contenu, comme le calque de
+ * grille Figma, et laisse passer les clics. Les enfants sont des `Grid.Col`.
+ */
+function LayoutGridFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className={styles["frame"]}>
+      <div className={styles["overlay"]} aria-hidden="true">
+        <Grid columns={LAYOUT_COLUMNS} className={styles["layoutGrid"]}>
+          {Array.from({ length: LAYOUT_COLUMNS.laptop }, (_, i) => (
+            <Grid.Col key={i} className={styles["column"]}>
+              {null}
+            </Grid.Col>
+          ))}
+        </Grid>
+      </div>
+      <Grid
+        columns={LAYOUT_COLUMNS}
+        rowGap="300"
+        className={`${styles["layoutGrid"]} ${styles["content"]}`}
+      >
+        {children}
+      </Grid>
+    </div>
+  );
+}
+
+function Tile({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <Card appearance="outlined">
+      <div style={{ padding: "var(--space200)" }}>
+        <Stack gap="100">
+          <Text size="small" color="subtle">
+            {title}
+          </Text>
+          {children}
+        </Stack>
+      </div>
+    </Card>
+  );
+}
+
+const layoutGridDoc = (bp: string) =>
+  `Grille de mise en page visible (${bp}) : colonnes en surimpression, gouttières blanches, marges latérales de la Page. Miroir du style de grille Figma du même nom.`;
+
+/**
+ * **Mobile** — 4 colonnes, gouttières de 16 px, marges de 12 px. Écran de
+ * connexion Comète Link : chaque bloc occupe les 4 colonnes.
+ */
+export const LayoutGridMobile: Story = {
+  name: "Layout grid / Mobile",
+  globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
+  parameters: {
+    layout: "fullscreen",
+    controls: { disable: true },
+    docs: { description: { story: layoutGridDoc("mobile, 4 colonnes") } },
+  },
+  render: () => (
+    <LayoutGridFrame>
+      <Grid.Col span={4}>
+        <Stack align="center">
+          <Logo entity="mce" size={48} aria-label="Comète MCE" />
+        </Stack>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Text align="center" color="subtle">
+          Saisissez votre code société pour accéder à votre espace Comète Link.
+        </Text>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Field label="Votre code société">
+          <TextField aria-label="Votre code société" />
+        </Field>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <SectionMessage appearance="information">
+          Pour obtenir votre code, contactez votre société ou votre manager.
+        </SectionMessage>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Button appearance="contained" color="comete" density="touch" isFullWidth>
+          Accéder à la société
+        </Button>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Text size="xsmall" align="center" color="subtlest">
+          Version 1.11.4 - 29/07/2026 12:34
+        </Text>
+      </Grid.Col>
+    </LayoutGridFrame>
+  ),
+};
+
+/**
+ * **Tablet** — 8 colonnes, gouttières de 24 px, marges de 12 px. Formulaire
+ * en deux colonnes de 4, message et actions sur 8.
+ */
+export const LayoutGridTablet: Story = {
+  name: "Layout grid / Tablet",
+  globals: { viewport: { value: "cometeTabletManager", isRotated: false } },
+  parameters: {
+    layout: "fullscreen",
+    controls: { disable: true },
+    docs: { description: { story: layoutGridDoc("tablet, 8 colonnes") } },
+  },
+  render: () => (
+    <LayoutGridFrame>
+      <Grid.Col span={8}>
+        <Heading size="medium" as="h1">
+          Nouveau site
+        </Heading>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Field label="Nom du site">
+          <TextField aria-label="Nom du site" defaultValue="Centre commercial Les Arcades" />
+        </Field>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Field label="Client">
+          <TextField aria-label="Client" defaultValue="Groupe Alpha" />
+        </Field>
+      </Grid.Col>
+      <Grid.Col span={8}>
+        <SectionMessage appearance="information">
+          Le site est rattaché au client ; ses consignes s&apos;appliquent à toutes les missions.
+        </SectionMessage>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Tile title="Missions du jour">
+          <Heading size="small">128</Heading>
+        </Tile>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Tile title="Agents affectés">
+          <Heading size="small">42</Heading>
+        </Tile>
+      </Grid.Col>
+      <Grid.Col span={2} start={7}>
+        <Button appearance="contained" color="comete" isFullWidth>
+          Créer le site
+        </Button>
+      </Grid.Col>
+    </LayoutGridFrame>
+  ),
+};
+
+/**
+ * **Laptop** (desktop) — 12 colonnes, gouttières de 32 px, marges de 24 px.
+ * Indicateurs sur 3 colonnes, liste sur 8 et panneau de détail sur 4.
+ */
+export const LayoutGridLaptop: Story = {
+  name: "Layout grid / Laptop",
+  globals: { viewport: { value: "cometeDesktopExploitation", isRotated: false } },
+  parameters: {
+    layout: "fullscreen",
+    controls: { disable: true },
+    docs: { description: { story: layoutGridDoc("laptop, 12 colonnes") } },
+  },
+  render: () => (
+    <LayoutGridFrame>
+      <Grid.Col span={12}>
+        <Heading size="large" as="h1">
+          Tableau de bord
+        </Heading>
+      </Grid.Col>
+      {["Missions du jour", "Agents en poste", "Alertes", "Pointages"].map((title, i) => (
+        <Grid.Col key={title} span={3}>
+          <Tile title={title}>
+            <Heading size="small">{[128, 42, 3, 96][i]}</Heading>
+          </Tile>
+        </Grid.Col>
+      ))}
+      <Grid.Col span={8}>
+        <Tile title="Missions à venir">
+          <Text>Centre commercial Les Arcades · Lun. 24/11 · 07:30 – 19:30 · 2 agents</Text>
+          <Text>Résidence du Parc · Lun. 24/11 · 20:00 – 06:00 · 1 agent</Text>
+        </Tile>
+      </Grid.Col>
+      <Grid.Col span={4}>
+        <Tile title="Détail">
+          <Field label="Responsable de site">
+            <TextField aria-label="Responsable de site" defaultValue="Claire Martin" />
+          </Field>
+        </Tile>
+      </Grid.Col>
+    </LayoutGridFrame>
   ),
 };

@@ -14,7 +14,19 @@
   width: var(--side-nav-size-width); /* 240px */
   height: 100%;
   flex-shrink: 0;
-  transition: width var(--duration-normal) var(--easing-default);
+  transition: width var(--_side-nav-morph-duration) var(--_side-nav-morph-easing);
+}
+
+/* Morph déployé ⇄ rail : la structure des items, de l'en-tête et des sections
+   est IDENTIQUE dans les deux modes ; seules des propriétés interpolables
+   changent (position, taille, retraits, corps de texte). Le panneau, les
+   pastilles, les icônes et les libellés glissent donc d'un état à l'autre au
+   même rythme que la largeur, au lieu de sauter. Seul le logo (et le nom de
+   l'app, sans équivalent en rail) passe en fondu. */
+.container,
+.sideNav {
+  --_side-nav-morph-duration: var(--duration-normal);
+  --_side-nav-morph-easing: var(--easing-default);
 }
 
 /* Rail : largeur fixe de 80px (maquette Figma « ❖ Side navigation »). Items de
@@ -141,6 +153,9 @@
   padding: var(--side-nav-spacing-header-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-header-padding-bottom);
   flex-shrink: 0;
+  transition-property: gap, padding;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
 }
 
 /* Slot logo — le contenu est libre (img, svg, <Logo>, div…). On borne la
@@ -155,6 +170,9 @@
      le headerContent hors de la nav (le slot est en flex-shrink: 0). */
   max-width: 60%;
   overflow: hidden;
+  transition-property: max-width, opacity, visibility;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
 }
 
 .headerLogo > *,
@@ -169,8 +187,13 @@
 .headerContent {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
+  /* Borne explicite (et non `none`) pour pouvoir interpoler vers 0 en rail. */
+  max-width: 100%;
+  transition-property: flex-grow, max-width, opacity, visibility;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
 }
 
 .headerAppName {
@@ -206,11 +229,19 @@
 /* Item                                                                */
 
 .item {
+  /* Géométrie commune aux deux modes (voir Rail) : l'icône et le libellé sont
+     posés en absolu par des coordonnées interpolables, ce qui permet le morph.
+     `--_item-icon-x` : bord gauche de l'icône ; `--_item-label-x` : bord gauche
+     du libellé ; `--_item-label-shift` : recentrage du libellé (0 déployé,
+     -50 % en rail). */
+  --_item-icon-x: var(--side-nav-spacing-inset);
+  --_item-label-x: calc(
+    var(--side-nav-spacing-inset) + var(--side-nav-size-item-icon) +
+      var(--side-nav-spacing-item-gap)
+  );
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--side-nav-spacing-item-gap);
-  padding: var(--side-nav-spacing-item-padding-y) var(--side-nav-spacing-inset);
+  display: block;
+  padding: 0;
   height: calc(var(--side-nav-size-item-icon) + 2 * var(--side-nav-spacing-item-padding-y));
   border: none;
   border-radius: var(--side-nav-radius-item);
@@ -222,7 +253,14 @@
   text-align: start;
   box-sizing: border-box;
   overflow: hidden;
-  transition: background-color var(--duration-fast) var(--easing-default);
+  transition:
+    background-color var(--duration-fast) var(--easing-default),
+    height var(--_side-nav-morph-duration) var(--_side-nav-morph-easing);
+}
+
+/* Item sans icône : le libellé reprend le retrait commun. */
+.item:not(:has(.iconBefore)) {
+  --_item-label-x: var(--side-nav-spacing-inset);
 }
 
 .item:hover {
@@ -261,10 +299,26 @@
 /* Item content                                                        */
 
 .itemContent {
+  position: absolute;
+  top: 50%;
+  left: var(--_item-label-x);
   display: flex;
   flex-direction: column;
-  flex: 1;
   min-width: 0;
+  /* Largeur utile : du bord du libellé au retrait de droite (et, s'il y a une
+     icône secondaire, sa place). */
+  max-width: calc(100% - var(--_item-label-x) - var(--side-nav-spacing-inset));
+  transform: translate(0, -50%);
+  transition-property: left, top, max-width, transform;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
+}
+
+.item:has(.iconAfter) .itemContent {
+  max-width: calc(
+    100% - var(--_item-label-x) - var(--side-nav-spacing-inset) - var(--side-nav-size-item-icon) -
+      var(--side-nav-spacing-item-gap)
+  );
 }
 
 .itemTitle {
@@ -276,7 +330,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color var(--duration-normal) var(--easing-default);
+  transition:
+    color var(--duration-normal) var(--easing-default),
+    font-size var(--_side-nav-morph-duration) var(--_side-nav-morph-easing),
+    line-height var(--_side-nav-morph-duration) var(--_side-nav-morph-easing);
 }
 
 .itemSelected .itemTitle {
@@ -288,7 +345,19 @@
 
 .iconBefore,
 .iconAfter {
-  flex-shrink: 0;
+  position: absolute;
+  top: var(--side-nav-spacing-item-padding-y);
+  transition-property: left, right, opacity, visibility;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
+}
+
+.iconBefore {
+  left: var(--_item-icon-x);
+}
+
+.iconAfter {
+  right: var(--side-nav-spacing-inset);
 }
 
 /* ------------------------------------------------------------------ */
@@ -319,6 +388,9 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition-property: padding, font-size, line-height;
+  transition-duration: var(--_side-nav-morph-duration);
+  transition-timing-function: var(--_side-nav-morph-easing);
 }
 
 /* ------------------------------------------------------------------ */
@@ -330,6 +402,7 @@
   background: var(--side-nav-color-divider);
   border: none;
   border-radius: var(--side-nav-radius-divider);
+  transition: margin var(--_side-nav-morph-duration) var(--_side-nav-morph-easing);
 }
 
 /* ------------------------------------------------------------------ */
@@ -345,6 +418,7 @@
   padding: var(--side-nav-spacing-footer-padding-y) var(--side-nav-spacing-inset);
   margin-top: auto;
   flex-shrink: 0;
+  transition: padding var(--_side-nav-morph-duration) var(--_side-nav-morph-easing);
 }
 
 /* Marque de pied discrète — opacité réduite, petite et centrée. NON
@@ -471,20 +545,25 @@
    (12px) ; le séparateur prend toute la largeur utile. */
 
 /* Header en rail : seul le bouton « déployer » subsiste, centré (la marque est
-   représentée par le pied de marque en bas). Logo + nom + description masqués. */
+   représentée par le pied de marque en bas). Le logo, le nom et la description
+   se replient en largeur et s'effacent (fondu), ce qui fait glisser le bouton
+   jusqu'au centre : le retrait horizontal vaut alors la moitié de la place
+   libre autour du bouton. */
 .sideNav[data-mode="rail"] .header {
-  justify-content: center;
   gap: 0;
-  padding-inline: 0;
+  padding-inline: calc((100% - var(--button-size-default-height)) / 2);
 }
 
 .sideNav[data-mode="rail"] .headerContent,
 .sideNav[data-mode="rail"] .headerLogo {
-  display: none;
+  flex-grow: 0;
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .sideNav[data-mode="rail"] .headerToggle {
-  margin: 0 auto;
+  margin: 0;
 }
 
 /* Corps en rail : plus rien à neutraliser. Ce bloc masquait l'ascenseur natif
@@ -493,33 +572,41 @@
    prend aucune place, donc le motif qui justifiait de le cacher a disparu. Le
    rail montre désormais le même pouce que la nav déployée. */
 
-/* Item : colonne icône + libellé, centrée. */
+/* Item : icône centrée en haut, libellé court centré dessous. Mêmes éléments
+   qu'en déployé, seules leurs coordonnées changent (morph). Hauteur : celle du
+   contenu empilé, au moins la hauteur minimale du rail. */
 .sideNav[data-mode="rail"] .item {
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--side-nav-spacing-rail-item-gap);
-  height: auto;
-  min-height: var(--side-nav-size-rail-item-min-height);
-  padding: var(--side-nav-spacing-item-padding-y) var(--side-nav-spacing-rail-padding-x);
+  --_item-icon-x: calc(50% - var(--side-nav-size-item-icon) / 2);
+  --_item-label-x: 50%;
+  height: max(
+    var(--side-nav-size-rail-item-min-height),
+    calc(
+      2 * var(--side-nav-spacing-item-padding-y) + var(--side-nav-size-item-icon) +
+        var(--side-nav-spacing-rail-item-gap) + var(--line-height-ui-xxs)
+    )
+  );
   text-align: center;
 }
 
 .sideNav[data-mode="rail"] .itemContent {
-  flex: none;
-  width: 100%;
+  top: calc(
+    var(--side-nav-spacing-item-padding-y) + var(--side-nav-size-item-icon) +
+      var(--side-nav-spacing-rail-item-gap)
+  );
   align-items: center;
+  max-width: calc(100% - 2 * var(--side-nav-spacing-rail-padding-x));
+  transform: translate(-50%, 0);
 }
 
 .sideNav[data-mode="rail"] .itemTitle {
-  width: 100%;
   font-size: var(--font-size-ui-xxxs);
   line-height: var(--line-height-ui-xxs);
-  text-align: center;
 }
 
-/* Description et icône secondaire : absentes du rail. */
+/* Icône secondaire : absente du rail (fondu). */
 .sideNav[data-mode="rail"] .iconAfter {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Item sélectionné : AUCUN indicateur propre au rail. Il reprend le visuel de
@@ -552,8 +639,18 @@
 
 /* Mouvement réduit : ni fondu de fond ni fondu de couleur sur les items. */
 @media (prefers-reduced-motion: reduce) {
+  .container,
+  .header,
+  .headerLogo,
+  .headerContent,
   .item,
-  .itemTitle {
+  .itemContent,
+  .itemTitle,
+  .iconBefore,
+  .iconAfter,
+  .sectionHeading,
+  .divider,
+  .footer {
     transition: none;
   }
 }

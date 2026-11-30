@@ -37,6 +37,19 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
 
 ### Modifié (alpha.207)
 
+- **`Drawer` : le panneau glisse depuis son côté** (`left`, `right`, `top`, `bottom`), à l'entrée
+  comme à la sortie, au lieu d'un fondu. Le voile fond sans rendre le panneau transparent. Entrée
+  `--duration-slow` + `--easing-entrance`, sortie `--duration-normal` + `--easing-exit` ; les
+  valeurs en dur (200 ms) disparaissent. Les règles de glissement ne s'appliquaient pas (React
+  Aria pose `data-entering`/`data-exiting` sur le `Modal`, pas sur le panneau).
+- **`SideNav` : la bascule déployé ⇄ rail devient un morph** : items, icônes, libellés, titres de
+  section, séparateurs et pied interpolent taille et position ; logo, nom et description en
+  fondu. `prefers-reduced-motion` coupe toutes les transitions.
+- **Stories** : BottomNav, PageBar et PageToolbar présentées dans un cadre centré comme dans Figma
+  (helper `_stage`) ; nouvelles stories PageBar « With back », « With logo », PageToolbar
+  « Compact », Page « Mobile » (boutons sans libellé dans la toolbar), Grid « Layout grid »
+  mobile / tablet / laptop avec la grille Figma visible ; « PageBar › With toolbar » retirée ;
+  corps des pages en placeholder (sauf « Sticky bar »).
 - **Icône d'ouverture de la navigation cohérente à toutes les largeurs** : l'icône montre
   l'action. `LeftPanelOpen` quand la nav est masquée ou en rail (bouton de la `Page.Bar` qui ouvre
   le `Drawer`, bascule rail → déployé), `LeftPanelClose` quand elle est visible (bascule
