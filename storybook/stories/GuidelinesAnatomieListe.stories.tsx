@@ -39,6 +39,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@aexae/comete-design-system/components";
+import { BREAKPOINTS } from "@aexae/comete-design-system";
 import { AppFooterBrand } from "./_appShell";
 
 // -----------------------------------------------------------------------
@@ -95,13 +96,13 @@ const ZONES: Zone[] = [
   {
     n: "2",
     el: "SideNav",
-    note: "Le menu de gauche : déployé (240 px, mode expanded) ou réduit en rail (80 px, mode rail), jamais agrandi au survol ; le bouton de bascule est dans son en-tête. Il est permanent dans l'application dès 769 px et sur le web dès 1200 px. Sur le web en dessous de 1200 px, il disparaît de l'écran : on l'ouvre dans un Drawer depuis le hamburger du Page.Bar. Dans l'application à 768 px et moins, il n'y en a pas : la BottomNav le remplace.",
-    tech: 'SideNav + SideNav.Provider (mode expanded / rail) : application ≥ 769 px, web ≥ 1200 px ; web sous 1200 px : Drawer placement="left" ; application ≤ 768 px : BottomNav.',
+    note: `Le menu de gauche : déployé (240 px, mode expanded) ou réduit en rail (80 px, mode rail), jamais agrandi au survol ; le bouton de bascule est dans son en-tête. Il est permanent dans l'application dès tablet (${BREAKPOINTS.tablet} px) et sur le web dès laptop (${BREAKPOINTS.laptop} px). Sur le web en dessous de lg, il disparaît de l'écran : on l'ouvre dans un Drawer depuis le bouton LeftPanelOpen du Page.Bar (LeftPanelClose dans l'en-tête de la nav pour la refermer). Dans l'application sous tablet, il n'y en a pas : la BottomNav le remplace.`,
+    tech: `SideNav + SideNav.Provider (mode expanded / rail) : application ≥ tablet (${BREAKPOINTS.tablet} px), web ≥ laptop (${BREAKPOINTS.laptop} px) ; web sous laptop : Drawer placement="left" ; application sous tablet : BottomNav.`,
   },
   {
     n: "3",
     el: "Page.Bar",
-    note: "La barre de page, en trois parties : à gauche une seule affordance de navigation (un retour, ou le hamburger du Drawer en mobile web), suivie du titre de l'écran, aligné à gauche ; à droite les « Actions app », celles qui valent pour toute l'application (recherche, notifications, réglages), les mêmes sur tous les écrans. Il n'y a pas de fil d'Ariane.",
+    note: "La barre de page, en trois parties : à gauche une seule affordance de navigation (un retour, ou le bouton LeftPanelOpen qui ouvre le Drawer sur le web sous laptop), suivie du titre de l'écran, aligné à gauche ; à droite les « Actions app », celles qui valent pour toute l'application (recherche, notifications, réglages), les mêmes sur tous les écrans. Il n'y a pas de fil d'Ariane.",
     tech: "Page.Bar : leading, title (rendu en h1, aligné à gauche), trailing. Les Actions app viennent du layout (Page globalActions), pas de la page. Props : size large ou compact.",
   },
   {
@@ -294,7 +295,7 @@ const GLOSSAIRE: Array<{ term: string; def: string }> = [
   },
   {
     term: "SideNav",
-    def: "La navigation latérale : déployée (expanded) ou en rail ; permanente dans l'application dès 769 px et sur le web dès 1200 px, dans un Drawer sur le web en dessous.",
+    def: `La navigation latérale : déployée (expanded) ou en rail ; permanente dans l'application dès tablet (${BREAKPOINTS.tablet} px) et sur le web dès laptop (${BREAKPOINTS.laptop} px), dans un Drawer sur le web en dessous.`,
   },
   {
     term: "Liste de section",
@@ -635,7 +636,7 @@ function GuidelinesAnatomie(): ReactElement {
 
               <Grid gap="300">
                 {ZONES.map((z) => (
-                  <Grid.Col key={z.n} span={{ mobile: 12, desktop: 6 }}>
+                  <Grid.Col key={z.n} span={{ mobile: 12, laptop: 6 }}>
                     <Cluster gap="150" align="start" style={{ flexWrap: "nowrap" }}>
                       <Num n={z.n} />
                       <Stack gap="050">
@@ -674,7 +675,7 @@ function GuidelinesAnatomie(): ReactElement {
               </Text>
               <Grid gap="300">
                 {ACCUEIL_ITEMS.map((it) => (
-                  <Grid.Col key={it.el} span={{ mobile: 12, desktop: 6 }}>
+                  <Grid.Col key={it.el} span={{ mobile: 12, laptop: 6 }}>
                     <Stack gap="050">
                       <Text size="medium" weight="bold" as="span">
                         {it.el}
@@ -708,7 +709,7 @@ function GuidelinesAnatomie(): ReactElement {
               </Heading>
               <Grid gap="300">
                 {rules.map((r, i) => (
-                  <Grid.Col key={r.n} span={{ mobile: 12, desktop: 6 }}>
+                  <Grid.Col key={r.n} span={{ mobile: 12, laptop: 6 }}>
                     <Stack gap="150">
                       {i >= 2 && <Divider />}
                       <Cluster gap="150" align="baseline" style={{ flexWrap: "nowrap" }}>
@@ -751,7 +752,7 @@ function GuidelinesAnatomie(): ReactElement {
                 {CLIC_INTRO}
               </Text>
               <Grid gap="300">
-                <Grid.Col span={{ mobile: 12, desktop: 6 }}>
+                <Grid.Col span={{ mobile: 12, laptop: 6 }}>
                   <Stack gap="150">
                     <SectionMessage appearance="information" title={CLIC_CALLOUT_TITLE}>
                       {CLIC_CALLOUT}
@@ -766,7 +767,7 @@ function GuidelinesAnatomie(): ReactElement {
                     </TechNote>
                   </Stack>
                 </Grid.Col>
-                <Grid.Col span={{ mobile: 12, desktop: 6 }}>
+                <Grid.Col span={{ mobile: 12, laptop: 6 }}>
                   <Stack gap="100">
                     <Heading size="xsmall" as="h3">
                       {MODALE_TITLE}
@@ -788,7 +789,7 @@ function GuidelinesAnatomie(): ReactElement {
               </Heading>
               <Grid gap="300">
                 {GLOSSAIRE.map((g) => (
-                  <Grid.Col key={g.term} span={{ mobile: 12, desktop: 6 }}>
+                  <Grid.Col key={g.term} span={{ mobile: 12, laptop: 6 }}>
                     <Cluster gap="200" align="baseline" style={{ flexWrap: "nowrap" }}>
                       <div style={{ flex: "0 0 150px" }}>
                         <Text size="medium" weight="bold" as="span">

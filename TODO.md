@@ -515,18 +515,14 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
 - **Aucun mapping Code Connect** (`*.figma.tsx`) : le MCP ne peut pas relier les
   instances `❖` aux composants du code. Piste : `/figma-code-connect` sur les composants
   les plus utilisés (Button, Text, Stack, Icon, Card).
-- ~~**Breakpoints : noms et valeurs des tokens**~~ : FAIT côté tokens (PR
-  aexae/comete-design-tokens#10, 0.49.0 : `--breakpoint-sm/md/lg` = 600/900/1200).
-  Reste, une fois la 0.49.0 publiée : monter la dépendance du DS et ajouter dans
-  `breakpoints.test.ts` une garde `--breakpoint-*` == `BREAKPOINTS`.
+- ~~**Breakpoints : noms et valeurs des tokens**~~ : FAIT (PR aexae/comete-design-tokens#10,
+  0.49.0 : `--breakpoint-watch/mobile/tablet/laptop/desktop/tv`). Reste, une fois la 0.49.0
+  publiée : monter la dépendance du DS et ajouter dans `breakpoints.test.ts` une garde
+  `--breakpoint-*` == `BREAKPOINTS`.
 - ~~**Seuil hors échelle à 767 px**~~ : FAIT (alpha.205), `Page` et `Button collapseLabel`
-  basculent sous `md` (`max-width: 899px`), gardé par `breakpoints.test.ts`. Restes :
-  - le seuil de navigation de l'application (BottomNav ≤ 768 px, SideNav ≥ 769 px, documenté
-    dans les stories SideNav, BottomNav, PageTemplates et GuidelinesAnatomieListe) reste à
-    768 : c'est un seuil viewport des applications, hors échelle `BREAKPOINTS`. À arbitrer ;
-  - commentaire de `Page.stories.tsx` (« plancher entre 480 et 767px » du champ de recherche) :
-    aucun seuil 480 ni 767 n'existe dans le CSS de `Page`, commentaire périmé ;
-  - Figma : vérifier que la doc de `Page.Bar` / `Button` ne cite pas 768 px.
+  basculent sous `tablet` (`max-width: 599px`), la navigation de l'application aussi ; toutes
+  les largeurs (CSS, JS, docs) passent par `BREAKPOINTS` ou `breakpointUp/Down`, garde CI sur
+  tout le CSS. Commentaire périmé de `Page.stories.tsx` corrigé.
 - ~~**`vite.lib.config.ts`** : commentaire `libInjectCss` dupliqué~~ : FAIT (l'en-tête
   citait aussi un `tsconfig.build.json` inexistant, corrigé).
 - **Clone local `../comete-icons` en 0.11.1** alors que le DS dépend de 0.14.0 : le
@@ -534,3 +530,25 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
 - **`git pull` avec autostash** : le 27/11 un pull a laissé `DECISIONS.md` en conflit
   (`Updated upstream` / `Stashed changes`) et un `.git/REBASE_HEAD` du 15/11 traîne.
   Vérifier qu'aucun rebase n'est en suspens (`git status`), puis le supprimer.
+
+## Figma : breakpoints alignés sur `BREAKPOINTS` (2026-11-27)
+
+Fichier DS `YO9cW75K8aLcM5BbojZAqB`. La mise à jour Figma (collection `base/breakpoints`,
+tableau « Breakpoints » de la page Variables, descriptions du ❖ Page et des gouttières) est
+faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `tablet` 600 ·
+`laptop` 1200 · `desktop` 1536 · `tv` 1920.
+
+- **◆ Browser and devices previews** : variantes `breakpoint = mobile (480–767px)`,
+  `tablet (744–1133px)`, `desktop (1768–2159px)`. Ce sont des tailles de maquettes
+  d'appareils, pas des seuils, mais la propriété s'appelle `breakpoint` : la renommer
+  (`device`) éviterait la confusion.
+- **Applications** : remplacer leurs seuils de navigation en dur (768/769) par
+  `matchMedia(breakpointUp("tablet"))` (application) et `breakpointUp("laptop")` (web), et
+  migrer `hideBelow` / `Grid desktop` (voir CHANGELOG alpha.205).
+
+## Navigation : icône LeftPanelOpen / LeftPanelClose (2026-11-27)
+
+- **Figma** : dessiner l'état « nav dans un Drawer » avec le bouton `LeftPanelClose` dans
+  l'en-tête (`SideNav.Header onClose` en code) ; aucun exemple ne le montre aujourd'hui.
+- **Applications** : remplacer l'icône `Menu` du bouton d'ouverture de la nav par
+  `LeftPanelOpen`, et `showToggle={false}` par `onClose` dans le Drawer.

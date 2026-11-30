@@ -9,6 +9,47 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING, alpha.207)
+
+- **Nouvelle échelle `BREAKPOINTS`**, aux noms explicites et alignée sur Figma et les tokens
+  (`--breakpoint-*`, tokens 0.49.0) : `{ watch: 0, mobile: 280, tablet: 600, laptop: 1200,
+desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` → `tablet`,
+  `lg` → `laptop`, `md` fusionné dans `tablet`).
+- **`Table hideBelow`** : `"sm" | "md" | "lg"` → `"tablet" | "laptop"`. Les colonnes en `"sm"` ou
+  `"md"` passent en `"tablet"` (masquées sous 600 px de conteneur), celles en `"lg"` en
+  `"laptop"` (masquées sous 1200 px). Le palier 900 px n'existe plus : les colonnes ex-`md`
+  restent visibles entre 600 et 900 px.
+- **`Grid`** : la clé responsive `desktop` devient `laptop` (même seuil, 1200 px) :
+  `columns={{ mobile, tablet, laptop }}`.
+- **Seuils sous `tablet` (600 px de conteneur)** : variante compacte de `Page.Bar` et repli
+  `collapseLabel` du `Button` (au lieu de 768 px). Entre 600 et 767 px de conteneur, la barre
+  reste donc large et les boutons gardent leur libellé.
+
+### Ajouté (alpha.207)
+
+- **`SideNav.Header` : prop `onClose`** pour la nav affichée dans un `Drawer` (web sous `laptop`) :
+  l'en-tête affiche un bouton `LeftPanelClose` « Fermer la navigation » à la place de la bascule
+  rail. Remplace l'usage `showToggle={false}` dans le Drawer (toujours disponible).
+- **`breakpointUp(bp)` / `breakpointDown(bp)`** (exportés avec `BREAKPOINTS`) : chaînes de media
+  query (`"(min-width: 600px)"`, `"(max-width: 599px)"`) pour `window.matchMedia`, afin que les
+  applications branchent leurs bascules (navigation, mise en page) sur l'échelle du DS sans
+  recopier de valeur.
+
+### Modifié (alpha.207)
+
+- **Icône d'ouverture de la navigation cohérente à toutes les largeurs** : l'icône montre
+  l'action. `LeftPanelOpen` quand la nav est masquée ou en rail (bouton de la `Page.Bar` qui ouvre
+  le `Drawer`, bascule rail → déployé), `LeftPanelClose` quand elle est visible (bascule
+  déployé → rail, fermeture du `Drawer`). L'icône `Menu` (hamburger) n'est plus utilisée.
+- **Règle de navigation des applications** (documentation) : `BottomNav` sous `tablet`,
+  `SideNav` dès `tablet` (au lieu de ≤ 768 / ≥ 769 px) : la tablette portrait passe en
+  `SideNav` (story `SideNav › Application tablet, portrait`, qui remplace
+  `BottomNav › Application tablet, portrait`). Web : `Drawer` sous `laptop`, `SideNav`
+  persistante dès `laptop` (inchangé).
+- **Garde anti-drift étendue** : `breakpoints.test.ts` refuse toute largeur de `@media` /
+  `@container` hors `BREAKPOINTS` (valeur ou valeur − 1) dans `src` et les stories. Le hero
+  de la page Welcome passe de 760 px à `tablet`.
+
 ### Changements cassants (BREAKING, alpha.206)
 
 - **Tokens 0.50.0, `subtler` devient `subtle`** : l'échelle d'emphase des fonds est désormais

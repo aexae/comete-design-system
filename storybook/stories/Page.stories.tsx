@@ -155,7 +155,7 @@ export const Default: Story = {
             <SectionMessage appearance="information" style={{ marginBottom: 16 }}>
               Message d&apos;accueil (texte par défaut)
             </SectionMessage>
-            <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="200">
+            <Grid columns={{ mobile: 1, tablet: 2, laptop: 3 }} gap="200">
               {Array.from({ length: 9 }, (_, i) => (
                 <Grid.Col key={i}>
                   <Card appearance="outlined">
@@ -214,9 +214,10 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
     <Page globalActions={<PageGlobalActions />} style={{ minHeight: "100vh" }}>
       <Page.Bar title="Agents" leading={leading} />
       <Page.Toolbar
-        /* Slot dédié : le layout borne le champ (160–240px), le compresse avec
-           un plancher entre 480 et 767px, et le passe en PLEINE LARGEUR sur sa
-           propre rangée sous 480px — le placeholder n'est jamais tronqué. */
+        /* Slot dédié : le layout borne le champ entre
+           `--page-toolbar-size-search-min-width` et `-max-width`, le comprime
+           quand la place manque et le garde sur la ligne des actions à toutes
+           les largeurs (aucun breakpoint) : le placeholder n'est jamais tronqué. */
         search={
           <SearchField
             aria-label="Rechercher"
@@ -280,7 +281,7 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
         />
       </div>
       <Page.Body>
-        <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="200">
+        <Grid columns={{ mobile: 1, tablet: 2, laptop: 3 }} gap="200">
           {Array.from({ length: 9 }, (_, i) => (
             <Grid.Col key={i}>
               <Card appearance="outlined">
@@ -297,7 +298,9 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
   );
 }
 
-const HAMBURGER = <Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir le menu" />;
+const NAV_OPEN = (
+  <Button appearance="subtle" iconBefore="LeftPanelOpen" aria-label="Ouvrir la navigation" />
+);
 
 /**
  * **Full page — responsive.** Une seule story : changer le viewport via la
@@ -305,13 +308,13 @@ const HAMBURGER = <Button appearance="subtle" iconBefore="Menu" aria-label="Ouvr
  * page — Grid (media queries), Page.Bar (`@container` : large ⇄ compacte
  * épinglée) et Page.Toolbar (wrap, « Filtres » en icône seule ronde,
  * « Exporter » replié dans « ⋯ »). Le placeholder « Rechercher » n'est jamais
- * tronqué (min-width sur le champ). Le hamburger est montré en permanence pour
+ * tronqué (min-width sur le champ). Le bouton LeftPanelOpen est montré en permanence pour
  * la démo — en contexte réel, l'app ne le rend que SideNav repliée.
  */
 export const FullPage: Story = {
   name: "Full page",
   parameters: { controls: { disable: true }, layout: "fullscreen" },
-  render: () => <ListingPage leading={HAMBURGER} />,
+  render: () => <ListingPage leading={NAV_OPEN} />,
 };
 
 // -----------------------------------------------------------------------
@@ -330,7 +333,13 @@ export const StickyBarBehaviour: Story = {
       <Page.Bar
         size="compact"
         title="Agents"
-        leading={<Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir le menu" />}
+        leading={
+          <Button
+            appearance="subtle"
+            iconBefore="LeftPanelOpen"
+            aria-label="Ouvrir la navigation"
+          />
+        }
       />
       <Page.Toolbar
         search={<SearchField aria-label="Rechercher" placeholder="Rechercher…" />}
