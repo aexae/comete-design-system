@@ -21,14 +21,12 @@
   border-radius: var(--bottom-nav-radius-item);
 }
 
-/* États sélectionné et ouvert (aria-expanded) : pastille de fond sur la zone
-   contenu + texte et icône en bleu (tokens selected). Voir plus bas. */
+/* États sélectionné et ouvert (aria-expanded) : libellé en graisse medium, texte
+   et icône en bleu (tokens selected), sans fond. Voir plus bas. */
 
 /* Zone contenu : icône + label */
 
 .content {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -53,7 +51,7 @@
    Icon cross-fade (fondu pur) — swap source ↔ close
 
    À l'état ouvert, l'icône passe à Close par un fondu en `--duration-fast` (en
-   plus de la pastille et du bleu). Rien ne se déplace ni ne change de taille,
+   plus du bleu et de la graisse medium). Rien ne se déplace ni ne change de taille,
    et le libellé reste lisible. Délibérément
    plus sobre que `BottomNavAction` : l'item est une destination, le FAB ouvre un
    tiroir — les deux n'ont pas à s'animer pareil.
@@ -115,49 +113,18 @@
 }
 
 /* ==========================================================================
-   États sélectionné et open (aria-expanded) — même traitement : pastille de
-   fond sur la zone contenu et libellé en bleu. L'open ajoute le fondu d'icône
-   vers Close (voir plus haut).
+   États sélectionné et open (aria-expanded) — même traitement : libellé en bleu
+   et en graisse medium, comme dans Figma. Pas de fond derrière le contenu.
+   L'open ajoute le fondu d'icône vers Close (voir plus haut).
    ========================================================================== */
-
-/* Pastille : pseudo-élément sous l'icône et le libellé (la zone contenu crée
-   son contexte d'empilement avec z-index 1). Au repos, elle est réduite et
-   transparente. À la sélection, elle s'agrandit depuis son centre ; l'item
-   quitté la voit se résorber en même temps. Rien ne glisse d'un item à l'autre :
-   sur une barre basse, l'œil suit le doigt, pas une forme qui traverse l'écran. */
-.content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--bottom-nav-color-item-background-selected);
-  border-radius: var(--bottom-nav-radius-item-selected);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity var(--duration-fast) var(--easing-emphasized),
-    transform var(--duration-fast) var(--easing-emphasized);
-}
-
-.item[data-selected] .content::before,
-.item[aria-expanded="true"] .content::before {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Le badge chevauche la pastille : sa découpe prend la couleur de la pastille. */
-.item[data-selected] .badge,
-.item[aria-expanded="true"] .badge {
-  --badge-cutout-color: var(--bottom-nav-color-item-background-selected);
-}
 
 .item[data-selected] .label,
 .item[aria-expanded="true"] .label {
+  font-weight: var(--font-weight-medium);
   color: var(--bottom-nav-color-item-label-selected);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .content::before,
   .iconSource,
   .iconClose,
   .label {

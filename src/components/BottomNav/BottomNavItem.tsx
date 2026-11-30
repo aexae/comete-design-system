@@ -19,8 +19,8 @@ export interface BottomNavItemProps {
   isSelected?: boolean;
   /**
    * Indique que l'item ouvre un popup/menu actuellement affiché.
-   * Mappe sur `aria-expanded="true"` et applique un style visuellement distinct
-   * de `isSelected` (fond plus foncé, texte inversé).
+   * Mappe sur `aria-expanded="true"`. Même traitement que `isSelected` (libellé
+   * bleu en graisse medium), l'icône passant en plus à la croix de fermeture.
    * Par défaut false.
    */
   isOpen?: boolean;

@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-11-30 — BottomNavItem : libellé medium et plus de pastille à la sélection (alpha.207)
+
+- **Décision** (Axel, dans Figma) : à l'état sélectionné et ouvert, le libellé de
+  `BottomNavItem` passe en `font-weight/medium` et le fond de la pastille est masqué. Le code
+  suit : `font-weight: var(--font-weight-medium)` sur le libellé, suppression du
+  pseudo-élément `.content::before` et de la surcharge de découpe du badge.
+- **Tokens** : `--bottom-nav-color-item-background-selected` et
+  `--bottom-nav-radius-item-selected` ne sont plus lus par le DS. Ils restent dans
+  `comete-design-tokens`, leur retrait est à décider (voir TODO).
+- **Pas de token de graisse dédié** : le libellé lit la primitive `--font-weight-medium`,
+  comme il lisait déjà `--font-weight-regular` et comme Figma (`font-weight/medium`).
+
 ## 2026-11-27 — `subtler` devient `subtle`, tokens 0.50.0 (alpha.206, CASSANT)
 
 - **Décision** (Axel) : l'échelle d'emphase des fonds est `subtlest` / `subtle` / `bold` /
