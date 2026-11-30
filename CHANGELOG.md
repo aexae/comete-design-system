@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.207)
+
+- **`BottomNavItem`, état sélectionné et ouvert** : le libellé passe en graisse medium et la
+  pastille de fond derrière l'icône et le libellé disparaît, comme dans Figma. L'état se lit
+  par le bleu du libellé et de l'icône, la graisse du libellé et l'icône pleine. La découpe du
+  badge reprend toujours la couleur de la barre. Aucun changement d'API.
+
 ### Changements cassants (BREAKING, alpha.206)
 
 - **Tokens 0.50.0, `subtler` devient `subtle`** : l'échelle d'emphase des fonds est désormais
