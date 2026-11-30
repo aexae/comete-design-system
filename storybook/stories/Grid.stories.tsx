@@ -16,11 +16,13 @@ import {
 import styles from "./Grid.stories.module.css";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { withBlockPadding } from "./_stage";
 
 // -----------------------------------------------------------------------
 // Meta
 
 const meta = {
+  decorators: [withBlockPadding],
   title: "Layout/Grid",
   component: Grid,
   tags: ["autodocs"],
@@ -58,7 +60,7 @@ const meta = {
         />
       ),
     },
-    layout: "padded",
+    layout: "fullscreen",
   },
   argTypes: {
     gap: {

@@ -577,3 +577,12 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
   `desktop` lié à `size150`, renommer `desktop` en `laptop`.
 - **Figma, Page.Bar** : icône réglages présente dans Figma, absente des actions globales des
   stories.
+
+## Cadres de présentation : voile plus foncé dans Figma (2026-11-30)
+
+- Les cadres Figma (21140:1176, 21140:1244, 21140:1786) utilisent le même voile que le code
+  (`surface/mask/default`, `grey/alpha/500A`, 49 %), mais leur élévation `elevation-5` a
+  « Show behind transparent areas » coché : l'ombre se dessine aussi sous le voile translucide
+  et l'assombrit. En CSS, `box-shadow` n'est jamais peint sous l'élément : Storybook montre le
+  voile seul. À trancher : décocher l'option dans Figma (Figma = code, recommandé), ou foncer le
+  cadre des stories avec un token dédié.

@@ -13,10 +13,12 @@
   box-shadow: var(--elevation-xlarge);
 }
 
-/* Le contenu garde sa propre surface (celle du composant) et ne déborde pas du cadre. */
+/* Le contenu est posé sur `surface/default`, comme les instances des cadres Figma : la Page.Bar
+   large et la Page.Toolbar n'ont pas de fond propre et seraient sinon lues sur le voile. */
 .content {
   position: relative;
   overflow: hidden;
+  background-color: var(--surface-default);
 }
 
 /* Largeur téléphone : 336 px, la largeur de la BottomNav dans Figma. Sous
@@ -63,4 +65,9 @@
 
 .fill {
   min-height: calc(100vh - var(--size3200));
+}
+
+/* Stories « Layout » : padding vertical seulement (voir withBlockPadding). */
+.blockPadding {
+  padding-block: var(--space200);
 }

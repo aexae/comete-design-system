@@ -3,11 +3,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stack, Card } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { withBlockPadding } from "./_stage";
 
 // -----------------------------------------------------------------------
 // Meta
 
 const meta = {
+  decorators: [withBlockPadding],
   title: "Layout/Stack",
   component: Stack,
   tags: ["autodocs"],
@@ -44,7 +46,7 @@ const meta = {
         />
       ),
     },
-    layout: "padded",
+    layout: "fullscreen",
   },
   argTypes: {
     direction: {

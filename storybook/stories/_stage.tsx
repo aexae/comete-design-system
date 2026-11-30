@@ -2,6 +2,7 @@
 // calquée sur les cadres de présentation Figma : le composant est posé, à largeur fixe,
 // sur un voile arrondi et centré dans le viewport Storybook (`layout: "centered"`).
 import type { ReactElement, ReactNode } from "react";
+import type { Decorator } from "@storybook/react-vite";
 import css from "./_stage.module.css";
 
 /**
@@ -43,3 +44,14 @@ export function ContentPlaceholder({
 }): ReactElement {
   return <div className={`${css["placeholder"]} ${fill ? css["fill"] : ""}`}>{label}</div>;
 }
+
+/**
+ * Décorateur des stories « Layout » : padding vertical seulement. À combiner avec
+ * `layout: "fullscreen"` pour que le composant touche les bords gauche et droit du
+ * viewport, comme dans une page (le `padded` de Storybook ajoute 1rem sur les 4 côtés).
+ */
+export const withBlockPadding: Decorator = (Story) => (
+  <div className={css["blockPadding"]}>
+    <Story />
+  </div>
+);

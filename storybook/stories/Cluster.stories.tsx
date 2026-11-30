@@ -3,11 +3,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Cluster, Badge } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { withBlockPadding } from "./_stage";
 
 // -----------------------------------------------------------------------
 // Meta
 
 const meta = {
+  decorators: [withBlockPadding],
   title: "Layout/Cluster",
   component: Cluster,
   tags: ["autodocs"],
@@ -43,7 +45,7 @@ const meta = {
         />
       ),
     },
-    layout: "padded",
+    layout: "fullscreen",
   },
   argTypes: {
     gap: {
