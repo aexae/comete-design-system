@@ -14,11 +14,11 @@
 /* --- Appearances --- */
 
 .subtle {
-  background-color: var(--border-subtle);
+  background-color: var(--border-neutral-subtlest);
 }
 
 .bold {
-  background-color: var(--border-bold);
+  background-color: var(--border-neutral-bold);
 }
 
 /* Horizontal : ligne 1px sur toute la largeur disponible,

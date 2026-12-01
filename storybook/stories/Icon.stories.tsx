@@ -253,10 +253,10 @@ function IconWithDownload(props: IconComponentProps): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     padding: "3px 10px",
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 5,
     background: "var(--background-neutral-subtle-default)",
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -420,7 +420,7 @@ function IconCard({
         alignItems: "center",
         gap: 8,
         padding: "16px 8px",
-        border: `1.5px solid ${isSelected ? "var(--border-selected)" : "transparent"}`,
+        border: `1.5px solid ${isSelected ? "var(--border-selected-default)" : "transparent"}`,
         borderRadius: 8,
         background: isCopied
           ? "var(--background-success-subtlest-default)"
@@ -450,10 +450,10 @@ function IconCard({
         style={{
           fontSize: 10,
           color: isCopied
-            ? "var(--text-success-default)"
+            ? "var(--text-success-bold-default)"
             : isSelected
-              ? "var(--text-selected)"
-              : "var(--text-subtlest-default)",
+              ? "var(--text-selected-default)"
+              : "var(--text-default-subtlest-default)",
           textAlign: "center",
           lineHeight: 1.2,
           width: "100%",
@@ -624,7 +624,7 @@ function IconDetailPanel({
   const sectionLabel: CSSProperties = {
     fontSize: 11,
     fontWeight: 600,
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
     marginBottom: 8,
@@ -693,7 +693,7 @@ function IconDetailPanel({
                   right: 8,
                   fontSize: 11,
                   fontWeight: 600,
-                  color: "var(--text-success-default)",
+                  color: "var(--text-success-bold-default)",
                   background: "var(--background-field-default)",
                   padding: "3px 8px",
                   borderRadius: 4,
@@ -766,7 +766,7 @@ function IconDetailPanel({
                       background: isActive
                         ? "var(--background-selected-subtle-default)"
                         : "var(--surface-sunken-default)",
-                      border: `1.5px solid ${isActive ? "var(--border-selected)" : "transparent"}`,
+                      border: `1.5px solid ${isActive ? "var(--border-selected-default)" : "transparent"}`,
                       borderRadius: 6,
                       cursor: "pointer",
                       fontFamily: "inherit",
@@ -777,7 +777,9 @@ function IconDetailPanel({
                     <span
                       style={{
                         fontSize: 10,
-                        color: isActive ? "var(--text-selected)" : "var(--text-subtlest-default)",
+                        color: isActive
+                          ? "var(--text-selected-default)"
+                          : "var(--text-default-subtlest-default)",
                         textTransform: "capitalize",
                         fontWeight: isActive ? 600 : 400,
                       }}
@@ -825,7 +827,7 @@ function IconDetailPanel({
                 alignItems: "center",
                 width: "100%",
                 padding: "10px 12px",
-                border: "1px solid var(--border-default)",
+                border: "1px solid var(--border-neutral-subtle)",
                 borderRadius: 6,
                 background: codeCopied
                   ? "var(--background-success-subtlest-default)"
@@ -833,7 +835,7 @@ function IconDetailPanel({
                 cursor: "pointer",
                 fontFamily: "var(--font-family-code), monospace",
                 fontSize: 12,
-                color: "var(--text-default-default)",
+                color: "var(--text-default-boldest-default)",
                 textAlign: "left",
                 transition: "background 0.15s",
               }}
@@ -843,8 +845,8 @@ function IconDetailPanel({
                 style={{
                   fontSize: 11,
                   color: codeCopied
-                    ? "var(--text-success-default)"
-                    : "var(--text-subtlest-default)",
+                    ? "var(--text-success-bold-default)"
+                    : "var(--text-default-subtlest-default)",
                   fontWeight: 600,
                   fontFamily: "inherit",
                   flexShrink: 0,
@@ -935,7 +937,7 @@ function IconExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
@@ -960,7 +962,7 @@ function IconExplorer(): ReactElement {
             padding: 16,
             background: "var(--surface-sunken-default)",
             borderRadius: 8,
-            border: "1px solid var(--border-default)",
+            border: "1px solid var(--border-neutral-subtle)",
           }}
         >
           {/* Recherche — SearchField wrappé dans Field pour le label intégré */}
@@ -1008,8 +1010,16 @@ function IconExplorer(): ReactElement {
         </div>
 
         {/* Compteur */}
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-subtlest-default)" }}>
-          <strong style={{ color: "var(--text-default-default)" }}>{filtered.length}</strong>
+        <p
+          style={{
+            margin: "0 0 16px",
+            fontSize: 13,
+            color: "var(--text-default-subtlest-default)",
+          }}
+        >
+          <strong style={{ color: "var(--text-default-boldest-default)" }}>
+            {filtered.length}
+          </strong>
           {" / "}
           {ICON_ENTRIES.length} icônes
           {search !== "" && ` — "${search}"`}
@@ -1018,7 +1028,13 @@ function IconExplorer(): ReactElement {
 
         {/* Grille */}
         {filtered.length === 0 ? (
-          <p style={{ textAlign: "center", padding: 48, color: "var(--text-subtlest-default)" }}>
+          <p
+            style={{
+              textAlign: "center",
+              padding: 48,
+              color: "var(--text-default-subtlest-default)",
+            }}
+          >
             Aucune icône pour &ldquo;{search}&rdquo;
           </p>
         ) : (

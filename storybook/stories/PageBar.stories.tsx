@@ -75,7 +75,7 @@ function ScrollFrame({ children }: { children: ReactNode }) {
       style={{
         height: 420,
         overflow: "hidden",
-        border: "1px solid var(--border-subtle)",
+        border: "1px solid var(--border-neutral-subtlest)",
         borderRadius: "var(--radius200)",
       }}
     >
@@ -95,7 +95,7 @@ const barFiller = Array.from({ length: 24 }, (_, i) => (
       margin: "0 0 var(--space200)",
       fontFamily: "var(--font-family-primary)",
       fontSize: "var(--font-size-ui-s)",
-      color: "var(--text-default-default)",
+      color: "var(--text-default-boldest-default)",
     }}
   >
     Ligne de contenu {i + 1}
@@ -110,7 +110,7 @@ const barFiller = Array.from({ length: 24 }, (_, i) => (
  * avatar). Variante desktop/tablette.
  *
  * La barre large n'a pas de filet par défaut ; la compacte (épinglée) a un `border-bottom`.
- * Ici la story ajoute le même filet sous la large (`--border-subtle`, via `className`) pour
+ * Ici la story ajoute le même filet sous la large (`--border-neutral-subtlest`, via `className`) pour
  * comparer les deux variantes côte à côte avec la story « Compact ».
  */
 export const Large: Story = {

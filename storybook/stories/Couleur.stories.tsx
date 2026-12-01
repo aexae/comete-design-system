@@ -72,7 +72,7 @@ function Swatch({ token, label }: { token: string; label: string }) {
           height: 48,
           borderRadius: "var(--radius200)",
           background: `var(${token})`,
-          border: "1px solid var(--border-subtle)",
+          border: "1px solid var(--border-neutral-subtlest)",
         }}
       />
       <Text size="xsmall" as="span" color="subtlest">
@@ -186,7 +186,7 @@ export const Philosophie: Story = {
           <Swatch token="--background-brand-bold-default" label="bold" />
           <Swatch token="--background-brand-boldest-default" label="boldest" />
           <Swatch token="--border-brand-bold" label="border" />
-          <Swatch token="--text-brand-default" label="text" />
+          <Swatch token="--text-brand-bold-default" label="text" />
         </Stack>
         <Text size="small" color="subtle">
           <code>boldest</code> est le palier le plus éloigné de la surface (navy Comète par défaut

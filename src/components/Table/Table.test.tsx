@@ -536,14 +536,14 @@ describe("TableHeaderCell — icône de tri subtle (garde CSS)", () => {
     .map(([, , body]) => (body ?? "").match(/(?:^|;|\s)color:\s*([^;]+);/)?.[1]?.trim())
     .filter(Boolean);
 
-  it("should colour the sort icon wrapper with --icon-subtle only, in every state", () => {
+  it("should colour the sort icon wrapper with --icon-neutral-subtle only, in every state", () => {
     expect(colors.length).toBeGreaterThan(0);
-    for (const c of colors) expect(c).toBe("var(--icon-subtle)");
+    for (const c of colors) expect(c).toBe("var(--icon-neutral-subtle)");
   });
 
   it("should render the sort <Icon> itself in the subtle colour (not the default one)", () => {
-    // Le wrapper colore en `--icon-subtle`, mais le glyphe a sa propre couleur : il doit
-    // être demandé en « subtle », sinon il reste en `--icon-default` (sombre).
+    // Le wrapper colore en `--icon-neutral-subtle`, mais le glyphe a sa propre couleur : il doit
+    // être demandé en « subtle », sinon il reste en `--icon-neutral-bold` (sombre).
     for (const dir of ["default", "ascending", "descending"] as const) {
       const { container, unmount } = render(
         <Table aria-label="x">

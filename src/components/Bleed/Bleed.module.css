@@ -98,21 +98,21 @@
    ========================================================================== */
 
 .bordered {
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-neutral-subtle);
+  border-bottom: 1px solid var(--border-neutral-subtle);
 }
 
 .bordered.subtlest {
-  border-color: var(--border-neutral);
+  border-color: var(--border-neutral-boldest);
 }
 .bordered.subtle {
-  border-color: var(--border-neutral);
+  border-color: var(--border-neutral-boldest);
 }
 .bordered.bold {
-  border-color: var(--border-neutral);
+  border-color: var(--border-neutral-boldest);
 }
 .bordered.neutral {
-  border-color: var(--border-neutral);
+  border-color: var(--border-neutral-boldest);
 }
 .bordered.comete {
   border-color: var(--border-comete-bold);

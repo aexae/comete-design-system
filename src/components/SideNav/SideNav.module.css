@@ -55,7 +55,7 @@
    scrollbar`, repli Firefox en `@supports`, bascule par thème et recette
    d'ombres de débordement : une centaine de lignes à maintenir en parallèle
    de `src/styles/scrollbar.module.css`, avec la même erreur d'ombre
-   invisible (`--border-subtle`, 1,18:1 en clair, la couleur EXACTE de la
+   invisible (`--border-neutral-subtlest`, 1,18:1 en clair, la couleur EXACTE de la
    surface en sombre). Le corps rend un `ScrollArea`, comme toutes les autres
    zones défilantes du DS. Ne rien redessiner ici — en particulier aucun
    `overflow` ni `scrollbar-gutter` : posés sur la racine du `ScrollArea`,

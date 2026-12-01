@@ -54,7 +54,7 @@
 }
 
 .interactive:focus-visible {
-  outline: 2px solid var(--border-focused);
+  outline: 2px solid var(--border-focused-default);
   outline-offset: 2px;
 }
 
@@ -64,7 +64,7 @@
 
 .bold.neutral {
   background: var(--background-neutral-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.neutral.interactive:hover {
   background: var(--background-neutral-bold-hovered);
@@ -75,7 +75,7 @@
 
 .bold.comete {
   background: var(--background-comete-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.comete.interactive:hover {
   background: var(--background-comete-bold-hovered);
@@ -86,7 +86,7 @@
 
 .bold.success {
   background: var(--background-success-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.success.interactive:hover {
   background: var(--background-success-bold-hovered);
@@ -97,7 +97,7 @@
 
 .bold.warning {
   background: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface);
+  color: var(--text-on-light-surface-neutral-boldest-default);
 }
 .bold.warning.interactive:hover {
   background: var(--background-warning-bold-hovered);
@@ -108,7 +108,7 @@
 
 .bold.critical {
   background: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 .bold.critical.interactive:hover {
   background: var(--background-critical-bold-hovered);
@@ -119,7 +119,7 @@
 
 .bold.information {
   background: var(--background-information-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.information.interactive:hover {
   background: var(--background-information-bold-hovered);
@@ -130,7 +130,7 @@
 
 .bold.accentPurple {
   background: var(--background-accent-purple-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.accentPurple.interactive:hover {
   background: var(--background-accent-purple-bold-hovered);
@@ -141,7 +141,7 @@
 
 .bold.accentTeal {
   background: var(--background-accent-teal-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.accentTeal.interactive:hover {
   background: var(--background-accent-teal-bold-hovered);
@@ -152,7 +152,7 @@
 
 .bold.accentTurquoise {
   background: var(--background-accent-turquoise-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.accentTurquoise.interactive:hover {
   background: var(--background-accent-turquoise-bold-hovered);
@@ -163,7 +163,7 @@
 
 .bold.accentMagenta {
   background: var(--background-accent-magenta-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.accentMagenta.interactive:hover {
   background: var(--background-accent-magenta-bold-hovered);
@@ -174,7 +174,7 @@
 
 .bold.accentBlueGrey {
   background: var(--background-accent-blue-grey-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .bold.accentBlueGrey.interactive:hover {
   background: var(--background-accent-blue-grey-bold-hovered);
@@ -189,7 +189,7 @@
 
 .subtle.neutral {
   background: var(--background-neutral-subtle-default);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 .subtle.neutral.interactive:hover {
   background: var(--background-neutral-subtle-hovered);
@@ -200,7 +200,7 @@
 
 .subtle.comete {
   background: var(--background-comete-subtlest-default);
-  color: var(--text-comete-default);
+  color: var(--text-comete-bold-default);
 }
 .subtle.comete.interactive:hover {
   background: var(--background-comete-subtlest-hovered);
@@ -211,7 +211,7 @@
 
 .subtle.success {
   background: var(--background-success-subtlest-default);
-  color: var(--text-success-default);
+  color: var(--text-success-bold-default);
 }
 .subtle.success.interactive:hover {
   background: var(--background-success-subtlest-hovered);
@@ -222,7 +222,7 @@
 
 .subtle.warning {
   background: var(--background-warning-subtlest-default);
-  color: var(--text-warning-default);
+  color: var(--text-warning-bold-default);
 }
 .subtle.warning.interactive:hover {
   background: var(--background-warning-subtlest-hovered);
@@ -233,7 +233,7 @@
 
 .subtle.critical {
   background: var(--background-critical-subtlest-default);
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 .subtle.critical.interactive:hover {
   background: var(--background-critical-subtlest-hovered);
@@ -244,7 +244,7 @@
 
 .subtle.information {
   background: var(--background-information-subtlest-default);
-  color: var(--text-information-default);
+  color: var(--text-information-bold-default);
 }
 .subtle.information.interactive:hover {
   background: var(--background-information-subtlest-hovered);
@@ -255,7 +255,7 @@
 
 .subtle.accentPurple {
   background: var(--background-accent-purple-subtlest-default);
-  color: var(--text-accent-purple-default);
+  color: var(--text-accent-purple-bold-default);
 }
 .subtle.accentPurple.interactive:hover {
   background: var(--background-accent-purple-subtlest-hovered);
@@ -266,7 +266,7 @@
 
 .subtle.accentTeal {
   background: var(--background-accent-teal-subtlest-default);
-  color: var(--text-accent-teal-default);
+  color: var(--text-accent-teal-bold-default);
 }
 .subtle.accentTeal.interactive:hover {
   background: var(--background-accent-teal-subtlest-hovered);
@@ -277,7 +277,7 @@
 
 .subtle.accentTurquoise {
   background: var(--background-accent-turquoise-subtlest-default);
-  color: var(--text-accent-turquoise-default);
+  color: var(--text-accent-turquoise-bold-default);
 }
 .subtle.accentTurquoise.interactive:hover {
   background: var(--background-accent-turquoise-subtlest-hovered);
@@ -288,7 +288,7 @@
 
 .subtle.accentMagenta {
   background: var(--background-accent-magenta-subtlest-default);
-  color: var(--text-accent-magenta-default);
+  color: var(--text-accent-magenta-bold-default);
 }
 .subtle.accentMagenta.interactive:hover {
   background: var(--background-accent-magenta-subtlest-hovered);
@@ -299,7 +299,7 @@
 
 .subtle.accentBlueGrey {
   background: var(--background-accent-blue-grey-subtlest-default);
-  color: var(--text-accent-blue-grey-default);
+  color: var(--text-accent-blue-grey-bold-default);
 }
 .subtle.accentBlueGrey.interactive:hover {
   background: var(--background-accent-blue-grey-subtlest-hovered);
@@ -314,8 +314,8 @@
 
 .outlined.neutral {
   background: transparent;
-  border-color: var(--border-default);
-  color: var(--text-default-default);
+  border-color: var(--border-neutral-subtle);
+  color: var(--text-default-boldest-default);
 }
 .outlined.neutral.interactive:hover {
   background: var(--background-neutral-subtlest-hovered);
@@ -327,7 +327,7 @@
 .outlined.comete {
   background: transparent;
   border-color: var(--border-comete-bold);
-  color: var(--text-comete-default);
+  color: var(--text-comete-bold-default);
 }
 .outlined.comete.interactive:hover {
   background: var(--background-comete-subtlest-hovered);
@@ -339,7 +339,7 @@
 .outlined.success {
   background: transparent;
   border-color: var(--border-success-bold);
-  color: var(--text-success-default);
+  color: var(--text-success-bold-default);
 }
 .outlined.success.interactive:hover {
   background: var(--background-success-subtlest-hovered);
@@ -351,7 +351,7 @@
 .outlined.warning {
   background: transparent;
   border-color: var(--border-warning-bold);
-  color: var(--text-warning-default);
+  color: var(--text-warning-bold-default);
 }
 .outlined.warning.interactive:hover {
   background: var(--background-warning-subtlest-hovered);
@@ -363,7 +363,7 @@
 .outlined.critical {
   background: transparent;
   border-color: var(--border-critical-bold);
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 .outlined.critical.interactive:hover {
   background: var(--background-critical-subtlest-hovered);
@@ -375,7 +375,7 @@
 .outlined.information {
   background: transparent;
   border-color: var(--border-information-bold);
-  color: var(--text-information-default);
+  color: var(--text-information-bold-default);
 }
 .outlined.information.interactive:hover {
   background: var(--background-information-subtlest-hovered);
@@ -387,7 +387,7 @@
 .outlined.accentPurple {
   background: transparent;
   border-color: var(--border-accent-purple-bold);
-  color: var(--text-accent-purple-default);
+  color: var(--text-accent-purple-bold-default);
 }
 .outlined.accentPurple.interactive:hover {
   background: var(--background-accent-purple-subtlest-hovered);
@@ -399,7 +399,7 @@
 .outlined.accentTeal {
   background: transparent;
   border-color: var(--border-accent-teal-bold);
-  color: var(--text-accent-teal-default);
+  color: var(--text-accent-teal-bold-default);
 }
 .outlined.accentTeal.interactive:hover {
   background: var(--background-accent-teal-subtlest-hovered);
@@ -411,7 +411,7 @@
 .outlined.accentTurquoise {
   background: transparent;
   border-color: var(--border-accent-turquoise-bold);
-  color: var(--text-accent-turquoise-default);
+  color: var(--text-accent-turquoise-bold-default);
 }
 .outlined.accentTurquoise.interactive:hover {
   background: var(--background-accent-turquoise-subtlest-hovered);
@@ -423,7 +423,7 @@
 .outlined.accentMagenta {
   background: transparent;
   border-color: var(--border-accent-magenta-bold);
-  color: var(--text-accent-magenta-default);
+  color: var(--text-accent-magenta-bold-default);
 }
 .outlined.accentMagenta.interactive:hover {
   background: var(--background-accent-magenta-subtlest-hovered);
@@ -435,7 +435,7 @@
 .outlined.accentBlueGrey {
   background: transparent;
   border-color: var(--border-accent-blue-grey-bold);
-  color: var(--text-accent-blue-grey-default);
+  color: var(--text-accent-blue-grey-bold-default);
 }
 .outlined.accentBlueGrey.interactive:hover {
   background: var(--background-accent-blue-grey-subtlest-hovered);
@@ -493,6 +493,6 @@
 
 .removeButton:focus-visible {
   opacity: 1;
-  outline: 2px solid var(--border-focused);
+  outline: 2px solid var(--border-focused-default);
   outline-offset: 1px;
 }

@@ -3,10 +3,10 @@
 //
 // Principe : la teinte (H) et la chroma (C) viennent du client ; la luminosité (L)
 // de chaque palier est **fixée par le DS** (normalisée par rôle), avec clamp de gamut.
-// En clair, le contraste des fonds `bold` (palier 700, texte inversé 5,3:1) et `boldest`
-// (palier 950, navy, 12:1) avec le texte inversé est ainsi garanti par construction. En sombre,
-// `bold` passe en 600/500/400 et `boldest` en 200/100/50 (tokens 0.45.0) : voir le TODO des
-// tokens pour le contraste du texte sur `bold` sombre, encore à arbitrer.
+// En clair, le contraste des fonds `bold` (palier 700, texte inversé 5,3:1) avec le texte
+// inversé est ainsi garanti par construction. En sombre, `bold` est en 600/500/400 et `boldest`
+// en 200/100/50 (tokens 0.52.0) : voir le TODO des tokens pour le contraste du texte sur `bold`
+// sombre, encore à arbitrer.
 
 import { hexToRgb, oklchToHex, rgbToOklch } from "./oklch.js";
 
@@ -39,55 +39,71 @@ function buildScale(seedHex: string): Record<Stop, string> {
 }
 
 // Mapping token → palier, miroir rôle pour rôle de la famille `comete-*` des tokens
-// (tokens/theme/light.json et dark.json) : un composant rendu en `brand` sans
+// (tokens/theme/light.json et dark.json, 0.52.0) : un composant rendu en `brand` sans
 // BrandProvider doit rendre comme en `comete`. Tenir les deux en phase.
 // Suffixe de custom property → palier de la rampe.
+type Triple = readonly [Stop, Stop, Stop];
+const STATES = ["default", "hovered", "pressed"] as const;
+const LEVELS = ["subtlest", "subtle", "bold", "boldest"] as const;
+type Level = (typeof LEVELS)[number];
+
+/** `prefix-default`, `prefix-hovered`, `prefix-pressed` → paliers. */
+const states = (prefix: string, stops: Triple): Record<string, Stop> =>
+  Object.fromEntries(STATES.map((state, i) => [`${prefix}-${state}`, stops[i]!]));
+
+/** Grille de texte `text[-surface]-brand-<niveau>-<état>`. */
+const textGrid = (prefix: string, grid: Record<Level, Triple>): Record<string, Stop> => {
+  const out: Record<string, Stop> = {};
+  for (const level of LEVELS) Object.assign(out, states(`${prefix}-${level}`, grid[level]));
+  return out;
+};
+
+// Paliers des textes de couleur (Figma `semantics`, 2026-12-01).
+const TEXT_LIGHT: Record<Level, Triple> = {
+  subtlest: [500, 600, 700],
+  subtle: [600, 700, 800],
+  bold: [700, 800, 900],
+  boldest: [800, 900, 950],
+};
+const TEXT_DARK: Record<Level, Triple> = {
+  subtlest: [600, 500, 400],
+  subtle: [500, 400, 300],
+  bold: [400, 300, 200],
+  boldest: [300, 200, 100],
+};
+
+// Valeurs fixes dans les deux thèmes : on-dark-surface reprend le sombre, on-light-surface le clair.
+const ON_SURFACE: Record<string, Stop> = {
+  ...textGrid("text-on-dark-surface-brand", TEXT_DARK),
+  ...textGrid("text-on-light-surface-brand", TEXT_LIGHT),
+  "icon-on-dark-surface-brand": 200,
+  "icon-on-light-surface-brand": 800,
+};
+
 const LIGHT_MAP: Record<string, Stop> = {
-  "background-brand-bold-default": 700,
-  "background-brand-bold-hovered": 800,
-  "background-brand-bold-pressed": 900,
-  "background-brand-boldest-default": 950,
-  "background-brand-boldest-hovered": 900,
-  "background-brand-boldest-pressed": 800,
-  "background-brand-subtle-default": 200,
-  "background-brand-subtle-hovered": 300,
-  "background-brand-subtle-pressed": 400,
-  "background-brand-subtlest-default": 100,
-  "background-brand-subtlest-hovered": 200,
-  "background-brand-subtlest-pressed": 300,
+  ...states("background-brand-subtlest", [100, 200, 300]),
+  ...states("background-brand-subtle", [200, 300, 400]),
+  ...states("background-brand-bold", [700, 800, 900]),
+  ...states("background-brand-boldest", [800, 900, 950]),
+  "border-brand-subtle": 200,
   "border-brand-bold": 900,
   "border-brand-boldest": 950,
-  "border-brand-subtle": 200,
-  "icon-brand-default": 800,
-  "icon-brand-boldest": 950,
-  "text-brand-default": 900,
-  "text-brand-hovered": 800,
-  "text-brand-pressed": 700,
-  "text-brand-boldest": 950,
+  "icon-brand": 800,
+  ...textGrid("text-brand", TEXT_LIGHT),
+  ...ON_SURFACE,
 };
 
 const DARK_MAP: Record<string, Stop> = {
-  "background-brand-bold-default": 600,
-  "background-brand-bold-hovered": 500,
-  "background-brand-bold-pressed": 400,
-  "background-brand-boldest-default": 200,
-  "background-brand-boldest-hovered": 100,
-  "background-brand-boldest-pressed": 50,
-  "background-brand-subtle-default": 800,
-  "background-brand-subtle-hovered": 700,
-  "background-brand-subtle-pressed": 600,
-  "background-brand-subtlest-default": 950,
-  "background-brand-subtlest-hovered": 900,
-  "background-brand-subtlest-pressed": 800,
+  ...states("background-brand-subtlest", [900, 800, 700]),
+  ...states("background-brand-subtle", [800, 700, 600]),
+  ...states("background-brand-bold", [600, 500, 400]),
+  ...states("background-brand-boldest", [200, 100, 50]),
+  "border-brand-subtle": 800,
   "border-brand-bold": 100,
   "border-brand-boldest": 50,
-  "border-brand-subtle": 800,
-  "icon-brand-default": 200,
-  "icon-brand-boldest": 50,
-  "text-brand-default": 100,
-  "text-brand-hovered": 200,
-  "text-brand-pressed": 300,
-  "text-brand-boldest": 50,
+  "icon-brand": 200,
+  ...textGrid("text-brand", TEXT_DARK),
+  ...ON_SURFACE,
 };
 
 export interface BrandTheme {

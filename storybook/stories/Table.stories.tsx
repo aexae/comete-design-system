@@ -1477,11 +1477,11 @@ const RESPONSIVE_DOC_ROWS: Array<{
 function ResponsiveDocSection(): ReactNode {
   const cellStyle = {
     padding: "var(--space150) var(--space200)",
-    borderBottom: "1px solid var(--border-subtle)",
+    borderBottom: "1px solid var(--border-neutral-subtlest)",
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-xs)",
     lineHeight: "var(--line-height-ui-m)",
-    color: "var(--text-default-default)",
+    color: "var(--text-default-boldest-default)",
     textAlign: "start" as const,
     verticalAlign: "top" as const,
   };
@@ -1496,7 +1496,7 @@ function ResponsiveDocSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-s)",
           fontWeight: "var(--font-weight-semibold)",
-          color: "var(--text-default-default)",
+          color: "var(--text-default-boldest-default)",
         }}
       >
         <span
@@ -1504,7 +1504,7 @@ function ResponsiveDocSection(): ReactNode {
             width: 8,
             height: 8,
             borderRadius: "50%",
-            background: "var(--text-information-default)",
+            background: "var(--text-information-bold-default)",
             display: "inline-block",
           }}
         />
@@ -1516,7 +1516,7 @@ function ResponsiveDocSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-subtle-default)",
+          color: "var(--text-default-subtle-default)",
         }}
       >
         La dégradation est pilotée par <strong>container queries</strong> (la largeur du conteneur
@@ -1532,7 +1532,7 @@ function ResponsiveDocSection(): ReactNode {
         style={{
           width: "100%",
           borderCollapse: "collapse",
-          border: "1px solid var(--border-subtle)",
+          border: "1px solid var(--border-neutral-subtlest)",
           borderRadius: "var(--radius200)",
           overflow: "hidden",
         }}
@@ -1612,11 +1612,11 @@ const ROW_CLICK_DOCTRINE: Array<{
 function RowClickDoctrineSection(): ReactNode {
   const cellStyle = {
     padding: "var(--space150) var(--space200)",
-    borderBottom: "1px solid var(--border-subtle)",
+    borderBottom: "1px solid var(--border-neutral-subtlest)",
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-xs)",
     lineHeight: "var(--line-height-ui-m)",
-    color: "var(--text-default-default)",
+    color: "var(--text-default-boldest-default)",
     textAlign: "start" as const,
     verticalAlign: "top" as const,
   };
@@ -1636,7 +1636,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-s)",
           fontWeight: "var(--font-weight-semibold)",
-          color: "var(--text-default-default)",
+          color: "var(--text-default-boldest-default)",
         }}
       >
         <span
@@ -1644,7 +1644,7 @@ function RowClickDoctrineSection(): ReactNode {
             width: 8,
             height: 8,
             borderRadius: "50%",
-            background: "var(--text-information-default)",
+            background: "var(--text-information-bold-default)",
             display: "inline-block",
           }}
         />
@@ -1656,7 +1656,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-subtle-default)",
+          color: "var(--text-default-subtle-default)",
         }}
       >
         Critère :{" "}
@@ -1669,7 +1669,7 @@ function RowClickDoctrineSection(): ReactNode {
         style={{
           width: "100%",
           borderCollapse: "collapse",
-          border: "1px solid var(--border-subtle)",
+          border: "1px solid var(--border-neutral-subtlest)",
           borderRadius: "var(--radius200)",
           overflow: "hidden",
         }}
@@ -1703,7 +1703,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-subtle-default)",
+          color: "var(--text-default-subtle-default)",
         }}
       >
         <li>La modale n&apos;est pas un mode de consultation — réservée aux actions courtes.</li>

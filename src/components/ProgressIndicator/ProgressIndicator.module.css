@@ -124,9 +124,9 @@
 
 /* -----------------------------------------------------------------------
    Dot — focus-visible (focus ring)
-   Figma: 2px solid --border-focused, round, offset 2px from dot edge
+   Figma: 2px solid --border-focused-default, round, offset 2px from dot edge
    ----------------------------------------------------------------------- */
 
 .dot:focus-visible {
-  box-shadow: 0 0 0 var(--size025) var(--border-focused);
+  box-shadow: 0 0 0 var(--size025) var(--border-focused-default);
 }

@@ -16,7 +16,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   cursor: pointer;
   user-select: none;
 }
@@ -102,7 +102,7 @@
   height: 16px;
   border-radius: var(--radius300);
   background-color: var(--background-field-default);
-  color: var(--icon-subtle);
+  color: var(--icon-neutral-subtle);
   transition:
     left var(--duration-fast) var(--easing-default),
     width var(--duration-fast) var(--easing-default),
@@ -153,7 +153,7 @@
   )
   .thumb {
   background-color: var(--background-warning-subtlest-default);
-  color: var(--icon-bold);
+  color: var(--icon-neutral-boldest);
 }
 
 .track[data-appearance="critical"]:not([data-selected]):not([data-indeterminate]):not(

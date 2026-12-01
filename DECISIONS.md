@@ -2,6 +2,19 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Migration sur les tokens 0.52.0 (alpha.208)
+
+- **Décision** (Axel) : « migre le DS » après le calage des tokens sur la collection Figma
+  `semantics`. Tous les `var()` du DS lisent les nouveaux noms, aucun alias déprécié n'est
+  gardé, sauf les tokens disabled (garde existante) et `--border-on-dark-surface` dans la page
+  Welcome de Storybook (retiré de Figma, sans remplaçant, voir TODO).
+- **Garde** : nouveau test `deprecatedTokens.test.ts`, qui lit les tokens dépréciés dans le
+  build des tokens (commentaire `DEPRECATED`) et interdit leur lecture dans `src/`.
+- **BrandProvider** : miroir des tokens brand 0.52.0. Le test compare la table à la famille
+  brand publiée, ce qui détectera tout futur écart.
+- **Hors périmètre** : `tools/powerbi-kit` (la session du kit fait son renommage après le
+  merge) et le paquet `@aexae/comete-icons`, qui lit encore d'anciens noms.
+
 ## 2026-11-30 — BottomNavItem : libellé medium et plus de pastille à la sélection (alpha.207)
 
 - **Décision** (Axel, dans Figma) : à l'état sélectionné et ouvert, le libellé de

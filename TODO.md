@@ -1,5 +1,13 @@
 # TODO
 
+## Suites de la migration sur les tokens 0.52.0 (2026-12-02)
+
+- **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
+- **`tools/powerbi-kit/config/theme-tokens.json`** : environ 70 anciens noms. Renommage pris en charge par la session du kit après le merge.
+- **Page Welcome de Storybook** : `--border-on-dark-surface` (3 usages) est retiré de Figma, sans remplaçant. Choisir un token de bordure sur surface sombre fixe ou en créer un dans Figma.
+- **Contraste du texte des boutons contained sur `bold` en sombre** : sous AA au repos pour comete, brand, information, success, teal, purple, magenta et blue-grey (voir le TODO des tokens 0.52.0). À arbitrer côté tokens.
+- **Branche `breakpoints-navigation`** : non fusionnée, elle part d'avant la migration. Rejouer le renommage des tokens dessus avant son merge (la garde `deprecatedTokens` le signalera). La PR #11 des tokens (breakpoints) s'annonce aussi en 0.52.0 et doit passer en 0.53.0.
+
 ## BottomNavItem sans pastille (2026-11-30)
 
 - **Tokens orphelins** : `--bottom-nav-color-item-background-selected` et `--bottom-nav-radius-item-selected` ne sont plus consommés par le DS. À retirer de `comete-design-tokens` (cassant) ou à garder si la pastille peut revenir. Dans Figma le fond est seulement masqué, pas supprimé, et le rayon reste lié.

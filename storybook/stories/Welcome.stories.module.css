@@ -7,7 +7,7 @@
   padding: var(--space300);
   /* Page gris très clair ; seule l'intro (.hero) porte le bleu de marque, les cartes sont blanches. */
   background: var(--background-neutral-subtlest-default);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   font-family: var(--font-family-primary);
 }
 
@@ -23,7 +23,7 @@
   overflow: hidden;
   /* Surface navy fixe dans les deux thèmes : texte blanc fixe. */
   background: var(--surface-comete);
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 
 .heroText {
@@ -39,7 +39,7 @@
 }
 
 .page .heroTitle {
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
   max-width: 18ch;
   margin: var(--space100) 0 0;
   font-size: var(--font-size-hero-xs);
@@ -60,12 +60,12 @@
 .page .heroLead {
   max-width: 50ch;
   margin: 0;
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
   opacity: var(--opacity-75);
 }
 
 .page .heroQuote {
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
   max-width: 48ch;
   margin: auto 0 0;
   padding-top: var(--space200);
@@ -198,7 +198,7 @@
 /* ---- Cartes de contenu ---- */
 
 .contentNum {
-  color: var(--text-brand-default);
+  color: var(--text-brand-bold-default);
   font-variant-numeric: tabular-nums;
 }
 
@@ -220,7 +220,7 @@
 .visual {
   height: 260px;
   overflow: hidden;
-  border: 1px solid var(--border-bold);
+  border: 1px solid var(--border-neutral-bold);
   border-radius: var(--radius200);
   box-shadow: var(--elevation-xsmall);
 }
@@ -241,7 +241,7 @@
 }
 
 .swatchOutlined {
-  box-shadow: inset 1px 0 0 var(--border-subtle);
+  box-shadow: inset 1px 0 0 var(--border-neutral-subtlest);
 }
 
 .typeCell,
@@ -258,7 +258,7 @@
 }
 
 .typeAa {
-  color: var(--text-brand-default);
+  color: var(--text-brand-bold-default);
   font-size: var(--font-size-hero-m);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-negative-extra-tight);
@@ -286,7 +286,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space200);
-  border-right: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-neutral-subtlest);
 }
 
 .resourceIcons {
@@ -295,7 +295,7 @@
   gap: var(--space150);
   align-content: center;
   justify-content: center;
-  color: var(--icon-brand-default);
+  color: var(--icon-brand);
 }
 
 /* Les cartes d'une même rangée prennent la hauteur de la plus haute, avec le rayon et l'ombre de

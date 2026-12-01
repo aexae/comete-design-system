@@ -51,7 +51,7 @@
    focalisable, elle montre l'anneau de focus comme n'importe quelle cible.
    Même rendu que `Button`. */
 .viewport:focus-visible {
-  outline: 2px solid var(--border-focused);
+  outline: 2px solid var(--border-focused-default);
   outline-offset: calc(-1 * var(--size025));
 }
 
@@ -117,8 +117,8 @@
   /* Contraste mesuré contre `--surface-default` :
 
        clair    repos  --grey-solid-500  #8c8f97  3,24:1
-                survol --icon-subtlest   #6f8488  3,94:1
-       sombre   repos  --icon-subtle     #8d9fa3  3,85:1   (voir plus bas)
+                survol --icon-neutral-subtlest   #6f8488  3,94:1
+       sombre   repos  --icon-neutral-subtle     #8d9fa3  3,85:1   (voir plus bas)
                 survol --text-subtle     #b5c1c4  5,76:1
 
      `--grey-solid-500` est un jeton PRIMITIF, contre la règle maison qui
@@ -136,7 +136,7 @@
 
 .thumb:hover,
 .thumb:active {
-  background: var(--icon-subtlest);
+  background: var(--icon-neutral-subtlest);
 }
 
 /* Cible de préhension portée à `--control-height-touch` (WCAG 2.5.5) sans épaissir le trait :
@@ -159,22 +159,22 @@
    ========================================================================== */
 
 [data-theme="dark"] .thumb {
-  background: var(--icon-subtle);
+  background: var(--icon-neutral-subtle);
 }
 
 [data-theme="dark"] .thumb:hover,
 [data-theme="dark"] .thumb:active {
-  background: var(--text-subtle-default);
+  background: var(--text-default-subtle-default);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .thumb {
-    background: var(--icon-subtle);
+    background: var(--icon-neutral-subtle);
   }
 
   :root:not([data-theme="light"]) .thumb:hover,
   :root:not([data-theme="light"]) .thumb:active {
-    background: var(--text-subtle-default);
+    background: var(--text-default-subtle-default);
   }
 }
 
