@@ -43,6 +43,18 @@ export function readTokenValues(): Map<string, string> {
   return values;
 }
 
+/**
+ * Tokens dépréciés : leur déclaration est suivie d'un commentaire de doc qui commence par
+ * `DEPRECATED`
+ * (alias gardés par comete-design-tokens le temps de la migration).
+ */
+export function readDeprecatedTokens(): Set<string> {
+  const css = readFileSync(TOKENS_CSS_PATH, "utf8");
+  return new Set(
+    Array.from(css.matchAll(/(--[\w-]+)\s*:[^;]+;\s*\/\*\*\s*DEPRECATED/g), (m) => m[1] ?? "")
+  );
+}
+
 /** Découpe une valeur CSS sur un séparateur, en ignorant ceux entre parenthèses. */
 export function splitTopLevel(value: string, separator: RegExp): string[] {
   const parts: string[] = [];

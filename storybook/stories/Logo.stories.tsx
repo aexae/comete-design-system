@@ -137,10 +137,10 @@ function LogoWithDownload({
     fontSize: 11,
     fontWeight: 600,
     padding: "3px 10px",
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 5,
     background: "var(--background-field-default)",
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -205,7 +205,7 @@ export const Inverted: Story = {
           background: "var(--surface-inverted)",
           padding: 24,
           borderRadius: 8,
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
         }}
       >
         <Story />
@@ -534,7 +534,7 @@ function LogoCard({
     gap: 8,
     padding: "16px 8px 10px",
     borderRadius: 10,
-    border: `1.5px solid ${isCopied ? "var(--border-focused)" : "transparent"}`,
+    border: `1.5px solid ${isCopied ? "var(--border-focused-default)" : "transparent"}`,
     background: isInverted
       ? "var(--surface-inverted)"
       : isCopied
@@ -547,10 +547,10 @@ function LogoCard({
     fontSize: 11,
     fontWeight: 500,
     color: isCopied
-      ? "var(--text-selected)"
+      ? "var(--text-selected-default)"
       : isInverted
-        ? "var(--text-inverted-default)"
-        : "var(--text-subtlest-default)",
+        ? "var(--text-inverted-boldest-default)"
+        : "var(--text-default-subtlest-default)",
     textAlign: "center",
     lineHeight: 1.2,
   };
@@ -565,10 +565,10 @@ function LogoCard({
     fontSize: 10,
     fontWeight: 600,
     padding: "2px 7px",
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 4,
     background: "var(--background-field-default)",
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -665,17 +665,17 @@ function LogoExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
 
   const controlStyle: CSSProperties = {
     padding: "5px 10px",
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 6,
     background: "var(--background-field-default)",
-    color: "var(--text-default-default)",
+    color: "var(--text-default-boldest-default)",
     fontSize: 13,
   };
 
@@ -684,8 +684,8 @@ function LogoExplorer(): ReactElement {
     background: active
       ? "var(--background-selected-subtle-default)"
       : "var(--background-field-default)",
-    borderColor: active ? "var(--border-focused)" : "var(--border-default)",
-    color: active ? "var(--text-selected)" : "var(--text-default-default)",
+    borderColor: active ? "var(--border-focused-default)" : "var(--border-neutral-subtle)",
+    color: active ? "var(--text-selected-default)" : "var(--text-default-boldest-default)",
     fontWeight: active ? 600 : 400,
     cursor: "pointer",
   });
@@ -709,7 +709,7 @@ function LogoExplorer(): ReactElement {
           padding: 16,
           background: "var(--surface-sunken-default)",
           borderRadius: 8,
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
         }}
       >
         {/* Recherche */}
@@ -801,8 +801,10 @@ function LogoExplorer(): ReactElement {
       </div>
 
       {/* ── Compteur + hint ────────────────────────────────────────── */}
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-subtlest-default)" }}>
-        <strong style={{ color: "var(--text-default-default)" }}>{filtered.length}</strong>
+      <p
+        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-default-subtlest-default)" }}
+      >
+        <strong style={{ color: "var(--text-default-boldest-default)" }}>{filtered.length}</strong>
         {" / "}
         {ALL_ENTITIES.length} logos
         {search !== "" && ` — "${search}"`}
@@ -815,7 +817,7 @@ function LogoExplorer(): ReactElement {
           style={{
             textAlign: "center",
             padding: 48,
-            color: "var(--text-subtlest-default)",
+            color: "var(--text-default-subtlest-default)",
           }}
         >
           Aucun logo pour &ldquo;{search}&rdquo;

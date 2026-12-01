@@ -50,7 +50,7 @@
   /* Selected states */
   &[data-selected] .itemContainer {
     background: var(--background-selected-subtle-default);
-    box-shadow: inset 2px 0 0 0 var(--border-selected);
+    box-shadow: inset 2px 0 0 0 var(--border-selected-default);
   }
 
   &[data-selected][data-hovered] .itemContainer {
@@ -104,14 +104,14 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 
   /* Selected */
   [data-selected] & {
-    color: var(--text-selected);
+    color: var(--text-selected-default);
   }
 
   /* Disabled */
@@ -125,7 +125,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -174,7 +174,7 @@
   flex-shrink: 0;
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
 
   [data-disabled] & {
     color: var(--text-disabled);
@@ -191,7 +191,7 @@
     display: block;
     height: 1px;
     margin: var(--space075) 0;
-    background: var(--border-default);
+    background: var(--border-neutral-subtle);
   }
 }
 
@@ -205,7 +205,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -216,6 +216,6 @@
 .divider {
   height: 1px;
   margin: var(--space075) 0;
-  background: var(--border-default);
+  background: var(--border-neutral-subtle);
   border: none;
 }

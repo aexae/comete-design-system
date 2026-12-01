@@ -37,7 +37,7 @@
 /* Variante encadrée : bordure subtle + coins arrondis. `overflow: hidden`
    pour clipper le fond hover/selected des items sur les coins arrondis. */
 .list[data-bordered] {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-neutral-subtlest);
   border-radius: var(--radius050);
   background: var(--surface-default);
   overflow: hidden;
@@ -107,7 +107,7 @@
   bottom: 0;
   left: calc(var(--_divider-pad) + var(--_divider-leading) + var(--_divider-gap));
   height: var(--size0125);
-  background-color: var(--border-subtle);
+  background-color: var(--border-neutral-subtlest);
   pointer-events: none;
 }
 
@@ -129,7 +129,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xxs);
   letter-spacing: var(--letter-spacing-normal);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   text-transform: uppercase;
   user-select: none;
 }
@@ -173,7 +173,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 /* Item avec une action secondaire : réserve de la place à droite pour que
@@ -218,7 +218,7 @@
 /* Item sélectionné — fond information subtle. */
 .item[data-selected] {
   background-color: var(--background-selected-subtle-default);
-  color: var(--text-selected);
+  color: var(--text-selected-default);
 }
 
 /* Item non lu (prop `isUnread`) : texte principal ET sous-texte en semibold (600) + pastille
@@ -316,7 +316,7 @@
   align-items: center;
   justify-content: center;
   min-width: var(--size300);
-  color: var(--icon-subtle);
+  color: var(--icon-neutral-subtle);
 }
 
 /* Icon hérite la couleur d'état du bouton parent quand applicable.
@@ -396,7 +396,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-normal);
   text-transform: uppercase;
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -416,7 +416,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

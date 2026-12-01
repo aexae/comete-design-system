@@ -93,7 +93,7 @@ function FiltresOptionB({ role, initial }: { role?: Role; initial?: Filters }): 
         flexDirection: "column",
         height: "100dvh",
         fontFamily: "var(--font-family-primary)",
-        color: "var(--text-default-default)",
+        color: "var(--text-default-boldest-default)",
         background: "var(--surface-default)",
         boxSizing: "border-box",
         containerType: "inline-size",
@@ -186,7 +186,7 @@ function FiltresOptionBMobile({ initial }: { initial?: Filters }): ReactElement 
         flexDirection: "column",
         minHeight: "100dvh",
         background: "var(--surface-default)",
-        color: "var(--text-default-default)",
+        color: "var(--text-default-boldest-default)",
         fontFamily: "var(--font-family-primary)",
         boxSizing: "border-box",
       }}

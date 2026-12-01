@@ -52,7 +52,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   padding: 0;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .weekInput::placeholder {
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
 }
 
 /* Bouton calendrier (mode saisie) */
@@ -73,11 +73,11 @@
 /* Bouton Effacer — TOUJOURS visible dès que le champ a une valeur (il n'est
    plus masqué au repos ni révélé au survol / focus). Il vient EN PLUS de
    l'icône calendrier / horloge, pas à sa place. */
-/* Croix d'effacement : `--icon-subtlest` (même convention que `TextField` et
+/* Croix d'effacement : `--icon-neutral-subtlest` (même convention que `TextField` et
    `Select`). Le `<Icon>` de comete-icons pose sa propre classe
    `.comete-icon--default` qui fixe un `color` → on la surcharge via `:global()`. */
 .clearButton :global(.comete-icon--default) {
-  color: var(--icon-subtlest);
+  color: var(--icon-neutral-subtlest);
 }
 
 /* Wrapper des boutons trailing (clear + calendrier). Pas de gap entre les
@@ -96,7 +96,7 @@
 
 .root[data-invalid]:not([data-disabled]) .weekButton,
 .root[data-invalid]:not([data-disabled]) .weekInput {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 /* ==========================================================================
@@ -124,7 +124,7 @@
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   user-select: none;
   flex-shrink: 0;
 }

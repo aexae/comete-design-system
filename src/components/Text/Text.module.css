@@ -9,52 +9,52 @@
  * --------------------------------------------------------------------- */
 
 .color-default {
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 .color-subtle {
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
 }
 .color-subtlest {
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
 }
 .color-disabled {
   color: var(--text-disabled);
 }
 .color-inverted {
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .color-comete {
-  color: var(--text-comete-default);
+  color: var(--text-comete-bold-default);
 }
 .color-brand {
-  color: var(--text-brand-default);
+  color: var(--text-brand-bold-default);
 }
 .color-accentPurple {
-  color: var(--text-accent-purple-default);
+  color: var(--text-accent-purple-bold-default);
 }
 .color-accentTeal {
-  color: var(--text-accent-teal-default);
+  color: var(--text-accent-teal-bold-default);
 }
 .color-accentTurquoise {
-  color: var(--text-accent-turquoise-default);
+  color: var(--text-accent-turquoise-bold-default);
 }
 .color-accentMagenta {
-  color: var(--text-accent-magenta-default);
+  color: var(--text-accent-magenta-bold-default);
 }
 .color-accentBlueGrey {
-  color: var(--text-accent-blue-grey-default);
+  color: var(--text-accent-blue-grey-bold-default);
 }
 .color-success {
-  color: var(--text-success-default);
+  color: var(--text-success-bold-default);
 }
 .color-information {
-  color: var(--text-information-default);
+  color: var(--text-information-bold-default);
 }
 .color-warning {
-  color: var(--text-warning-default);
+  color: var(--text-warning-bold-default);
 }
 .color-critical {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 /* -----------------------------------------------------------------------

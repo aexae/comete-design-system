@@ -51,11 +51,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 .value[data-placeholder] {
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
 }
 
 .select[data-disabled] .value {
@@ -81,7 +81,7 @@
   border: none;
   border-radius: var(--radius0375);
   background: transparent;
-  color: var(--icon-subtlest);
+  color: var(--icon-neutral-subtlest);
   cursor: pointer;
   outline: none;
 }
@@ -116,7 +116,7 @@
 
 /* Taille, dessin et rotation : composant Spinner. Seule la couleur est propre au champ. */
 .spinner {
-  color: var(--icon-subtle);
+  color: var(--icon-neutral-subtle);
 }
 
 /* ==========================================================================
@@ -171,7 +171,7 @@
 
 .option[data-selected] .optionContent {
   background-color: var(--background-selected-subtle-default);
-  box-shadow: inset var(--size025) 0 0 0 var(--border-selected);
+  box-shadow: inset var(--size025) 0 0 0 var(--border-selected-default);
 }
 
 .option[data-selected][data-hovered] .optionContent {
@@ -193,14 +193,14 @@
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .option[data-selected] .optionLabel {
-  color: var(--text-selected);
+  color: var(--text-selected-default);
 }
 
 .option[data-disabled] .optionLabel {
@@ -216,7 +216,7 @@
   display: block;
   height: var(--size0125);
   margin: var(--space075) 0;
-  background: var(--border-default);
+  background: var(--border-neutral-subtle);
 }
 
 .groupLabel {
@@ -224,7 +224,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

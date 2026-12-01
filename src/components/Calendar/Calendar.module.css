@@ -39,7 +39,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 /* Bouton heading interactif — drill-up vers le niveau supérieur.
@@ -48,7 +48,7 @@
 .headingButton {
   flex: 1;
   gap: var(--space025);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   padding: var(--space025) var(--space050);
 }
 
@@ -62,7 +62,7 @@
   border-radius: var(--radius0375);
   border: none;
   background: transparent;
-  color: var(--icon-default);
+  color: var(--icon-neutral-bold);
   cursor: pointer;
   outline: none;
   transition-property: background-color, opacity;
@@ -84,7 +84,7 @@
 }
 
 .navButton[data-focus-visible] {
-  outline: 2px solid var(--border-focused);
+  outline: 2px solid var(--border-focused-default);
   outline-offset: 2px;
 }
 
@@ -108,7 +108,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
   user-select: none;
 }
 

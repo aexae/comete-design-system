@@ -119,8 +119,8 @@
    Mesuré contre `--surface-default` :
 
                     THEME CLAIR (#ffffff)        THEME SOMBRE (#374043)
-     au repos --icon-subtlest #6f8488 3,94:1   --icon-subtle #8d9fa3 3,85:1
-     pouce    --icon-subtle   #596b70 5,58:1   --text-subtle #b5c1c4 5,76:1
+     au repos --icon-neutral-subtlest #6f8488 3,94:1   --icon-neutral-subtle #8d9fa3 3,85:1
+     pouce    --icon-neutral-subtle   #596b70 5,58:1   --text-subtle #b5c1c4 5,76:1
      survolé
 
    Même procédé de bascule que `Skeleton` : attribut `data-theme`, plus un
@@ -130,31 +130,31 @@
    `--text-*` de la prose. Ni l'une ni l'autre n'est une pièce de mécanique.
    Sujet d'ADR, pas de correctif d'ascenseur. */
 .themed::-webkit-scrollbar-thumb {
-  background-color: var(--icon-subtlest);
+  background-color: var(--icon-neutral-subtlest);
   border-radius: var(--radius-round);
   transition: background-color var(--duration-normal) var(--easing-default);
 }
 
 /* Survol de la zone ou du pouce : un cran plus marqué. */
 .themed::-webkit-scrollbar-thumb:hover {
-  background-color: var(--icon-subtle);
+  background-color: var(--icon-neutral-subtle);
 }
 
 [data-theme="dark"] .themed::-webkit-scrollbar-thumb {
-  background-color: var(--icon-subtle);
+  background-color: var(--icon-neutral-subtle);
 }
 
 [data-theme="dark"] .themed::-webkit-scrollbar-thumb:hover {
-  background-color: var(--text-subtle-default);
+  background-color: var(--text-default-subtle-default);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .themed::-webkit-scrollbar-thumb {
-    background-color: var(--icon-subtle);
+    background-color: var(--icon-neutral-subtle);
   }
 
   :root:not([data-theme="light"]) .themed::-webkit-scrollbar-thumb:hover {
-    background-color: var(--text-subtle-default);
+    background-color: var(--text-default-subtle-default);
   }
 }
 
@@ -169,20 +169,20 @@
 @supports not selector(::-webkit-scrollbar) {
   .themed {
     scrollbar-width: thin;
-    scrollbar-color: var(--icon-subtlest) transparent;
+    scrollbar-color: var(--icon-neutral-subtlest) transparent;
     transition: scrollbar-color var(--duration-normal) var(--easing-default);
   }
 
   .themed:hover {
-    scrollbar-color: var(--icon-subtlest) var(--background-neutral-subtlest-default);
+    scrollbar-color: var(--icon-neutral-subtlest) var(--background-neutral-subtlest-default);
   }
 
   [data-theme="dark"] .themed {
-    scrollbar-color: var(--icon-subtle) transparent;
+    scrollbar-color: var(--icon-neutral-subtle) transparent;
   }
 
   [data-theme="dark"] .themed:hover {
-    scrollbar-color: var(--icon-subtle) var(--background-neutral-subtlest-default);
+    scrollbar-color: var(--icon-neutral-subtle) var(--background-neutral-subtlest-default);
   }
 }
 
@@ -241,13 +241,13 @@
  * En sombre la rampe de filets s'effondre : `subtle` EST la surface et
  * `default` vaut `bold`. Rien à en tirer. On prend donc, dans chaque thème,
  * le jeton qui reste plus SOMBRE que la surface — une ombre, pas un trait :
- * `--border-default` en clair, la surface creusée en sombre. Même procédé de
+ * `--border-neutral-subtle` en clair, la surface creusée en sombre. Même procédé de
  * bascule que le pouce plus haut, et pour la même raison.
  *
- * `--border-subtle` (−21) ne se voit pas ; `--border-bold` (−74) tombe d'un
- * coup et se lit comme une barre grise sous l'en-tête ; `--border-default`
+ * `--border-neutral-subtlest` (−21) ne se voit pas ; `--border-neutral-bold` (−74) tombe d'un
+ * coup et se lit comme une barre grise sous l'en-tête ; `--border-neutral-subtle`
  * (−39) reste plus marqué qu'une ombre ne devrait l'être. La rampe n'offre
- * rien entre les deux — d'où le `color-mix` : 65 % de `--border-default`
+ * rien entre les deux — d'où le `color-mix` : 65 % de `--border-neutral-subtle`
  * posent l'encre à −25 en clair et −20 en sombre, à peu près au milieu du
  * trou, sans inventer de couleur hors jetons. Le pourcentage est le SEUL
  * réglage continu dont on dispose ici ; c'est lui qu'on bouge si l'ombre
@@ -269,7 +269,7 @@
  * ===================================================================== */
 
 .shadows {
-  --_scroll-shadow-ink: color-mix(in srgb, var(--border-default) 65%, transparent);
+  --_scroll-shadow-ink: color-mix(in srgb, var(--border-neutral-subtle) 65%, transparent);
 
   background:
     linear-gradient(var(--scroll-shadow-surface, var(--surface-default)) 30%, transparent) center

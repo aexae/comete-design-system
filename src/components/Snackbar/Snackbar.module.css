@@ -96,29 +96,29 @@
 /* information : fond bleu, contenu inversé (blanc) */
 .information {
   background-color: var(--background-information-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 
 /* success : fond vert, contenu inversé (blanc) */
 .success {
   background-color: var(--background-success-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 
 /* warning : fond orange (clair), contenu sombre pour le contraste */
 .warning {
   background-color: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface);
+  color: var(--text-on-light-surface-neutral-boldest-default);
 }
 
 /* critical : fond rouge fixe (red 600 dans les deux thèmes), contenu blanc fixe */
 .critical {
   background-color: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 
 /* announcement : fond violet (accent purple), contenu inversé (blanc) */
 .announcement {
   background-color: var(--background-accent-purple-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }

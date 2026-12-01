@@ -157,7 +157,7 @@ function IllustrationCard({
         alignItems: "center",
         gap: 8,
         padding: 16,
-        border: `1.5px solid ${isCopied ? "var(--border-focused)" : "transparent"}`,
+        border: `1.5px solid ${isCopied ? "var(--border-focused-default)" : "transparent"}`,
         borderRadius: 12,
         background: isCopied ? "var(--background-selected-subtle-default)" : "transparent",
         cursor: "pointer",
@@ -169,7 +169,7 @@ function IllustrationCard({
       <span
         style={{
           fontSize: 11,
-          color: isCopied ? "var(--text-selected)" : "var(--text-subtlest-default)",
+          color: isCopied ? "var(--text-selected-default)" : "var(--text-default-subtlest-default)",
           textAlign: "center",
           lineHeight: 1.3,
           width: "100%",
@@ -214,17 +214,17 @@ function IllustrationExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-subtlest-default)",
+    color: "var(--text-default-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
 
   const control: CSSProperties = {
     padding: "5px 10px",
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 6,
     background: "var(--background-field-default)",
-    color: "var(--text-default-default)",
+    color: "var(--text-default-boldest-default)",
     fontSize: 13,
   };
 
@@ -247,7 +247,7 @@ function IllustrationExplorer(): ReactElement {
           padding: 16,
           background: "var(--surface-sunken-default)",
           borderRadius: 12,
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
         }}
       >
         {/* Recherche */}
@@ -282,8 +282,10 @@ function IllustrationExplorer(): ReactElement {
       </div>
 
       {/* Compteur */}
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-subtlest-default)" }}>
-        <strong style={{ color: "var(--text-default-default)" }}>{filtered.length}</strong>
+      <p
+        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-default-subtlest-default)" }}
+      >
+        <strong style={{ color: "var(--text-default-boldest-default)" }}>{filtered.length}</strong>
         {" / "}
         {ILLUSTRATION_ENTRIES.length} illustrations
         {search !== "" && ` — "${search}"`}
@@ -292,7 +294,13 @@ function IllustrationExplorer(): ReactElement {
 
       {/* Grille */}
       {filtered.length === 0 ? (
-        <p style={{ textAlign: "center", padding: 48, color: "var(--text-subtlest-default)" }}>
+        <p
+          style={{
+            textAlign: "center",
+            padding: 48,
+            color: "var(--text-default-subtlest-default)",
+          }}
+        >
           Aucune illustration pour &ldquo;{search}&rdquo;
         </p>
       ) : (

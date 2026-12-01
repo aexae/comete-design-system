@@ -159,13 +159,25 @@ export const Inverted: Story = {
 export const Align: Story = {
   render: () => (
     <Stack gap="300" style={{ width: 400 }}>
-      <Heading size="medium" align="start" style={{ border: "1px solid var(--border-default)" }}>
+      <Heading
+        size="medium"
+        align="start"
+        style={{ border: "1px solid var(--border-neutral-subtle)" }}
+      >
         Aligné à gauche
       </Heading>
-      <Heading size="medium" align="center" style={{ border: "1px solid var(--border-default)" }}>
+      <Heading
+        size="medium"
+        align="center"
+        style={{ border: "1px solid var(--border-neutral-subtle)" }}
+      >
         Centré
       </Heading>
-      <Heading size="medium" align="end" style={{ border: "1px solid var(--border-default)" }}>
+      <Heading
+        size="medium"
+        align="end"
+        style={{ border: "1px solid var(--border-neutral-subtle)" }}
+      >
         Aligné à droite
       </Heading>
     </Stack>

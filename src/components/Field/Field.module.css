@@ -21,12 +21,12 @@
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   white-space: nowrap;
 }
 
 .required {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 /* ==========================================================================
@@ -41,13 +41,13 @@
 }
 
 .neutral {
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 .critical {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 .success {
-  color: var(--text-success-default);
+  color: var(--text-success-bold-default);
 }

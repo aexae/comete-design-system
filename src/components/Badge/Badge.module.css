@@ -65,11 +65,11 @@
 /* — neutral — */
 .neutral.high {
   background-color: var(--background-neutral-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .neutral.medium {
   background-color: var(--background-neutral-subtle-default);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 .neutral.low {
   background-color: var(--background-neutral-bold-default);
@@ -78,11 +78,11 @@
 /* — information — */
 .information.high {
   background-color: var(--background-information-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .information.medium {
   background-color: var(--background-information-subtlest-default);
-  color: var(--text-information-default);
+  color: var(--text-information-bold-default);
 }
 .information.low {
   background-color: var(--background-information-bold-default);
@@ -92,11 +92,11 @@
 /* NOTE: CSS Modules expose le nom de classe tel quel via styles["information-inverted"] */
 .information-inverted.high {
   background-color: var(--background-field-default);
-  color: var(--text-information-default);
+  color: var(--text-information-bold-default);
 }
 .information-inverted.medium {
   background-color: var(--background-field-default);
-  color: var(--text-selected);
+  color: var(--text-selected-default);
 }
 .information-inverted.low {
   background-color: var(--background-field-default);
@@ -105,11 +105,11 @@
 /* — critical — */
 .critical.high {
   background-color: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 .critical.medium {
   background-color: var(--background-critical-subtlest-default);
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 .critical.low {
   background-color: var(--background-critical-bold-default);
@@ -118,11 +118,11 @@
 /* — success — */
 .success.high {
   background-color: var(--background-success-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .success.medium {
   background-color: var(--background-success-subtlest-default);
-  color: var(--text-success-default);
+  color: var(--text-success-bold-default);
 }
 .success.low {
   background-color: var(--background-success-bold-default);
@@ -131,11 +131,11 @@
 /* — warning (fond clair orange : texte toujours sombre pour le contraste) — */
 .warning.high {
   background-color: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface);
+  color: var(--text-on-light-surface-neutral-boldest-default);
 }
 .warning.medium {
   background-color: var(--background-warning-subtlest-default);
-  color: var(--text-on-light-surface);
+  color: var(--text-on-light-surface-neutral-boldest-default);
 }
 .warning.low {
   background-color: var(--background-warning-bold-default);
@@ -144,11 +144,11 @@
 /* — accentPurple — */
 .accentPurple.high {
   background-color: var(--background-accent-purple-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .accentPurple.medium {
   background-color: var(--background-accent-purple-subtlest-default);
-  color: var(--text-accent-purple-default);
+  color: var(--text-accent-purple-bold-default);
 }
 .accentPurple.low {
   background-color: var(--background-accent-purple-bold-default);
@@ -157,11 +157,11 @@
 /* — accentTeal — */
 .accentTeal.high {
   background-color: var(--background-accent-teal-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .accentTeal.medium {
   background-color: var(--background-accent-teal-subtlest-default);
-  color: var(--text-accent-teal-default);
+  color: var(--text-accent-teal-bold-default);
 }
 .accentTeal.low {
   background-color: var(--background-accent-teal-bold-default);
@@ -170,11 +170,11 @@
 /* — accentTurquoise — */
 .accentTurquoise.high {
   background-color: var(--background-accent-turquoise-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .accentTurquoise.medium {
   background-color: var(--background-accent-turquoise-subtlest-default);
-  color: var(--text-accent-turquoise-default);
+  color: var(--text-accent-turquoise-bold-default);
 }
 .accentTurquoise.low {
   background-color: var(--background-accent-turquoise-bold-default);
@@ -183,11 +183,11 @@
 /* — accentMagenta — */
 .accentMagenta.high {
   background-color: var(--background-accent-magenta-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .accentMagenta.medium {
   background-color: var(--background-accent-magenta-subtlest-default);
-  color: var(--text-accent-magenta-default);
+  color: var(--text-accent-magenta-bold-default);
 }
 .accentMagenta.low {
   background-color: var(--background-accent-magenta-bold-default);
@@ -196,11 +196,11 @@
 /* — accentBlueGrey — */
 .accentBlueGrey.high {
   background-color: var(--background-accent-blue-grey-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 .accentBlueGrey.medium {
   background-color: var(--background-accent-blue-grey-subtlest-default);
-  color: var(--text-accent-blue-grey-default);
+  color: var(--text-accent-blue-grey-bold-default);
 }
 .accentBlueGrey.low {
   background-color: var(--background-accent-blue-grey-bold-default);

@@ -138,7 +138,7 @@ export const Comete: Story = {
 /** Couleur héritée du texte parent. */
 export const InheritColor: Story = {
   render: () => (
-    <span style={{ color: "var(--text-critical-default)", display: "inline-flex" }}>
+    <span style={{ color: "var(--text-critical-bold-default)", display: "inline-flex" }}>
       <Spinner size="small" />
     </span>
   ),

@@ -35,7 +35,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--easing-default),
@@ -51,14 +51,14 @@
 }
 
 .button[data-focus-visible] {
-  outline: var(--size025) solid var(--border-focused);
+  outline: var(--size025) solid var(--border-focused-default);
   outline-offset: var(--size0125);
 }
 
 /* Page courante : pleine (comète), texte inversé. Déclarée après hover/pressed. */
 .button[aria-current="page"] {
   background-color: var(--background-comete-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
   cursor: default;
 }
 
@@ -78,6 +78,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   user-select: none;
 }

@@ -329,7 +329,7 @@ const Num = ({ n }: { n: string }): ReactElement => (
 
 /** Zone du schéma : filet + padding, tokens du DS uniquement. */
 const frame = (dashed = false): React.CSSProperties => ({
-  border: `1px ${dashed ? "dashed" : "solid"} var(--border-default)`,
+  border: `1px ${dashed ? "dashed" : "solid"} var(--border-neutral-subtle)`,
   borderRadius: "var(--radius100)",
   padding: "var(--space150)",
   background: "var(--surface-default)",
