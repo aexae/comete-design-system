@@ -9,7 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Changements cassants (BREAKING, alpha.207)
+### Modifié (alpha.209, tokens 0.53.0)
+
+- **Tokens 0.53.0** : texte blanc fixe (`--text-on-dark-surface-neutral-boldest-default`) sur les
+  boutons contained colorés, comme dans Figma. Nouvelles bordures `--border-on-dark-surface`,
+  `--border-on-light-surface` et leurs variantes par couleur. Renommage 0.52.0 appliqué aux
+  fichiers propres à cette branche.
+
+### Changements cassants (BREAKING, alpha.209)
 
 - **Nouvelle échelle `BREAKPOINTS`**, aux noms explicites et alignée sur Figma et les tokens
   (`--breakpoint-*`, tokens 0.49.0) : `{ watch: 0, mobile: 280, tablet: 600, laptop: 1200,
@@ -25,7 +32,7 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
   `collapseLabel` du `Button` (au lieu de 768 px). Entre 600 et 767 px de conteneur, la barre
   reste donc large et les boutons gardent leur libellé.
 
-### Ajouté (alpha.207)
+### Ajouté (alpha.209)
 
 - **`SideNav.Header` : prop `onClose`** pour la nav affichée dans un `Drawer` (web sous `laptop`) :
   l'en-tête affiche un bouton `LeftPanelClose` « Fermer la navigation » à la place de la bascule
@@ -35,7 +42,7 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
   applications branchent leurs bascules (navigation, mise en page) sur l'échelle du DS sans
   recopier de valeur.
 
-### Modifié (alpha.207)
+### Modifié (alpha.209)
 
 - **`Drawer` : le panneau glisse depuis son côté** (`left`, `right`, `top`, `bottom`), à l'entrée
   comme à la sortie, au lieu d'un fondu. Le voile fond sans rendre le panneau transparent. Entrée
@@ -62,6 +69,35 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
 - **Garde anti-drift étendue** : `breakpoints.test.ts` refuse toute largeur de `@media` /
   `@container` hors `BREAKPOINTS` (valeur ou valeur − 1) dans `src` et les stories. Le hero
   de la page Welcome passe de 760 px à `tablet`.
+
+### Modifié (alpha.208)
+
+- **Tokens 0.52.0, textes, icônes et bordures calés sur Figma** : le DS lit les nouveaux noms
+  (`--text-default-default` devient `--text-default-boldest-default`, `--text-subtle-default`
+  devient `--text-default-subtle-default`, `--text-<couleur>-default` devient
+  `--text-<couleur>-bold-default`, `--border-default` devient `--border-neutral-subtle`,
+  `--border-focused` devient `--border-focused-default`, `--icon-default` devient
+  `--icon-neutral-bold`…). 689 références migrées dans `src/`, les stories et la doc.
+  Les anciens noms restent des alias dépréciés côté tokens, donc rien ne casse pour les
+  applications, qui migrent à leur rythme.
+- **Rendu** : les valeurs suivent Figma. Textes de couleur plus clairs en clair (palier 700 au
+  lieu de 800 ou 900) et plus soutenus en sombre (400 au lieu de 200), icône neutre en
+  cool-grey au lieu de blue-grey, surfaces sombres en `dark-grey`, fonds `bold` sombres au
+  palier 600 ou 500, `blanket` sombre aligné sur `surface.mask`.
+- **`BrandProvider`** : `generateBrandTheme` couvre toute la famille brand des tokens 0.52.0
+  (grille des textes, `on-dark-surface` et `on-light-surface`, `--icon-brand`), `boldest` en
+  800/900/950 en clair. Les noms dépréciés (`--icon-brand-default`, `--text-brand-default`…)
+  ne sont plus surchargés.
+- **Garde** : `src/tokens/deprecatedTokens.test.ts` fait échouer la CI si un `var()` de `src/`
+  lit un token déprécié (hors tokens disabled, suivis par leur propre garde). Le test de
+  `generateBrandTheme` vérifie que la table couvre exactement la famille brand publiée.
+
+### Modifié (alpha.207)
+
+- **`BottomNavItem`, état sélectionné et ouvert** : le libellé passe en graisse medium et la
+  pastille de fond derrière l'icône et le libellé disparaît, comme dans Figma. L'état se lit
+  par le bleu du libellé et de l'icône, la graisse du libellé et l'icône pleine. La découpe du
+  badge reprend toujours la couleur de la barre. Aucun changement d'API.
 
 ### Changements cassants (BREAKING, alpha.206)
 

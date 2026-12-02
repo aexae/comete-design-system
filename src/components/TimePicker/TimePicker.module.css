@@ -25,7 +25,7 @@
   /* Typo alignée sur le `.timeDisplay` (mode non-éditable) pour que les deux
      modes affichent l'heure avec la même graisse et le même spacing. */
   font-weight: var(--font-weight-medium);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 .timePicker[data-disabled] .timeInput {
@@ -48,16 +48,16 @@
 }
 
 .segment[data-placeholder] {
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
 }
 
 .segment[data-focused] {
   background-color: var(--background-comete-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 
 .segment[data-type="literal"] {
-  color: var(--text-subtlest-default);
+  color: var(--text-default-subtlest-default);
   padding-inline: 0;
 }
 
@@ -75,7 +75,7 @@
    segment focused garde le fond bleu + texte inversé. `:not([data-disabled])`
    sur le picker garantit que disabled prime sur invalid. */
 .timePicker[data-invalid]:not([data-disabled]) .segment:not([data-focused]) {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 /* ==========================================================================
@@ -105,7 +105,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 /* Invalid (mode non-éditable) — texte en critical pour signaler l'erreur.
@@ -113,7 +113,7 @@
    deux états sont actifs (disabled prime sur invalid).
    Spécificité (0,3,1) — bat le hover (0,3,0). */
 .timePicker[data-invalid]:not([data-disabled]) .timeDisplay {
-  color: var(--text-critical-default);
+  color: var(--text-critical-bold-default);
 }
 
 /* Disabled (mode non-éditable) — texte en text-disabled.
@@ -130,11 +130,11 @@
 /* Bouton Effacer — TOUJOURS visible dès que le champ a une valeur (il n'est
    plus masqué au repos ni révélé au survol / focus). Il vient EN PLUS de
    l'icône calendrier / horloge, pas à sa place. */
-/* Croix d'effacement : `--icon-subtlest` (même convention que `TextField` et
+/* Croix d'effacement : `--icon-neutral-subtlest` (même convention que `TextField` et
    `Select`). Le `<Icon>` de comete-icons pose sa propre classe
    `.comete-icon--default` qui fixe un `color` → on la surcharge via `:global()`. */
 .clearButton :global(.comete-icon--default) {
-  color: var(--icon-subtlest);
+  color: var(--icon-neutral-subtlest);
 }
 
 /* Wrapper des boutons trailing (clear + horloge). Pas de gap entre les deux

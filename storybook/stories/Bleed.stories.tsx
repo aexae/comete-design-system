@@ -204,7 +204,7 @@ export const BleedMobile: Story = {
       style={{
         width: 402,
         height: 874,
-        border: "3px solid var(--border-default)",
+        border: "3px solid var(--border-neutral-subtle)",
         borderRadius: "58px",
         display: "flex",
         flexDirection: "column",

@@ -37,7 +37,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   border-radius: var(--radius050);
 }
 
@@ -47,7 +47,7 @@
 
 .timeOption[data-selected] {
   background-color: var(--background-comete-bold-default);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
   font-weight: var(--font-weight-medium);
 }
 

@@ -227,7 +227,7 @@
   flex: none;
   /* En flux, pas d'ombre d'élévation forte : une bordure suffit à séparer. */
   box-shadow: none;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-neutral-subtle);
 }
 
 /* Pas d'animation d'entrée/sortie en non modal (montage/démontage direct). */
@@ -372,7 +372,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-ui-m);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 .closeButton {
@@ -407,7 +407,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 .footer {

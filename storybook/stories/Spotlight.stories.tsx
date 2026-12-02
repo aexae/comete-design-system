@@ -303,7 +303,7 @@ function PlacementsRender() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            border: "2px dashed var(--border-bold)",
+            border: "2px dashed var(--border-neutral-bold)",
             borderRadius: "var(--radius0375)",
           }}
         >

@@ -249,21 +249,29 @@ const SWATCHES: { token: string; label: string; text: string; outlined?: boolean
   {
     token: "--background-brand-subtlest-default",
     label: "subtlest",
-    text: "--text-default-default",
+    text: "--text-default-boldest-default",
   },
-  { token: "--background-brand-subtle-default", label: "subtle", text: "--text-default-default" },
-  { token: "--background-brand-bold-default", label: "bold", text: "--text-inverted-default" },
+  {
+    token: "--background-brand-subtle-default",
+    label: "subtle",
+    text: "--text-default-boldest-default",
+  },
+  {
+    token: "--background-brand-bold-default",
+    label: "bold",
+    text: "--text-inverted-boldest-default",
+  },
   // Surface d'identité (pas un contrôle) : boldest suit le thème, texte en text.inverted.
   {
     token: "--background-brand-boldest-default",
     label: "boldest",
-    text: "--text-inverted-default",
+    text: "--text-inverted-boldest-default",
   },
-  { token: "--border-brand-bold", label: "border", text: "--text-inverted-default" },
+  { token: "--border-brand-bold", label: "border", text: "--text-inverted-boldest-default" },
   {
     token: "--surface-default",
     label: "text",
-    text: "--text-brand-default",
+    text: "--text-brand-bold-default",
     outlined: true,
   },
 ];

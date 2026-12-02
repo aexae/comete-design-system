@@ -138,7 +138,7 @@ function ControlledDemo() {
         <Radio value="b" label="Option B" />
         <Radio value="c" label="Option C" />
       </RadioGroup>
-      <p style={{ margin: 0, fontSize: 12, color: "var(--text-subtle-default)" }}>
+      <p style={{ margin: 0, fontSize: 12, color: "var(--text-default-subtle-default)" }}>
         Valeur : {value}
       </p>
     </div>

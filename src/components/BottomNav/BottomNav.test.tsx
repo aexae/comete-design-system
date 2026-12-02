@@ -234,23 +234,22 @@ describe("BottomNavItem — état ouvert (CSS)", () => {
       .filter(([, sel]) => selector.test(sel ?? ""))
       .map(([, , body]) => body ?? "");
 
-  it("should give the open item the same pill and blue label as the selected item", () => {
+  it("should give the open item the same blue, medium label as the selected item", () => {
     for (const state of [/data-selected/, /aria-expanded="true"/]) {
-      const pill = bodies(new RegExp(state.source + String.raw`\]\s*\.content::before`)).join("");
-      expect(pill).toMatch(/opacity:\s*1/);
-      expect(pill).toMatch(/transform:\s*scale\(1\)/);
       const label = bodies(new RegExp(state.source + String.raw`\]\s*\.label`)).join("");
       expect(label).toMatch(/color:\s*var\(--bottom-nav-color-item-label-selected\)/);
+      expect(label).toMatch(/font-weight:\s*var\(--font-weight-medium\)/);
     }
   });
 
-  it("should grow the pill in place, quickly, with motion tokens", () => {
-    const [pill] = bodies(/^\s*\.content::before\s*$/);
-    expect(pill).toMatch(/background-color:\s*var\(--bottom-nav-color-item-background-selected\)/);
-    expect(pill).toMatch(/opacity:\s*0/);
-    expect(pill).toMatch(/transform:\s*scale\(/);
-    expect(pill).toContain("transform var(--duration-fast) var(--easing-emphasized)");
-    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{[^}]*\.content::before/);
+  it("should keep the label regular at rest", () => {
+    const [label] = bodies(/^\s*\.label\s*$/);
+    expect(label).toMatch(/font-weight:\s*var\(--font-weight-regular\)/);
+  });
+
+  it("should not paint a background pill behind the selected or open item", () => {
+    expect(css).not.toMatch(/::before/);
+    expect(css).not.toContain("--bottom-nav-color-item-background-selected");
   });
 
   it("should not declare a transform transition on iconWrapper, iconSource or iconClose", () => {

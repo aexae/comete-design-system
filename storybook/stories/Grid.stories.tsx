@@ -94,7 +94,7 @@ function Cell({ children }: { children: React.ReactNode }) {
           textAlign: "center",
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-s)",
-          color: "var(--text-default-default)",
+          color: "var(--text-default-boldest-default)",
         }}
       >
         {children}

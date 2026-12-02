@@ -53,10 +53,10 @@
   justify-content: center;
   min-height: var(--size3200);
   padding: var(--space200);
-  border: 1px dashed var(--border-bold);
+  border: 1px dashed var(--border-neutral-bold);
   border-radius: var(--radius100);
   background-color: var(--surface-sunken-default);
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);

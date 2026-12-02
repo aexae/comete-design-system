@@ -260,7 +260,10 @@ function LoadingFlowDemo() {
           <span key={key} style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span
               style={{
-                color: step === key ? "var(--text-selected)" : "var(--text-subtle-default)",
+                color:
+                  step === key
+                    ? "var(--text-selected-default)"
+                    : "var(--text-default-subtle-default)",
                 fontWeight:
                   step === key ? "var(--font-weight-semibold)" : "var(--font-weight-regular)",
               }}
@@ -268,7 +271,7 @@ function LoadingFlowDemo() {
               {label}
             </span>
             {i < FLOW_STEPS.length - 1 && (
-              <span style={{ color: "var(--text-subtlest-default)" }}>→</span>
+              <span style={{ color: "var(--text-default-subtlest-default)" }}>→</span>
             )}
           </span>
         ))}

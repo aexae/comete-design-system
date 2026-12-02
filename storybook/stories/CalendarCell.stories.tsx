@@ -26,7 +26,7 @@ const BASE_TEXT: CSSProperties = {
   fontSize: "var(--font-size-ui-xs)",
   fontWeight: "var(--font-weight-regular)",
   lineHeight: "var(--line-height-ui-xs)",
-  color: "var(--text-subtle-default)",
+  color: "var(--text-default-subtle-default)",
   pointerEvents: "none",
   userSelect: "none",
 };
@@ -63,7 +63,7 @@ function CellPreview({
   day = 15,
   background = "transparent",
   borderRadius = "var(--radius0375)",
-  color = "var(--text-subtle-default)",
+  color = "var(--text-default-subtle-default)",
   fontWeight = "var(--font-weight-regular)",
   opacity,
   cursor = "pointer",
@@ -81,7 +81,7 @@ function CellPreview({
           borderRadius,
           cursor,
           opacity,
-          boxShadow: focusRing ? "inset 0 0 0 2px var(--border-focused)" : undefined,
+          boxShadow: focusRing ? "inset 0 0 0 2px var(--border-focused-default)" : undefined,
         }}
       >
         <span
@@ -105,7 +105,7 @@ function CellPreview({
               width: "60%",
               height: "var(--size050)",
               borderRadius: "var(--radius-round)",
-              backgroundColor: "var(--border-focused)",
+              backgroundColor: "var(--border-focused-default)",
               pointerEvents: "none",
             }}
           />
@@ -162,7 +162,7 @@ export const AllStates: StoryObj = {
 
       <CellPreview
         label="Aujourd'hui"
-        color="var(--text-information-default)"
+        color="var(--text-information-bold-default)"
         fontWeight="var(--font-weight-semibold)"
         todayIndicator
       />
@@ -170,34 +170,34 @@ export const AllStates: StoryObj = {
       <CellPreview
         label="Sélectionné"
         background="var(--background-comete-subtlest-default)"
-        color="var(--text-information-default)"
+        color="var(--text-information-bold-default)"
       />
 
       <CellPreview
         label="Plage — début"
         background="var(--border-comete-bold)"
         borderRadius="var(--radius0375) 0 0 var(--radius0375)"
-        color="var(--text-inverted-default)"
+        color="var(--text-inverted-boldest-default)"
       />
 
       <CellPreview
         label="Plage — milieu"
         background="var(--background-comete-subtlest-hovered)"
         borderRadius="0"
-        color="var(--text-default-default)"
+        color="var(--text-default-boldest-default)"
       />
 
       <CellPreview
         label="Plage — fin"
         background="var(--border-comete-bold)"
         borderRadius="0 var(--radius0375) var(--radius0375) 0"
-        color="var(--text-inverted-default)"
+        color="var(--text-inverted-boldest-default)"
       />
 
       <CellPreview
         label="Plage — seule"
         background="var(--border-comete-bold)"
-        color="var(--text-inverted-default)"
+        color="var(--text-inverted-boldest-default)"
       />
 
       <CellPreview

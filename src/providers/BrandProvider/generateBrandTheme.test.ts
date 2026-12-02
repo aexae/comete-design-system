@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hexToRgb, oklchToHex, rgbToHex, rgbToOklch } from "./oklch";
 import { brandThemeToCss, generateBrandTheme } from "./generateBrandTheme";
+import { readDeprecatedTokens, readTokenValues } from "../../tokens/cssTokens.testUtils";
 
 const HEX = /^#[0-9a-f]{6}$/;
 const lightnessOf = (hex: string): number => rgbToOklch(hexToRgb(hex)).l;
@@ -26,33 +27,19 @@ describe("oklch", () => {
 });
 
 describe("generateBrandTheme", () => {
-  it("should produce the full brand family for light and dark", () => {
+  it("should cover exactly the non-deprecated brand color tokens, in light and dark", () => {
+    // Miroir de la famille brand publiée par comete-design-tokens : un token brand
+    // oublié resterait bleu Comète sous BrandProvider, un token déprécié serait un
+    // nouvel usage interdit.
+    const deprecated = readDeprecatedTokens();
+    const published = [...readTokenValues().keys()]
+      .filter((name) => /^--(background|border|icon|text)-(.+-)?brand(-|$)/.test(name))
+      .filter((name) => !deprecated.has(name))
+      .sort();
     const theme = generateBrandTheme("#1e3661");
-    const expectedKeys = [
-      "--background-brand-bold-default",
-      "--background-brand-bold-hovered",
-      "--background-brand-bold-pressed",
-      "--background-brand-boldest-default",
-      "--background-brand-boldest-hovered",
-      "--background-brand-boldest-pressed",
-      "--background-brand-subtle-default",
-      "--background-brand-subtle-hovered",
-      "--background-brand-subtle-pressed",
-      "--background-brand-subtlest-default",
-      "--background-brand-subtlest-hovered",
-      "--background-brand-subtlest-pressed",
-      "--border-brand-bold",
-      "--border-brand-boldest",
-      "--border-brand-subtle",
-      "--icon-brand-default",
-      "--icon-brand-boldest",
-      "--text-brand-default",
-      "--text-brand-hovered",
-      "--text-brand-pressed",
-      "--text-brand-boldest",
-    ];
-    expect(Object.keys(theme.light).sort()).toEqual([...expectedKeys].sort());
-    expect(Object.keys(theme.dark).sort()).toEqual([...expectedKeys].sort());
+    expect(published.length).toBeGreaterThan(0);
+    expect(Object.keys(theme.light).sort()).toEqual(published);
+    expect(Object.keys(theme.dark).sort()).toEqual(published);
   });
 
   it("should emit only valid 6-digit hex values", () => {
@@ -71,16 +58,16 @@ describe("generateBrandTheme", () => {
 
   it("should darken bold for a light seed so inverted text keeps contrast (École A)", () => {
     // Un jaune très clair doit tout de même donner un fond bold assez sombre en thème
-    // clair (palier 700, miroir de comete.bold, texte inversé ≥ 4,5:1) et un boldest
-    // navy (palier 950).
+    // clair (palier 700, texte inversé ≥ 4,5:1) et un boldest plus sombre encore
+    // (palier 800, tokens 0.52.0).
     const { light } = generateBrandTheme("#ffd400");
     expect(lightnessOf(light["--background-brand-bold-default"]!)).toBeLessThan(0.5);
-    expect(lightnessOf(light["--background-brand-boldest-default"]!)).toBeLessThan(0.3);
+    expect(lightnessOf(light["--background-brand-boldest-default"]!)).toBeLessThan(0.4);
   });
 
   it("should push boldest further from the surface than bold in both themes", () => {
     const theme = generateBrandTheme("#1e3661");
-    // Clair : boldest (950) plus sombre que bold (700). Sombre (tokens 0.45.0) : boldest
+    // Clair : boldest (800) plus sombre que bold (700). Sombre (tokens 0.52.0) : boldest
     // (200) plus clair que bold (600).
     expect(lightnessOf(theme.light["--background-brand-boldest-default"]!)).toBeLessThan(
       lightnessOf(theme.light["--background-brand-bold-default"]!)

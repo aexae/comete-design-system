@@ -16,7 +16,7 @@
 .tabList {
   display: flex;
   flex-direction: row;
-  border-bottom: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-neutral-subtle);
 }
 
 /* ------------------------------------------------------------------ */
@@ -60,21 +60,21 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   text-align: center;
   white-space: nowrap;
-  color: var(--text-subtle-default);
+  color: var(--text-default-subtle-default);
 
   /* Hovered — unselected */
   [data-hovered]:not([data-selected]) & {
-    color: var(--text-subtle-default);
+    color: var(--text-default-subtle-default);
   }
 
   /* Pressed — unselected */
   [data-pressed]:not([data-selected]) & {
-    color: var(--text-default-default);
+    color: var(--text-default-boldest-default);
   }
 
   /* Selected */
   [data-selected] & {
-    color: var(--text-information-default);
+    color: var(--text-information-bold-default);
   }
 
   /* Disabled */
@@ -96,17 +96,17 @@
 
   /* Hover — unselected: show subtle underline */
   [data-hovered]:not([data-selected]) & {
-    background: var(--border-default);
+    background: var(--border-neutral-subtle);
   }
 
   /* Pressed — unselected */
   [data-pressed]:not([data-selected]) & {
-    background: var(--border-bold);
+    background: var(--border-neutral-bold);
   }
 
   /* Selected */
   [data-selected] & {
-    background: var(--border-selected);
+    background: var(--border-selected-default);
   }
 
   /* Disabled + selected */

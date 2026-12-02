@@ -17,7 +17,7 @@
    seuils `@media` / `@container` (voir §6) et `1px` / `2px` de bordure ou d'outline.
 4. **Priorité : token de composant > token sémantique > primitive.** Si le composant a sa
    famille (`--button-*`, `--side-nav-*`…), l'utiliser ; sinon un sémantique
-   (`--text-default-default`, `--border-focused`…) ; une primitive (`--cool-grey-950`,
+   (`--text-default-boldest-default`, `--border-focused-default`…) ; une primitive (`--cool-grey-950`,
    `--space200`) seulement quand aucun des deux ne couvre le besoin.
 5. **Si aucun token ne correspond, demander.** Ne jamais deviner ni créer de token sans
    accord explicite (la création se fait dans `comete-design-tokens`).
@@ -39,7 +39,7 @@
   variables liées. Charger le skill `/figma-design-to-code` avant `get_design_context`.
 - Les **variables Figma** portent les mêmes chemins que les tokens :
   `button/color/selected/background/default` ↔ `--button-color-selected-background-default`,
-  `text/default/default` ↔ `--text-default-default`. Conversion : `/` et `.` → `-`,
+  `text/default/boldest/default` ↔ `--text-default-boldest-default`. Conversion : `/` et `.` → `-`,
   préfixe `--`.
 - Le REST API Figma (`curl` + `FIGMA_TOKEN` du `.env`) reste possible pour les
   extractions massives (audit de variantes), mais le MCP est la voie par défaut.
@@ -72,22 +72,22 @@
 
 ### Familles de noms (CSS)
 
-| Usage               | Pattern                                                                                                                         | Exemples                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Fond d'élément      | `--background-<rôle>-<intensité>-<état>`                                                                                        | `--background-neutral-subtle-default`, `--background-comete-bold-hovered`                                         |
-| Surface (conteneur) | `--surface[-…]`                                                                                                                 | `--surface-default`, `--surface-raise`, `--surface-sunken`, `--surface-overlay`, `--surface-inverted`             |
-| Texte               | `--text-<rôle>[-état]`                                                                                                          | `--text-default-default`, `--text-subtle`, `--text-subtlest`, `--text-critical`, `--text-link`, `--text-inverted` |
-| Bordure             | `--border-<rôle>[-bold\|-subtle]`                                                                                               | `--border-default`, `--border-focused`, `--border-critical-bold`                                                  |
-| Icône               | `--icon-<rôle>`                                                                                                                 | `--icon-default`, `--icon-subtle`, `--icon-success`                                                               |
-| Taille              | `--size<échelle>`                                                                                                               | `--size200` = 16 px (échelle ×8 px / 100)                                                                         |
-| Espacement          | `--space<échelle>`                                                                                                              | `--space050` = 4 px, `--space100` = 8 px, `--space200` = 16 px                                                    |
-| Rayon               | `--radius<échelle>`, `--radius-round`                                                                                           | `--radius0375` = 6 px                                                                                             |
-| Contrôles           | `--control-{height,padding-x,radius,icon}-{compact,default,touch}`                                                              | densités 24 / 32 / 48 px                                                                                          |
-| Typo                | `--font-size-{ui,hero}-*`, `--line-height-{ui,hero}-*`, `--font-weight-*`, `--letter-spacing-*`, `--font-family-{primary,code}` | `--font-size-ui-xs` = 14 px                                                                                       |
-| Élévation           | `--elevation-{none…xxlarge}`, `--shadow-{key,ambiant}-N`                                                                        |                                                                                                                   |
-| Animation           | `--duration-{instant,fast,normal,slow,slower}`, `--easing-*`                                                                    |                                                                                                                   |
-| Superposition       | `--z-index-{base,raised,dropdown,sticky,overlay,modal,popover,toast,tooltip}`                                                   |                                                                                                                   |
-| Breakpoints         | `--breakpoint-{watch,mobile,tablet,laptop,desktop,tv}` (tokens ≥ 0.49.0)                                                        | 0 / 280 / 600 / 1200 / 1536 / 1920 px, inutilisables dans une condition `@media`                                  |
+| Usage               | Pattern                                                                                                                         | Exemples                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fond d'élément      | `--background-<rôle>-<intensité>-<état>`                                                                                        | `--background-neutral-subtle-default`, `--background-comete-bold-hovered`                                                                           |
+| Surface (conteneur) | `--surface[-…]`                                                                                                                 | `--surface-default`, `--surface-raise`, `--surface-sunken`, `--surface-overlay`, `--surface-inverted`                                               |
+| Texte               | `--text-<rôle>-<niveau>-<état>`                                                                                                 | `--text-default-boldest-default`, `--text-default-subtle-default`, `--text-critical-bold-default`, `--text-on-dark-surface-neutral-boldest-default` |
+| Bordure             | `--border-<rôle>-<niveau>`, `--border-<rôle>-<default\|inverted>`                                                               | `--border-neutral-subtle`, `--border-focused-default`, `--border-critical-bold`                                                                     |
+| Icône               | `--icon-<rôle>`, `--icon-neutral-<niveau>` (pas de niveau `default`)                                                            | `--icon-neutral-bold`, `--icon-neutral-subtle`, `--icon-success`, `--icon-on-dark-surface-critical`                                                 |
+| Taille              | `--size<échelle>`                                                                                                               | `--size200` = 16 px (échelle ×8 px / 100)                                                                                                           |
+| Espacement          | `--space<échelle>`                                                                                                              | `--space050` = 4 px, `--space100` = 8 px, `--space200` = 16 px                                                                                      |
+| Rayon               | `--radius<échelle>`, `--radius-round`                                                                                           | `--radius0375` = 6 px                                                                                                                               |
+| Contrôles           | `--control-{height,padding-x,radius,icon}-{compact,default,touch}`                                                              | densités 24 / 32 / 48 px                                                                                                                            |
+| Typo                | `--font-size-{ui,hero}-*`, `--line-height-{ui,hero}-*`, `--font-weight-*`, `--letter-spacing-*`, `--font-family-{primary,code}` | `--font-size-ui-xs` = 14 px                                                                                                                         |
+| Élévation           | `--elevation-{none…xxlarge}`, `--shadow-{key,ambiant}-N`                                                                        |                                                                                                                                                     |
+| Animation           | `--duration-{instant,fast,normal,slow,slower}`, `--easing-*`                                                                    |                                                                                                                                                     |
+| Superposition       | `--z-index-{base,raised,dropdown,sticky,overlay,modal,popover,toast,tooltip}`                                                   |                                                                                                                                                     |
+| Breakpoints         | `--breakpoint-{watch,mobile,tablet,laptop,desktop,tv}` (tokens ≥ 0.49.0)                                                        | 0 / 280 / 600 / 1200 / 1536 / 1920 px, inutilisables dans une condition `@media`                                                                    |
 
 Rôles de couleur : `neutral`, `comete` (bleu interactif Comète), `brand` (couleur du
 client, surchargée par `BrandProvider`), `success`, `warning`, `critical`,
@@ -229,7 +229,7 @@ import { Icon } from "@aexae/comete-design-system";
 - États interactifs via les data-attributes React Aria :
   `[data-hovered]`, `[data-pressed]`, `[data-focus-visible]`, `[data-disabled]`,
   `[data-selected]`.
-- Focus : `outline: 2px solid var(--border-focused)` (ou le token de composant),
+- Focus : `outline: 2px solid var(--border-focused-default)` (ou le token de composant),
   `outline-offset: 2px`.
 - Variables CSS locales posées par le TSX : préfixe `--_` (`style={{ "--_x": … }}`).
 - Animations : `--duration-*` + `--easing-*`, et un bloc

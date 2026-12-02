@@ -1,5 +1,22 @@
 # TODO
 
+## Suites de la migration sur les tokens 0.52.0 (2026-12-02)
+
+- **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
+- **`tools/powerbi-kit/config/theme-tokens.json`** : environ 70 anciens noms. Renommage pris en charge par la session du kit après le merge.
+- ~~**Page Welcome de Storybook**~~ : FAIT en tokens 0.53.0, `--border-on-dark-surface` est de nouveau un token canonique (avec `--border-on-light-surface` et les variantes par couleur).
+- **Contraste du texte des boutons contained** (tokens 0.53.0, texte blanc comme dans Figma) : encore sous AA au repos pour comete (4,0), brand sombre (4,0), success et teal sombres (3,6), turquoise (2,5). À arbitrer côté tokens.
+- ~~**Branche `breakpoints-navigation`**~~ : FAIT, main fusionné et tokens renommés (alpha.209). La PR #11 des tokens (breakpoints) devra prendre le numéro 0.54.0.
+
+## BottomNavItem sans pastille (2026-11-30)
+
+- **Tokens orphelins** : `--bottom-nav-color-item-background-selected` et `--bottom-nav-radius-item-selected` ne sont plus consommés par le DS. À retirer de `comete-design-tokens` (cassant) ou à garder si la pastille peut revenir. Dans Figma le fond est seulement masqué, pas supprimé, et le rayon reste lié.
+- **Figma, découpe du badge** : dans les variantes `isSelected` et `isOpen`, le contour du `<Badge>` est encore lié à `bottom-nav/color/item/background/selected`. Sans pastille il devrait être lié à `bottom-nav/color/background`, comme dans le code.
+- **Figma, description du composant** : elle décrit encore la pastille, cite l'ancien nom `background/selected/subtlest/default` et un disabled en `text/disabled` (le code est en opacité seule).
+- **Lisibilité de l'état sélectionné** : sans fond, l'état ne tient plus qu'à la couleur, à la graisse (regular contre medium, écart faible en 10 px) et à l'icône pleine. À vérifier sur appareil, en plein soleil et pour les daltoniens. `aria-current="page"` couvre les lecteurs d'écran.
+- **Largeur du libellé** : le medium est un peu plus large que le regular, un libellé à la limite peut se tronquer seulement quand il est sélectionné.
+- **Token de graisse** : le libellé lit des primitives (`--font-weight-regular`, `--font-weight-medium`). Un token de composant `bottom-nav.font-weight.item.label.{default,selected}` serait plus conforme à la règle de priorité, à créer avec accord.
+
 ## Renommage `subtler` → `subtle`, tokens 0.50.0 (2026-11-27)
 
 - **Applications consommatrices** : toute application qui lit `--background-*-subtler-*`, `--background-selected-subtlest-*` ou qui passe `background="subtler"` à `Bleed` casse en silence (variable CSS non définie, pas d'erreur de build côté CSS). À chercher dans chaque application avant de monter en alpha.206.

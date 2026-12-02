@@ -460,7 +460,7 @@ export const PersistentRight: Story = {
       gap: "var(--space200)",
       marginTop: "var(--space150)",
       alignItems: "stretch",
-      border: "1px dashed var(--border-subtle)",
+      border: "1px dashed var(--border-neutral-subtlest)",
       padding: "var(--space150)",
       minHeight: 160,
     } as const;

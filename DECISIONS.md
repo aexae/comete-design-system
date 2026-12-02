@@ -2,6 +2,31 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Migration sur les tokens 0.52.0 (alpha.208)
+
+- **Décision** (Axel) : « migre le DS » après le calage des tokens sur la collection Figma
+  `semantics`. Tous les `var()` du DS lisent les nouveaux noms, aucun alias déprécié n'est
+  gardé, sauf les tokens disabled (garde existante) et `--border-on-dark-surface` dans la page
+  Welcome de Storybook (retiré de Figma, sans remplaçant, voir TODO).
+- **Garde** : nouveau test `deprecatedTokens.test.ts`, qui lit les tokens dépréciés dans le
+  build des tokens (commentaire `DEPRECATED`) et interdit leur lecture dans `src/`.
+- **BrandProvider** : miroir des tokens brand 0.52.0. Le test compare la table à la famille
+  brand publiée, ce qui détectera tout futur écart.
+- **Hors périmètre** : `tools/powerbi-kit` (la session du kit fait son renommage après le
+  merge) et le paquet `@aexae/comete-icons`, qui lit encore d'anciens noms.
+
+## 2026-11-30 — BottomNavItem : libellé medium et plus de pastille à la sélection (alpha.207)
+
+- **Décision** (Axel, dans Figma) : à l'état sélectionné et ouvert, le libellé de
+  `BottomNavItem` passe en `font-weight/medium` et le fond de la pastille est masqué. Le code
+  suit : `font-weight: var(--font-weight-medium)` sur le libellé, suppression du
+  pseudo-élément `.content::before` et de la surcharge de découpe du badge.
+- **Tokens** : `--bottom-nav-color-item-background-selected` et
+  `--bottom-nav-radius-item-selected` ne sont plus lus par le DS. Ils restent dans
+  `comete-design-tokens`, leur retrait est à décider (voir TODO).
+- **Pas de token de graisse dédié** : le libellé lit la primitive `--font-weight-medium`,
+  comme il lisait déjà `--font-weight-regular` et comme Figma (`font-weight/medium`).
+
 ## 2026-11-30 — Animations Drawer et SideNav, présentation des stories
 
 - **Drawer** (Axel) : apparition depuis l'extérieur de l'écran, du côté du `placement`, comme le
@@ -50,8 +75,6 @@ collapseLabel`, `Table hideBelow` (ex-`sm` et ex-`md`) et la navigation de l'app
 - **Raison** : un vocabulaire unique Figma / tokens / code, et un changement futur de valeur
   qui se propage sans chasse aux nombres.
 
-## 2026-11-27 — Seuil compact de Page et Button (remplacé, voir ci-dessus), AGENTS.md en renvoi
-
 ## 2026-11-27 — `subtler` devient `subtle`, tokens 0.50.0 (alpha.206, CASSANT)
 
 - **Décision** (Axel) : l'échelle d'emphase des fonds est `subtlest` / `subtle` / `bold` /
@@ -68,7 +91,7 @@ collapseLabel`, `Table hideBelow` (ex-`sm` et ex-`md`) et la navigation de l'app
   25/11 et servait encore les tokens 0.41.0, où `--text-inverted-default` n'existe pas. Le
   texte héritait alors de la couleur du bouton parent. Un redémarrage suffit.
 
-## 2026-11-27 — Seuil compact de Page et Button sur `md`, AGENTS.md en renvoi
+## 2026-11-27 — Seuil compact de Page et Button (remplacé, voir ci-dessus), AGENTS.md en renvoi
 
 - **Décision** (Axel) : la variante compacte de `Page.Bar` et le repli `collapseLabel` du
   `Button` basculent sous `BREAKPOINTS.md` (900 px, `@container (max-width: 899px)`) au lieu

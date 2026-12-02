@@ -155,7 +155,7 @@ export const InContainer: Story = {
         gap: 8,
         width: 300,
         padding: 16,
-        border: "1px dashed var(--border-default)",
+        border: "1px dashed var(--border-neutral-subtle)",
         borderRadius: 8,
       }}
     >

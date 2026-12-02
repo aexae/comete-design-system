@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space050);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-neutral-subtle);
   border-left-width: 0;
   background: transparent;
   cursor: pointer;
@@ -135,13 +135,13 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   text-align: center;
   white-space: nowrap;
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 
 /* Selected label */
 [data-selected] .label {
   font-weight: var(--font-weight-medium);
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 
 /* Disabled label */

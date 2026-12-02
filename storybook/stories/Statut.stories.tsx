@@ -261,7 +261,7 @@ export const Axe: Story = {
               style={{
                 padding: "var(--space150) var(--space200)",
                 borderRadius: "var(--radius200)",
-                border: "1px solid var(--border-subtle)",
+                border: "1px solid var(--border-neutral-subtlest)",
                 background: "var(--surface-default)",
               }}
             >
@@ -601,7 +601,7 @@ export const Emphase: Story = {
               style={{
                 padding: "var(--space100) var(--space200)",
                 borderRadius: "var(--radius200)",
-                border: "1px solid var(--border-subtle)",
+                border: "1px solid var(--border-neutral-subtlest)",
                 background: "var(--surface-default)",
               }}
             >

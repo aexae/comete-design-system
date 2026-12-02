@@ -9,10 +9,10 @@
  * --------------------------------------------------------------------- */
 
 .color-default {
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
 }
 .color-inverted {
-  color: var(--text-inverted-default);
+  color: var(--text-inverted-boldest-default);
 }
 
 /* -----------------------------------------------------------------------

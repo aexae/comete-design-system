@@ -52,7 +52,7 @@ export interface ListProps {
    */
   isBordered?: boolean;
   /**
-   * Affiche un **séparateur subtle** (filet fin `--border-subtle`) entre chaque item. Le
+   * Affiche un **séparateur subtle** (filet fin `--border-neutral-subtlest`) entre chaque item. Le
    * filet est **inset** : il démarre à l'aplomb du texte et ne passe **jamais sous l'icône ni
    * l'avatar de gauche** ; il redevient pleine largeur avant un `ListHead` (séparateur de
    * section). Aucun décalage de la mise en page. Pas de filet après le dernier élément. À préférer à `gap` quand les lignes sont

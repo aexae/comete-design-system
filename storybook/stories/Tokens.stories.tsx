@@ -236,7 +236,7 @@ const S = {
     display: "flex",
     fontFamily: "var(--font-family-primary, system-ui, sans-serif)",
     fontSize: 13,
-    color: "var(--text-default-default)",
+    color: "var(--text-default-boldest-default)",
     minHeight: "100%",
     background: "var(--surface-default)",
   } satisfies CSSProperties,
@@ -247,7 +247,7 @@ const S = {
     width: 220,
     flexShrink: 0,
     padding: "24px 0 24px 24px",
-    borderRight: "1px solid var(--border-default)",
+    borderRight: "1px solid var(--border-neutral-subtle)",
     maxHeight: "100vh",
     overflowY: "auto" as const,
   } satisfies CSSProperties,
@@ -260,27 +260,27 @@ const S = {
     padding: "12px 16px",
     background: "var(--surface-sunken-default)",
     borderRadius: 10,
-    border: "1px solid var(--border-default)",
+    border: "1px solid var(--border-neutral-subtle)",
   } satisfies CSSProperties,
   topTabBar: {
     display: "flex",
     gap: 0,
-    borderBottom: "2px solid var(--border-default)",
+    borderBottom: "2px solid var(--border-neutral-subtle)",
     marginBottom: 24,
   } satisfies CSSProperties,
   subTabBar: {
     display: "flex",
     gap: 2,
     marginBottom: 20,
-    borderBottom: "2px solid var(--border-default)",
+    borderBottom: "2px solid var(--border-neutral-subtle)",
   } satisfies CSSProperties,
   subgroupTitle: {
     margin: "14px 0 6px",
     fontSize: 11,
     fontWeight: 600,
     textTransform: "capitalize" as const,
-    color: "var(--text-subtle-default)",
-    borderLeft: "2px solid var(--border-default)",
+    color: "var(--text-default-subtle-default)",
+    borderLeft: "2px solid var(--border-neutral-subtle)",
     paddingLeft: 8,
   } satisfies CSSProperties,
 };
@@ -306,9 +306,9 @@ function Tab({
       style={{
         padding: "8px 16px",
         border: "none",
-        borderBottom: active ? "2px solid var(--border-focused)" : "2px solid transparent",
+        borderBottom: active ? "2px solid var(--border-focused-default)" : "2px solid transparent",
         background: "transparent",
-        color: active ? "var(--text-selected)" : "var(--text-subtle-default)",
+        color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
         fontWeight: active ? 600 : 400,
         fontSize: 13,
         cursor: "pointer",
@@ -327,7 +327,7 @@ function Tab({
             padding: "1px 5px",
             borderRadius: 4,
             background: "var(--background-warning-subtlest-default)",
-            color: "var(--text-warning-default)",
+            color: "var(--text-warning-bold-default)",
             fontWeight: 600,
           }}
         >
@@ -360,9 +360,9 @@ function NavLink({
         width: "100%",
         padding: "6px 12px",
         border: "none",
-        borderLeft: active ? "2px solid var(--border-focused)" : "2px solid transparent",
+        borderLeft: active ? "2px solid var(--border-focused-default)" : "2px solid transparent",
         background: active ? "var(--background-selected-subtle-default)" : "transparent",
-        color: active ? "var(--text-selected)" : "var(--text-subtle-default)",
+        color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
         fontWeight: active ? 600 : 400,
         fontSize: 13,
         cursor: "pointer",
@@ -372,7 +372,9 @@ function NavLink({
       }}
     >
       {label}
-      <span style={{ fontSize: 11, color: "var(--text-subtlest-default)", fontWeight: 400 }}>
+      <span
+        style={{ fontSize: 11, color: "var(--text-default-subtlest-default)", fontWeight: 400 }}
+      >
         {count}
       </span>
     </button>
@@ -392,7 +394,7 @@ function ColorFormatToggle({
       aria-label="Format de couleur (affichage et copie)"
       style={{
         display: "inline-flex",
-        border: "1px solid var(--border-default)",
+        border: "1px solid var(--border-neutral-subtle)",
         borderRadius: 6,
         overflow: "hidden",
         flexShrink: 0,
@@ -410,11 +412,11 @@ function ColorFormatToggle({
             style={{
               padding: "6px 10px",
               border: "none",
-              borderLeft: i === 0 ? "none" : "1px solid var(--border-default)",
+              borderLeft: i === 0 ? "none" : "1px solid var(--border-neutral-subtle)",
               background: active
                 ? "var(--background-selected-subtle-default)"
                 : "var(--background-field-default)",
-              color: active ? "var(--text-selected)" : "var(--text-subtle-default)",
+              color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
               fontSize: 12,
               fontWeight: active ? 600 : 400,
               fontFamily: "inherit",
@@ -467,7 +469,7 @@ function TokenRow({
         alignItems: "center",
         gap: 10,
         padding: "6px 10px",
-        border: `1px solid ${isAnyCopied ? "var(--border-focused)" : "transparent"}`,
+        border: `1px solid ${isAnyCopied ? "var(--border-focused-default)" : "transparent"}`,
         borderRadius: 6,
         background: isAnyCopied ? "var(--background-selected-subtle-default)" : "transparent",
         width: "100%",
@@ -482,7 +484,7 @@ function TokenRow({
             height: 28,
             borderRadius: 6,
             background: `var(${token.name})`,
-            border: "1px solid var(--border-default)",
+            border: "1px solid var(--border-neutral-subtle)",
             flexShrink: 0,
             display: "block",
           }}
@@ -498,7 +500,7 @@ function TokenRow({
             alignItems: "center",
             justifyContent: "center",
             fontSize: 9,
-            color: "var(--text-subtlest-default)",
+            color: "var(--text-default-subtlest-default)",
             flexShrink: 0,
           }}
         >
@@ -515,7 +517,9 @@ function TokenRow({
           style={{
             ...btn,
             fontSize: 12,
-            color: isCopiedVar ? "var(--text-selected)" : "var(--text-default-default)",
+            color: isCopiedVar
+              ? "var(--text-selected-default)"
+              : "var(--text-default-boldest-default)",
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
@@ -532,7 +536,9 @@ function TokenRow({
           style={{
             ...btn,
             fontSize: 11,
-            color: isCopiedValue ? "var(--text-selected)" : "var(--text-subtlest-default)",
+            color: isCopiedValue
+              ? "var(--text-selected-default)"
+              : "var(--text-default-subtlest-default)",
           }}
         >
           {isCopiedValue ? "✓ copié" : displayValue}
@@ -545,7 +551,7 @@ function TokenRow({
             padding: "1px 5px",
             borderRadius: 4,
             background: "var(--background-brand-subtlest-default)",
-            color: "var(--text-brand-default)",
+            color: "var(--text-brand-bold-default)",
             whiteSpace: "nowrap",
             flexShrink: 0,
           }}
@@ -583,7 +589,7 @@ function ColorSwatch({
         alignItems: "center",
         gap: 4,
         padding: "6px 2px",
-        border: `1.5px solid ${isAnyCopied ? "var(--border-focused)" : "transparent"}`,
+        border: `1.5px solid ${isAnyCopied ? "var(--border-focused-default)" : "transparent"}`,
         borderRadius: 6,
       }}
     >
@@ -593,7 +599,7 @@ function ColorSwatch({
           height: 40,
           borderRadius: 6,
           background: `var(${t.name}, ${t.light})`,
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
           display: "block",
         }}
       />
@@ -608,7 +614,9 @@ function ColorSwatch({
           cursor: "pointer",
           fontSize: 10,
           fontFamily: "var(--font-family-code), monospace",
-          color: isCopiedVar ? "var(--text-selected)" : "var(--text-subtlest-default)",
+          color: isCopiedVar
+            ? "var(--text-selected-default)"
+            : "var(--text-default-subtlest-default)",
         }}
       >
         {isCopiedVar ? "✓ var" : shade}
@@ -624,7 +632,9 @@ function ColorSwatch({
           cursor: "pointer",
           fontSize: 9,
           fontFamily: "var(--font-family-code), monospace",
-          color: isCopiedValue ? "var(--text-selected)" : "var(--text-subtlest-default)",
+          color: isCopiedValue
+            ? "var(--text-selected-default)"
+            : "var(--text-default-subtlest-default)",
         }}
       >
         {isCopiedValue ? "✓ copié" : displayValue}
@@ -737,7 +747,7 @@ function AllTokensTab(): ReactElement {
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.07em",
-            color: "var(--text-subtlest-default)",
+            color: "var(--text-default-subtlest-default)",
             margin: "0 0 8px 12px",
           }}
         >
@@ -761,7 +771,7 @@ function AllTokensTab(): ReactElement {
             fontWeight: 700,
             textTransform: "uppercase",
             letterSpacing: "0.07em",
-            color: "var(--text-subtlest-default)",
+            color: "var(--text-default-subtlest-default)",
             margin: "20px 0 8px 12px",
           }}
         >
@@ -795,16 +805,16 @@ function AllTokensTab(): ReactElement {
             style={{
               flex: "1 1 240px",
               padding: "6px 10px",
-              border: "1px solid var(--border-default)",
+              border: "1px solid var(--border-neutral-subtle)",
               borderRadius: 6,
               background: "var(--background-field-default)",
-              color: "var(--text-default-default)",
+              color: "var(--text-default-boldest-default)",
               fontSize: 13,
               fontFamily: "inherit",
             }}
           />
           <ColorFormatToggle value={colorFormat} onChange={setColorFormat} />
-          <span style={{ fontSize: 12, color: "var(--text-subtlest-default)" }}>
+          <span style={{ fontSize: 12, color: "var(--text-default-subtlest-default)" }}>
             Cliquer sur le nom pour copier{" "}
             <code
               style={{
@@ -831,7 +841,7 @@ function AllTokensTab(): ReactElement {
               border: "1px solid var(--border-warning-bold)",
               borderRadius: 8,
               marginBottom: 20,
-              color: "var(--text-warning-default)",
+              color: "var(--text-warning-bold-default)",
               fontSize: 13,
             }}
           >
@@ -846,7 +856,7 @@ function AllTokensTab(): ReactElement {
         )}
 
         {activeTokens.length === 0 && (
-          <p style={{ color: "var(--text-subtlest-default)", padding: "24px 0" }}>
+          <p style={{ color: "var(--text-default-subtlest-default)", padding: "24px 0" }}>
             Aucun token pour cette recherche.
           </p>
         )}
@@ -937,14 +947,14 @@ function CodeBlock({ children }: { children: string }): ReactElement {
       <pre
         style={{
           background: "var(--surface-sunken-default)",
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
           borderRadius: 8,
           padding: "16px 48px 16px 16px",
           overflow: "auto",
           fontSize: 13,
           lineHeight: 1.6,
           fontFamily: "var(--font-family-code), monospace",
-          color: "var(--text-default-default)",
+          color: "var(--text-default-boldest-default)",
           margin: 0,
         }}
       >
@@ -959,10 +969,10 @@ function CodeBlock({ children }: { children: string }): ReactElement {
           top: 8,
           right: 8,
           padding: "4px 8px",
-          border: "1px solid var(--border-default)",
+          border: "1px solid var(--border-neutral-subtle)",
           borderRadius: 4,
           background: "var(--background-field-default)",
-          color: copied ? "var(--text-selected)" : "var(--text-subtlest-default)",
+          color: copied ? "var(--text-selected-default)" : "var(--text-default-subtlest-default)",
           fontSize: 11,
           cursor: "pointer",
           fontFamily: "inherit",
@@ -981,7 +991,7 @@ function Section({ title, children }: { title: string; children: ReactNode }): R
         style={{
           fontSize: 16,
           fontWeight: 600,
-          color: "var(--text-default-default)",
+          color: "var(--text-default-boldest-default)",
           margin: "0 0 12px",
         }}
       >
@@ -997,7 +1007,7 @@ function CodeTab(): ReactElement {
     <div style={{ maxWidth: 720, padding: 24 }}>
       <Section title="Installation">
         <CodeBlock>{`pnpm add @aexae/comete-design-tokens`}</CodeBlock>
-        <p style={{ fontSize: 13, color: "var(--text-subtle-default)", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 13, color: "var(--text-default-subtle-default)", lineHeight: 1.6 }}>
           Les tokens sont distribués sous forme de CSS custom properties. Importez le fichier CSS à
           la racine de votre application.
         </p>
@@ -1008,7 +1018,7 @@ function CodeTab(): ReactElement {
         <p
           style={{
             fontSize: 13,
-            color: "var(--text-subtle-default)",
+            color: "var(--text-default-subtle-default)",
             lineHeight: 1.6,
             marginBottom: 12,
           }}
@@ -1017,9 +1027,9 @@ function CodeTab(): ReactElement {
         </p>
         <CodeBlock>{`.card {
   background-color: var(--surface-raise-default);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-neutral-subtle);
   border-radius: var(--radius050);
-  color: var(--text-default-default);
+  color: var(--text-default-boldest-default);
   padding: var(--space200);
   box-shadow: var(--elevation-small);
 }`}</CodeBlock>
@@ -1029,7 +1039,7 @@ function CodeTab(): ReactElement {
         <p
           style={{
             fontSize: 13,
-            color: "var(--text-subtle-default)",
+            color: "var(--text-default-subtle-default)",
             lineHeight: 1.6,
             marginBottom: 12,
           }}
@@ -1039,7 +1049,7 @@ function CodeTab(): ReactElement {
         <CodeBlock>{`<div
   style={{
     background: "var(--background-brand-bold-default)",
-    color: "var(--text-inverted-default)",
+    color: "var(--text-inverted-boldest-default)",
     padding: "var(--space200)",
     borderRadius: "var(--radius100)",
   }}
@@ -1052,7 +1062,7 @@ function CodeTab(): ReactElement {
         <p
           style={{
             fontSize: 13,
-            color: "var(--text-subtle-default)",
+            color: "var(--text-default-subtle-default)",
             lineHeight: 1.6,
             marginBottom: 12,
           }}
@@ -1066,7 +1076,7 @@ function CodeTab(): ReactElement {
 <ThemeProvider mode="dark">
   <App />
 </ThemeProvider>`}</CodeBlock>
-        <p style={{ fontSize: 13, color: "var(--text-subtle-default)", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 13, color: "var(--text-default-subtle-default)", lineHeight: 1.6 }}>
           Les <strong>tokens thématiques</strong> (background, text, border, icon…) s&apos;adaptent
           automatiquement. Les <strong>tokens primitifs</strong> (couleurs hex, tailles, radius…)
           restent identiques quel que soit le thème.
@@ -1077,7 +1087,7 @@ function CodeTab(): ReactElement {
         <p
           style={{
             fontSize: 13,
-            color: "var(--text-subtle-default)",
+            color: "var(--text-default-subtle-default)",
             lineHeight: 1.6,
             marginBottom: 12,
           }}
@@ -1089,8 +1099,8 @@ function CodeTab(): ReactElement {
 Exemples :
   --background-brand-bold-default
   --text-default
-  --border-focused
-  --icon-subtle
+  --border-focused-default
+  --icon-neutral-subtle
   --shadow-key-2
   --radius050          (primitif : 4px)
   --space200           (primitif : 16px)
@@ -1108,7 +1118,7 @@ function ExampleCard({ title, children }: { title: string; children: ReactNode }
   return (
     <div
       style={{
-        border: "1px solid var(--border-default)",
+        border: "1px solid var(--border-neutral-subtle)",
         borderRadius: 8,
         overflow: "hidden",
         marginBottom: 24,
@@ -1119,10 +1129,10 @@ function ExampleCard({ title, children }: { title: string; children: ReactNode }
         style={{
           padding: "8px 16px",
           background: "var(--surface-sunken-default)",
-          borderTop: "1px solid var(--border-default)",
+          borderTop: "1px solid var(--border-neutral-subtle)",
           fontSize: 12,
           fontWeight: 600,
-          color: "var(--text-subtle-default)",
+          color: "var(--text-default-subtle-default)",
         }}
       >
         {title}
@@ -1137,7 +1147,7 @@ function ExamplesTab(): ReactElement {
       <p
         style={{
           fontSize: 13,
-          color: "var(--text-subtle-default)",
+          color: "var(--text-default-subtle-default)",
           lineHeight: 1.6,
           marginBottom: 24,
         }}
@@ -1160,10 +1170,10 @@ function ExamplesTab(): ReactElement {
                 padding: 16,
                 borderRadius: 8,
                 background: `var(${token})`,
-                border: "1px solid var(--border-default)",
+                border: "1px solid var(--border-neutral-subtle)",
                 fontSize: 11,
                 fontFamily: "var(--font-family-code), monospace",
-                color: "var(--text-subtle-default)",
+                color: "var(--text-default-subtle-default)",
               }}
             >
               {label}
@@ -1174,13 +1184,15 @@ function ExamplesTab(): ReactElement {
 
       <ExampleCard title="Text hierarchy">
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <span style={{ color: "var(--text-default-default)", fontSize: 16, fontWeight: 600 }}>
+          <span
+            style={{ color: "var(--text-default-boldest-default)", fontSize: 16, fontWeight: 600 }}
+          >
             text-default — Titre principal
           </span>
-          <span style={{ color: "var(--text-subtle-default)", fontSize: 14 }}>
+          <span style={{ color: "var(--text-default-subtle-default)", fontSize: 14 }}>
             text-subtle — Texte secondaire
           </span>
-          <span style={{ color: "var(--text-subtlest-default)", fontSize: 13 }}>
+          <span style={{ color: "var(--text-default-subtlest-default)", fontSize: 13 }}>
             text-subtlest — Texte tertiaire, placeholders
           </span>
           <span style={{ color: "var(--text-disabled)", fontSize: 13 }}>
@@ -1229,7 +1241,7 @@ function ExamplesTab(): ReactElement {
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 10,
-                color: "var(--text-subtlest-default)",
+                color: "var(--text-default-subtlest-default)",
                 fontFamily: "var(--font-family-code), monospace",
               }}
             >
@@ -1253,13 +1265,13 @@ function ExamplesTab(): ReactElement {
               style={{
                 width: 48,
                 height: 48,
-                border: "2px solid var(--border-default)",
+                border: "2px solid var(--border-neutral-subtle)",
                 borderRadius: `var(--${token})`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 10,
-                color: "var(--text-subtlest-default)",
+                color: "var(--text-default-subtlest-default)",
                 fontFamily: "var(--font-family-code), monospace",
               }}
             >
@@ -1278,7 +1290,7 @@ function ExamplesTab(): ReactElement {
                   width: 56,
                   fontSize: 10,
                   fontFamily: "var(--font-family-code), monospace",
-                  color: "var(--text-subtlest-default)",
+                  color: "var(--text-default-subtlest-default)",
                   textAlign: "right",
                 }}
               >
@@ -1315,7 +1327,11 @@ function ChangelogEntry({
 }): ReactElement {
   return (
     <div
-      style={{ marginBottom: 24, paddingLeft: 16, borderLeft: "2px solid var(--border-default)" }}
+      style={{
+        marginBottom: 24,
+        paddingLeft: 16,
+        borderLeft: "2px solid var(--border-neutral-subtle)",
+      }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4 }}>
         <span
@@ -1326,14 +1342,16 @@ function ChangelogEntry({
             padding: "1px 6px",
             borderRadius: 4,
             background: "var(--background-brand-subtlest-default)",
-            color: "var(--text-brand-default)",
+            color: "var(--text-brand-bold-default)",
           }}
         >
           {version}
         </span>
-        <span style={{ fontWeight: 600, color: "var(--text-default-default)" }}>{title}</span>
+        <span style={{ fontWeight: 600, color: "var(--text-default-boldest-default)" }}>
+          {title}
+        </span>
       </div>
-      <p style={{ margin: 0, color: "var(--text-subtle-default)" }}>{children}</p>
+      <p style={{ margin: 0, color: "var(--text-default-subtle-default)" }}>{children}</p>
     </div>
   );
 }
@@ -1345,11 +1363,11 @@ function ChangelogTab(): ReactElement {
         maxWidth: 720,
         padding: 24,
         fontSize: 13,
-        color: "var(--text-subtle-default)",
+        color: "var(--text-default-subtle-default)",
         lineHeight: 1.8,
       }}
     >
-      <p style={{ color: "var(--text-subtlest-default)", marginBottom: 24 }}>
+      <p style={{ color: "var(--text-default-subtlest-default)", marginBottom: 24 }}>
         Historique des changements significatifs dans <code>@aexae/comete-design-tokens</code>.
       </p>
       <ChangelogEntry version="0.4.6" title="Renommage text-default, nouvelles palettes">

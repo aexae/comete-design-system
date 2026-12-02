@@ -32,14 +32,14 @@
 .bold {
   border: none;
   box-shadow: var(--elevation-xsmall);
-  color: var(--text-inverted-default);
-  --text-default-default: var(--text-inverted-default);
-  --text-subtle-default: var(--text-inverted-default);
-  --text-subtlest-default: var(--text-inverted-default);
-  --icon-default: var(--icon-inverted);
-  --icon-subtle: var(--icon-inverted);
-  --icon-subtlest: var(--icon-inverted);
-  --border-default: var(--border-inverted);
+  color: var(--text-inverted-boldest-default);
+  --text-default-boldest-default: var(--text-inverted-boldest-default);
+  --text-default-subtle-default: var(--text-inverted-boldest-default);
+  --text-default-subtlest-default: var(--text-inverted-boldest-default);
+  --icon-neutral-bold: var(--icon-inverted);
+  --icon-neutral-subtle: var(--icon-inverted);
+  --icon-neutral-subtlest: var(--icon-inverted);
+  --border-neutral-subtle: var(--border-inverted);
 }
 
 /* ==========================================================================
@@ -48,7 +48,7 @@
 
 /* ---- neutral ---- */
 .outlined.color-neutral {
-  border-color: var(--border-default);
+  border-color: var(--border-neutral-subtle);
 }
 .subtle.color-neutral {
   background-color: var(--background-neutral-subtle-default);
@@ -88,13 +88,13 @@
 }
 .bold.color-warning {
   background-color: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface);
-  --text-default-default: var(--text-on-light-surface);
-  --text-subtle-default: var(--text-on-light-surface);
-  --text-subtlest-default: var(--text-on-light-surface);
-  --icon-default: var(--icon-on-light-surface);
-  --icon-subtle: var(--icon-on-light-surface);
-  --icon-subtlest: var(--icon-on-light-surface);
+  color: var(--text-on-light-surface-neutral-boldest-default);
+  --text-default-boldest-default: var(--text-on-light-surface-neutral-boldest-default);
+  --text-default-subtle-default: var(--text-on-light-surface-neutral-boldest-default);
+  --text-default-subtlest-default: var(--text-on-light-surface-neutral-boldest-default);
+  --icon-neutral-bold: var(--icon-on-light-surface);
+  --icon-neutral-subtle: var(--icon-on-light-surface);
+  --icon-neutral-subtlest: var(--icon-on-light-surface);
 }
 
 /* ---- critical ---- */
@@ -106,13 +106,13 @@
 }
 .bold.color-critical {
   background-color: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface);
-  --text-default-default: var(--text-on-dark-surface);
-  --text-subtle-default: var(--text-on-dark-surface);
-  --text-subtlest-default: var(--text-on-dark-surface);
-  --icon-default: var(--icon-on-dark-surface);
-  --icon-subtle: var(--icon-on-dark-surface);
-  --icon-subtlest: var(--icon-on-dark-surface);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
+  --text-default-boldest-default: var(--text-on-dark-surface-neutral-boldest-default);
+  --text-default-subtle-default: var(--text-on-dark-surface-neutral-boldest-default);
+  --text-default-subtlest-default: var(--text-on-dark-surface-neutral-boldest-default);
+  --icon-neutral-bold: var(--icon-on-dark-surface);
+  --icon-neutral-subtle: var(--icon-on-dark-surface);
+  --icon-neutral-subtlest: var(--icon-on-dark-surface);
 }
 
 /* ---- information ---- */
@@ -260,7 +260,7 @@
   transition-timing-function: ease-in-out;
 }
 
-/* ---- Hover : outlined → elevation-xsmall + border-bold ---- */
+/* ---- Hover : outlined → elevation-xsmall + border-neutral-bold ---- */
 
 .outlined[data-interactive]:not([data-dragging]):hover {
   box-shadow: var(--elevation-small);
@@ -447,12 +447,12 @@
 
 .disabled {
   pointer-events: none;
-  --text-default-default: var(--text-disabled);
-  --text-subtle-default: var(--text-disabled);
-  --text-subtlest-default: var(--text-disabled);
-  --icon-default: var(--icon-disabled);
-  --icon-subtle: var(--icon-disabled);
-  --icon-subtlest: var(--icon-disabled);
+  --text-default-boldest-default: var(--text-disabled);
+  --text-default-subtle-default: var(--text-disabled);
+  --text-default-subtlest-default: var(--text-disabled);
+  --icon-neutral-bold: var(--icon-disabled);
+  --icon-neutral-subtle: var(--icon-disabled);
+  --icon-neutral-subtlest: var(--icon-disabled);
   color: var(--text-disabled);
 }
 
@@ -488,7 +488,7 @@
 
 .dragPreview.outlined {
   background-color: transparent;
-  border: var(--size0125) solid var(--border-bold);
+  border: var(--size0125) solid var(--border-neutral-bold);
 }
 
 .dragPreview.subtle,
