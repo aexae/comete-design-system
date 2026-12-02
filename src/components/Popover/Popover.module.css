@@ -11,6 +11,7 @@
 .popover {
   --badge-cutout-color: var(--surface-raise-default);
   background-color: var(--surface-raise-default);
+  border: 1px solid var(--border-surface-raise);
   border-radius: var(--radius0375);
   box-shadow: var(--elevation-large);
   min-width: 240px;

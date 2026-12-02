@@ -99,6 +99,7 @@
   --_depth-shade: 0;
   position: fixed;
   background-color: var(--surface-overlay-default);
+  border: 1px solid var(--border-surface-overlay);
   box-shadow: var(--elevation-xlarge);
   outline: none;
   display: flex;
