@@ -183,7 +183,7 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-unavailable] .cellText {
-  color: var(--icon-disabled);
+  color: var(--text-default-subtlest-default);
   text-decoration: line-through;
 }
 
@@ -194,5 +194,5 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-outside-month] .cellText {
-  color: var(--text-disabled);
+  color: var(--text-default-subtlest-default);
 }

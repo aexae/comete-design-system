@@ -236,9 +236,9 @@
   margin-inline-start: auto;
 }
 
-/* Item désactivé — texte sourd, curseur not-allowed sur les boutons. */
+/* Item désactivé — couleurs conservées, estompé par opacité. */
 .item[data-disabled] {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -301,7 +301,6 @@
 
 /* Disabled — déclaré en dernier pour gagner sur hover/press. */
 .itemButton[data-disabled] {
-  color: var(--text-disabled);
   cursor: not-allowed;
   background-color: transparent;
 }
@@ -332,16 +331,6 @@
 .item[data-selected] .itemIcon :global(.comete-icon--default),
 .itemButton[data-selected] .itemIcon :global(.comete-icon--default) {
   color: var(--icon-selected);
-}
-
-.item[data-disabled] .itemIcon,
-.itemButton[data-disabled] .itemIcon {
-  color: var(--icon-disabled);
-}
-
-.item[data-disabled] .itemIcon :global(.comete-icon--default),
-.itemButton[data-disabled] .itemIcon :global(.comete-icon--default) {
-  color: var(--icon-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -444,12 +433,6 @@
   -webkit-box-orient: vertical;
   white-space: normal;
   overflow: hidden;
-}
-
-/* Texte secondaire en disabled : reste sourd. */
-.item[data-disabled] .itemTextSecondary,
-.itemButton[data-disabled] .itemTextSecondary {
-  color: var(--text-disabled);
 }
 
 /* --------------------------------------------------------------------------

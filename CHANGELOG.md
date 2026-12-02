@@ -9,7 +9,7 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Modifié (alpha.209, tokens 0.53.0)
+### Modifié (alpha.211, breakpoints et navigation)
 
 - **Tokens 0.53.0** : texte blanc fixe (`--text-on-dark-surface-neutral-boldest-default`) sur les
   boutons contained colorés, comme dans Figma. Nouvelles bordures `--border-on-dark-surface`,
@@ -20,7 +20,7 @@ entre versions alpha.
   `cometeBoldest` disparaissent de `IconColor` (inutilisées dans le DS). Nouvelles couleurs
   `on-dark-surface-<couleur>` et `on-light-surface-<couleur>`.
 
-### Changements cassants (BREAKING, alpha.209)
+### Changements cassants (BREAKING, alpha.211)
 
 - **Nouvelle échelle `BREAKPOINTS`**, aux noms explicites et alignée sur Figma et les tokens
   (`--breakpoint-*`, tokens 0.49.0) : `{ watch: 0, mobile: 280, tablet: 600, laptop: 1200,
@@ -36,7 +36,7 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
   `collapseLabel` du `Button` (au lieu de 768 px). Entre 600 et 767 px de conteneur, la barre
   reste donc large et les boutons gardent leur libellé.
 
-### Ajouté (alpha.209)
+### Ajouté (alpha.211)
 
 - **`SideNav.Header` : prop `onClose`** pour la nav affichée dans un `Drawer` (web sous `laptop`) :
   l'en-tête affiche un bouton `LeftPanelClose` « Fermer la navigation » à la place de la bascule
@@ -46,7 +46,7 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
   applications branchent leurs bascules (navigation, mise en page) sur l'échelle du DS sans
   recopier de valeur.
 
-### Modifié (alpha.209)
+### Modifié (alpha.211)
 
 - **`Drawer` : le panneau glisse depuis son côté** (`left`, `right`, `top`, `bottom`), à l'entrée
   comme à la sortie, au lieu d'un fondu. Le voile fond sans rendre le panneau transparent. Entrée
@@ -73,6 +73,31 @@ desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` →
 - **Garde anti-drift étendue** : `breakpoints.test.ts` refuse toute largeur de `@media` /
   `@container` hors `BREAKPOINTS` (valeur ou valeur − 1) dans `src` et les stories. Le hero
   de la page Welcome passe de 760 px à `tablet`.
+
+### Modifié (alpha.210)
+
+- **Tokens 0.55.0** : `surface.raise` en gris clair (`grey.solid.50`) et en `dark-grey.solid.300`
+  en sombre, avec `hovered` et `pressed`. `surface.overlay` sombre en `dark-grey.solid.300`. Textes
+  et icônes des Banner announcement, success et information en blanc fixe. Textes des Avatar
+  comete et accents au niveau `boldest`.
+- **Tokens 0.54.0** : surfaces sombres plus foncées (`dark-grey.solid` 50/100/200 calés sur
+  Figma), marges latérales de la `BottomNav` à 12 px, fond des items du `QuickActionsMenu` en
+  `background.neutral.subtlest` au repos, `blanket` devenu un token de composant (mêmes noms
+  CSS), palette primitive `yellow` supprimée (inutilisée). Inclut les changements de 0.53.0
+  (texte blanc des boutons contained colorés, bordures `on-dark-surface` / `on-light-surface`).
+- **Disabled par opacité dans tout le DS** : les 25 composants qui lisaient `--text-disabled`,
+  `--icon-disabled`, `--border-disabled` ou `--background-disabled-default` (dépréciés) gardent
+  leurs couleurs et s'estompent avec `--opacity-disabled` : Accordion, Badge, Calendar
+  (TimeCalendar, TimeDrumPicker), Card, Checkbox, InputContainer et les champs (TextField, Select,
+  DatePicker, TimePicker, WeekPicker, MonthPicker, YearPicker), List, Menu, Radio, Stepper, Switch,
+  TablePager, Tabs, ToggleButtonGroup, Text `color="disabled"`. Les jours hors mois et
+  indisponibles du calendrier et l'état vide du Select passent en `--text-default-subtlest-default`.
+- **`Icon`** : dans un champ désactivé, l'icône garde sa couleur (le champ entier est estompé).
+- **`Button`** désactivé par son champ (`InputContext`) ne s'estompe pas une seconde fois.
+- **`BrandProvider`** : `generateBrandTheme` couvre `--border-on-dark-surface-brand` et
+  `--border-on-light-surface-brand` (tokens 0.53.0).
+- **Gardes** : `deprecatedDisabledTokens.test.ts` supprimé, les tokens disabled tombent sous la
+  garde générale des tokens dépréciés.
 
 ### Modifié (alpha.208)
 

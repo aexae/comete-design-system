@@ -35,6 +35,7 @@
 
 .radio[data-disabled] {
   cursor: not-allowed;
+  opacity: var(--opacity-disabled);
 }
 
 /* ==========================================================================
@@ -196,10 +197,6 @@
    Disabled — priorité maximale, déclaré en dernier
    ========================================================================== */
 
-.radio[data-disabled] .indicator {
-  color: var(--background-disabled-default);
-}
-
 /* ==========================================================================
    Label + Description
    ========================================================================== */
@@ -220,17 +217,9 @@
   color: var(--text-default-boldest-default);
 }
 
-.radio[data-disabled] .label {
-  color: var(--text-disabled);
-}
-
 .description {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
   color: var(--text-default-subtle-default);
-}
-
-.radio[data-disabled] .description {
-  color: var(--text-disabled);
 }

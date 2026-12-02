@@ -442,28 +442,16 @@
 }
 
 /* ==========================================================================
-   Disabled — tokens disabled propagés à tout le contenu
+   Disabled — couleurs conservées, carte estompée par opacité
    ========================================================================== */
 
 .disabled {
   pointer-events: none;
-  --text-default-boldest-default: var(--text-disabled);
-  --text-default-subtle-default: var(--text-disabled);
-  --text-default-subtlest-default: var(--text-disabled);
-  --icon-neutral-bold: var(--icon-disabled);
-  --icon-neutral-subtle: var(--icon-disabled);
-  --icon-neutral-subtlest: var(--icon-disabled);
-  color: var(--text-disabled);
-}
-
-.outlined.disabled {
-  border-color: var(--border-disabled);
-  background-color: transparent;
+  opacity: var(--opacity-disabled);
 }
 
 .subtle.disabled,
 .bold.disabled {
-  background-color: var(--background-disabled-default);
   box-shadow: none;
 }
 

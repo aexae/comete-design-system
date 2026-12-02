@@ -100,7 +100,7 @@
 }
 
 .drumItem:disabled {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
   cursor: default;
 }
 
@@ -123,5 +123,5 @@
 }
 
 .timeDrumPicker[data-disabled] .separator {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }

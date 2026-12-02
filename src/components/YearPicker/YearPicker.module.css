@@ -51,7 +51,6 @@
 }
 
 .yearInput:disabled {
-  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
@@ -121,10 +120,6 @@
   color: var(--text-default-subtlest-default);
   user-select: none;
   flex-shrink: 0;
-}
-
-.root[data-disabled] .rangeSeparator {
-  color: var(--text-disabled);
 }
 
 /* Dialog — reset outline */

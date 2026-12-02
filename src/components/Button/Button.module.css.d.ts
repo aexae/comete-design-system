@@ -21,6 +21,7 @@ declare const styles: {
   readonly "icon": string;
   readonly "iconOnly": string;
   readonly "information": string;
+  readonly "inheritedDisabled": string;
   readonly "inline": string;
   readonly "inverted": string;
   readonly "link": string;

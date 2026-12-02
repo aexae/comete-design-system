@@ -104,11 +104,11 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
   aucun composant DS (onglets, encart, titres) et ~130 px en dur.
 - **Explorateurs Tokens, Logo, Illustration, Icon** : `<input type="search">`, `<button>` et
   onglets maison au lieu de `SearchField`, `Button`, `Tabs`, `ToggleButtonGroup`, ~135 px en dur
-  dans Tokens.stories. `--text-disabled` (déprécié) affiché sans mention.
+  dans Tokens.stories. ~~`--text-disabled` (déprécié) affiché sans mention~~ (remplacé par l'exemple `opacity-disabled`, alpha.210).
 - **Breadcrumbs.stories:170** : bouton custom `outline: none` sans FocusRing (pas de focus
   clavier visible).
 - **CalendarCell.stories** : recopie les styles du composant (`CellPreview`) au lieu de
-  l'utiliser, a dérivé, et utilise `--icon-disabled` (déprécié).
+  l'utiliser, a dérivé. ~~utilise `--icon-disabled`~~ (FAIT alpha.210).
 - **Divers** : Statut (Stack bordé → Card outlined), Table (h3 stylé, point d'état en token de
   texte), Tag (points 8 px en dur), Stepper (`<button>` natif), `_guidelines` CodeChip → `Code`,
   PageTemplates.module.css (`rgba(255,0,76,…)`), `_rechercheGlobale` (repli `#fff3b0` inutile),
@@ -119,8 +119,7 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
   #e9effa), le navy des tokens est #1e3661.
 - **`--page-gutter`** : custom property interne de Page utilisée dans 7 stories, API non
   documentée.
-- **Composants src** : tokens `--*-disabled` dépréciés encore lus par Tabs, TimePicker,
-  ToggleButtonGroup, Calendar, Radio, Card. CalendarCell.module.css:133 pose `--border-comete-bold`
+- **Composants src** : ~~tokens `--*-disabled` dépréciés~~ (FAIT alpha.210, opacité). CalendarCell.module.css:133 pose `--border-comete-bold`
   en fond.
 - ~~**ADR 0001**~~ : FAIT, addendum `boldest` et `on-dark-surface`.
 
@@ -159,8 +158,7 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
 - **Fonds bold qui suivent le thème** (success, information, discovery, announcement) : texte
   en `text.inverted`, encre foncée en sombre. Lisibilité à vérifier fond par fond, comme
   pour critical.
-- **Icon `color="disabled"`** lit `--icon-disabled` (déprécié) : l'Icon le pose encore dans un
-  InputContainer désactivé. À migrer vers l'opacité avec les champs.
+- ~~**Icon `color="disabled"`**~~ : FAIT alpha.210, l'Icon garde sa couleur dans un champ désactivé, InputContainer estompe le champ. `IconColor` garde la valeur `disabled` (comete-icons), à retirer quand plus personne ne la passe.
 
 ## Fiabilité / qualité
 
@@ -192,9 +190,7 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
 
 - **Button et Avatar : tokens restructurés, Figma rebuild et migrations faits (2026-11-19).**
   Restes :
-  - **Disabled en opacité pour les 24 autres composants** (73 usages des tokens
-    `*-disabled`, dépréciés depuis tokens 0.24.1), un par un. Liste figée dans
-    `src/tokens/deprecatedDisabledTokens.test.ts`. Éviter l'opacité imbriquée.
+  - ~~**Disabled en opacité pour les 24 autres composants**~~ : FAIT alpha.210 (25 composants, garde générale des tokens dépréciés). Restes : opacité imbriquée possible quand un composant désactivé en contient un autre désactivé par sa propre prop (Checkbox dans un item de Menu ou de List désactivé, Card désactivée contenant un Button désactivé). Le Button désactivé par un champ (InputContext) ne s'estompe pas deux fois. Vérification visuelle light et dark de chaque composant à faire dans Storybook. Dans Figma, Checkbox, TextField, Tabs (au moins) rendent encore le disabled avec les variables `DEPRECATED-*` grises : à repasser en opacité pour que Figma et le code rendent pareil.
   - **Anneau de l'AvatarGroup** : défaut code `--background-surface-default` (suit le
     thème), Figma en #FFFFFF brut (faux en thème sombre, à surcharger par instance).
   - **Variables obsolètes restantes** dans le ❖ Avatar : `DEPRECATED-badge/*` (badges)

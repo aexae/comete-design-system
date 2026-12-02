@@ -242,6 +242,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       collapseLabel ? styles.collapsible : undefined,
       shape === "square" ? styles.shapeSquare : undefined,
       isLoading ? styles.loading : undefined,
+      ariaProps.isDisabled === undefined && inputCtx?.isDisabled
+        ? styles.inheritedDisabled
+        : undefined,
       isFullWidth ? styles.fullWidth : undefined,
       className,
     ]
