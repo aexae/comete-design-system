@@ -2,7 +2,15 @@
 
 ## Card : audit comparatif et refonte (2026-12-02)
 
-Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. Doctrine, apparences, interaction et rayon (8 px) arbitrés le 2026-12-02 (voir DECISIONS). Tokens `card.*` (127) livrés en 0.59.0 et 0.59.1, et variables Figma `card/*` créées (collection `component`). Reste : bump du DS en tokens 0.59.1, refonte du composant (code : React Aria, `href`, `raised`, sélection, glissement au clavier, tokens `card.*`) et du composant Figma (variantes calées sur le code, rayon de 8 px, variables `card/*` à la place des `DEPRECATED-card/*`). Constats d'origine :
+Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. FAIT : tokens `card.*` (0.59.1), refonte du composant en alpha.214 (#406) et composant Figma ❖ Card refait (201 variantes appearance × color × state, poignée en neutre, variables `card/*`, rayon de 8 px). Restes :
+
+- **Figma, bibliothèque à republier** pour diffuser le nouveau ❖ Card.
+- **Figma, variables `DEPRECATED-card/*`** : plus liées au composant ❖ Card (paddings et écarts reliés à leurs cibles `space*`). À supprimer après vérification qu'aucun autre calque ne les utilise.
+- **Figma, slot de contenu** : le texte d'exemple ne suit pas la couleur de texte des cartes `bold` (blanc fixe, foncé sur warning). Le designer doit appliquer `card/bold/<couleur>/color/text` dans le contenu.
+- **Figma, DropIndicator** : ses 2 instances de `drag=top, state=dragged` passent de 160 × 70 à 240 × 88 (la carte glissée garde sa taille, comme dans le code). À vérifier dans la page.
+- **Bordures internes d'une carte `bold`** : l'ancienne surcharge `--border-neutral-subtle` → `--border-inverted` est retirée. Un `Divider` dans une carte bold reprend la bordure neutre. Token `card.bold.<couleur>.color.border` à créer si besoin (demander).
+
+Constats d'origine :
 
 - **Doctrine** : une carte neutre au repos est une surface (`surface.raise` ou `surface.default`), une carte colorée est un `background`. À trancher : une surface peut-elle porter des états d'interaction quand la carte entière est la cible ? C'est le modèle d'Atlassian, Polaris, Fluent et Carbon, déjà amorcé par `surface.raise.hovered` et `surface.raise.pressed` (tokens 0.55.0).
 - **Survol** : un seul signal par apparence, la couleur ou l'élévation. Le code cumule aujourd'hui l'ombre et le fond sur `subtle` et `bold`, ce qu'Atlassian interdit.
