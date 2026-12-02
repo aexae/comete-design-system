@@ -141,6 +141,12 @@ export const Compact: Story = {
     // Variante choisie par la largeur de la Page : barre compacte épinglée.
     const bar = canvasElement.querySelector("header");
     await expect(bar && getComputedStyle(bar).position).toBe("sticky");
+    // Métriques Figma (❖ PageBar compact, 18638:10883) : 56 px de haut, padding et filet
+    // compris ; gouttière mobile 12 px ; retrait vertical 8 px.
+    const style = bar && getComputedStyle(bar);
+    await expect(bar?.getBoundingClientRect().height).toBe(56);
+    await expect(style?.paddingInline).toBe("12px");
+    await expect(style?.paddingBlock).toBe("8px");
   },
 };
 

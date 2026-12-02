@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.214)
+
+- **Page.Bar compacte à 56 px de haut, comme dans Figma** : la hauteur minimale ne comptait ni le
+  padding ni le filet bas (`box-sizing: content-box`), la barre montait à 73 px. Elle passe en
+  `border-box`, la zone de sécurité iOS s'ajoute toujours en plus des 56 px. La story Compact
+  vérifie maintenant hauteur, gouttière et retrait vertical.
+
 ### Changements cassants (BREAKING, alpha.213)
 
 - **Gouttière de Page (`--page-gutter`) calée sur la largeur de la Page**, comme la Bar compacte

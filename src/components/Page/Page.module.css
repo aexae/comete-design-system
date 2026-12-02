@@ -63,6 +63,10 @@
    ========================================================================== */
 
 .bar {
+  /* Hauteur minimale compacte (56 px) padding et filet compris, comme le cadre
+     Figma : sans border-box la barre montait à 73 px (56 + 2×8 + 1). La zone de
+     sécurité iOS reste en plus (cf. --bar-compact-min-height). */
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--page-bar-spacing-gap);
@@ -73,7 +77,9 @@
   /* Métriques de la variante compacte — SOURCE UNIQUE, consommée à la fois par
      la variante responsive (@container sous `tablet`) et par le modificateur forcé
      `.bar.compact`, pour éviter toute dérive entre les deux. */
-  --bar-compact-min-height: var(--page-bar-size-compact-min-height);
+  /* border-box : la zone de sécurité iOS s'ajoute aux 56 px (token « hors zone de
+     sécurité iOS »), comme elle s'ajoute au padding haut. */
+  --bar-compact-min-height: calc(var(--page-bar-size-compact-min-height) + env(safe-area-inset-top));
   --bar-compact-pad-block: var(--page-bar-spacing-compact-padding-y);
   --bar-compact-pad-top: calc(var(--page-bar-spacing-compact-padding-y) + env(safe-area-inset-top));
   --bar-compact-title-size: var(--font-size-ui-m);

@@ -1,5 +1,14 @@
 # TODO
 
+## Hauteurs minimales et box-sizing (2026-12-02)
+
+- **Pas de reset `box-sizing` global** : le DS n'impose pas `border-box`. Une `min-height` issue d'un
+  token Figma (qui compte padding et contour) donne alors une hauteur plus grande en code. Constaté
+  sur Page.Bar compacte (73 px au lieu de 56, corrigé en alpha.214). À auditer, `min-height` sans
+  `border-box` : Calendar, TimeCalendar, ToggleButtonGroup, TextField, QuickActionsMenu, Stepper,
+  Button, Select. Piste : `box-sizing: border-box` sur la racine de chaque composant, plutôt qu'un
+  reset global qui toucherait les applications.
+
 ## Suites de la migration sur les tokens 0.52.0 (2026-12-02)
 
 - **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
