@@ -1,0 +1,346 @@
+/* Tokens — explorateur des design tokens (Foundation/Tokens).
+   100 % tokens. La mise en page (barre latérale, panneau de détail, cartes empilées)
+   est pilotée en JS par la largeur du conteneur comparée à BREAKPOINTS.tablet et
+   BREAKPOINTS.laptop : aucun seuil n'est écrit ici. */
+
+.explorer {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background-color: var(--surface-default);
+  color: var(--text-default-boldest-default);
+  font-family: var(--font-family-primary);
+}
+
+.header {
+  padding: var(--space300) var(--space200) var(--space100);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space300);
+  padding: 0 var(--space200) var(--space600);
+}
+
+.layoutWide {
+  grid-template-columns: var(--size3200) minmax(0, 1fr) calc(var(--size3200) + var(--size1600));
+  padding-inline: var(--space300);
+}
+
+.header.headerWide {
+  padding-inline: var(--space300);
+}
+
+/* Colonnes latérales (≥ BREAKPOINTS.laptop) : collées en haut, défilement propre. */
+.aside {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-block: var(--space150);
+}
+
+.detailAside {
+  border-left: 1px solid var(--border-neutral-subtlest);
+  padding-left: var(--space300);
+}
+
+/* Barre de recherche collée en haut de la colonne centrale. */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+  padding-block: var(--space150);
+  background-color: var(--surface-default);
+  border-bottom: 1px solid var(--border-neutral-subtlest);
+}
+
+/* Le champ de recherche prend toute la largeur disponible. */
+.search {
+  flex: 1 1 var(--size3200);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Lignes de résultats */
+
+.row {
+  align-items: flex-start;
+}
+
+.rowCard {
+  flex-wrap: wrap;
+  border: 1px solid var(--border-neutral-subtle);
+  border-radius: var(--radius100);
+}
+
+.rowMain {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space025);
+  min-width: 0;
+}
+
+.rowCard .rowMain {
+  flex-basis: calc(100% - var(--size1000) - var(--space150));
+}
+
+.name {
+  font-family: var(--font-family-code), monospace;
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
+  color: var(--text-default-boldest-default);
+  overflow-wrap: anywhere;
+}
+
+.deprecated .name {
+  color: var(--text-default-subtlest-default);
+  text-decoration: line-through;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-height: calc(2 * var(--line-height-ui-s));
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+  color: var(--text-default-subtle-default);
+}
+
+.trailing {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: var(--space050);
+  max-width: calc(var(--size1600) + var(--size1000));
+}
+
+.rowCard .trailing {
+  flex-basis: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: none;
+}
+
+.value {
+  font-family: var(--font-family-code), monospace;
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-subtle-default);
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.rowCard .value {
+  text-align: start;
+}
+
+.mark {
+  border-radius: var(--radius025);
+  background-color: var(--background-warning-subtle-default);
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Aperçus */
+
+.preview {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space025);
+  box-sizing: border-box;
+  width: var(--size1000);
+  height: var(--size500);
+  overflow: hidden;
+}
+
+.previewLarge {
+  width: 100%;
+  height: var(--size1000);
+}
+
+/* Cadre d'un thème : fond de la surface du thème (valeur résolue, posée en ligne). */
+.frame {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--border-neutral-subtle);
+  border-radius: var(--radius075);
+}
+
+.swatch {
+  flex: 1 1 0;
+  align-self: stretch;
+  margin: var(--space025);
+  border-radius: var(--radius050);
+}
+
+.glyph {
+  font-size: var(--font-size-ui-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-ui-m);
+}
+
+.previewLarge .glyph {
+  font-size: var(--font-size-ui-xl);
+  line-height: var(--line-height-ui-xl);
+}
+
+.borderSample {
+  box-sizing: border-box;
+  width: 60%;
+  height: 60%;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: var(--radius050);
+}
+
+.neutralBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius075);
+  background-color: var(--background-neutral-subtlest-default);
+  color: var(--text-default-boldest-default);
+  overflow: hidden;
+}
+
+.bar {
+  max-width: 100%;
+  height: var(--size150);
+  border-radius: var(--radius025);
+  background-color: var(--background-comete-bold-default);
+}
+
+.radiusSample {
+  box-sizing: border-box;
+  width: var(--size400);
+  height: var(--size400);
+  border: 2px solid var(--border-comete-bold);
+  background-color: var(--background-comete-subtlest-default);
+}
+
+.shadowSample {
+  width: 60%;
+  height: 60%;
+  border-radius: var(--radius075);
+  background-color: var(--surface-raise-default);
+}
+
+.opacitySample {
+  width: var(--size400);
+  height: var(--size400);
+  border-radius: var(--radius075);
+  background-color: var(--background-comete-bold-default);
+}
+
+.valueText {
+  font-family: var(--font-family-code), monospace;
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-subtle-default);
+}
+
+.curve {
+  width: var(--size400);
+  height: var(--size400);
+  overflow: visible;
+  color: var(--icon-comete);
+}
+
+/* --------------------------------------------------------------------------
+   Palettes de couleurs primitives (nuancier) */
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size1000), 1fr));
+  gap: var(--space100);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space050);
+  padding: var(--space050);
+}
+
+.tileSwatch {
+  height: var(--size500);
+  border: 1px solid var(--border-neutral-subtlest);
+  border-radius: var(--radius050);
+}
+
+.tileLabel {
+  font-family: var(--font-family-code), monospace;
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-subtle-default);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Détail */
+
+.detailName {
+  font-family: var(--font-family-code), monospace;
+  overflow-wrap: anywhere;
+}
+
+.valueGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space150);
+}
+
+.valueGridThemed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inlineCode {
+  font-family: var(--font-family-code), monospace;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Page « Utilisation » */
+
+.usage {
+  box-sizing: border-box;
+  max-width: calc(var(--size6400) + var(--size3200));
+  padding: var(--space300) var(--space200);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space200);
+  overflow-x: auto;
+  border: 1px solid var(--border-neutral-subtle);
+  border-radius: var(--radius100);
+  background-color: var(--surface-sunken-default);
+  color: var(--text-default-boldest-default);
+  font-family: var(--font-family-code), monospace;
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+}
+
+/* Filtres sous la barre de recherche (non collés). */
+.filters {
+  padding-block: var(--space150) var(--space200);
+}

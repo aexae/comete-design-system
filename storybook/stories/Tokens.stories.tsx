@@ -1,1450 +1,1634 @@
-// Token Explorer — parcourir les tokens de @aexae/comete-design-tokens
+// Foundation/Tokens — explorateur des design tokens de @aexae/comete-design-tokens.
+//
+// Source unique : le CSS publié (`comete-tokens.css`), parsé au chargement du module.
+// Chaque déclaration porte sa description (`--x: valeur; /** description */`).
+//
+// Ce que l'explorateur reprend des références du marché :
+// - Atlassian « All tokens » : recherche sur le nom ET la description, filtres par famille,
+//   copie du nom au clic, tokens dépréciés masqués par défaut et signalés.
+// - GitHub Primer : valeurs claire et sombre côte à côte pour les tokens thématiques.
+// - Shopify Polaris : aperçu adapté au type (couleur, espacement, rayon, ombre, typo…).
+// - Radix Colors / Tailwind : nuancier des palettes primitives, copie de la valeur.
 import tokensRaw from "@aexae/comete-design-tokens/css?raw";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { VisuallyHidden, type Selection } from "react-aria-components";
+import { expect, userEvent, within } from "storybook/test";
+import { BREAKPOINTS } from "@aexae/comete-design-system";
+import {
+  Button,
+  Card,
+  Cluster,
+  Code,
+  Drawer,
+  DrawerBody,
+  DrawerHeader,
+  DrawerProvider,
+  Heading,
+  InformativeState,
+  List,
+  ListHead,
+  ListItemButton,
+  ListItemSecondaryAction,
+  ListItemTrailing,
+  SearchField,
+  SectionMessage,
+  Select,
+  Stack,
+  Switch,
+  Tag,
+  Text,
+  ToggleButton,
+  ToggleButtonGroup,
+  type SelectItems,
+} from "@aexae/comete-design-system/components";
+import css from "./Tokens.stories.module.css";
 
-// -----------------------------------------------------------------------
-// Parsing du fichier CSS
+// =======================================================================
+// Parsing du CSS
+// =======================================================================
 
-interface TokenEntry {
+type Level = "primitive" | "semantic" | "component";
+type Theme = "light" | "dark";
+
+interface RawDecl {
   name: string;
-  light: string;
-  dark: string | null;
+  value: string;
+  description: string;
 }
 
-function parseBlock(block: string): Map<string, string> {
-  const map = new Map<string, string>();
-  const re = /(--[\w-]+)\s*:\s*([^;]+);/g;
+/** Déclaration + description JSDoc éventuelle sur la même ligne. */
+const DECL_RE = /(--[\w-]+)\s*:\s*([^;]+);[ \t]*(?:\/\*\*([\s\S]*?)\*\/)?/g;
+
+function parseDecls(block: string): RawDecl[] {
+  const out: RawDecl[] = [];
+  DECL_RE.lastIndex = 0;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(block)) !== null) {
-    map.set(m[1].trim(), m[2].trim());
+  while ((m = DECL_RE.exec(block)) !== null) {
+    out.push({
+      name: (m[1] ?? "").trim(),
+      value: (m[2] ?? "").trim(),
+      description: (m[3] ?? "").replace(/\s+/g, " ").trim(),
+    });
   }
-  return map;
+  return out;
 }
 
-function extractBlock(css: string, selector: string): string {
-  const idx = css.indexOf(selector);
-  if (idx === -1) return "";
-  const start = css.indexOf("{", idx);
-  if (start === -1) return "";
+/** Corps d'un bloc `{ … }` à partir de l'index de son accolade ouvrante. */
+function blockBody(source: string, openIdx: number): string {
   let depth = 0;
-  let end = start;
-  for (let i = start; i < css.length; i++) {
-    if (css[i] === "{") depth++;
-    else if (css[i] === "}") {
+  for (let i = openIdx; i < source.length; i++) {
+    if (source[i] === "{") depth++;
+    else if (source[i] === "}") {
       depth--;
-      if (depth === 0) {
-        end = i;
-        break;
-      }
+      if (depth === 0) return source.slice(openIdx + 1, i);
     }
   }
-  return css.slice(start + 1, end);
+  return source.slice(openIdx + 1);
 }
 
-function buildTokenEntries(): TokenEntry[] {
-  const rootLight = new Map<string, string>();
+/**
+ * Niveau d'un bloc `:root`, lu dans le bandeau de commentaire qui le précède
+ * (« Primitives », « Semantic », « Composants »). Repli sur l'ordre des blocs.
+ */
+function levelOfBlock(source: string, rootIdx: number, index: number): Level {
+  const banner = source.lastIndexOf("/* ──", rootIdx);
+  const text = banner === -1 ? "" : source.slice(banner, source.indexOf("\n", banner));
+  if (/primitive/i.test(text)) return "primitive";
+  if (/semantic/i.test(text)) return "semantic";
+  if (/composant|component/i.test(text)) return "component";
+  return index === 0 ? "primitive" : index === 1 ? "semantic" : "component";
+}
+
+interface ParsedCss {
+  decls: (RawDecl & { level: Level })[];
+  light: Map<string, string>;
+  dark: Map<string, string>;
+}
+
+function parseTokensCss(source: string): ParsedCss {
+  const decls: (RawDecl & { level: Level })[] = [];
+  const light = new Map<string, string>();
+  const seen = new Set<string>();
   const rootRe = /:root\s*\{/g;
   let m: RegExpExecArray | null;
-  while ((m = rootRe.exec(tokensRaw)) !== null) {
-    const idx = tokensRaw.indexOf(":root", m.index);
-    const start = tokensRaw.indexOf("{", idx);
-    let depth = 0,
-      end = start;
-    for (let i = start; i < tokensRaw.length; i++) {
-      if (tokensRaw[i] === "{") depth++;
-      else if (tokensRaw[i] === "}") {
-        depth--;
-        if (depth === 0) {
-          end = i;
-          break;
-        }
+  let index = 0;
+  while ((m = rootRe.exec(source)) !== null) {
+    const level = levelOfBlock(source, m.index, index++);
+    const open = source.indexOf("{", m.index);
+    for (const d of parseDecls(blockBody(source, open))) {
+      light.set(d.name, d.value);
+      if (!seen.has(d.name)) {
+        seen.add(d.name);
+        decls.push({ ...d, level });
       }
     }
-    parseBlock(tokensRaw.slice(start + 1, end)).forEach((v, k) => rootLight.set(k, v));
   }
-  const rootDark = parseBlock(extractBlock(tokensRaw, '[data-theme="dark"]'));
-  const entries: TokenEntry[] = [];
-  rootLight.forEach((light, name) =>
-    entries.push({ name, light, dark: rootDark.get(name) ?? null })
-  );
-  return entries;
+  const dark = new Map<string, string>();
+  const darkIdx = source.indexOf('[data-theme="dark"]');
+  if (darkIdx !== -1) {
+    for (const d of parseDecls(blockBody(source, source.indexOf("{", darkIdx)))) {
+      dark.set(d.name, d.value);
+    }
+  }
+  return { decls, light, dark };
 }
 
-const ALL_TOKENS = buildTokenEntries().sort((a, b) => a.name.localeCompare(b.name));
+// =======================================================================
+// Modèle
+// =======================================================================
 
-// -----------------------------------------------------------------------
-// Catégorisation
-
-type SemanticGroup =
-  "background" | "text" | "border" | "icon" | "interaction" | "blanket" | "logo" | "control";
-type PrimitiveGroup =
+type Kind =
   | "color"
-  | "size"
   | "space"
+  | "size"
   | "radius"
-  | "typography"
-  | "animation"
   | "shadow"
+  | "font-size"
+  | "font-weight"
+  | "font-family"
+  | "font-style"
+  | "line-height"
+  | "letter-spacing"
+  | "duration"
+  | "easing"
   | "opacity"
-  | "z-index"
-  | "breakpoint"
-  | "other";
+  | "number"
+  | "text";
 
-function getSemanticGroup(name: string): SemanticGroup | null {
-  if (name.startsWith("--background-")) return "background";
-  if (name.startsWith("--text-")) return "text";
-  if (name.startsWith("--border-")) return "border";
-  if (name.startsWith("--icon-")) return "icon";
-  if (name.startsWith("--interaction-")) return "interaction";
-  if (name.startsWith("--blanket-")) return "blanket";
-  if (name.startsWith("--logo-")) return "logo";
-  if (name.startsWith("--control-")) return "control";
+interface Token {
+  name: string;
+  level: Level;
+  family: string;
+  group: string;
+  /** Description sans le préfixe « DEPRECATED : ». */
+  description: string;
+  deprecated: boolean;
+  rawLight: string;
+  rawDark: string;
+  light: string;
+  dark: string;
+  /** Valeur différente en thème sombre. */
+  themed: boolean;
+  kind: Kind;
+  /** Nom, description et valeurs normalisés (minuscules, sans accents). */
+  search: string;
+  /** Nom normalisé, pour classer les correspondances sur le nom en premier. */
+  searchName: string;
+  order: number;
+}
+
+const LEVEL_LABELS: Record<Level, string> = {
+  semantic: "Sémantique",
+  component: "Composant",
+  primitive: "Primitive",
+};
+
+interface FamilyDef {
+  id: string;
+  label: string;
+  level: Level;
+}
+
+const SEMANTIC_FAMILIES: FamilyDef[] = [
+  { id: "background", label: "Fonds", level: "semantic" },
+  { id: "surface", label: "Surfaces", level: "semantic" },
+  { id: "text", label: "Textes", level: "semantic" },
+  { id: "border", label: "Bordures", level: "semantic" },
+  { id: "icon", label: "Icônes", level: "semantic" },
+  { id: "logo", label: "Logos", level: "semantic" },
+];
+
+const PRIMITIVE_FAMILIES: (FamilyDef & { test: RegExp | null })[] = [
+  { id: "color", label: "Couleurs", level: "primitive", test: null },
+  { id: "space", label: "Espacements", level: "primitive", test: /^--space/ },
+  { id: "size", label: "Tailles", level: "primitive", test: /^--size/ },
+  { id: "radius", label: "Rayons", level: "primitive", test: /^--radius/ },
+  {
+    id: "typography",
+    label: "Typographie",
+    level: "primitive",
+    test: /^--(font|line-height|letter-spacing|paragraph)-/,
+  },
+  { id: "elevation", label: "Élévation", level: "primitive", test: /^--(shadow|elevation)-/ },
+  { id: "animation", label: "Animation", level: "primitive", test: /^--(duration|easing)-/ },
+  { id: "opacity", label: "Opacité", level: "primitive", test: /^--opacity-/ },
+  { id: "z-index", label: "Z-index", level: "primitive", test: /^--z-index-/ },
+  { id: "breakpoint", label: "Breakpoints", level: "primitive", test: /^--breakpoint-/ },
+  { id: "control", label: "Contrôles", level: "primitive", test: /^--control-/ },
+];
+
+/** Composants à nom composé, du plus long au plus court (préfixes ambigus : page, page-bar). */
+const COMPOUND_COMPONENTS = [
+  "quick-actions-menu",
+  "autosave-indicator",
+  "avatar-group",
+  "page-toolbar",
+  "bottom-nav",
+  "side-nav",
+  "page-bar",
+];
+
+const pascal = (kebab: string): string =>
+  kebab
+    .split("-")
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join("");
+
+const isColor = (v: string): boolean => /^(#|rgba?\(|hsla?\(|oklch\(|transparent$)/i.test(v);
+
+const normalize = (s: string): string => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+function classify(
+  name: string,
+  level: Level,
+  lightValue: string
+): { family: string; group: string } {
+  const bare = name.slice(2);
+  if (level === "semantic") {
+    const [family = "other", ...rest] = bare.split("-");
+    const tail = rest.join("-");
+    const role =
+      /^(on-(light|dark)-surface|accent-[a-z]+(-grey)?)/.exec(tail)?.[0] ?? rest[0] ?? "";
+    return { family, group: role };
+  }
+  if (level === "component") {
+    const comp = COMPOUND_COMPONENTS.find((c) => bare.startsWith(`${c}-`)) ?? bare.split("-")[0];
+    const component = comp ?? "other";
+    const group = bare.slice(component.length + 1).split("-")[0] ?? "";
+    return { family: `component:${component}`, group };
+  }
+  if (isColor(lightValue)) {
+    return { family: "color", group: bare.replace(/-\d+(-a)?$/, "") };
+  }
+  const def = PRIMITIVE_FAMILIES.find((f) => f.test?.test(name));
+  const family = def?.id ?? "other";
+  const group = ["typography", "elevation", "animation"].includes(family)
+    ? bare
+        .split("-")
+        .slice(0, family === "typography" ? 2 : 1)
+        .join("-")
+    : "";
+  return { family, group };
+}
+
+function kindOf(name: string, value: string): Kind {
+  if (isColor(value)) return "color";
+  if (/elevation|shadow/.test(name)) return "shadow";
+  if (/font-size/.test(name)) return "font-size";
+  if (/font-weight/.test(name)) return "font-weight";
+  if (/font-family/.test(name)) return "font-family";
+  if (/font-style/.test(name)) return "font-style";
+  if (/line-height/.test(name)) return "line-height";
+  if (/letter-spacing/.test(name)) return "letter-spacing";
+  if (/duration/.test(name)) return "duration";
+  if (/easing/.test(name)) return "easing";
+  if (/opacity/.test(name)) return "opacity";
+  if (/radius/.test(name)) return "radius";
+  if (/^-?[\d.]+px$/.test(value)) {
+    return /space|spacing|padding|gap|overlap|offset|indent/.test(name) ? "space" : "size";
+  }
+  if (/^-?[\d.]+$/.test(value)) return "number";
+  return "text";
+}
+
+const PARSED = parseTokensCss(tokensRaw);
+
+function lookup(name: string, theme: Theme): string | undefined {
+  return theme === "dark"
+    ? (PARSED.dark.get(name) ?? PARSED.light.get(name))
+    : PARSED.light.get(name);
+}
+
+/** Remplace récursivement les `var(--x)` par leur valeur dans le thème donné. */
+function resolve(value: string, theme: Theme, depth = 0): string {
+  if (depth > 20) return value;
+  return value.replace(
+    /var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g,
+    (whole, ref: string, fallback?: string) => {
+      const next = lookup(ref, theme);
+      if (next === undefined) return fallback ?? whole;
+      return resolve(next, theme, depth + 1);
+    }
+  );
+}
+
+/** Chaîne d'alias : `--a` → `--b` → `--c` (s'arrête sur une valeur littérale). */
+function aliasChain(name: string, theme: Theme): string[] {
+  const chain: string[] = [];
+  let current = lookup(name, theme);
+  while (current !== undefined && chain.length < 20) {
+    const ref = /^var\((--[\w-]+)\)$/.exec(current)?.[1];
+    if (!ref) break;
+    chain.push(ref);
+    current = lookup(ref, theme);
+  }
+  return chain;
+}
+
+const DEPRECATED_RE = /^DEPRECATED\s*:\s*/i;
+
+const TOKENS: Token[] = PARSED.decls.map((d, order) => {
+  const rawLight = d.value;
+  const rawDark = PARSED.dark.get(d.name) ?? d.value;
+  const light = resolve(rawLight, "light");
+  const dark = resolve(rawDark, "dark");
+  const deprecated = DEPRECATED_RE.test(d.description);
+  const description = d.description.replace(DEPRECATED_RE, "");
+  const { family, group } = classify(d.name, d.level, light);
+  const bare = d.name.slice(2);
+  return {
+    name: d.name,
+    level: d.level,
+    family,
+    group,
+    description,
+    deprecated,
+    rawLight,
+    rawDark,
+    light,
+    dark,
+    themed: light !== dark,
+    kind: kindOf(d.name, light),
+    search: normalize(
+      [d.name, bare.replace(/-/g, " "), bare.replace(/-/g, "."), d.description, light, dark].join(
+        " | "
+      )
+    ),
+    searchName: normalize(d.name),
+    order,
+  };
+});
+
+const TOKEN_BY_NAME = new Map(TOKENS.map((t) => [t.name, t]));
+
+/** Tokens qui référencent directement chaque token (`var(--x)` dans leur valeur). */
+const REFERENCED_BY: Map<string, string[]> = (() => {
+  const map = new Map<string, Set<string>>();
+  for (const t of TOKENS) {
+    for (const raw of new Set([t.rawLight, t.rawDark])) {
+      for (const m of raw.matchAll(/var\((--[\w-]+)/g)) {
+        const ref = m[1];
+        if (!ref) continue;
+        const set = map.get(ref) ?? new Set<string>();
+        set.add(t.name);
+        map.set(ref, set);
+      }
+    }
+  }
+  return new Map([...map].map(([k, v]) => [k, [...v]]));
+})();
+
+/** Familles présentes dans le CSS, dans l'ordre d'affichage. */
+const FAMILIES: FamilyDef[] = (() => {
+  const present = new Set(TOKENS.map((t) => t.family));
+  const components = [...present]
+    .filter((f) => f.startsWith("component:"))
+    .sort()
+    .map<FamilyDef>((id) => ({ id, label: pascal(id.slice(10)), level: "component" }));
+  const extras = [...present]
+    .filter(
+      (f) =>
+        !f.startsWith("component:") &&
+        !SEMANTIC_FAMILIES.some((d) => d.id === f) &&
+        !PRIMITIVE_FAMILIES.some((d) => d.id === f)
+    )
+    .map<FamilyDef>((id) => ({
+      id,
+      label: pascal(id),
+      level: TOKENS.find((t) => t.family === id)?.level ?? "primitive",
+    }));
+  return [
+    ...SEMANTIC_FAMILIES.filter((f) => present.has(f.id)),
+    ...components,
+    ...PRIMITIVE_FAMILIES.filter((f) => present.has(f.id)).map(({ id, label, level }) => ({
+      id,
+      label,
+      level,
+    })),
+    ...extras,
+  ];
+})();
+
+const FAMILY_BY_ID = new Map(FAMILIES.map((f) => [f.id, f]));
+const FAMILY_RANK = new Map(FAMILIES.map((f, i) => [f.id, i]));
+
+// Ordre d'affichage : familles (sémantiques, composants, primitives), puis ordre du CSS.
+TOKENS.sort(
+  (a, b) => (FAMILY_RANK.get(a.family) ?? 0) - (FAMILY_RANK.get(b.family) ?? 0) || a.order - b.order
+);
+TOKENS.forEach((t, i) => {
+  t.order = i;
+});
+const LEVEL_ORDER: Level[] = ["semantic", "component", "primitive"];
+const DEPRECATED_COUNT = TOKENS.filter((t) => t.deprecated).length;
+
+// =======================================================================
+// Recherche, mise en évidence, références dans les descriptions
+// =======================================================================
+
+function queryTerms(query: string): string[] {
+  return normalize(query.replace(/var\(|\)/g, " "))
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/** Met en évidence les termes (insensible à la casse et aux accents). */
+function highlight(text: string, terms: string[]): ReactNode {
+  if (terms.length === 0 || text === "") return text;
+  let flat = "";
+  const map: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    for (const ch of normalize(text.charAt(i))) {
+      flat += ch;
+      map.push(i);
+    }
+  }
+  const ranges: [number, number][] = [];
+  for (const term of terms) {
+    let idx = flat.indexOf(term);
+    while (idx !== -1) {
+      ranges.push([map[idx] ?? 0, (map[idx + term.length - 1] ?? 0) + 1]);
+      idx = flat.indexOf(term, idx + term.length);
+    }
+  }
+  if (ranges.length === 0) return text;
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged: [number, number][] = [];
+  for (const r of ranges) {
+    const last = merged[merged.length - 1];
+    if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+    else merged.push([r[0], r[1]]);
+  }
+  const out: ReactNode[] = [];
+  let cursor = 0;
+  merged.forEach(([s, e], i) => {
+    if (s > cursor) out.push(text.slice(cursor, s));
+    out.push(
+      <mark key={i} className={css["mark"]}>
+        {text.slice(s, e)}
+      </mark>
+    );
+    cursor = e;
+  });
+  if (cursor < text.length) out.push(text.slice(cursor));
+  return out;
+}
+
+/** Références de tokens dans une description : `text.default.boldest.default` ou `--x`. */
+const REF_RE = /--[a-z0-9][a-z0-9-]*|\b[a-z][a-z0-9-]*(?:\.[a-z0-9-]+)+/g;
+
+function refToToken(ref: string): string | null {
+  const name = ref.startsWith("--") ? ref : `--${ref.replace(/\./g, "-")}`;
+  if (TOKEN_BY_NAME.has(name)) return name;
+  if (TOKEN_BY_NAME.has(`${name}-default`)) return `${name}-default`;
   return null;
 }
 
-function getPrimitiveGroup(name: string): PrimitiveGroup {
-  if (
-    /^--(red|green|grey|white|black|purple|cool-grey|yellow|comete-blue|comete-yellow|orange|blue|lime|magenta|teal|turquoise|dark-grey|blue-grey)/.test(
-      name
-    )
-  )
-    return "color";
-  if (name.startsWith("--size")) return "size";
-  if (name.startsWith("--space")) return "space";
-  if (name.startsWith("--radius")) return "radius";
-  if (
-    name.startsWith("--font-") ||
-    name.startsWith("--line-height-") ||
-    name.startsWith("--letter-spacing-")
-  )
-    return "typography";
-  if (name.startsWith("--duration-") || name.startsWith("--easing-")) return "animation";
-  if (name.startsWith("--shadow-") || name.startsWith("--elevation-")) return "shadow";
-  if (name.startsWith("--opacity-")) return "opacity";
-  if (name.startsWith("--z-index-")) return "z-index";
-  if (["--mobile", "--tablet", "--laptop", "--desktop"].includes(name)) return "breakpoint";
-  return "other";
-}
-
-function getBackgroundSubgroup(name: string): string {
-  return name.replace("--background-", "").split("-")[0] ?? "other";
-}
-
-function getColorPalette(name: string): string {
-  return name.replace(/^--/, "").replace(/-\d+(-a)?$/, "");
-}
-
-const semanticTokens = ALL_TOKENS.filter((t) => getSemanticGroup(t.name) !== null);
-const primitiveTokens = ALL_TOKENS.filter((t) => getSemanticGroup(t.name) === null);
-
-// -----------------------------------------------------------------------
-// Utilitaires
-
-function isColorValue(v: string): boolean {
-  return v.startsWith("#") || v.startsWith("rgb") || v.startsWith("hsl") || v.startsWith("rgba");
-}
+// =======================================================================
+// Couleurs : formats d'affichage et de copie
+// =======================================================================
 
 type ColorFormat = "hex" | "rgb" | "omnisint";
 
-const COLOR_FORMATS: { key: ColorFormat; label: string }[] = [
-  { key: "hex", label: "#HEX" },
-  { key: "rgb", label: "RGB" },
-  { key: "omnisint", label: "OMNISINT" },
-];
-
-/** Parse une couleur (#hex 3/6/8, rgb(), rgba()) en [r, g, b] 0-255, ou null. */
-function parseRgb(v: string): [number, number, number] | null {
+/** Parse une couleur (#hex 3/6/8, rgb(), rgba()) en [r, g, b, a], ou null. */
+function parseRgb(v: string): [number, number, number, number] | null {
   const s = v.trim();
-  const hexMatch = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.exec(s);
-  if (hexMatch?.[1]) {
-    let h = hexMatch[1];
-    if (h.length === 3)
-      h = h
-        .split("")
-        .map((c) => c + c)
-        .join("");
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(s)?.[1];
+  if (hex) {
+    const h =
+      hex.length === 3
+        ? hex
+            .split("")
+            .map((c) => c + c)
+            .join("")
+        : hex;
+    const a = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16),
+      a,
+    ];
   }
-  const rgbMatch = /^rgba?\(([^)]+)\)$/i.exec(s);
-  if (rgbMatch?.[1]) {
-    const [r, g, b] = rgbMatch[1]
+  const body = /^rgba?\(([^)]+)\)$/i.exec(s)?.[1];
+  if (body) {
+    const [r, g, b, a = 1] = body
       .split(/[,\s/]+/)
       .filter(Boolean)
       .map(Number);
-    if (
-      r !== undefined &&
-      g !== undefined &&
-      b !== undefined &&
-      Number.isFinite(r) &&
-      Number.isFinite(g) &&
-      Number.isFinite(b)
-    ) {
-      return [r, g, b];
+    if ([r, g, b, a].every((n) => n !== undefined && Number.isFinite(n))) {
+      return [r ?? 0, g ?? 0, b ?? 0, a];
     }
   }
   return null;
 }
 
 /**
- * Reformate une valeur couleur selon le format choisi. Les valeurs non-couleur
- * (espacement, radius, alias `var()`…) sont renvoyées telles quelles.
- * - `omnisint` : entier couleur d'Omnis Studio, `r + g*256 + b*65536` (alpha ignoré).
+ * Reformate une couleur. Les valeurs non couleur sont renvoyées telles quelles.
+ * `omnisint` : entier couleur d'Omnis Studio, `r + g*256 + b*65536` (alpha ignoré).
  */
-function formatColor(value: string, format: ColorFormat): string {
-  if (format === "hex" && value.trim().startsWith("#")) return value;
+function formatValue(value: string, format: ColorFormat): string {
+  if (!isColor(value) || (format === "hex" && value.startsWith("#"))) return value;
   const rgb = parseRgb(value);
   if (!rgb) return value;
-  const [r, g, b] = rgb;
-  if (format === "rgb") return `rgb(${r}, ${g}, ${b})`;
+  const [r, g, b, a] = rgb;
   if (format === "omnisint") return String(r + g * 256 + b * 65536);
+  if (format === "rgb") return a < 1 ? `rgba(${r}, ${g}, ${b}, ${a})` : `rgb(${r}, ${g}, ${b})`;
   const h = (n: number) => Math.round(n).toString(16).padStart(2, "0");
-  return `#${h(r)}${h(g)}${h(b)}`;
+  return `#${h(r)}${h(g)}${h(b)}${a < 1 ? h(a * 255) : ""}`;
 }
 
-function getComputedTokenValue(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// =======================================================================
+// Hooks
+// =======================================================================
+
+type LayoutMode = "narrow" | "medium" | "wide";
+
+/** Mode de mise en page selon la largeur du conteneur (BREAKPOINTS.tablet / laptop). */
+function useLayoutMode(ref: React.RefObject<HTMLElement | null>): LayoutMode {
+  const [mode, setMode] = useState<LayoutMode>("narrow");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width ?? 0;
+      if (w <= 0) return;
+      setMode(w >= BREAKPOINTS.laptop ? "wide" : w >= BREAKPOINTS.tablet ? "medium" : "narrow");
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return mode;
 }
 
-function useCopy(): [
-  { name: string; field: "var" | "value" } | null,
-  (name: string, field: "var" | "value", text: string) => void,
-] {
-  const [copied, setCopied] = useState<{ name: string; field: "var" | "value" } | null>(null);
-  const timerRef = useRef<number | null>(null);
+interface CopyState {
+  copiedId: string | null;
+  announcement: string;
+  copy: (id: string, text: string) => void;
+}
+
+function useCopy(): CopyState {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const timer = useRef<number | null>(null);
   useEffect(
     () => () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (timer.current !== null) window.clearTimeout(timer.current);
     },
     []
   );
-  const handleCopy = useCallback((name: string, field: "var" | "value", text: string) => {
-    void navigator.clipboard.writeText(text);
-    setCopied({ name, field });
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(null), 1500);
+  const copy = useCallback((id: string, text: string) => {
+    try {
+      void navigator.clipboard.writeText(text).catch(() => undefined);
+    } catch {
+      // Presse-papiers indisponible (iframe sans permission) : le retour visuel reste affiché.
+    }
+    setCopiedId(id);
+    setAnnouncement(`${text} copié dans le presse-papiers`);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopiedId(null), 1500);
   }, []);
-  return [copied, handleCopy];
+  return { copiedId, announcement, copy };
 }
 
-// -----------------------------------------------------------------------
-// Styles partagés
+// =======================================================================
+// Aperçus
+// =======================================================================
 
-const S = {
-  page: {
-    display: "flex",
-    fontFamily: "var(--font-family-primary, system-ui, sans-serif)",
-    fontSize: 13,
-    color: "var(--text-default-boldest-default)",
-    minHeight: "100%",
-    background: "var(--surface-default)",
-  } satisfies CSSProperties,
-  sidebar: {
-    position: "sticky" as const,
-    top: 0,
-    alignSelf: "flex-start",
-    width: 220,
-    flexShrink: 0,
-    padding: "24px 0 24px 24px",
-    borderRight: "1px solid var(--border-neutral-subtle)",
-    maxHeight: "100vh",
-    overflowY: "auto" as const,
-  } satisfies CSSProperties,
-  toolbar: {
-    display: "flex",
-    gap: 12,
-    alignItems: "center",
-    flexWrap: "wrap" as const,
-    marginBottom: 20,
-    padding: "12px 16px",
-    background: "var(--surface-sunken-default)",
-    borderRadius: 10,
-    border: "1px solid var(--border-neutral-subtle)",
-  } satisfies CSSProperties,
-  topTabBar: {
-    display: "flex",
-    gap: 0,
-    borderBottom: "2px solid var(--border-neutral-subtle)",
-    marginBottom: 24,
-  } satisfies CSSProperties,
-  subTabBar: {
-    display: "flex",
-    gap: 2,
-    marginBottom: 20,
-    borderBottom: "2px solid var(--border-neutral-subtle)",
-  } satisfies CSSProperties,
-  subgroupTitle: {
-    margin: "14px 0 6px",
-    fontSize: 11,
-    fontWeight: 600,
-    textTransform: "capitalize" as const,
-    color: "var(--text-default-subtle-default)",
-    borderLeft: "2px solid var(--border-neutral-subtle)",
-    paddingLeft: 8,
-  } satisfies CSSProperties,
-};
-
-// -----------------------------------------------------------------------
-// UI partagés
-
-function Tab({
-  label,
-  active,
-  onClick,
-  badge,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-  badge?: string;
-}): ReactElement {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      style={{
-        padding: "8px 16px",
-        border: "none",
-        borderBottom: active ? "2px solid var(--border-focused-default)" : "2px solid transparent",
-        background: "transparent",
-        color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
-        fontWeight: active ? 600 : 400,
-        fontSize: 13,
-        cursor: "pointer",
-        marginBottom: -2,
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-        fontFamily: "inherit",
-      }}
-    >
-      {label}
-      {badge && (
-        <span
-          style={{
-            fontSize: 10,
-            padding: "1px 5px",
-            borderRadius: 4,
-            background: "var(--background-warning-subtlest-default)",
-            color: "var(--text-warning-bold-default)",
-            fontWeight: 600,
-          }}
-        >
-          {badge}
-        </span>
-      )}
-    </button>
-  );
+/** Surface sur laquelle afficher un token couleur, selon le thème et le contexte du token. */
+function frameBackground(token: Token, theme: Theme): string {
+  const n = token.name;
+  if (/on-dark-surface/.test(n)) return resolve("var(--surface-comete)", theme);
+  if (/on-light-surface/.test(n)) return resolve("var(--surface-default)", "light");
+  if (/inverted/.test(n) && token.family !== "surface") {
+    return resolve("var(--surface-inverted)", theme);
+  }
+  return resolve("var(--surface-default)", theme);
 }
 
-function NavLink({
-  label,
-  count,
-  active,
-  onClick,
-}: {
-  label: string;
-  count: number;
-  active: boolean;
-  onClick: () => void;
-}): ReactElement {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        width: "100%",
-        padding: "6px 12px",
-        border: "none",
-        borderLeft: active ? "2px solid var(--border-focused-default)" : "2px solid transparent",
-        background: active ? "var(--background-selected-subtle-default)" : "transparent",
-        color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
-        fontWeight: active ? 600 : 400,
-        fontSize: 13,
-        cursor: "pointer",
-        fontFamily: "inherit",
-        textAlign: "left",
-        borderRadius: 0,
-      }}
-    >
-      {label}
-      <span
-        style={{ fontSize: 11, color: "var(--text-default-subtlest-default)", fontWeight: 400 }}
-      >
-        {count}
+function ColorSample({ token, theme }: { token: Token; theme: Theme }): ReactElement {
+  const color = theme === "dark" ? token.dark : token.light;
+  const frameStyle: CSSProperties = { backgroundColor: frameBackground(token, theme) };
+  let inner: ReactElement;
+  if (token.family === "text" || /-text(-|$)/.test(token.name)) {
+    inner = (
+      <span className={css["glyph"]} style={{ color }}>
+        Aa
       </span>
-    </button>
+    );
+  } else if (token.family === "border" || /-border(-|$)/.test(token.name)) {
+    inner = <span className={css["borderSample"]} style={{ borderColor: color }} />;
+  } else {
+    inner = <span className={css["swatch"]} style={{ backgroundColor: color }} />;
+  }
+  return (
+    <span
+      className={css["frame"]}
+      style={frameStyle}
+      title={theme === "dark" ? "Thème sombre" : "Thème clair"}
+    >
+      {inner}
+    </span>
   );
 }
 
-function ColorFormatToggle({
-  value,
-  onChange,
-}: {
-  value: ColorFormat;
-  onChange: (f: ColorFormat) => void;
-}): ReactElement {
+function EasingCurve({ value }: { value: string }): ReactElement | null {
+  const nums = /cubic-bezier\(([^)]+)\)/.exec(value)?.[1]?.split(",").map(Number) ?? [0, 0, 1, 1];
+  const [x1 = 0, y1 = 0, x2 = 1, y2 = 1] = nums;
   return (
-    <div
-      role="group"
-      aria-label="Format de couleur (affichage et copie)"
-      style={{
-        display: "inline-flex",
-        border: "1px solid var(--border-neutral-subtle)",
-        borderRadius: 6,
-        overflow: "hidden",
-        flexShrink: 0,
-      }}
-    >
-      {COLOR_FORMATS.map((o, i) => {
-        const active = value === o.key;
-        return (
-          <button
-            key={o.key}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(o.key)}
-            title={`Afficher et copier les couleurs en ${o.label}`}
-            style={{
-              padding: "6px 10px",
-              border: "none",
-              borderLeft: i === 0 ? "none" : "1px solid var(--border-neutral-subtle)",
-              background: active
-                ? "var(--background-selected-subtle-default)"
-                : "var(--background-field-default)",
-              color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
-              fontSize: 12,
-              fontWeight: active ? 600 : 400,
-              fontFamily: "inherit",
-              cursor: "pointer",
-            }}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
+    <svg className={css["curve"]} viewBox="0 0 1 1" aria-hidden="true" preserveAspectRatio="none">
+      <path
+        d={`M0,1 C${x1},${1 - y1} ${x2},${1 - y2} 1,0`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={0.08}
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   );
 }
+
+/** Aperçu adapté au type du token. `themes` : thèmes à montrer pour une couleur. */
+function Preview({ token, large = false }: { token: Token; large?: boolean }): ReactElement {
+  const v = `var(${token.name})`;
+  const className = [css["preview"], large ? css["previewLarge"] : undefined]
+    .filter(Boolean)
+    .join(" ");
+  let content: ReactNode;
+  switch (token.kind) {
+    case "color":
+      content = (
+        <>
+          <ColorSample token={token} theme="light" />
+          {(token.themed || token.level !== "primitive") && (
+            <ColorSample token={token} theme="dark" />
+          )}
+        </>
+      );
+      break;
+    case "space":
+    case "size":
+      content = /^-/.test(token.light) ? (
+        <span className={css["valueText"]}>{token.light}</span>
+      ) : (
+        <span className={css["bar"]} style={{ width: v }} />
+      );
+      break;
+    case "radius":
+      content = <span className={css["radiusSample"]} style={{ borderRadius: v }} />;
+      break;
+    case "shadow":
+      content = (
+        <span className={css["neutralBox"]}>
+          <span className={css["shadowSample"]} style={{ boxShadow: v }} />
+        </span>
+      );
+      break;
+    case "font-size":
+    case "font-weight":
+    case "font-family":
+    case "font-style":
+    case "letter-spacing": {
+      const prop = {
+        "font-size": "fontSize",
+        "font-weight": "fontWeight",
+        "font-family": "fontFamily",
+        "font-style": "fontStyle",
+        "letter-spacing": "letterSpacing",
+      }[token.kind];
+      content = (
+        <span className={css["neutralBox"]}>
+          <span style={{ [prop]: v }}>Aa</span>
+        </span>
+      );
+      break;
+    }
+    case "opacity":
+      content = <span className={css["opacitySample"]} style={{ opacity: v }} />;
+      break;
+    case "easing":
+      content = (
+        <span className={css["neutralBox"]}>
+          <EasingCurve value={token.light} />
+        </span>
+      );
+      break;
+    default:
+      content = (
+        <span className={css["neutralBox"]}>
+          <span className={css["valueText"]}>{token.light}</span>
+        </span>
+      );
+  }
+  return (
+    <span className={className} aria-hidden="true">
+      {content}
+    </span>
+  );
+}
+
+// =======================================================================
+// Briques d'interface
+// =======================================================================
+
+function CopyButton({
+  id,
+  text,
+  label,
+  copyState,
+  iconOnly = false,
+}: {
+  id: string;
+  text: string;
+  label?: string;
+  copyState: CopyState;
+  iconOnly?: boolean;
+}): ReactElement {
+  const copied = copyState.copiedId === id;
+  return (
+    <Button
+      appearance={iconOnly ? "subtle" : "outlined"}
+      density="compact"
+      iconBefore={copied ? "Check" : "ContentCopy"}
+      aria-label={iconOnly ? (copied ? `${text} copié` : `Copier ${text}`) : undefined}
+      onPress={() => copyState.copy(id, text)}
+    >
+      {iconOnly ? undefined : copied ? "Copié" : (label ?? "Copier")}
+    </Button>
+  );
+}
+
+function TokenTags({ token, withFamily = false }: { token: Token; withFamily?: boolean }) {
+  return (
+    <Cluster gap="050" align="center">
+      {token.deprecated && <Tag label="Déprécié" color="warning" appearance="subtle" />}
+      {withFamily && (
+        <Tag
+          label={FAMILY_BY_ID.get(token.family)?.label ?? token.family}
+          color="neutral"
+          appearance="outlined"
+        />
+      )}
+      <Tag label={LEVEL_LABELS[token.level]} color="neutral" appearance="subtle" />
+      {token.kind === "color" && token.themed && (
+        <Tag label="Clair / sombre" color="information" appearance="subtle" />
+      )}
+    </Cluster>
+  );
+}
+
+/** Description avec les tokens cités cliquables. */
+function RichDescription({
+  text,
+  onNavigate,
+}: {
+  text: string;
+  onNavigate: (name: string) => void;
+}): ReactElement {
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const m of text.matchAll(REF_RE)) {
+    const target = refToToken(m[0]);
+    if (!target || m.index === undefined) continue;
+    if (m.index > cursor) parts.push(text.slice(cursor, m.index));
+    parts.push(
+      <Button
+        key={m.index}
+        appearance="link"
+        isInline
+        onPress={() => onNavigate(target)}
+        aria-label={`Voir le token ${target}`}
+      >
+        <span className={css["inlineCode"]}>{m[0]}</span>
+      </Button>
+    );
+    cursor = m.index + m[0].length;
+  }
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return (
+    <Text size="small" color="subtle">
+      {parts}
+    </Text>
+  );
+}
+
+// =======================================================================
+// Détail d'un token
+// =======================================================================
+
+function ValueBlock({
+  token,
+  theme,
+  colorFormat,
+  copyState,
+}: {
+  token: Token;
+  theme: Theme;
+  colorFormat: ColorFormat;
+  copyState: CopyState;
+}): ReactElement {
+  const value = formatValue(theme === "dark" ? token.dark : token.light, colorFormat);
+  const raw = theme === "dark" ? token.rawDark : token.rawLight;
+  return (
+    <Stack gap="075">
+      <Text size="xsmall" weight="medium" color="subtle">
+        {theme === "dark" ? "Thème sombre" : token.themed ? "Thème clair" : "Valeur"}
+      </Text>
+      {token.kind === "color" ? (
+        <span className={[css["preview"], css["previewLarge"]].join(" ")} aria-hidden="true">
+          <ColorSample token={token} theme={theme} />
+        </span>
+      ) : null}
+      <Text size="small" as="div">
+        <span className={css["inlineCode"]}>{value}</span>
+      </Text>
+      {raw !== value && raw.startsWith("var(") && (
+        <Text size="xsmall" color="subtlest" as="div">
+          <span className={css["inlineCode"]}>{raw}</span>
+        </Text>
+      )}
+      <div>
+        <CopyButton
+          id={`${token.name}:${theme}`}
+          text={value}
+          label="Copier la valeur"
+          copyState={copyState}
+        />
+      </div>
+    </Stack>
+  );
+}
+
+function TokenLink({
+  name,
+  onNavigate,
+}: {
+  name: string;
+  onNavigate: (name: string) => void;
+}): ReactElement {
+  return (
+    <Button appearance="link" isInline onPress={() => onNavigate(name)}>
+      <span className={css["inlineCode"]}>{name}</span>
+    </Button>
+  );
+}
+
+function TokenDetail({
+  token,
+  colorFormat,
+  copyState,
+  onNavigate,
+  onBack,
+  backLabel,
+  showTitle = true,
+}: {
+  token: Token;
+  colorFormat: ColorFormat;
+  copyState: CopyState;
+  onNavigate: (name: string) => void;
+  onBack?: () => void;
+  backLabel?: string;
+  showTitle?: boolean;
+}): ReactElement {
+  const lightChain = aliasChain(token.name, "light");
+  const darkChain = aliasChain(token.name, "dark");
+  const sameChain = lightChain.join() === darkChain.join();
+  const usedBy = REFERENCED_BY.get(token.name) ?? [];
+  const palette =
+    token.family === "color"
+      ? TOKENS.filter((t) => t.family === "color" && t.group === token.group)
+      : [];
+
+  return (
+    <Stack gap="250">
+      {onBack && (
+        <div>
+          <Button appearance="subtle" density="compact" iconBefore="ArrowBack" onPress={onBack}>
+            {backLabel ?? "Retour"}
+          </Button>
+        </div>
+      )}
+      <Stack gap="100">
+        {showTitle && (
+          <Heading size="xsmall" as="h2">
+            <span className={css["detailName"]}>{token.name}</span>
+          </Heading>
+        )}
+        <TokenTags token={token} withFamily />
+      </Stack>
+
+      {token.deprecated ? (
+        <SectionMessage appearance="warning" title="Token déprécié">
+          <RichDescription text={token.description} onNavigate={onNavigate} />
+        </SectionMessage>
+      ) : token.description ? (
+        <RichDescription text={token.description} onNavigate={onNavigate} />
+      ) : (
+        <Text size="small" color="subtlest">
+          Pas de description.
+        </Text>
+      )}
+
+      <Cluster gap="100">
+        <CopyButton
+          id={`${token.name}:var`}
+          text={`var(${token.name})`}
+          label="Copier la variable CSS"
+          copyState={copyState}
+        />
+      </Cluster>
+
+      {token.kind !== "color" && <Preview token={token} large />}
+
+      <div
+        className={[css["valueGrid"], token.themed ? css["valueGridThemed"] : undefined]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <ValueBlock token={token} theme="light" colorFormat={colorFormat} copyState={copyState} />
+        {token.themed && (
+          <ValueBlock token={token} theme="dark" colorFormat={colorFormat} copyState={copyState} />
+        )}
+      </div>
+
+      {lightChain.length > 0 && (
+        <Stack gap="075">
+          <Heading size="xxsmall" as="h3">
+            Alias
+          </Heading>
+          {[
+            { label: sameChain ? null : "Clair", chain: lightChain },
+            ...(sameChain ? [] : [{ label: "Sombre", chain: darkChain }]),
+          ].map(({ label, chain }) => (
+            <Text key={label ?? "all"} size="small" as="div">
+              {label && <strong>{label} : </strong>}
+              {chain.map((ref, i) => (
+                <Fragment key={ref}>
+                  {i > 0 && " → "}
+                  <TokenLink name={ref} onNavigate={onNavigate} />
+                </Fragment>
+              ))}
+            </Text>
+          ))}
+        </Stack>
+      )}
+
+      {palette.length > 1 && (
+        <Stack gap="075">
+          <Heading size="xxsmall" as="h3">
+            Palette {token.group}
+          </Heading>
+          <Cluster gap="050">
+            {palette.map((t) => (
+              <Button
+                key={t.name}
+                appearance={t.name === token.name ? "contained" : "outlined"}
+                density="compact"
+                onPress={() => onNavigate(t.name)}
+                aria-label={`Voir ${t.name}`}
+              >
+                {t.name.slice(token.group.length + 3)}
+              </Button>
+            ))}
+          </Cluster>
+        </Stack>
+      )}
+
+      {usedBy.length > 0 && (
+        <Stack gap="075">
+          <Heading size="xxsmall" as="h3">
+            Utilisé par {usedBy.length} token{usedBy.length > 1 ? "s" : ""}
+          </Heading>
+          <Stack gap="050">
+            {usedBy.slice(0, 12).map((n) => (
+              <div key={n}>
+                <TokenLink name={n} onNavigate={onNavigate} />
+              </div>
+            ))}
+            {usedBy.length > 12 && (
+              <Text size="xsmall" color="subtlest">
+                et {usedBy.length - 12} autres (rechercher {token.name} pour tous les voir)
+              </Text>
+            )}
+          </Stack>
+        </Stack>
+      )}
+    </Stack>
+  );
+}
+
+// =======================================================================
+// Liste de résultats
+// =======================================================================
+
+const PAGE_SIZE = 120;
 
 function TokenRow({
   token,
-  computedValue,
+  terms,
+  isSelected,
+  isCard,
   colorFormat,
-  copiedField,
-  onCopy,
+  copyState,
+  onSelect,
 }: {
-  token: TokenEntry;
-  computedValue: string;
+  token: Token;
+  terms: string[];
+  isSelected: boolean;
+  isCard: boolean;
   colorFormat: ColorFormat;
-  copiedField: { name: string; field: "var" | "value" } | null;
-  onCopy: (name: string, field: "var" | "value", text: string) => void;
+  copyState: CopyState;
+  onSelect: (name: string) => void;
 }): ReactElement {
-  const isColor = isColorValue(computedValue) || isColorValue(token.light);
-  const hasThemeVariant = token.dark !== null && token.dark !== token.light;
-  const resolvedValue = computedValue || token.light;
-  const displayValue = isColor ? formatColor(resolvedValue, colorFormat) : resolvedValue;
-  const isCopiedVar = copiedField?.name === token.name && copiedField.field === "var";
-  const isCopiedValue = copiedField?.name === token.name && copiedField.field === "value";
-  const isAnyCopied = isCopiedVar || isCopiedValue;
-  const btn: CSSProperties = {
-    background: "none",
-    border: "none",
-    padding: 0,
-    cursor: "pointer",
-    fontFamily: "var(--font-family-code), monospace",
-    textAlign: "left",
-    color: "inherit",
+  const value = formatValue(token.light, colorFormat);
+  const darkValue = token.themed ? formatValue(token.dark, colorFormat) : null;
+  return (
+    <ListItemButton
+      isSelected={isSelected}
+      onPress={() => onSelect(token.name)}
+      className={[
+        css["row"],
+        isCard ? css["rowCard"] : undefined,
+        token.deprecated && css["deprecated"],
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <Preview token={token} />
+      <span className={css["rowMain"]}>
+        <span className={css["name"]}>{highlight(token.name, terms)}</span>
+        {token.description && (
+          <span className={css["description"]}>{highlight(token.description, terms)}</span>
+        )}
+      </span>
+      <ListItemTrailing align={isCard ? "start" : "end"} className={css["trailing"]}>
+        <span className={css["value"]}>
+          {highlight(value, terms)}
+          {darkValue !== null && (
+            <>
+              {" · "}
+              {highlight(darkValue, terms)}
+            </>
+          )}
+        </span>
+        {token.deprecated && <Tag label="Déprécié" color="warning" appearance="subtle" />}
+      </ListItemTrailing>
+      <ListItemSecondaryAction>
+        <CopyButton
+          id={`${token.name}:row`}
+          text={`var(${token.name})`}
+          copyState={copyState}
+          iconOnly
+        />
+      </ListItemSecondaryAction>
+    </ListItemButton>
+  );
+}
+
+/** Nuancier des palettes primitives (à la Radix / Tailwind). */
+function PaletteView({
+  tokens,
+  colorFormat,
+  onSelect,
+}: {
+  tokens: Token[];
+  colorFormat: ColorFormat;
+  onSelect: (name: string) => void;
+}): ReactElement {
+  const groups = useMemo(() => {
+    const map = new Map<string, Token[]>();
+    for (const t of tokens) map.set(t.group, [...(map.get(t.group) ?? []), t]);
+    return [...map];
+  }, [tokens]);
+  return (
+    <Stack gap="300">
+      {groups.map(([group, list]) => (
+        <Stack key={group} gap="100">
+          <Heading size="xxsmall" as="h3">
+            {group}
+          </Heading>
+          <div className={css["palette"]}>
+            {list.map((t) => (
+              <Card
+                key={t.name}
+                appearance="outlined"
+                onPress={() => onSelect(t.name)}
+                aria-label={`${t.name}, ${formatValue(t.light, colorFormat)}`}
+              >
+                <span className={css["tile"]}>
+                  <span className={css["tileSwatch"]} style={{ backgroundColor: t.light }} />
+                  <span className={css["tileLabel"]}>
+                    {t.name.slice(group.length + 3) || t.name}
+                  </span>
+                  <span className={css["tileLabel"]}>{formatValue(t.light, colorFormat)}</span>
+                </span>
+              </Card>
+            ))}
+          </div>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
+// =======================================================================
+// Explorateur
+// =======================================================================
+
+type LevelFilter = Level | "all";
+
+const LEVEL_FILTERS: { id: LevelFilter; label: string }[] = [
+  { id: "all", label: "Tous" },
+  { id: "semantic", label: "Sémantiques" },
+  { id: "component", label: "Composants" },
+  { id: "primitive", label: "Primitives" },
+];
+
+const COLOR_FORMATS: { id: ColorFormat; label: string }[] = [
+  { id: "hex", label: "HEX" },
+  { id: "rgb", label: "RGB" },
+  { id: "omnisint", label: "Omnis" },
+];
+
+/** Valeur d'un ToggleButtonGroup à sélection simple. */
+function singleKey(keys: Selection): string | null {
+  if (keys === "all") return null;
+  const [first] = [...keys];
+  return first === undefined ? null : String(first);
+}
+
+function TokenExplorer(): ReactElement {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const mode = useLayoutMode(rootRef);
+  const isWide = mode === "wide";
+  const isNarrow = mode === "narrow";
+
+  const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
+  const [level, setLevel] = useState<LevelFilter>("all");
+  const [family, setFamily] = useState<string>("all");
+  const [showDeprecated, setShowDeprecated] = useState(false);
+  const [colorFormat, setColorFormat] = useState<ColorFormat>("hex");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [history, setHistory] = useState<string[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const copyState = useCopy();
+
+  const terms = useMemo(() => queryTerms(deferredQuery), [deferredQuery]);
+
+  // Tokens qui passent la recherche, le niveau et le filtre « dépréciés » (avant la famille).
+  const matching = useMemo(() => {
+    const list = TOKENS.filter(
+      (t) =>
+        (showDeprecated || !t.deprecated) &&
+        (level === "all" || t.level === level) &&
+        terms.every((term) => t.search.includes(term))
+    );
+    if (terms.length === 0) return list;
+    // Les correspondances sur le nom passent devant celles sur la description.
+    const score = (t: Token) => (terms.every((term) => t.searchName.includes(term)) ? 0 : 1);
+    return list.sort((a, b) => score(a) - score(b) || a.order - b.order);
+  }, [terms, level, showDeprecated]);
+
+  const familyCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const t of matching) counts.set(t.family, (counts.get(t.family) ?? 0) + 1);
+    return counts;
+  }, [matching]);
+
+  const visibleFamilies = useMemo(
+    () => FAMILIES.filter((f) => level === "all" || f.level === level),
+    [level]
+  );
+
+  const results = useMemo(
+    () => (family === "all" ? matching : matching.filter((t) => t.family === family)),
+    [matching, family]
+  );
+
+  // Pagination : remise à zéro dès qu'un filtre change.
+  const filterKey = `${deferredQuery}|${level}|${family}|${showDeprecated}`;
+  const [page, setPage] = useState({ key: filterKey, limit: PAGE_SIZE });
+  const limit = page.key === filterKey ? page.limit : PAGE_SIZE;
+  const shown = results.slice(0, limit);
+
+  const selectedToken = selected ? (TOKEN_BY_NAME.get(selected) ?? null) : null;
+
+  const select = useCallback((name: string) => {
+    setSelected(name);
+    setHistory([]);
+    setDrawerOpen(true);
+  }, []);
+
+  const navigate = useCallback(
+    (name: string) => {
+      if (selected) setHistory((h) => [...h, selected]);
+      setSelected(name);
+      setDrawerOpen(true);
+    },
+    [selected]
+  );
+
+  const back = useCallback(() => {
+    setHistory((h) => {
+      const prev = h[h.length - 1];
+      if (prev) setSelected(prev);
+      return h.slice(0, -1);
+    });
+  }, []);
+
+  const changeLevel = (next: LevelFilter) => {
+    setLevel(next);
+    const fam = FAMILY_BY_ID.get(family);
+    if (fam && next !== "all" && fam.level !== next) setFamily("all");
   };
 
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "32px 1fr auto",
-        alignItems: "center",
-        gap: 10,
-        padding: "6px 10px",
-        border: `1px solid ${isAnyCopied ? "var(--border-focused-default)" : "transparent"}`,
-        borderRadius: 6,
-        background: isAnyCopied ? "var(--background-selected-subtle-default)" : "transparent",
-        width: "100%",
-        textAlign: "left",
-        transition: "background 0.1s, border-color 0.1s",
+  const reset = () => {
+    setQuery("");
+    setLevel("all");
+    setFamily("all");
+  };
+
+  const showPalette = family === "color" && terms.length === 0;
+  const prevName = history[history.length - 1];
+
+  const detail = selectedToken ? (
+    <TokenDetail
+      token={selectedToken}
+      colorFormat={colorFormat}
+      copyState={copyState}
+      onNavigate={navigate}
+      onBack={prevName ? back : undefined}
+      backLabel={prevName ? `Retour à ${prevName}` : undefined}
+      showTitle={isWide}
+    />
+  ) : null;
+
+  // ---- Filtres ----------------------------------------------------------
+
+  const levelToggle = (
+    <ToggleButtonGroup
+      aria-label="Niveau de token"
+      size="small"
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={[level]}
+      onSelectionChange={(keys) => {
+        const k = singleKey(keys);
+        if (k) changeLevel(k as LevelFilter);
       }}
     >
-      {isColor ? (
-        <span
-          style={{
-            width: 28,
-            height: 28,
-            borderRadius: 6,
-            background: `var(${token.name})`,
-            border: "1px solid var(--border-neutral-subtle)",
-            flexShrink: 0,
-            display: "block",
-          }}
-        />
-      ) : (
-        <span
-          style={{
-            width: 28,
-            height: 28,
-            borderRadius: 6,
-            background: "var(--background-neutral-subtle-default)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 9,
-            color: "var(--text-default-subtlest-default)",
-            flexShrink: 0,
-          }}
-        >
-          abc
-        </span>
-      )}
-      <span style={{ display: "flex", flexDirection: "column", gap: 1, minWidth: 0 }}>
-        <button
-          type="button"
-          onClick={() => {
-            onCopy(token.name, "var", `var(${token.name})`);
-          }}
-          title={`Copier var(${token.name})`}
-          style={{
-            ...btn,
-            fontSize: 12,
-            color: isCopiedVar
-              ? "var(--text-selected-default)"
-              : "var(--text-default-boldest-default)",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {isCopiedVar ? "✓ copié" : token.name.replace(/^--/, "")}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            onCopy(token.name, "value", displayValue);
-          }}
-          title={`Copier ${displayValue}`}
-          style={{
-            ...btn,
-            fontSize: 11,
-            color: isCopiedValue
-              ? "var(--text-selected-default)"
-              : "var(--text-default-subtlest-default)",
-          }}
-        >
-          {isCopiedValue ? "✓ copié" : displayValue}
-        </button>
-      </span>
-      {hasThemeVariant ? (
-        <span
-          style={{
-            fontSize: 10,
-            padding: "1px 5px",
-            borderRadius: 4,
-            background: "var(--background-brand-subtlest-default)",
-            color: "var(--text-brand-bold-default)",
-            whiteSpace: "nowrap",
-            flexShrink: 0,
-          }}
-        >
-          light/dark
-        </span>
-      ) : (
-        <span style={{ width: 64 }} />
-      )}
-    </div>
+      {LEVEL_FILTERS.map((l) => (
+        <ToggleButton key={l.id} id={l.id}>
+          {l.label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
   );
-}
 
-function ColorSwatch({
-  token: t,
-  colorFormat,
-  copiedField,
-  onCopy,
-}: {
-  token: TokenEntry;
-  colorFormat: ColorFormat;
-  copiedField: { name: string; field: "var" | "value" } | null;
-  onCopy: (name: string, field: "var" | "value", text: string) => void;
-}): ReactElement {
-  const shade = t.name.match(/-(\d+-a)$/)?.[1] ?? t.name.split("-").pop() ?? "";
-  const displayValue = formatColor(t.light, colorFormat);
-  const isCopiedVar = copiedField?.name === t.name && copiedField.field === "var";
-  const isCopiedValue = copiedField?.name === t.name && copiedField.field === "value";
-  const isAnyCopied = isCopiedVar || isCopiedValue;
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 4,
-        padding: "6px 2px",
-        border: `1.5px solid ${isAnyCopied ? "var(--border-focused-default)" : "transparent"}`,
-        borderRadius: 6,
+  const formatToggle = (
+    <ToggleButtonGroup
+      aria-label="Format des couleurs (affichage et copie)"
+      size="small"
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={[colorFormat]}
+      onSelectionChange={(keys) => {
+        const k = singleKey(keys);
+        if (k) setColorFormat(k as ColorFormat);
       }}
     >
-      <span
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: 6,
-          background: `var(${t.name}, ${t.light})`,
-          border: "1px solid var(--border-neutral-subtle)",
-          display: "block",
-        }}
-      />
-      <button
-        type="button"
-        onClick={() => onCopy(t.name, "var", `var(${t.name})`)}
-        title={`Copier var(${t.name})`}
-        style={{
-          background: "none",
-          border: "none",
-          padding: 0,
-          cursor: "pointer",
-          fontSize: 10,
-          fontFamily: "var(--font-family-code), monospace",
-          color: isCopiedVar
-            ? "var(--text-selected-default)"
-            : "var(--text-default-subtlest-default)",
-        }}
-      >
-        {isCopiedVar ? "✓ var" : shade}
-      </button>
-      <button
-        type="button"
-        onClick={() => onCopy(t.name, "value", displayValue)}
-        title={`Copier ${displayValue}`}
-        style={{
-          background: "none",
-          border: "none",
-          padding: 0,
-          cursor: "pointer",
-          fontSize: 9,
-          fontFamily: "var(--font-family-code), monospace",
-          color: isCopiedValue
-            ? "var(--text-selected-default)"
-            : "var(--text-default-subtlest-default)",
-        }}
-      >
-        {isCopiedValue ? "✓ copié" : displayValue}
-      </button>
-    </div>
-  );
-}
-
-// =======================================================================
-// TAB 1 — All Tokens
-// =======================================================================
-
-const SEMANTIC_GROUPS: SemanticGroup[] = [
-  "background",
-  "text",
-  "border",
-  "icon",
-  "interaction",
-  "blanket",
-  "logo",
-  "control",
-];
-const SEMANTIC_LABELS: Record<SemanticGroup, string> = {
-  background: "Background",
-  text: "Text",
-  border: "Border",
-  icon: "Icon",
-  interaction: "Interaction",
-  blanket: "Blanket",
-  logo: "Logo",
-  control: "Control",
-};
-const PRIMITIVE_GROUPS: PrimitiveGroup[] = [
-  "color",
-  "size",
-  "space",
-  "radius",
-  "typography",
-  "animation",
-  "shadow",
-  "opacity",
-  "z-index",
-  "breakpoint",
-];
-const PRIMITIVE_LABELS: Record<PrimitiveGroup, string> = {
-  color: "Couleurs",
-  size: "Tailles",
-  space: "Espacement",
-  radius: "Radius",
-  typography: "Typographie",
-  animation: "Animation",
-  shadow: "Ombres",
-  opacity: "Opacité",
-  "z-index": "Z-index",
-  breakpoint: "Breakpoints",
-  other: "Autres",
-};
-
-function AllTokensTab(): ReactElement {
-  const [category, setCategory] = useState<"semantic" | "primitive">("semantic");
-  const [semanticGroup, setSemanticGroup] = useState<SemanticGroup>("background");
-  const [primitiveGroup, setPrimitiveGroup] = useState<PrimitiveGroup>("color");
-  const [search, setSearch] = useState("");
-  const [colorFormat, setColorFormat] = useState<ColorFormat>("hex");
-  const [copiedField, handleCopy] = useCopy();
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const obs = new MutationObserver(() => setTick((n) => n + 1));
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
-  }, []);
-  void tick;
-
-  const filteredSemantic = useMemo(
-    () =>
-      semanticTokens.filter(
-        (t) => search === "" || t.name.toLowerCase().includes(search.toLowerCase())
-      ),
-    [search]
-  );
-  const filteredPrimitive = useMemo(
-    () =>
-      primitiveTokens.filter(
-        (t) => search === "" || t.name.toLowerCase().includes(search.toLowerCase())
-      ),
-    [search]
+      {COLOR_FORMATS.map((f) => (
+        <ToggleButton key={f.id} id={f.id}>
+          {f.label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
   );
 
-  const activeTokens =
-    category === "semantic"
-      ? filteredSemantic.filter((t) => getSemanticGroup(t.name) === semanticGroup)
-      : filteredPrimitive.filter((t) => getPrimitiveGroup(t.name) === primitiveGroup);
+  const deprecatedSwitch = (
+    <Switch isChecked={showDeprecated} onChange={setShowDeprecated}>
+      Afficher les dépréciés ({DEPRECATED_COUNT})
+    </Switch>
+  );
 
-  const isColorPalette = category === "primitive" && primitiveGroup === "color";
-  const palettes = isColorPalette
-    ? [...new Set(activeTokens.map((t) => getColorPalette(t.name)))]
-    : null;
-  const isBackground = category === "semantic" && semanticGroup === "background";
-  const subgroups = isBackground
-    ? [...new Set(activeTokens.map((t) => getBackgroundSubgroup(t.name)))]
-    : null;
+  const familySelectItems: SelectItems = [
+    { value: "all", label: `Toutes les familles (${matching.length})` },
+    ...LEVEL_ORDER.filter((l) => level === "all" || l === level).map((l) => ({
+      label: `${LEVEL_LABELS[l]}s`,
+      options: visibleFamilies
+        .filter((f) => f.level === l)
+        .map((f) => ({
+          value: f.id,
+          label: `${f.label} (${familyCounts.get(f.id) ?? 0})`,
+        })),
+    })),
+  ];
 
-  return (
-    <div style={{ display: "flex", flex: 1 }}>
-      <nav style={S.sidebar}>
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.07em",
-            color: "var(--text-default-subtlest-default)",
-            margin: "0 0 8px 12px",
-          }}
-        >
-          Thématiques
-        </p>
-        {SEMANTIC_GROUPS.map((g) => (
-          <NavLink
-            key={g}
-            label={SEMANTIC_LABELS[g]}
-            count={filteredSemantic.filter((t) => getSemanticGroup(t.name) === g).length}
-            active={category === "semantic" && semanticGroup === g}
-            onClick={() => {
-              setCategory("semantic");
-              setSemanticGroup(g);
-            }}
-          />
+  const familyNav = (
+    <nav aria-label="Familles de tokens">
+      <List isDense aria-label="Familles">
+        <ListItemButton isSelected={family === "all"} onPress={() => setFamily("all")}>
+          <Text size="small" as="span" grow>
+            Toutes
+          </Text>
+          <Text size="xsmall" as="span" color="subtlest">
+            {matching.length}
+          </Text>
+        </ListItemButton>
+        {LEVEL_ORDER.filter((l) => level === "all" || l === level).map((l) => (
+          <Fragment key={l}>
+            <ListHead>{`${LEVEL_LABELS[l]}s`}</ListHead>
+            {visibleFamilies
+              .filter((f) => f.level === l)
+              .map((f) => {
+                const count = familyCounts.get(f.id) ?? 0;
+                return (
+                  <ListItemButton
+                    key={f.id}
+                    isSelected={family === f.id}
+                    onPress={() => setFamily(f.id)}
+                  >
+                    <Text size="small" as="span" grow color={count === 0 ? "subtlest" : "default"}>
+                      {f.label}
+                    </Text>
+                    <Text size="xsmall" as="span" color="subtlest">
+                      {count}
+                    </Text>
+                  </ListItemButton>
+                );
+              })}
+          </Fragment>
         ))}
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.07em",
-            color: "var(--text-default-subtlest-default)",
-            margin: "20px 0 8px 12px",
-          }}
-        >
-          Primitifs
-        </p>
-        {PRIMITIVE_GROUPS.map((g) => {
-          const count = filteredPrimitive.filter((t) => getPrimitiveGroup(t.name) === g).length;
-          if (count === 0 && search !== "") return null;
-          return (
-            <NavLink
-              key={g}
-              label={PRIMITIVE_LABELS[g]}
-              count={count}
-              active={category === "primitive" && primitiveGroup === g}
-              onClick={() => {
-                setCategory("primitive");
-                setPrimitiveGroup(g);
-              }}
-            />
-          );
-        })}
-      </nav>
+      </List>
+    </nav>
+  );
 
-      <div style={{ flex: 1, minWidth: 0, padding: 24 }}>
-        <div style={S.toolbar}>
-          <input
-            type="search"
-            placeholder="Rechercher un token…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            style={{
-              flex: "1 1 240px",
-              padding: "6px 10px",
-              border: "1px solid var(--border-neutral-subtle)",
-              borderRadius: 6,
-              background: "var(--background-field-default)",
-              color: "var(--text-default-boldest-default)",
-              fontSize: 13,
-              fontFamily: "inherit",
-            }}
-          />
-          <ColorFormatToggle value={colorFormat} onChange={setColorFormat} />
-          <span style={{ fontSize: 12, color: "var(--text-default-subtlest-default)" }}>
-            Cliquer sur le nom pour copier{" "}
-            <code
-              style={{
-                background: "var(--background-neutral-subtle-default)",
-                padding: "1px 4px",
-                borderRadius: 3,
-              }}
+  // ---- Résultats --------------------------------------------------------
+
+  const groupedRows: ReactNode[] = [];
+  let lastHeader = "";
+  for (const t of shown) {
+    const famLabel = FAMILY_BY_ID.get(t.family)?.label ?? t.family;
+    const header = terms.length > 0 ? "" : t.group ? `${famLabel} / ${t.group}` : famLabel;
+    if (header && header !== lastHeader) {
+      groupedRows.push(<ListHead key={`h:${header}`}>{header}</ListHead>);
+      lastHeader = header;
+    }
+    groupedRows.push(
+      <TokenRow
+        key={t.name}
+        token={t}
+        terms={terms}
+        isSelected={t.name === selected}
+        isCard={isNarrow}
+        colorFormat={colorFormat}
+        copyState={copyState}
+        onSelect={select}
+      />
+    );
+  }
+
+  const resultsSummary = `${results.length} token${results.length > 1 ? "s" : ""}${
+    deferredQuery ? ` pour « ${deferredQuery} »` : ""
+  }`;
+
+  const resultList =
+    results.length === 0 ? (
+      <InformativeState
+        title="Aucun token"
+        description={
+          showDeprecated
+            ? "Essayez un autre terme, par exemple un composant (Banner) ou un usage (focus, placeholder)."
+            : "Essayez un autre terme ou affichez les tokens dépréciés."
+        }
+        actions={
+          <Button appearance="outlined" onPress={reset}>
+            Réinitialiser les filtres
+          </Button>
+        }
+      />
+    ) : showPalette ? (
+      <PaletteView tokens={results} colorFormat={colorFormat} onSelect={select} />
+    ) : (
+      <Stack gap="200">
+        <List
+          aria-label="Tokens"
+          hasDividers={!isNarrow}
+          gap={isNarrow ? "100" : undefined}
+          isBordered={!isNarrow}
+        >
+          {groupedRows}
+        </List>
+        {results.length > limit && (
+          <Cluster gap="150" align="center">
+            <Button
+              appearance="outlined"
+              onPress={() => setPage({ key: filterKey, limit: limit + PAGE_SIZE })}
             >
-              var(--nom)
-            </code>
-            , sur la valeur pour copier au format choisi (les couleurs suivent #HEX / RGB /
-            OMNISINT, les autres tokens restent bruts)
-          </span>
+              Afficher {Math.min(PAGE_SIZE, results.length - limit)} de plus
+            </Button>
+            <Text size="small" color="subtle">
+              {shown.length} sur {results.length}
+            </Text>
+          </Cluster>
+        )}
+      </Stack>
+    );
+
+  return (
+    <DrawerProvider>
+      <div ref={rootRef} className={css["explorer"]}>
+        <header className={[css["header"], isWide ? css["headerWide"] : undefined].join(" ")}>
+          <Stack gap="100">
+            <Heading size="large" as="h1">
+              Tokens
+            </Heading>
+            <Text size="medium" color="subtle">
+              {TOKENS.length} tokens de @aexae/comete-design-tokens. Cherchez par nom ou par usage
+              (« carte », « focus », « Banner »), cliquez sur une ligne pour le détail, sur l’icône
+              pour copier <Code>var(--nom)</Code>.
+            </Text>
+          </Stack>
+        </header>
+
+        <div className={[css["layout"], isWide ? css["layoutWide"] : undefined].join(" ")}>
+          {isWide && <aside className={css["aside"]}>{familyNav}</aside>}
+
+          <main>
+            <div className={css["toolbar"]}>
+              <Cluster gap="150" align="center">
+                <div className={css["search"]}>
+                  <SearchField
+                    aria-label="Rechercher un token par nom, usage ou valeur"
+                    placeholder="Rechercher un token, un usage, une valeur…"
+                    value={query}
+                    onChange={setQuery}
+                  />
+                </div>
+                {!isNarrow && formatToggle}
+              </Cluster>
+            </div>
+            <div className={css["filters"]}>
+              <Stack gap="150">
+                {!isWide && (
+                  <Select
+                    label="Famille"
+                    items={familySelectItems}
+                    value={family}
+                    onChange={(v) => setFamily(v ?? "all")}
+                    density="compact"
+                  />
+                )}
+                <Cluster gap="200" align="center">
+                  {levelToggle}
+                  {deprecatedSwitch}
+                  {isNarrow && formatToggle}
+                </Cluster>
+                <Text size="small" color="subtle" as="div">
+                  <span role="status">{resultsSummary}</span>
+                </Text>
+              </Stack>
+            </div>
+            {resultList}
+          </main>
+
+          {isWide && (
+            <aside
+              className={[css["aside"], css["detailAside"]].join(" ")}
+              aria-label="Détail du token"
+            >
+              {detail ?? (
+                <InformativeState
+                  title="Aucun token sélectionné"
+                  description="Cliquez sur une ligne pour voir sa description complète, ses valeurs claire et sombre, ses alias et les tokens qui l’utilisent."
+                />
+              )}
+            </aside>
+          )}
         </div>
 
-        {category === "primitive" && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-start",
-              gap: 10,
-              padding: "10px 14px",
-              background: "var(--background-warning-subtlest-default)",
-              border: "1px solid var(--border-warning-bold)",
-              borderRadius: 8,
-              marginBottom: 20,
-              color: "var(--text-warning-bold-default)",
-              fontSize: 13,
-            }}
+        {!isWide && selectedToken && (
+          <Drawer
+            isOpen={drawerOpen}
+            onOpenChange={setDrawerOpen}
+            placement={isNarrow ? "bottom" : "right"}
+            size={isNarrow ? "full" : "medium"}
+            aria-label={`Détail de ${selectedToken.name}`}
           >
-            <span style={{ fontSize: 16 }}>⚠</span>
-            <span>
-              <strong>Tokens primitifs — usage exceptionnel uniquement.</strong>
-              <br />
-              Dans quasiment tous les cas, utilise les <strong>tokens thématiques</strong>. Les
-              primitifs ne répondent pas au changement de thème light/dark.
-            </span>
-          </div>
+            <DrawerHeader onClose={() => setDrawerOpen(false)}>
+              <span className={css["detailName"]}>{selectedToken.name}</span>
+            </DrawerHeader>
+            <DrawerBody>{detail}</DrawerBody>
+          </Drawer>
         )}
 
-        {activeTokens.length === 0 && (
-          <p style={{ color: "var(--text-default-subtlest-default)", padding: "24px 0" }}>
-            Aucun token pour cette recherche.
-          </p>
-        )}
-
-        {isBackground && subgroups
-          ? subgroups.map((sg) => {
-              const tokens = activeTokens.filter((t) => getBackgroundSubgroup(t.name) === sg);
-              if (tokens.length === 0) return null;
-              return (
-                <div key={sg}>
-                  <p style={S.subgroupTitle}>{sg}</p>
-                  {tokens.map((t) => (
-                    <TokenRow
-                      key={t.name}
-                      token={t}
-                      computedValue={getComputedTokenValue(t.name)}
-                      colorFormat={colorFormat}
-                      copiedField={copiedField}
-                      onCopy={handleCopy}
-                    />
-                  ))}
-                </div>
-              );
-            })
-          : isColorPalette && palettes
-            ? palettes.map((palette) => {
-                const tokens = activeTokens
-                  .filter((t) => getColorPalette(t.name) === palette)
-                  .sort((a, b) => {
-                    const numA = parseInt(a.name.match(/-(\d+)[A-Z]*$/)?.[1] ?? "0", 10);
-                    const numB = parseInt(b.name.match(/-(\d+)[A-Z]*$/)?.[1] ?? "0", 10);
-                    return numA - numB;
-                  });
-                return (
-                  <div key={palette}>
-                    <p style={S.subgroupTitle}>{palette}</p>
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))",
-                        gap: 4,
-                        marginBottom: 8,
-                      }}
-                    >
-                      {tokens.map((t) => (
-                        <ColorSwatch
-                          key={t.name}
-                          token={t}
-                          colorFormat={colorFormat}
-                          copiedField={copiedField}
-                          onCopy={handleCopy}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                );
-              })
-            : activeTokens.map((t) => (
-                <TokenRow
-                  key={t.name}
-                  token={t}
-                  computedValue={getComputedTokenValue(t.name)}
-                  colorFormat={colorFormat}
-                  copiedField={copiedField}
-                  onCopy={handleCopy}
-                />
-              ))}
+        <VisuallyHidden>
+          <span aria-live="polite">{copyState.announcement}</span>
+        </VisuallyHidden>
       </div>
-    </div>
+    </DrawerProvider>
   );
 }
 
 // =======================================================================
-// TAB 2 — Code
+// Page « Utilisation »
 // =======================================================================
 
-function CodeBlock({ children }: { children: string }): ReactElement {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number | null>(null);
-  function handleCopy() {
-    void navigator.clipboard.writeText(children);
-    setCopied(true);
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 1500);
-  }
+function Snippet({ children }: { children: string }): ReactElement {
   return (
-    <div style={{ position: "relative", marginBottom: 16 }}>
-      <pre
-        style={{
-          background: "var(--surface-sunken-default)",
-          border: "1px solid var(--border-neutral-subtle)",
-          borderRadius: 8,
-          padding: "16px 48px 16px 16px",
-          overflow: "auto",
-          fontSize: 13,
-          lineHeight: 1.6,
-          fontFamily: "var(--font-family-code), monospace",
-          color: "var(--text-default-boldest-default)",
-          margin: 0,
-        }}
-      >
-        <code>{children}</code>
-      </pre>
-      <button
-        type="button"
-        onClick={handleCopy}
-        title="Copier"
-        style={{
-          position: "absolute",
-          top: 8,
-          right: 8,
-          padding: "4px 8px",
-          border: "1px solid var(--border-neutral-subtle)",
-          borderRadius: 4,
-          background: "var(--background-field-default)",
-          color: copied ? "var(--text-selected-default)" : "var(--text-default-subtlest-default)",
-          fontSize: 11,
-          cursor: "pointer",
-          fontFamily: "inherit",
-        }}
-      >
-        {copied ? "✓" : "Copier"}
-      </button>
-    </div>
+    <pre className={css["pre"]}>
+      <code>{children}</code>
+    </pre>
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
+function UsageSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div style={{ marginBottom: 32 }}>
-      <h3
-        style={{
-          fontSize: 16,
-          fontWeight: 600,
-          color: "var(--text-default-boldest-default)",
-          margin: "0 0 12px",
-        }}
-      >
+    <Stack gap="150">
+      <Heading size="small" as="h2">
         {title}
-      </h3>
+      </Heading>
       {children}
-    </div>
+    </Stack>
   );
 }
 
-function CodeTab(): ReactElement {
+function UsagePage(): ReactElement {
   return (
-    <div style={{ maxWidth: 720, padding: 24 }}>
-      <Section title="Installation">
-        <CodeBlock>{`pnpm add @aexae/comete-design-tokens`}</CodeBlock>
-        <p style={{ fontSize: 13, color: "var(--text-default-subtle-default)", lineHeight: 1.6 }}>
-          Les tokens sont distribués sous forme de CSS custom properties. Importez le fichier CSS à
-          la racine de votre application.
-        </p>
-        <CodeBlock>{`import "@aexae/comete-design-tokens/css";`}</CodeBlock>
-      </Section>
-
-      <Section title="Utilisation en CSS Modules">
-        <p
-          style={{
-            fontSize: 13,
-            color: "var(--text-default-subtle-default)",
-            lineHeight: 1.6,
-            marginBottom: 12,
-          }}
-        >
-          Référencez directement les custom properties dans vos fichiers <code>.module.css</code>.
-        </p>
-        <CodeBlock>{`.card {
+    <div className={css["explorer"]}>
+      <div className={css["usage"]}>
+        <Stack gap="400">
+          <Heading size="large" as="h1">
+            Utiliser les tokens
+          </Heading>
+          <UsageSection title="Installation">
+            <Snippet>{`pnpm add @aexae/comete-design-tokens`}</Snippet>
+            <Text size="medium" color="subtle">
+              Les tokens sont des CSS custom properties. Importez le fichier une fois, à la racine
+              de l’application.
+            </Text>
+            <Snippet>{`import "@aexae/comete-design-tokens/css";`}</Snippet>
+          </UsageSection>
+          <UsageSection title="Dans un CSS Module">
+            <Snippet>{`.panel {
   background-color: var(--surface-raise-default);
   border: 1px solid var(--border-neutral-subtle);
-  border-radius: var(--radius050);
+  border-radius: var(--radius100);
   color: var(--text-default-boldest-default);
   padding: var(--space200);
   box-shadow: var(--elevation-small);
-}`}</CodeBlock>
-      </Section>
-
-      <Section title="Utilisation inline (style)">
-        <p
-          style={{
-            fontSize: 13,
-            color: "var(--text-default-subtle-default)",
-            lineHeight: 1.6,
-            marginBottom: 12,
-          }}
-        >
-          Les tokens fonctionnent aussi dans les attributs <code>style</code> JSX.
-        </p>
-        <CodeBlock>{`<div
-  style={{
-    background: "var(--background-brand-bold-default)",
-    color: "var(--text-inverted-boldest-default)",
-    padding: "var(--space200)",
-    borderRadius: "var(--radius100)",
-  }}
->
-  Contenu
-</div>`}</CodeBlock>
-      </Section>
-
-      <Section title="Thème light / dark">
-        <p
-          style={{
-            fontSize: 13,
-            color: "var(--text-default-subtle-default)",
-            lineHeight: 1.6,
-            marginBottom: 12,
-          }}
-        >
-          Les tokens thématiques changent automatiquement de valeur selon l&apos;attribut{" "}
-          <code>data-theme</code> sur <code>&lt;html&gt;</code>. Utilisez le{" "}
-          <code>ThemeProvider</code> du DS pour gérer le basculement.
-        </p>
-        <CodeBlock>{`import { ThemeProvider } from "@aexae/comete-design-system/providers";
+}`}</Snippet>
+          </UsageSection>
+          <UsageSection title="Choisir le bon niveau">
+            <Text size="medium" color="subtle">
+              Token de composant (<Code>--button-*</Code>, <Code>--card-*</Code>…), sinon token
+              sémantique (<Code>--background-*</Code>, <Code>--text-*</Code>,{" "}
+              <Code>--border-*</Code>…), et une primitive seulement quand aucun des deux ne couvre
+              le besoin. Les primitives ne changent pas avec le thème. Un token déprécié ne doit
+              plus être utilisé : sa description indique le remplaçant.
+            </Text>
+          </UsageSection>
+          <UsageSection title="Thème clair et sombre">
+            <Text size="medium" color="subtle">
+              Les tokens sémantiques et de composant basculent selon l’attribut{" "}
+              <Code>data-theme</Code> posé sur <Code>&lt;html&gt;</Code> par le{" "}
+              <Code>ThemeProvider</Code>. Ne jamais écrire de couleur propre à un thème.
+            </Text>
+            <Snippet>{`import { ThemeProvider } from "@aexae/comete-design-system/providers";
 
 <ThemeProvider mode="dark">
   <App />
-</ThemeProvider>`}</CodeBlock>
-        <p style={{ fontSize: 13, color: "var(--text-default-subtle-default)", lineHeight: 1.6 }}>
-          Les <strong>tokens thématiques</strong> (background, text, border, icon…) s&apos;adaptent
-          automatiquement. Les <strong>tokens primitifs</strong> (couleurs hex, tailles, radius…)
-          restent identiques quel que soit le thème.
-        </p>
-      </Section>
+</ThemeProvider>`}</Snippet>
+          </UsageSection>
+          <UsageSection title="Nommage">
+            <Snippet>{`--{famille}-{rôle}-{intensité}-{état}
 
-      <Section title="Conventions de nommage">
-        <p
-          style={{
-            fontSize: 13,
-            color: "var(--text-default-subtle-default)",
-            lineHeight: 1.6,
-            marginBottom: 12,
-          }}
-        >
-          Les tokens suivent un schéma hiérarchique :
-        </p>
-        <CodeBlock>{`--{catégorie}-{rôle}-{variante}-{état}
-
-Exemples :
-  --background-brand-bold-default
-  --text-default
-  --border-focused-default
-  --icon-neutral-subtle
-  --shadow-key-2
-  --radius050          (primitif : 4px)
-  --space200           (primitif : 16px)
-  --cool-grey-300      (primitif : couleur)`}</CodeBlock>
-      </Section>
-    </div>
-  );
-}
-
-// =======================================================================
-// TAB 3 — Examples
-// =======================================================================
-
-function ExampleCard({ title, children }: { title: string; children: ReactNode }): ReactElement {
-  return (
-    <div
-      style={{
-        border: "1px solid var(--border-neutral-subtle)",
-        borderRadius: 8,
-        overflow: "hidden",
-        marginBottom: 24,
-      }}
-    >
-      <div style={{ padding: 24, background: "var(--surface-default)" }}>{children}</div>
-      <div
-        style={{
-          padding: "8px 16px",
-          background: "var(--surface-sunken-default)",
-          borderTop: "1px solid var(--border-neutral-subtle)",
-          fontSize: 12,
-          fontWeight: 600,
-          color: "var(--text-default-subtle-default)",
-        }}
-      >
-        {title}
+--background-neutral-subtle-default
+--text-default-boldest-default
+--border-focused
+--space200         (primitive : 16 px)
+--radius050        (primitive : 4 px)`}</Snippet>
+          </UsageSection>
+        </Stack>
       </div>
     </div>
   );
 }
 
-function ExamplesTab(): ReactElement {
-  return (
-    <div style={{ maxWidth: 720, padding: 24 }}>
-      <p
-        style={{
-          fontSize: 13,
-          color: "var(--text-default-subtle-default)",
-          lineHeight: 1.6,
-          marginBottom: 24,
-        }}
-      >
-        Exemples visuels montrant les tokens en contexte. Basculez le thème (icône soleil/lune dans
-        la toolbar Storybook) pour voir l&apos;adaptation.
-      </p>
-
-      <ExampleCard title="Background surfaces">
-        <div style={{ display: "flex", gap: 12 }}>
-          {[
-            ["surface-default", "--surface-default"],
-            ["surface-raise", "--surface-raise-default"],
-            ["surface-sunken", "--surface-sunken-default"],
-          ].map(([label, token]) => (
-            <div
-              key={token}
-              style={{
-                flex: 1,
-                padding: 16,
-                borderRadius: 8,
-                background: `var(${token})`,
-                border: "1px solid var(--border-neutral-subtle)",
-                fontSize: 11,
-                fontFamily: "var(--font-family-code), monospace",
-                color: "var(--text-default-subtle-default)",
-              }}
-            >
-              {label}
-            </div>
-          ))}
-        </div>
-      </ExampleCard>
-
-      <ExampleCard title="Text hierarchy">
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <span
-            style={{ color: "var(--text-default-boldest-default)", fontSize: 16, fontWeight: 600 }}
-          >
-            text-default — Titre principal
-          </span>
-          <span style={{ color: "var(--text-default-subtle-default)", fontSize: 14 }}>
-            text-subtle — Texte secondaire
-          </span>
-          <span style={{ color: "var(--text-default-subtlest-default)", fontSize: 13 }}>
-            text-subtlest — Texte tertiaire, placeholders
-          </span>
-          <span
-            style={{
-              color: "var(--text-default-boldest-default)",
-              opacity: "var(--opacity-disabled)",
-              fontSize: 13,
-            }}
-          >
-            opacity-disabled — Texte désactivé (couleur conservée, estompée)
-          </span>
-        </div>
-      </ExampleCard>
-
-      <ExampleCard title="Status colors">
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          {[
-            ["success", "--background-success-subtlest-default", "--text-success"],
-            ["information", "--background-information-subtlest-default", "--text-information"],
-            ["warning", "--background-warning-subtlest-default", "--text-warning"],
-            ["critical", "--background-critical-subtlest-default", "--text-critical"],
-          ].map(([label, bgToken, textToken]) => (
-            <div
-              key={label}
-              style={{
-                padding: "8px 16px",
-                borderRadius: 6,
-                background: `var(${bgToken})`,
-                color: `var(${textToken})`,
-                fontSize: 13,
-                fontWeight: 500,
-              }}
-            >
-              {label}
-            </div>
-          ))}
-        </div>
-      </ExampleCard>
-
-      <ExampleCard title="Elevation / shadows">
-        <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
-          {["none", "xsmall", "small", "medium", "large"].map((level) => (
-            <div
-              key={level}
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 8,
-                background: "var(--surface-raise-default)",
-                boxShadow: `var(--elevation-${level})`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 10,
-                color: "var(--text-default-subtlest-default)",
-                fontFamily: "var(--font-family-code), monospace",
-              }}
-            >
-              {level}
-            </div>
-          ))}
-        </div>
-      </ExampleCard>
-
-      <ExampleCard title="Border & radius">
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {[
-            ["radius025", "2px"],
-            ["radius050", "4px"],
-            ["radius100", "8px"],
-            ["radius150", "12px"],
-            ["radius200", "16px"],
-          ].map(([token, label]) => (
-            <div
-              key={token}
-              style={{
-                width: 48,
-                height: 48,
-                border: "2px solid var(--border-neutral-subtle)",
-                borderRadius: `var(--${token})`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 10,
-                color: "var(--text-default-subtlest-default)",
-                fontFamily: "var(--font-family-code), monospace",
-              }}
-            >
-              {label}
-            </div>
-          ))}
-        </div>
-      </ExampleCard>
-
-      <ExampleCard title="Spacing scale">
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          {["050", "100", "150", "200", "300", "400"].map((n) => (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span
-                style={{
-                  width: 56,
-                  fontSize: 10,
-                  fontFamily: "var(--font-family-code), monospace",
-                  color: "var(--text-default-subtlest-default)",
-                  textAlign: "right",
-                }}
-              >
-                space{n}
-              </span>
-              <div
-                style={{
-                  height: 12,
-                  width: `var(--space${n})`,
-                  background: "var(--background-brand-bold-default)",
-                  borderRadius: 2,
-                }}
-              />
-            </div>
-          ))}
-        </div>
-      </ExampleCard>
-    </div>
-  );
-}
-
 // =======================================================================
-// TAB 4 — Changelog
+// Stories
 // =======================================================================
-
-function ChangelogEntry({
-  version,
-  title,
-  children,
-}: {
-  version: string;
-  title: string;
-  children: ReactNode;
-}): ReactElement {
-  return (
-    <div
-      style={{
-        marginBottom: 24,
-        paddingLeft: 16,
-        borderLeft: "2px solid var(--border-neutral-subtle)",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4 }}>
-        <span
-          style={{
-            fontSize: 12,
-            fontWeight: 600,
-            fontFamily: "var(--font-family-code), monospace",
-            padding: "1px 6px",
-            borderRadius: 4,
-            background: "var(--background-brand-subtlest-default)",
-            color: "var(--text-brand-bold-default)",
-          }}
-        >
-          {version}
-        </span>
-        <span style={{ fontWeight: 600, color: "var(--text-default-boldest-default)" }}>
-          {title}
-        </span>
-      </div>
-      <p style={{ margin: 0, color: "var(--text-default-subtle-default)" }}>{children}</p>
-    </div>
-  );
-}
-
-function ChangelogTab(): ReactElement {
-  return (
-    <div
-      style={{
-        maxWidth: 720,
-        padding: 24,
-        fontSize: 13,
-        color: "var(--text-default-subtle-default)",
-        lineHeight: 1.8,
-      }}
-    >
-      <p style={{ color: "var(--text-default-subtlest-default)", marginBottom: 24 }}>
-        Historique des changements significatifs dans <code>@aexae/comete-design-tokens</code>.
-      </p>
-      <ChangelogEntry version="0.4.6" title="Renommage text-default, nouvelles palettes">
-        Renommage <code>--text-default</code> → <code>--text-default</code>. Ajout des palettes{" "}
-        <code>orange</code> et <code>lime</code> (11 shades chacune, basées sur Atlassian Design).
-      </ChangelogEntry>
-      <ChangelogEntry version="0.4.5" title="Tokens d'élévation">
-        Ajout des tokens <code>--elevation-*</code> (none, xsmall, small, medium, large, xlarge,
-        xxlarge) et des composites <code>--shadow-key-*</code> / <code>--shadow-ambiant-*</code>.
-      </ChangelogEntry>
-      <ChangelogEntry version="0.4.0" title="Thème dark complet">
-        Refonte du thème dark avec tous les tokens thématiques (background, text, border, icon,
-        interaction).
-      </ChangelogEntry>
-      <ChangelogEntry version="0.3.0" title="Publication initiale">
-        Première version avec tokens primitifs (couleurs, tailles, espacements, radius, typographie)
-        et tokens thématiques light.
-      </ChangelogEntry>
-    </div>
-  );
-}
-
-// =======================================================================
-// Page principale — 4 onglets
-// =======================================================================
-
-type MainTab = "all-tokens" | "code" | "examples" | "changelog";
-
-function TokenExplorer(): ReactElement {
-  const [mainTab, setMainTab] = useState<MainTab>("all-tokens");
-  return (
-    <div style={S.page}>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <div
-          style={{
-            ...S.topTabBar,
-            position: "sticky",
-            top: 0,
-            zIndex: 10,
-            background: "var(--surface-default)",
-            paddingLeft: 24,
-          }}
-        >
-          <Tab
-            label={`All tokens (${ALL_TOKENS.length})`}
-            active={mainTab === "all-tokens"}
-            onClick={() => setMainTab("all-tokens")}
-          />
-          <Tab label="Code" active={mainTab === "code"} onClick={() => setMainTab("code")} />
-          <Tab
-            label="Examples"
-            active={mainTab === "examples"}
-            onClick={() => setMainTab("examples")}
-          />
-          <Tab
-            label="Changelog"
-            active={mainTab === "changelog"}
-            onClick={() => setMainTab("changelog")}
-          />
-        </div>
-        {mainTab === "all-tokens" && <AllTokensTab />}
-        {mainTab === "code" && <CodeTab />}
-        {mainTab === "examples" && <ExamplesTab />}
-        {mainTab === "changelog" && <ChangelogTab />}
-      </div>
-    </div>
-  );
-}
-
-// -----------------------------------------------------------------------
-// Story
 
 const meta = {
   title: "Foundation/Tokens",
@@ -1454,7 +1638,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Explorateur des design tokens de @aexae/comete-design-tokens (couleurs, espacements, rayons, typographie, élévations) en thèmes clair et sombre. Utilisez toujours les tokens (var(--…)) plutôt que des valeurs codées en dur, et préférez les tokens sémantiques (--text-*, --background-*, --border-*) aux primitifs. Cette page sert à retrouver le bon token.",
+          "Explorateur des design tokens de @aexae/comete-design-tokens. Recherche sur le nom, la description et la valeur, filtres par niveau et par famille, aperçu adapté au type, valeurs claire et sombre, alias, copie de var(--nom) en un clic. Préférez un token de composant, sinon sémantique, et une primitive en dernier recours.",
       },
     },
   },
@@ -1466,4 +1650,17 @@ type Story = StoryObj;
 export const AllTokens: Story = {
   name: "Token Explorer",
   render: () => <TokenExplorer />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const search = await canvas.findByRole("searchbox");
+    await userEvent.type(search, "placeholder");
+    await expect(await canvas.findByText(/tokens? pour « placeholder »/)).toBeInTheDocument();
+    await expect(canvas.queryByText("Aucun token")).not.toBeInTheDocument();
+    await userEvent.clear(search);
+  },
+};
+
+export const Usage: Story = {
+  name: "Utilisation",
+  render: () => <UsagePage />,
 };
