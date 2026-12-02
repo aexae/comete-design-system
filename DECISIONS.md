@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Page.Bar compacte en border-box (alpha.217)
+
+- **Décision** : `.bar` passe en `box-sizing: border-box` ; la hauteur minimale compacte vaut
+  `--page-bar-size-compact-min-height` + `env(safe-area-inset-top)`.
+- **Raison** : contrôle de la story Compact contre Figma (18638:10883). Paddings et gouttière
+  conformes, mais la barre faisait 73 px au lieu de 56 (min-height hors padding et filet). Le token
+  précise « hors zone de sécurité iOS » : l'encoche s'ajoute aux 56 px au lieu d'être absorbée.
+
 ## 2026-12-02 — Card : doctrine, apparences, interaction, rayon (arbitrages d'Axel)
 
 - **Contexte** : audit comparatif des Card de 11 DS (Atlassian, Material 3, Carbon, Polaris,

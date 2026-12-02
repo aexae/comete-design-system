@@ -1,5 +1,14 @@
 # TODO
 
+## Hauteurs minimales et box-sizing (2026-12-02)
+
+- **Pas de reset `box-sizing` global** : le DS n'impose pas `border-box`. Une `min-height` issue d'un
+  token Figma (qui compte padding et contour) donne alors une hauteur plus grande en code. Constaté
+  sur Page.Bar compacte (73 px au lieu de 56, corrigé en alpha.217). À auditer, `min-height` sans
+  `border-box` : Calendar, TimeCalendar, ToggleButtonGroup, TextField, QuickActionsMenu, Stepper,
+  Button, Select. Piste : `box-sizing: border-box` sur la racine de chaque composant, plutôt qu'un
+  reset global qui toucherait les applications.
+
 ## Card : audit comparatif et refonte (2026-12-02)
 
 Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. FAIT : tokens `card.*` (0.59.1), refonte du composant en alpha.214 (#406) et composant Figma ❖ Card refait (201 variantes appearance × color × state, poignée en neutre, variables `card/*`, rayon de 8 px). Restes :
