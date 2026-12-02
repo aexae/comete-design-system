@@ -9,12 +9,47 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Corrigé (alpha.214)
+### Corrigé (alpha.216)
 
 - **Page.Bar compacte à 56 px de haut, comme dans Figma** : la hauteur minimale ne comptait ni le
   padding ni le filet bas (`box-sizing: content-box`), la barre montait à 73 px. Elle passe en
   `border-box`, la zone de sécurité iOS s'ajoute toujours en plus des 56 px. La story Compact
   vérifie maintenant hauteur, gouttière et retrait vertical.
+
+### Modifié (alpha.215)
+
+- **Tokens 0.60.0** : nouveau token `--logo-placeholder-default` (logo client neutre des bases de
+  démo, calé sur Figma). Descriptions des tokens réécrites selon la règle de rédaction (commentaires
+  du CSS seulement). Aucun nom de token lu par le DS ne change.
+
+### Changements cassants (BREAKING, alpha.214)
+
+- **Card refondue** (audit comparatif de 11 DS, arbitrages d'Axel du 2026-12-02, voir DECISIONS) :
+  - nouvelle apparence `raised` (surface surélevée neutre, ombre constante, survol par la couleur,
+    ignore `color`) ;
+  - `bold` `comete` et `brand` ne sont plus navy (`background.*.bold`). Texte et icônes de toutes les
+    cartes `bold` en blanc fixe, foncé sur warning (corrige `bold neutral` en sombre, 2,6:1 avant) ;
+  - `subtle neutral` passe au niveau `subtlest`, comme les autres couleurs ;
+  - un seul signal de survol : l'ombre pour `outlined`, la couleur pour les autres. Rayon de 8 px ;
+  - **`isSelected` supprimé** : la sélection passe par le nouveau `CardGroup`
+    (`selectionMode="single"` en boutons radio, `"multiple"` en cases à cocher), avec une bordure de
+    sélection distincte de l'anneau de focus ;
+  - **`href`** (avec `target`, `rel`) : carte-lien. `onPress` passe par React Aria (`useButton`) ;
+  - glissement par React Aria (`useDrag`) : poignée utilisable au clavier (Enter), image de
+    glissement = la carte, élévation `dragged` au lieu de l'opacité. `onDrag` et `onDragEnd`
+    reçoivent l'événement React Aria, `dragItems` règle les données transportées. Une carte
+    déplaçable n'est plus actionnable ;
+  - tous les styles passent par les tokens `card.*` (tokens 0.59.1). Plus de valeurs en dur
+    (transition, opacité de glissement, aperçu 160 × 70, largeur minimale du chargement).
+- **Dépendance directe `react-aria`** (^3.53.1, déjà présente en transitif) pour `useButton`,
+  `useHover`, `useFocusRing` et `mergeProps`.
+
+### Modifié (alpha.214)
+
+- **Tokens 0.59.1** (inclut 0.58.0) : `surface.raise` et `surface.sunken` clairs calés sur Figma
+  (Popover et panneaux des sélecteurs passent au blanc), `surface.overlay.<statut et accent>`
+  dépréciées (aucun usage dans le DS), famille `card.*`.
+- JSDoc de `Bleed` : exemple `<Card color="sunken">` (couleur inexistante) remplacé.
 
 ### Changements cassants (BREAKING, alpha.213)
 

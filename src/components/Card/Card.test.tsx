@@ -1,7 +1,9 @@
-// Tests unitaires du composant Card
+// Tests unitaires du composant Card et de CardGroup
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Card } from "./Card";
+import { CardGroup } from "./CardGroup";
 
 describe("Card", () => {
   describe("rendu de base", () => {
@@ -14,41 +16,46 @@ describe("Card", () => {
       expect(Card.displayName).toBe("Card");
     });
 
-    it("should render as a div", () => {
+    it("should render as a div without role or tabIndex when static", () => {
       const { container } = render(<Card>x</Card>);
-      expect(container.firstElementChild?.tagName).toBe("DIV");
+      const card = container.firstElementChild;
+      expect(card?.tagName).toBe("DIV");
+      expect(card).not.toHaveAttribute("role");
+      expect(card).not.toHaveAttribute("tabindex");
+      expect(card).not.toHaveAttribute("data-interactive");
     });
-  });
 
-  describe("classes CSS par défaut", () => {
-    it("should apply card, outlined, and color-neutral classes by default", () => {
+    it("should apply card, outlined and color-neutral classes by default", () => {
       const { container } = render(<Card>x</Card>);
       expect(container.firstElementChild).toHaveClass("card", "outlined", "color-neutral");
     });
 
-    it("should not have role or tabIndex by default", () => {
-      const { container } = render(<Card>x</Card>);
-      expect(container.firstElementChild).not.toHaveAttribute("role");
-      expect(container.firstElementChild).not.toHaveAttribute("tabindex");
+    it("should append custom className", () => {
+      const { container } = render(<Card className="custom">x</Card>);
+      expect(container.firstElementChild).toHaveClass("custom");
     });
   });
 
   describe("prop appearance", () => {
-    it.each([["outlined"], ["subtle"], ["bold"]] as const)(
+    it.each([["outlined"], ["raised"], ["subtle"], ["bold"]] as const)(
       "should apply class %s when appearance=%s",
       (appearance) => {
         const { container } = render(<Card appearance={appearance}>x</Card>);
         expect(container.firstElementChild).toHaveClass(appearance);
       }
     );
+
+    it("should ignore color when appearance=raised", () => {
+      const { container } = render(
+        <Card appearance="raised" color="success">
+          x
+        </Card>
+      );
+      expect(container.firstElementChild).not.toHaveClass("color-success");
+    });
   });
 
   describe("prop color", () => {
-    it("should apply neutral color class by default", () => {
-      const { container } = render(<Card>x</Card>);
-      expect(container.firstElementChild).toHaveClass("color-neutral");
-    });
-
     it.each([
       "neutral",
       "comete",
@@ -68,234 +75,239 @@ describe("Card", () => {
     });
   });
 
-  describe("prop className", () => {
-    it("should append custom className", () => {
-      const { container } = render(<Card className="custom">x</Card>);
-      expect(container.firstElementChild).toHaveClass("custom");
-    });
-  });
-
-  describe("actionable (onPress defined)", () => {
-    it("should set role=button and tabIndex=0 when onPress is provided", () => {
-      render(<Card onPress={() => {}}>x</Card>);
-      const card = screen.getByRole("button");
-      expect(card).toHaveAttribute("tabindex", "0");
+  describe("carte-lien (href)", () => {
+    it("should render the whole card as a link", () => {
+      render(<Card href="/rapports">Rapport mensuel</Card>);
+      const link = screen.getByRole("link", { name: "Rapport mensuel" });
+      expect(link.tagName).toBe("A");
+      expect(link).toHaveAttribute("href", "/rapports");
+      expect(link).toHaveAttribute("data-interactive");
     });
 
-    it("should set data-interactive attribute when onPress is provided", () => {
-      const { container } = render(<Card onPress={() => {}}>x</Card>);
-      expect(container.firstElementChild).toHaveAttribute("data-interactive");
-    });
-
-    it("should call onPress on click", () => {
-      const handlePress = vi.fn();
-      render(<Card onPress={handlePress}>x</Card>);
-      fireEvent.click(screen.getByRole("button"));
-      expect(handlePress).toHaveBeenCalledOnce();
-    });
-
-    it("should call onPress on Enter key", () => {
-      const handlePress = vi.fn();
-      render(<Card onPress={handlePress}>x</Card>);
-      fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" });
-      expect(handlePress).toHaveBeenCalledOnce();
-    });
-
-    it("should call onPress on Space key", () => {
-      const handlePress = vi.fn();
-      render(<Card onPress={handlePress}>x</Card>);
-      fireEvent.keyDown(screen.getByRole("button"), { key: " " });
-      expect(handlePress).toHaveBeenCalledOnce();
-    });
-
-    it("should not call onPress on other keys", () => {
-      const handlePress = vi.fn();
-      render(<Card onPress={handlePress}>x</Card>);
-      fireEvent.keyDown(screen.getByRole("button"), { key: "Escape" });
-      expect(handlePress).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("isDisabled", () => {
-    it("should apply disabled class", () => {
-      const { container } = render(<Card isDisabled>x</Card>);
-      expect(container.firstElementChild).toHaveClass("disabled");
-    });
-
-    it("should set aria-disabled", () => {
-      const { container } = render(<Card isDisabled>x</Card>);
-      expect(container.firstElementChild).toHaveAttribute("aria-disabled", "true");
-    });
-
-    it("should not be actionable when disabled with onPress", () => {
-      const { container } = render(
-        <Card isDisabled onPress={() => {}}>
+    it("should take precedence over onPress", () => {
+      render(
+        <Card href="/rapports" onPress={() => {}}>
           x
         </Card>
       );
-      expect(container.firstElementChild).not.toHaveAttribute("role");
-      expect(container.firstElementChild).not.toHaveAttribute("data-interactive");
+      expect(screen.getByRole("link")).toBeInTheDocument();
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("should forward target and rel", () => {
+      render(
+        <Card href="https://example.com" target="_blank" rel="noopener noreferrer">
+          x
+        </Card>
+      );
+      const link = screen.getByRole("link");
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
     });
   });
 
-  describe("isSelected", () => {
-    it("should set data-selected attribute", () => {
-      const { container } = render(<Card isSelected>x</Card>);
-      expect(container.firstElementChild).toHaveAttribute("data-selected");
+  describe("carte-bouton (onPress)", () => {
+    it("should render role=button, focusable", () => {
+      render(<Card onPress={() => {}}>x</Card>);
+      const card = screen.getByRole("button");
+      expect(card).toHaveAttribute("tabindex", "0");
+      expect(card).toHaveAttribute("data-interactive");
     });
 
-    it("should render FocusRing when selected", () => {
-      const { container } = render(<Card isSelected>x</Card>);
-      expect(container.querySelector("[class*='ring']")).toBeInTheDocument();
+    it("should call onPress on click", async () => {
+      const onPress = vi.fn();
+      render(<Card onPress={onPress}>x</Card>);
+      await userEvent.click(screen.getByRole("button"));
+      expect(onPress).toHaveBeenCalledOnce();
+    });
+
+    it("should call onPress on Enter and Space", async () => {
+      const onPress = vi.fn();
+      render(<Card onPress={onPress}>x</Card>);
+      screen.getByRole("button").focus();
+      await userEvent.keyboard("{Enter}");
+      await userEvent.keyboard(" ");
+      expect(onPress).toHaveBeenCalledTimes(2);
+    });
+
+    it("should set data-hovered on hover", async () => {
+      render(<Card onPress={() => {}}>x</Card>);
+      const card = screen.getByRole("button");
+      await userEvent.hover(card);
+      expect(card).toHaveAttribute("data-hovered");
+    });
+
+    it("should use aria-label as accessible name", () => {
+      render(
+        <Card onPress={() => {}} aria-label="Ouvrir le rapport">
+          x
+        </Card>
+      );
+      expect(screen.getByRole("button", { name: "Ouvrir le rapport" })).toBeInTheDocument();
+    });
+
+    it("should be disabled and not call onPress when isDisabled", async () => {
+      const onPress = vi.fn();
+      render(
+        <Card onPress={onPress} isDisabled>
+          x
+        </Card>
+      );
+      const card = screen.getByRole("button");
+      expect(card).toHaveAttribute("aria-disabled", "true");
+      expect(card).toHaveAttribute("data-disabled");
+      await userEvent.click(card);
+      expect(onPress).not.toHaveBeenCalled();
     });
   });
 
-  describe("default (no drag, no onPress)", () => {
-    it("should not set role or tabIndex", () => {
+  describe("isDisabled (statique)", () => {
+    it("should apply disabled class and aria-disabled", () => {
+      const { container } = render(<Card isDisabled>x</Card>);
+      expect(container.firstElementChild).toHaveClass("disabled");
+      expect(container.firstElementChild).toHaveAttribute("aria-disabled", "true");
+    });
+  });
+
+  describe("drag", () => {
+    it("should not render a drag handle by default", () => {
       const { container } = render(<Card>x</Card>);
-      expect(container.firstElementChild).not.toHaveAttribute("role");
-      expect(container.firstElementChild).not.toHaveAttribute("tabindex");
+      expect(container.querySelector(".dragArea")).not.toBeInTheDocument();
     });
 
-    it("should not render drag area", () => {
-      const { container } = render(<Card>x</Card>);
+    it.each([
+      ["top", "dragTop"],
+      ["left", "dragLeft"],
+    ] as const)("should render a keyboard-accessible handle when drag=%s", (drag, className) => {
+      const { container } = render(<Card drag={drag}>x</Card>);
+      expect(container.firstElementChild).toHaveClass(className);
+      const handle = screen.getByRole("button", { name: /Déplacer la carte/ });
+      expect(handle).toHaveAttribute("tabindex", "0");
+      expect(container.querySelector(".content")).toHaveTextContent("x");
+    });
+
+    it("should rotate the icon only when drag=top", () => {
+      const { container, rerender } = render(<Card drag="top">x</Card>);
+      expect(container.querySelector(".dragIconRotated")).toBeInTheDocument();
+      rerender(<Card drag="left">x</Card>);
+      expect(container.querySelector(".dragIconRotated")).not.toBeInTheDocument();
+    });
+
+    it("should ignore onPress and href when draggable (the handle is the only target)", () => {
+      render(
+        <Card drag="top" onPress={() => {}} href="/x">
+          x
+        </Card>
+      );
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+    });
+
+    it("should call onDrag and onDragEnd and toggle data-dragging", () => {
+      const onDrag = vi.fn();
+      const onDragEnd = vi.fn();
+      const { container } = render(
+        <Card drag="top" onDrag={onDrag} onDragEnd={onDragEnd}>
+          x
+        </Card>
+      );
+      const card = container.firstElementChild!;
+      const handle = container.querySelector(".dragArea")!;
+      const dataTransfer = {
+        setData: vi.fn(),
+        setDragImage: vi.fn(),
+        items: { add: vi.fn() },
+        effectAllowed: "all",
+        dropEffect: "none",
+      };
+      fireEvent.dragStart(handle, { dataTransfer, clientX: 0, clientY: 0 });
+      expect(onDrag).toHaveBeenCalledOnce();
+      expect(card).toHaveAttribute("data-dragging");
+      fireEvent.dragEnd(handle, { dataTransfer, clientX: 0, clientY: 0 });
+      expect(onDragEnd).toHaveBeenCalledOnce();
+      expect(card).not.toHaveAttribute("data-dragging");
+    });
+
+    it("should not render a handle when disabled", () => {
+      const { container } = render(
+        <Card drag="top" isDisabled>
+          x
+        </Card>
+      );
       expect(container.querySelector(".dragArea")).not.toBeInTheDocument();
     });
   });
 
-  describe('drag="top"', () => {
-    it("should render drag area", () => {
-      const { container } = render(<Card drag="top">x</Card>);
-      expect(container.querySelector(".dragArea")).toBeInTheDocument();
-    });
-
-    it("should apply dragTop class", () => {
-      const { container } = render(<Card drag="top">x</Card>);
-      expect(container.firstElementChild).toHaveClass("dragTop");
-    });
-
-    it("should apply dragIconRotated class on icon", () => {
-      const { container } = render(<Card drag="top">x</Card>);
-      const icon = container.querySelector(".dragArea svg");
-      expect(icon).toHaveClass("dragIconRotated");
-    });
-
-    it("should wrap children in content container", () => {
-      const { container } = render(<Card drag="top">x</Card>);
-      expect(container.querySelector(".content")).toBeInTheDocument();
-    });
-
-    it("should not set role or tabIndex", () => {
-      const { container } = render(<Card drag="top">x</Card>);
-      expect(container.firstElementChild).not.toHaveAttribute("role");
-      expect(container.firstElementChild).not.toHaveAttribute("tabindex");
-    });
-  });
-
-  describe('drag="left"', () => {
-    it("should render drag area", () => {
-      const { container } = render(<Card drag="left">x</Card>);
-      expect(container.querySelector(".dragArea")).toBeInTheDocument();
-    });
-
-    it("should apply dragLeft class", () => {
-      const { container } = render(<Card drag="left">x</Card>);
-      expect(container.firstElementChild).toHaveClass("dragLeft");
-    });
-
-    it("should not apply dragIconRotated class on icon", () => {
-      const { container } = render(<Card drag="left">x</Card>);
-      const icon = container.querySelector(".dragArea svg");
-      expect(icon).not.toHaveClass("dragIconRotated");
-    });
-
-    it("should wrap children in content container", () => {
-      const { container } = render(<Card drag="left">x</Card>);
-      expect(container.querySelector(".content")).toBeInTheDocument();
-    });
-  });
-
-  describe("prop onDrag", () => {
-    it("should call onDrag when drag starts on drag area", () => {
-      const handleDrag = vi.fn();
-      const { container } = render(
-        <Card drag="top" onDrag={handleDrag}>
-          x
-        </Card>
-      );
-      const dragArea = container.querySelector(".dragArea")!;
-      fireEvent.dragStart(dragArea);
-      expect(handleDrag).toHaveBeenCalledOnce();
-    });
-
-    it("should set data-dragging during drag", () => {
-      const { container } = render(
-        <Card drag="top" onDrag={() => {}}>
-          x
-        </Card>
-      );
-      const card = container.firstElementChild!;
-      const dragArea = container.querySelector(".dragArea")!;
-
-      expect(card).not.toHaveAttribute("data-dragging");
-      fireEvent.dragStart(dragArea);
-      expect(card).toHaveAttribute("data-dragging");
-    });
-  });
-
-  describe("prop onDragEnd", () => {
-    it("should call onDragEnd when drag ends", () => {
-      const handleDragEnd = vi.fn();
-      const { container } = render(
-        <Card drag="top" onDragEnd={handleDragEnd}>
-          x
-        </Card>
-      );
-      const dragArea = container.querySelector(".dragArea")!;
-      fireEvent.dragStart(dragArea);
-      fireEvent.dragEnd(dragArea);
-      expect(handleDragEnd).toHaveBeenCalledOnce();
-    });
-
-    it("should remove data-dragging after drag ends", () => {
-      const { container } = render(
-        <Card drag="top" onDrag={() => {}}>
-          x
-        </Card>
-      );
-      const card = container.firstElementChild!;
-      const dragArea = container.querySelector(".dragArea")!;
-
-      fireEvent.dragStart(dragArea);
-      expect(card).toHaveAttribute("data-dragging");
-      fireEvent.dragEnd(dragArea);
-      expect(card).not.toHaveAttribute("data-dragging");
-    });
-  });
-
-  describe("prop isLoading", () => {
-    it("shows a loading skeleton (role=status) and sets aria-busy", () => {
-      const { container } = render(<Card isLoading>Contenu</Card>);
-      // Le wrapper nommé porte l'annonce ; les Skeleton internes sont muets.
+  describe("isLoading", () => {
+    it("should show a loading status, hide children and set aria-busy", () => {
+      const { container } = render(<Card isLoading>Contenu réel</Card>);
       expect(screen.getByRole("status", { name: "Chargement…" })).toBeInTheDocument();
-      expect(container.firstChild).toHaveAttribute("aria-busy", "true");
-    });
-
-    it("hides children when loading", () => {
-      render(<Card isLoading>Contenu réel</Card>);
       expect(screen.queryByText("Contenu réel")).not.toBeInTheDocument();
+      expect(container.firstElementChild).toHaveAttribute("aria-busy", "true");
     });
 
-    it("is not actionable when loading (no button role, onPress not called)", () => {
-      const onPress = vi.fn();
+    it("should not be actionable when loading", () => {
       render(
-        <Card isLoading onPress={onPress}>
+        <Card isLoading onPress={() => {}} href="/x">
           x
         </Card>
       );
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
-      fireEvent.click(screen.getByRole("status", { name: "Chargement…" }));
-      expect(onPress).not.toHaveBeenCalled();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("CardGroup", () => {
+  it("should render radios in single selection mode", async () => {
+    const onChange = vi.fn();
+    render(
+      <CardGroup selectionMode="single" aria-label="Formule" onChange={onChange}>
+        <Card value="essentiel">Essentiel</Card>
+        <Card value="pro">Pro</Card>
+      </CardGroup>
+    );
+    expect(screen.getByRole("radiogroup", { name: "Formule" })).toBeInTheDocument();
+    const radios = screen.getAllByRole("radio");
+    expect(radios).toHaveLength(2);
+    await userEvent.click(screen.getByText("Pro"));
+    expect(onChange).toHaveBeenCalledWith("pro");
+    expect(screen.getByRole("radio", { name: "Pro" })).toBeChecked();
+  });
+
+  it("should render checkboxes in multiple selection mode", async () => {
+    const onChange = vi.fn();
+    render(
+      <CardGroup selectionMode="multiple" aria-label="Options" onChange={onChange}>
+        <Card value="a">Option A</Card>
+        <Card value="b">Option B</Card>
+      </CardGroup>
+    );
+    await userEvent.click(screen.getByText("Option A"));
+    await userEvent.click(screen.getByText("Option B"));
+    expect(onChange).toHaveBeenLastCalledWith(["a", "b"]);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+  });
+
+  it("should mark the selected card with data-selected", () => {
+    render(
+      <CardGroup selectionMode="single" aria-label="Formule" defaultValue="pro">
+        <Card value="essentiel">Essentiel</Card>
+        <Card value="pro">Pro</Card>
+      </CardGroup>
+    );
+    const pro = screen.getByText("Pro").closest(".card");
+    const essentiel = screen.getByText("Essentiel").closest(".card");
+    expect(pro).toHaveAttribute("data-selected");
+    expect(essentiel).not.toHaveAttribute("data-selected");
+  });
+
+  it("should disable every card when the group is disabled", () => {
+    render(
+      <CardGroup selectionMode="multiple" aria-label="Options" isDisabled>
+        <Card value="a">Option A</Card>
+      </CardGroup>
+    );
+    expect(screen.getByRole("checkbox")).toBeDisabled();
   });
 });
