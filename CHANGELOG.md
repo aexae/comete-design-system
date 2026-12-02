@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.220)
+
+- **Contour des surfaces surélevées et des couches modales en clair** (demande d'Axel) : depuis
+  tokens 0.58.0, `surface.raise` et `surface.overlay` sont blanches sur une page blanche, seule
+  l'ombre les détachait. Bordure `border.surface.raise` sur la Card `raised`
+  (`card.raised.color.border`), le Popover et les panneaux de DatePicker, MonthPicker, WeekPicker,
+  YearPicker et TimePicker. Bordure `border.surface.overlay` sur ModalDialog, Drawer et Spotlight. Valeur `border.neutral.subtlest` en clair.
+  Transparente en sombre.
+- **Tokens 0.65.1** (inclut 0.64.0 : contrastes calculés, descriptions de groupes).
+
 ### Modifié (alpha.219)
 
 - **Tokens 0.64.0** : `TOKENS.md` et `tokens.flat.json` publient les contrastes calculés des paires déclarées et les descriptions de familles. Aucun nom de token lu par le DS ne change.

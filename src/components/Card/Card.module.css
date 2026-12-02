@@ -48,8 +48,10 @@
   --_elevation-pressed: var(--card-outlined-elevation-pressed);
 }
 
-/* Raised : surface surélevée neutre, ombre constante, survol par la couleur. */
+/* Raised : surface surélevée neutre, contour (visible en clair seulement), ombre constante,
+   survol par la couleur. */
 .raised {
+  border: var(--card-border-width-default) solid var(--card-raised-color-border);
   --_bg: var(--card-raised-color-surface-default);
   --_bg-hovered: var(--card-raised-color-surface-hovered);
   --_bg-pressed: var(--card-raised-color-surface-pressed);
