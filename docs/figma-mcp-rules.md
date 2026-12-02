@@ -104,6 +104,16 @@ Intensités : `subtlest` < `subtle` < `bold` < `boldest`. États :
 > `brand-*` = surfaces d'identité du tenant (Card, Bleed, IconTile, Text). Voir
 > `docs/adr/0001-theming-couleur-multi-tenant.md` et `0002-semantique-couleurs-statut.md`.
 
+### Choisir un token : lire TOKENS.md
+
+Pour savoir quel token utiliser, lire
+`node_modules/@aexae/comete-design-tokens/build/TOKENS.md` : une table par famille, avec pour
+chaque token sa variable CSS, ses valeurs claire et sombre et sa description (rôle, exemples de
+composants, texte à poser dessus, cas à éviter). Le même contenu existe en JSON,
+`build/tokens.flat.json` (export `@aexae/comete-design-tokens/flat`), pour un outil ou un script.
+Chercher par usage (« placeholder », « focus », « carte ») dans les descriptions plutôt que deviner
+un nom. Ne jamais utiliser un token de la section « Dépréciés ».
+
 ### Retrouver un token depuis une valeur Figma
 
 Préférer `get_variable_defs` (donne directement la variable liée). Si le nœud Figma a une

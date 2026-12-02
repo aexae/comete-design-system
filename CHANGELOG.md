@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.216)
+
+- **Tokens 0.62.0** : le paquet publie `build/tokens.flat.json` et `build/TOKENS.md` (descriptions,
+  valeurs claire et sombre, dépréciés). `CLAUDE.md` et `docs/figma-mcp-rules.md` y renvoient pour
+  choisir un token. Inclut 0.61.0. Aucun nom de token lu par le DS ne change.
+
 ### Modifié (alpha.215)
 
 - **Tokens 0.60.0** : nouveau token `--logo-placeholder-default` (logo client neutre des bases de
