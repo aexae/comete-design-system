@@ -1,5 +1,12 @@
 # TODO
 
+## Tokens 0.63.0, comete.primary et comete.secondary (2026-12-02)
+
+- **Changement de teinte à vérifier** : Button contained comete, Card bold comete et action de la BottomNav passent de `comete-blue-600` à `comete-blue-700`. À contrôler dans Storybook, thème sombre compris (les états survolé et pressé s'y éclaircissent et repassent sous 4,5:1 avec du texte blanc).
+- **Prop `color="comete"`** : inchangée alors que les tokens parlent de `comete.primary`. Pas de valeur `comete-secondary` sur Tag, IconTile, Card ou Button. À arbitrer.
+- **Story Welcome** : accent du titre en `comete-yellow-500` (Or) au lieu de l'orange warning. Rendu à valider par Axel.
+- **Token Explorer et page Couleur** : les nouvelles familles `comete.secondary` et `cycle` n'ont pas de section dédiée dans la story Couleur.
+
 ## Hauteurs minimales et box-sizing (2026-12-02)
 
 - **Pas de reset `box-sizing` global** : le DS n'impose pas `border-box`. Une `min-height` issue d'un

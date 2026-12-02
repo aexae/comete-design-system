@@ -9,17 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Storybook
+### Modifié (alpha.218)
 
-- **Explorateur de tokens refondu** (`Foundation/Tokens`) : description de chaque token (lue dans
-  les commentaires du CSS), recherche par nom, usage et valeur (insensible à la casse et aux
-  accents, termes mis en évidence), filtres par niveau (sémantique, composant, primitive) et par
-  famille avec compteurs, dépréciés masqués par défaut et signalés, aperçus adaptés au type (clair et
-  sombre côte à côte pour les couleurs), nuancier des palettes primitives, détail du token (valeurs,
-  alias, tokens cités cliquables, tokens qui l'utilisent), copie de `var(--nom)` en un clic. Mise en
-  page responsive (cartes sous `tablet`, trois colonnes dès `laptop`) bâtie sur les composants du DS
-  et 100 % tokens. Nouvelle story « Utilisation ». Onglets « Examples » et « Changelog » retirés
-  (redondant pour le premier, historique inexact pour le second).
+- **Tokens 0.63.0** : les tokens sémantiques `--*-comete-*` deviennent `--*-comete-primary-*`
+  (anciens noms gardés en alias dépréciés côté tokens). Le DS lit désormais les nouveaux noms
+  (41 usages, 16 fichiers). Nouvelles familles `--*-comete-secondary-*` (jaune Comète, filets et
+  décoration) et `--border-cycle-*`, `--icon-cycle-*`, `--text-cycle-*` (vacations de jour et de
+  nuit).
+- **Bleu des actions Comète** : `--background-comete-primary-bold-default` passe de
+  `comete-blue-600` à `comete-blue-700` (tokens 0.61.0). Button contained comete, Card bold comete
+  et action de la BottomNav changent de teinte, le texte blanc posé dessus passe AA.
+- **Story Welcome** : l'accent du titre lisait un token de fond (`--background-warning-bold-default`)
+  pour colorer du texte. Il lit maintenant `--text-on-dark-surface-comete-secondary-subtle-default`.
 
 ### Corrigé (alpha.217)
 
@@ -33,6 +34,18 @@ entre versions alpha.
 - **Tokens 0.62.0** : le paquet publie `build/tokens.flat.json` et `build/TOKENS.md` (descriptions,
   valeurs claire et sombre, dépréciés). `CLAUDE.md` et `docs/figma-mcp-rules.md` y renvoient pour
   choisir un token. Inclut 0.61.0. Aucun nom de token lu par le DS ne change.
+
+### Storybook
+
+- **Explorateur de tokens refondu** (`Foundation/Tokens`) : description de chaque token (lue dans
+  les commentaires du CSS), recherche par nom, usage et valeur (insensible à la casse et aux
+  accents, termes mis en évidence), filtres par niveau (sémantique, composant, primitive) et par
+  famille avec compteurs, dépréciés masqués par défaut et signalés, aperçus adaptés au type (clair et
+  sombre côte à côte pour les couleurs), nuancier des palettes primitives, détail du token (valeurs,
+  alias, tokens cités cliquables, tokens qui l'utilisent), copie de `var(--nom)` en un clic. Mise en
+  page responsive (cartes sous `tablet`, trois colonnes dès `laptop`) bâtie sur les composants du DS
+  et 100 % tokens. Nouvelle story « Utilisation ». Onglets « Examples » et « Changelog » retirés
+  (redondant pour le premier, historique inexact pour le second).
 
 ### Modifié (alpha.215)
 

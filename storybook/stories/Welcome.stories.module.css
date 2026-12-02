@@ -52,7 +52,7 @@
 /* L'accent hérite de la taille du titre : « tous les logiciels Comète. » est aussi grand que le
    début de la phrase, seule la couleur change. */
 .heroAccent {
-  color: var(--background-warning-bold-default);
+  color: var(--text-on-dark-surface-comete-secondary-subtle-default);
   font: inherit;
   letter-spacing: inherit;
 }
