@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.215)
+
+- **Tokens 0.60.0** : nouveau token `--logo-placeholder-default` (logo client neutre des bases de
+  démo, calé sur Figma). Descriptions des tokens réécrites selon la règle de rédaction (commentaires
+  du CSS seulement). Aucun nom de token lu par le DS ne change.
+
 ### Changements cassants (BREAKING, alpha.214)
 
 - **Card refondue** (audit comparatif de 11 DS, arbitrages d'Axel du 2026-12-02, voir DECISIONS) :
