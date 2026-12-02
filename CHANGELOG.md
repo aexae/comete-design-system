@@ -15,6 +15,10 @@ entre versions alpha.
   boutons contained colorés, comme dans Figma. Nouvelles bordures `--border-on-dark-surface`,
   `--border-on-light-surface` et leurs variantes par couleur. Renommage 0.52.0 appliqué aux
   fichiers propres à cette branche.
+- **Icônes 0.15.0** : couleurs calées sur les tokens 0.53.0. `default`, `subtle`, `subtlest` et
+  `bold` gardent leur nom et lisent `--icon-neutral-*`. `day`, `night`, `brandBoldest` et
+  `cometeBoldest` disparaissent de `IconColor` (inutilisées dans le DS). Nouvelles couleurs
+  `on-dark-surface-<couleur>` et `on-light-surface-<couleur>`.
 
 ### Changements cassants (BREAKING, alpha.209)
 
