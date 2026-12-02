@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Scène de présentation des stories (BottomNav, Page.Bar, Page.Toolbar), calquée
+   sur les cadres de présentation Figma (nœuds 21140:1176, 21140:1244, 21140:1786) :
+   voile `surface/mask/default`, padding 32, rayon 16, élévation 5. Le composant
+   est posé sur ce voile, à une largeur fixe. 100 % tokens.
+   ========================================================================== */
+
+.frame {
+  box-sizing: border-box;
+  padding: var(--space400);
+  border-radius: var(--radius200);
+  background-color: var(--surface-mask-default);
+  box-shadow: var(--elevation-xlarge);
+}
+
+/* Le contenu est posé sur `surface/default`, comme les instances des cadres Figma : la Page.Bar
+   large et la Page.Toolbar n'ont pas de fond propre et seraient sinon lues sur le voile. */
+.content {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-default);
+}
+
+/* Largeur téléphone : 336 px, la largeur de la BottomNav dans Figma. Sous
+   `BREAKPOINTS.tablet` : la Page y prend sa variante compacte. */
+.phone {
+  width: calc(var(--size3200) + var(--size1000));
+}
+
+/* Largeur mobile : 400 px, la largeur de la toolbar compacte dans Figma (402). Sous
+   `BREAKPOINTS.tablet` : variante compacte. */
+.mobile {
+  width: calc(var(--size3200) + var(--size1000) + var(--size800));
+}
+
+/* Largeur desktop : 608 px, juste au-dessus de `BREAKPOINTS.tablet` (600) pour que la
+   Page (container query) garde sa variante large, comme les cadres Figma. */
+.desktop {
+  width: calc(var(--size6400) + var(--size1200));
+}
+
+/* Largeur desktop large : 768 px, pour une toolbar complète (recherche, filtres,
+   filtres enregistrés, trois actions) qui ne tient pas sur 608 px sans être rognée. */
+.wide {
+  width: calc(var(--size6400) + var(--size3200));
+}
+
+/* Placeholder de contenu (Page.Body des stories de gabarit). */
+.placeholder {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size3200);
+  padding: var(--space200);
+  border: 1px dashed var(--border-neutral-bold);
+  border-radius: var(--radius100);
+  background-color: var(--surface-sunken-default);
+  color: var(--text-default-subtle-default);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+  text-align: center;
+}
+
+/* Remplit la hauteur du Page.Body (qui doit avoir une hauteur résolue : Page en
+   `height`, pas en `minHeight`). Retrait bas = retrait haut du Body, pour un
+   placeholder centré dans l'espace disponible. */
+.fill {
+  height: calc(100% - var(--page-spacing-body-padding-top));
+  min-height: 0;
+}
+
+/* Stories « Layout » : padding vertical seulement (voir withBlockPadding). */
+.blockPadding {
+  padding-block: var(--space200);
+}

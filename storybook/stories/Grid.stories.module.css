@@ -1,0 +1,74 @@
+/* Grid stories — grille de mise en page visible (miroir des styles de grille
+   Figma « mobile » / « tablet » / « desktop »).
+   - colonnes : 4 / 8 / 12
+   - gouttières : --space200 / --space300 / --space400 (16 / 24 / 32 px)
+   - marges : gouttière de Page (--page-spacing-gutter-mobile / -laptop)
+   Seuils : BREAKPOINTS.tablet et BREAKPOINTS.laptop (garde breakpoints.test.ts). */
+
+.frame {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-inline: var(--page-spacing-gutter-mobile);
+  background-color: var(--surface-default);
+}
+
+/* Gouttières par breakpoint. Grid n'a pas de gap responsive : on surcharge
+   `column-gap` (spécificité 0,2,0 > `.grid` 0,1,0). */
+.layoutGrid.layoutGrid {
+  column-gap: var(--space200);
+}
+
+/* Surimpression : posée AU-DESSUS du contenu (comme le calque de grille
+   Figma), transparente aux clics. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding-inline: inherit;
+  pointer-events: none;
+}
+
+.overlay > .layoutGrid {
+  height: 100%;
+}
+
+.column {
+  height: 100%;
+  background-color: var(--background-critical-subtlest-default);
+  opacity: var(--opacity-50);
+  mix-blend-mode: multiply;
+}
+
+/* Mobile : 4 colonnes visibles. */
+.column:nth-child(n + 5) {
+  display: none;
+}
+
+.content {
+  padding-block: var(--space600);
+}
+
+@media (min-width: 600px) {
+  .layoutGrid.layoutGrid {
+    column-gap: var(--space300);
+  }
+  .column:nth-child(n + 5) {
+    display: block;
+  }
+  .column:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .frame {
+    padding-inline: var(--page-spacing-gutter-laptop);
+  }
+  .layoutGrid.layoutGrid {
+    column-gap: var(--space400);
+  }
+  .column:nth-child(n + 9) {
+    display: block;
+  }
+}

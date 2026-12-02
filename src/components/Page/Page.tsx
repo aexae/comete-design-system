@@ -44,7 +44,7 @@ export interface PageProps {
  * - `large` — titre proéminent (32px), pour desktop/tablette.
  * - `compact` — barre de 56px épinglée en haut (sticky), titre tronqué.
  *
- * Omise, la variante est **responsive** : compact sous 900px (`BREAKPOINTS.md`), large au-dessus.
+ * Omise, la variante est **responsive** : compact sous `BREAKPOINTS.tablet`, large au-dessus.
  * Les écrans consommateurs ne devraient normalement pas la forcer.
  */
 export type PageBarSize = "large" | "compact";
@@ -58,12 +58,12 @@ export interface PageBarProps {
   /**
    * Zone unique à gauche du titre. Une seule affordance de navigation à la
    * fois (jamais deux) :
-   * - **page racine** → menu hamburger (mobile web : ouvre la SideNav dans un `Drawer`) ;
-   * - **page de détail** → bouton retour, qui *remplace* le hamburger.
+   * - **page racine** → bouton `LeftPanelOpen` (web sous `BREAKPOINTS.laptop` : ouvre la SideNav dans un `Drawer`) ;
+   * - **page de détail** → bouton retour, qui *remplace* le bouton `LeftPanelOpen`.
    *
-   * La visibilité du hamburger est **pilotée par l'app** : elle ne le rend que
+   * La visibilité du bouton `LeftPanelOpen` est **pilotée par l'app** : elle ne le rend que
    * lorsque la SideNav est repliée (elle gère déjà cet état via son propre
-   * breakpoint). Sur desktop, SideNav persistante ⇒ pas de hamburger ici.
+   * breakpoint). Sur desktop, SideNav persistante ⇒ pas de bouton d'ouverture ici.
    */
   leading?: ReactNode;
   /**
@@ -75,7 +75,7 @@ export interface PageBarProps {
   trailing?: ReactNode;
   /**
    * Force la variante d'affichage. Par défaut (omise), la variante est choisie
-   * automatiquement selon le breakpoint (compact < 900px, large ≥ 900px).
+   * automatiquement selon le breakpoint (compact sous `BREAKPOINTS.tablet`, large à partir de `tablet`).
    */
   size?: PageBarSize;
   /** Classe CSS additionnelle. */
@@ -240,14 +240,14 @@ Page.displayName = "Page";
 /**
  * Page.Bar — barre de page unifiée (titre + navigation + actions globales).
  *
- * Trois zones : `leading` (une seule affordance nav — hamburger OU retour),
+ * Trois zones : `leading` (une seule affordance nav — ouverture de la nav `LeftPanelOpen` OU retour),
  * `title` (obligatoire, rendu en `<h1>`) et un `trailing` où le layout `Page`
  * injecte les actions globales (notifications, réglages, avatar) ; la page peut
  * y ajouter des actions spécifiques via `trailing`.
  *
  * Le titre est **responsive** selon la largeur de la Page (via `@container`),
  * sans que le consommateur ne passe `size` : `compact` (barre 56px épinglée,
- * titre tronqué) sous 900px, `large` (titre 32px) au-dessus. `size` permet de
+ * titre tronqué) sous `BREAKPOINTS.tablet`, `large` (titre 32px) au-dessus. `size` permet de
  * forcer une variante si besoin.
  *
  * ```tsx
@@ -296,7 +296,7 @@ PageBar.displayName = "Page.Bar";
  * contrôles) et `end` (actions, poussées à droite).
  *
  * Sur une seule ligne à toutes les largeurs : recherche puis `start` à
- * gauche, `end` à droite. Sous 900px (container `page`), les boutons
+ * gauche, `end` à droite. Sous `BREAKPOINTS.tablet` (container `page`), les boutons
  * `collapseLabel` passent en icône seule et la recherche se comprime jusqu'à
  * son plancher (160px, placeholder préservé) — sans jamais descendre sur une
  * seconde rangée.

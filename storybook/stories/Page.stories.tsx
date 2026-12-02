@@ -6,10 +6,7 @@ import {
   Button,
   ButtonGroup,
   Cluster,
-  Grid,
-  Card,
   SearchField,
-  SectionMessage,
 } from "@aexae/comete-design-system/components";
 import { expect } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
@@ -25,6 +22,7 @@ import {
 } from "./_filtresOptionB";
 import css from "./Page.stories.module.css";
 import filtresCss from "./FiltresOptionB.stories.module.css";
+import { ContentPlaceholder } from "./_stage";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -79,9 +77,10 @@ type Story = StoryObj<typeof Page>;
 // -----------------------------------------------------------------------
 // Helpers
 
-function Gutters({ children }: { children: React.ReactNode }) {
-  return <div style={{ paddingInline: "var(--space300)", minHeight: "100vh" }}>{children}</div>;
-}
+// Hauteur de la Page dans les stories : tout le viewport Storybook (layout fullscreen).
+// Une hauteur DÉFINIE (et non `minHeight`) donne au Page.Body (flex 1) une hauteur
+// résolue, que le placeholder `fill` peut remplir.
+const FULL_HEIGHT = { height: "100vh" } as const;
 
 // -----------------------------------------------------------------------
 // Stories
@@ -97,79 +96,63 @@ export const Default: Story = {
     const [f, setF] = useState<Filters>(emptyFilters);
     const { views, save, remove } = useSavedViews();
     return (
-      <Gutters>
-        <Page globalActions={<PageGlobalActions />}>
-          <Page.Bar title="Agents" />
-          <Page.Toolbar
-            search={
-              <SearchField
-                aria-label="Rechercher"
-                placeholder="Rechercher un agent"
-                value={f.nameQuery}
-                onChange={(v) => setF({ ...f, nameQuery: v })}
-              />
-            }
-            filters={
-              <FiltresPanel
-                filters={f}
-                onChange={setF}
-                views={views}
-                onSaveView={(name) => save(name, f)}
-                scrollClassName={filtresCss["scroll"]}
-                textActionClassName={filtresCss["textAction"]}
-              />
-            }
-            end={
-              <Cluster gap="100">
-                <SavedSearchesMenu
-                  views={views}
-                  current={f}
-                  onApply={(v) => setF(v.filters)}
-                  onDelete={remove}
-                />
-                <ButtonGroup>
-                  <Button
-                    color="comete"
-                    iconBefore="Add"
-                    collapseLabel
-                    shape="square"
-                    aria-label="Nouvel agent"
-                  >
-                    Nouvel agent
-                  </Button>
-                  <Button className={css["hideUnderCompact"]}>Exporter</Button>
-                  <Button shape="square" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
-                </ButtonGroup>
-              </Cluster>
-            }
-          />
-          {/* Tags des critères actifs, sous la barre. */}
-          <div style={{ paddingInline: "var(--page-gutter)" }}>
-            <ActiveFilterTags
+      <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+        <Page.Bar title="Agents" />
+        <Page.Toolbar
+          search={
+            <SearchField
+              aria-label="Rechercher"
+              placeholder="Rechercher un agent"
+              value={f.nameQuery}
+              onChange={(v) => setF({ ...f, nameQuery: v })}
+            />
+          }
+          filters={
+            <FiltresPanel
               filters={f}
               onChange={setF}
+              views={views}
+              onSaveView={(name) => save(name, f)}
+              scrollClassName={filtresCss["scroll"]}
               textActionClassName={filtresCss["textAction"]}
             />
-          </div>
-          <Page.Body>
-            <SectionMessage appearance="information" style={{ marginBottom: 16 }}>
-              Message d&apos;accueil (texte par défaut)
-            </SectionMessage>
-            <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="200">
-              {Array.from({ length: 9 }, (_, i) => (
-                <Grid.Col key={i}>
-                  <Card appearance="outlined">
-                    <div style={{ padding: "var(--space200)" }}>
-                      <strong>Agent {i + 1}</strong>
-                      <p style={{ margin: "var(--space100) 0 0" }}>Description courte</p>
-                    </div>
-                  </Card>
-                </Grid.Col>
-              ))}
-            </Grid>
-          </Page.Body>
-        </Page>
-      </Gutters>
+          }
+          end={
+            <Cluster gap="100">
+              <SavedSearchesMenu
+                views={views}
+                current={f}
+                onApply={(v) => setF(v.filters)}
+                onDelete={remove}
+              />
+              <ButtonGroup>
+                <Button
+                  color="comete"
+                  iconBefore="Add"
+                  collapseLabel
+                  shape="square"
+                  aria-label="Nouvel agent"
+                >
+                  Nouvel agent
+                </Button>
+                <Button className={css["hideUnderCompact"]}>Exporter</Button>
+                <Button shape="square" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
+              </ButtonGroup>
+            </Cluster>
+          }
+        />
+        {/* Tags des critères actifs, sous la barre. */}
+        <div style={{ paddingInline: "var(--page-gutter)" }}>
+          <ActiveFilterTags
+            filters={f}
+            onChange={setF}
+            textActionClassName={filtresCss["textAction"]}
+          />
+        </div>
+        <Page.Body>
+          <ContentPlaceholder fill />
+        </Page.Body>
+      </Page>
     );
   },
 };
@@ -178,23 +161,21 @@ export const Default: Story = {
 export const LongTitle: Story = {
   name: "Long title",
   render: () => (
-    <Gutters>
-      <Page globalActions={<PageGlobalActions />}>
-        <Page.Bar title="Un titre de page extrêmement long qui doit être tronqué avec une ellipse quand l'espace disponible n'est pas suffisant" />
-        <Page.Body>
-          <p>Contenu…</p>
-        </Page.Body>
-      </Page>
-    </Gutters>
+    <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+      <Page.Bar title="Un titre de page extrêmement long qui doit être tronqué avec une ellipse quand l'espace disponible n'est pas suffisant" />
+      <Page.Body>
+        <ContentPlaceholder fill />
+      </Page.Body>
+    </Page>
   ),
 };
 
 // -----------------------------------------------------------------------
 // Page complète responsive — le layout porte les actions globales
 //
-// La responsivité est pilotée par le VRAI viewport (addon Storybook), pas par
-// un cadre à largeur fixe : Grid réagit au viewport, Page.Bar au @container et
-// Page.Toolbar wrappe. Un simple div étroit laisserait Grid en mode desktop.
+// Changer le viewport (addon Storybook) ou réduire la fenêtre change la largeur de
+// la Page : Page.Bar et les boutons `collapseLabel` de Page.Toolbar réagissent à
+// cette largeur (container query `page`, seuil `BREAKPOINTS.tablet`), pas au viewport.
 
 /**
  * Page de listing complète. La page **ne passe aucun `trailing`** : le trio
@@ -205,18 +186,19 @@ export const LongTitle: Story = {
  * pour « Nouvel agent », `aria-label` conservé) et « Exporter » est **masqué**
  * (replié dans « ⋯ »). Les icônes seules de la toolbar sont **squared**
  * (`shape="square"`) pour rester alignées sur les boutons à label.
- * `Page.Body` = grille de cartes responsive.
+ * `Page.Body` = placeholder de contenu.
  */
 function ListingPage({ leading }: { leading?: React.ReactNode }) {
   const [f, setF] = useState<Filters>(emptyFilters);
   const { views, save, remove } = useSavedViews();
   return (
-    <Page globalActions={<PageGlobalActions />} style={{ minHeight: "100vh" }}>
+    <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
       <Page.Bar title="Agents" leading={leading} />
       <Page.Toolbar
-        /* Slot dédié : le layout borne le champ (160–240px), le compresse avec
-           un plancher entre 480 et 767px, et le passe en PLEINE LARGEUR sur sa
-           propre rangée sous 480px — le placeholder n'est jamais tronqué. */
+        /* Slot dédié : le layout borne le champ entre
+           `--page-toolbar-size-search-min-width` et `-max-width`, le comprime
+           quand la place manque et le garde sur la ligne des actions à toutes
+           les largeurs (aucun breakpoint) : le placeholder n'est jamais tronqué. */
         search={
           <SearchField
             aria-label="Rechercher"
@@ -280,38 +262,29 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
         />
       </div>
       <Page.Body>
-        <Grid columns={{ mobile: 1, tablet: 2, desktop: 3 }} gap="200">
-          {Array.from({ length: 9 }, (_, i) => (
-            <Grid.Col key={i}>
-              <Card appearance="outlined">
-                <div style={{ padding: "var(--space200)" }}>
-                  <strong>Agent {i + 1}</strong>
-                  <p style={{ margin: "var(--space100) 0 0" }}>Description courte</p>
-                </div>
-              </Card>
-            </Grid.Col>
-          ))}
-        </Grid>
+        <ContentPlaceholder fill />
       </Page.Body>
     </Page>
   );
 }
 
-const HAMBURGER = <Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir le menu" />;
+const NAV_OPEN = (
+  <Button appearance="subtle" iconBefore="LeftPanelOpen" aria-label="Ouvrir la navigation" />
+);
 
 /**
  * **Full page — responsive.** Une seule story : changer le viewport via la
  * barre d'outils Storybook (desktop / tablette / mobile) fait réagir la vraie
- * page — Grid (media queries), Page.Bar (`@container` : large ⇄ compacte
- * épinglée) et Page.Toolbar (wrap, « Filtres » en icône seule ronde,
- * « Exporter » replié dans « ⋯ »). Le placeholder « Rechercher » n'est jamais
- * tronqué (min-width sur le champ). Le hamburger est montré en permanence pour
+ * page — Page.Bar (`@container` : large ⇄ compacte épinglée) et
+ * Page.Toolbar (une seule ligne, « Filtres » et l'action primaire en icône seule,
+ * « Exporter » replié dans « ⋯ »), sous `BREAKPOINTS.tablet` de largeur de Page. Le placeholder « Rechercher » n'est jamais
+ * tronqué (min-width sur le champ). Le bouton LeftPanelOpen est montré en permanence pour
  * la démo — en contexte réel, l'app ne le rend que SideNav repliée.
  */
 export const FullPage: Story = {
   name: "Full page",
   parameters: { controls: { disable: true }, layout: "fullscreen" },
-  render: () => <ListingPage leading={HAMBURGER} />,
+  render: () => <ListingPage leading={NAV_OPEN} />,
 };
 
 // -----------------------------------------------------------------------
@@ -330,7 +303,13 @@ export const StickyBarBehaviour: Story = {
       <Page.Bar
         size="compact"
         title="Agents"
-        leading={<Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir le menu" />}
+        leading={
+          <Button
+            appearance="subtle"
+            iconBefore="LeftPanelOpen"
+            aria-label="Ouvrir la navigation"
+          />
+        }
       />
       <Page.Toolbar
         search={<SearchField aria-label="Rechercher" placeholder="Rechercher…" />}
@@ -359,5 +338,67 @@ export const StickyBarBehaviour: Story = {
     void expect(window.getComputedStyle(bar).position).toBe("sticky");
     // …la toolbar ne l'est pas (elle défile avec le contenu).
     void expect(window.getComputedStyle(toolbar).position).not.toBe("sticky");
+  },
+};
+
+// -----------------------------------------------------------------------
+// Page mobile — boutons sans libellé dans la toolbar
+
+/**
+ * **Page mobile** (viewport « Mobile agent ») : barre compacte avec le bouton
+ * `LeftPanelOpen`, toolbar en **boutons sans libellé** (icône seule, `aria-label`
+ * obligatoire), comme la variante compacte de Figma : recherche, « Filtres » réduit,
+ * action primaire « + » et actions secondaires `subtle`.
+ */
+export const Mobile: Story = {
+  globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
+  parameters: { controls: { disable: true }, layout: "fullscreen" },
+  render: function MobilePage() {
+    const [f, setF] = useState<Filters>(emptyFilters);
+    const { views, save } = useSavedViews();
+    return (
+      <Page globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+        <Page.Bar title="Agents" leading={NAV_OPEN} />
+        <Page.Toolbar
+          search={
+            <SearchField
+              aria-label="Rechercher"
+              placeholder="Rechercher"
+              value={f.nameQuery}
+              onChange={(v) => setF({ ...f, nameQuery: v })}
+            />
+          }
+          filters={
+            <FiltresPanel
+              filters={f}
+              onChange={setF}
+              views={views}
+              onSaveView={(name) => save(name, f)}
+              collapseLabel
+              scrollClassName={filtresCss["scroll"]}
+              textActionClassName={filtresCss["textAction"]}
+            />
+          }
+          end={
+            <Cluster gap="100">
+              <Button color="comete" iconBefore="Add" shape="square" aria-label="Nouvel agent" />
+              <Button appearance="subtle" iconBefore="Download" aria-label="Exporter" />
+              <Button appearance="subtle" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
+            </Cluster>
+          }
+        />
+        <Page.Body>
+          <ContentPlaceholder fill />
+        </Page.Body>
+      </Page>
+    );
+  },
+  // Toutes les actions de la toolbar sont des icônes seules, nommées par `aria-label`.
+  play: async ({ canvasElement }) => {
+    for (const name of ["Nouvel agent", "Exporter", "Plus d'actions"]) {
+      const button = canvasElement.querySelector<HTMLElement>(`button[aria-label="${name}"]`);
+      await expect(button).not.toBeNull();
+      await expect(button?.textContent?.trim() ?? "").toBe("");
+    }
   },
 };

@@ -1,14 +1,12 @@
 // Page.Toolbar — stories isolées du sous-composant
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ReactNode } from "react";
 import { useState } from "react";
+import { within, expect } from "storybook/test";
 import {
   Page,
-  Avatar,
   Button,
   ButtonGroup,
   SearchField,
-  Badge,
   Cluster,
   Divider,
 } from "@aexae/comete-design-system/components";
@@ -25,13 +23,10 @@ import {
 } from "./_filtresOptionB";
 import css from "./Page.stories.module.css";
 import filtresCss from "./FiltresOptionB.stories.module.css";
+import { ComponentStage, ContentPlaceholder } from "./_stage";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
-
-function Gutters({ children }: { children: ReactNode }) {
-  return <div style={{ paddingInline: "var(--space300)" }}>{children}</div>;
-}
 
 const meta = {
   title: "Layout/Page/Toolbar",
@@ -68,8 +63,8 @@ const meta = {
         />
       ),
     },
-    layout: "fullscreen",
-    design: { type: "figma", url: figmaUrl("4559:6522") },
+    layout: "centered",
+    design: { type: "figma", url: figmaUrl("21140:1786") },
   },
 } satisfies Meta<typeof Page>;
 
@@ -96,9 +91,8 @@ export const Full: Story = {
     const [f, setF] = useState<Filters>(emptyFilters);
     const { views, save, remove } = useSavedViews();
     return (
-      <Gutters>
+      <ComponentStage width="wide">
         <Page globalActions={null}>
-          <Page.Bar title="Agents" trailing={<Avatar size="medium" initials="AC" />} />
           <Page.Toolbar
             search={
               <SearchField
@@ -153,7 +147,7 @@ export const Full: Story = {
           </div>
           <Divider />
         </Page>
-      </Gutters>
+      </ComponentStage>
     );
   },
 };
@@ -170,9 +164,8 @@ export const SearchOnly: Story = {
     const [f, setF] = useState<Filters>(emptyFilters);
     const { views, save } = useSavedViews();
     return (
-      <Gutters>
+      <ComponentStage width="desktop">
         <Page globalActions={null}>
-          <Page.Bar title="Main courante" />
           <Page.Toolbar
             search={
               <SearchField
@@ -204,7 +197,7 @@ export const SearchOnly: Story = {
           </div>
           <Divider />
         </Page>
-      </Gutters>
+      </ComponentStage>
     );
   },
 };
@@ -216,9 +209,8 @@ export const SearchOnly: Story = {
 export const ActionsOnly: Story = {
   name: "Actions only",
   render: () => (
-    <Gutters>
+    <ComponentStage width="desktop">
       <Page globalActions={null}>
-        <Page.Bar title="Planning du site" />
         <Page.Toolbar
           end={
             <ButtonGroup>
@@ -233,7 +225,7 @@ export const ActionsOnly: Story = {
         />
         <Divider />
       </Page>
-    </Gutters>
+    </ComponentStage>
   ),
 };
 
@@ -243,17 +235,14 @@ export const ActionsOnly: Story = {
  */
 export const None: Story = {
   render: () => (
-    <Gutters>
+    <ComponentStage width="desktop">
       <Page globalActions={null}>
-        <Page.Bar title="Paramètres du compte" trailing={<Avatar size="medium" initials="AC" />} />
+        <Page.Bar title="Paramètres du compte" />
         <Page.Body>
-          <Cluster gap="200">
-            <Badge label="En ligne" appearance="success" />
-            <Badge label="Admin" appearance="accentPurple" />
-          </Cluster>
+          <ContentPlaceholder />
         </Page.Body>
       </Page>
-    </Gutters>
+    </ComponentStage>
   ),
 };
 
@@ -270,9 +259,8 @@ export const WithActiveFilters: Story = {
     const [f, setF] = useState<Filters>(initialFilters);
     const { views, save, remove } = useSavedViews();
     return (
-      <Gutters>
+      <ComponentStage width="wide">
         <Page globalActions={null}>
-          <Page.Bar title="Agents" trailing={<Avatar size="medium" initials="AC" />} />
           <Page.Toolbar
             search={
               <SearchField
@@ -327,7 +315,75 @@ export const WithActiveFilters: Story = {
           </div>
           <Divider />
         </Page>
-      </Gutters>
+      </ComponentStage>
     );
+  },
+};
+
+/**
+ * **Toolbar — compacte (téléphone)**, comme la variante `size=compact` de Figma : la Page
+ * fait la largeur d'un téléphone (sous `BREAKPOINTS.tablet`), la bascule est **automatique**
+ * (container query `page`) : « Filtres » et l'action primaire passent en icône seule
+ * (`collapseLabel`, `aria-label` conservé). Les actions secondaires sont déjà en icône
+ * seule `subtle`, comme dans Figma.
+ *
+ * Le composant n'a pas de variante compacte propre : seuls les boutons qui portent
+ * `collapseLabel` se réduisent. Un bouton à label sans `collapseLabel` garde son label.
+ */
+export const Compact: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("18874:55916") } },
+  render: function CompactToolbar() {
+    const [f, setF] = useState<Filters>(initialFilters);
+    const { views, save } = useSavedViews();
+    return (
+      <ComponentStage width="mobile">
+        <Page globalActions={null}>
+          <Page.Toolbar
+            search={
+              <SearchField
+                aria-label="Rechercher"
+                placeholder="Rechercher"
+                value={f.nameQuery}
+                onChange={(v) => setF({ ...f, nameQuery: v })}
+              />
+            }
+            filters={
+              <FiltresPanel
+                filters={f}
+                onChange={setF}
+                views={views}
+                onSaveView={(name) => save(name, f)}
+                collapseLabel
+                scrollClassName={filtresCss["scroll"]}
+                textActionClassName={filtresCss["textAction"]}
+              />
+            }
+            end={
+              <Cluster gap="100">
+                <Button
+                  color="comete"
+                  iconBefore="Add"
+                  collapseLabel
+                  shape="square"
+                  aria-label="Nouvel agent"
+                >
+                  Nouvel agent
+                </Button>
+                <Button appearance="subtle" iconBefore="Image" aria-label="Galerie" />
+                <Button appearance="subtle" iconBefore="MoreHoriz" aria-label="Plus d'actions" />
+              </Cluster>
+            }
+          />
+        </Page>
+      </ComponentStage>
+    );
+  },
+  // Sous `BREAKPOINTS.tablet` de Page, le label de l'action primaire est masqué ; le nom
+  // accessible reste celui de l'`aria-label`.
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const primary = canvas.getByRole("button", { name: "Nouvel agent" });
+    const label = within(primary).getByText("Nouvel agent");
+    await expect(getComputedStyle(label).display).toBe("none");
   },
 };

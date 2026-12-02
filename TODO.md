@@ -4,9 +4,9 @@
 
 - **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
 - **`tools/powerbi-kit/config/theme-tokens.json`** : environ 70 anciens noms. Renommage pris en charge par la session du kit après le merge.
-- **Page Welcome de Storybook** : `--border-on-dark-surface` (3 usages) est retiré de Figma, sans remplaçant. Choisir un token de bordure sur surface sombre fixe ou en créer un dans Figma.
-- **Contraste du texte des boutons contained sur `bold` en sombre** : sous AA au repos pour comete, brand, information, success, teal, purple, magenta et blue-grey (voir le TODO des tokens 0.52.0). À arbitrer côté tokens.
-- **Branche `breakpoints-navigation`** : non fusionnée, elle part d'avant la migration. Rejouer le renommage des tokens dessus avant son merge (la garde `deprecatedTokens` le signalera). La PR #11 des tokens (breakpoints) s'annonce aussi en 0.52.0 et doit passer en 0.53.0.
+- ~~**Page Welcome de Storybook**~~ : FAIT en tokens 0.53.0, `--border-on-dark-surface` est de nouveau un token canonique (avec `--border-on-light-surface` et les variantes par couleur).
+- **Contraste du texte des boutons contained** (tokens 0.53.0, texte blanc comme dans Figma) : encore sous AA au repos pour comete (4,0), brand sombre (4,0), success et teal sombres (3,6), turquoise (2,5). À arbitrer côté tokens.
+- ~~**Branche `breakpoints-navigation`**~~ : FAIT, main fusionné et tokens renommés (alpha.209). La PR #11 des tokens (breakpoints) devra prendre le numéro 0.54.0.
 
 ## BottomNavItem sans pastille (2026-11-30)
 
@@ -528,18 +528,14 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
 - **Aucun mapping Code Connect** (`*.figma.tsx`) : le MCP ne peut pas relier les
   instances `❖` aux composants du code. Piste : `/figma-code-connect` sur les composants
   les plus utilisés (Button, Text, Stack, Icon, Card).
-- ~~**Breakpoints : noms et valeurs des tokens**~~ : FAIT côté tokens (PR
-  aexae/comete-design-tokens#10, 0.49.0 : `--breakpoint-sm/md/lg` = 600/900/1200).
-  Reste, une fois la 0.49.0 publiée : monter la dépendance du DS et ajouter dans
-  `breakpoints.test.ts` une garde `--breakpoint-*` == `BREAKPOINTS`.
+- ~~**Breakpoints : noms et valeurs des tokens**~~ : FAIT (PR aexae/comete-design-tokens#10,
+  0.49.0 : `--breakpoint-watch/mobile/tablet/laptop/desktop/tv`). Reste, une fois la 0.49.0
+  publiée : monter la dépendance du DS et ajouter dans `breakpoints.test.ts` une garde
+  `--breakpoint-*` == `BREAKPOINTS`.
 - ~~**Seuil hors échelle à 767 px**~~ : FAIT (alpha.205), `Page` et `Button collapseLabel`
-  basculent sous `md` (`max-width: 899px`), gardé par `breakpoints.test.ts`. Restes :
-  - le seuil de navigation de l'application (BottomNav ≤ 768 px, SideNav ≥ 769 px, documenté
-    dans les stories SideNav, BottomNav, PageTemplates et GuidelinesAnatomieListe) reste à
-    768 : c'est un seuil viewport des applications, hors échelle `BREAKPOINTS`. À arbitrer ;
-  - commentaire de `Page.stories.tsx` (« plancher entre 480 et 767px » du champ de recherche) :
-    aucun seuil 480 ni 767 n'existe dans le CSS de `Page`, commentaire périmé ;
-  - Figma : vérifier que la doc de `Page.Bar` / `Button` ne cite pas 768 px.
+  basculent sous `tablet` (`max-width: 599px`), la navigation de l'application aussi ; toutes
+  les largeurs (CSS, JS, docs) passent par `BREAKPOINTS` ou `breakpointUp/Down`, garde CI sur
+  tout le CSS. Commentaire périmé de `Page.stories.tsx` corrigé.
 - ~~**`vite.lib.config.ts`** : commentaire `libInjectCss` dupliqué~~ : FAIT (l'en-tête
   citait aussi un `tsconfig.build.json` inexistant, corrigé).
 - **Clone local `../comete-icons` en 0.11.1** alors que le DS dépend de 0.14.0 : le
@@ -547,3 +543,59 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
 - **`git pull` avec autostash** : le 27/11 un pull a laissé `DECISIONS.md` en conflit
   (`Updated upstream` / `Stashed changes`) et un `.git/REBASE_HEAD` du 15/11 traîne.
   Vérifier qu'aucun rebase n'est en suspens (`git status`), puis le supprimer.
+
+## Figma : breakpoints alignés sur `BREAKPOINTS` (2026-11-27)
+
+Fichier DS `YO9cW75K8aLcM5BbojZAqB`. La mise à jour Figma (collection `base/breakpoints`,
+tableau « Breakpoints » de la page Variables, descriptions du ❖ Page et des gouttières) est
+faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `tablet` 600 ·
+`laptop` 1200 · `desktop` 1536 · `tv` 1920.
+
+- **◆ Browser and devices previews** : variantes `breakpoint = mobile (480–767px)`,
+  `tablet (744–1133px)`, `desktop (1768–2159px)`. Ce sont des tailles de maquettes
+  d'appareils, pas des seuils, mais la propriété s'appelle `breakpoint` : la renommer
+  (`device`) éviterait la confusion.
+- **Applications** : remplacer leurs seuils de navigation en dur (768/769) par
+  `matchMedia(breakpointUp("tablet"))` (application) et `breakpointUp("laptop")` (web), et
+  migrer `hideBelow` / `Grid desktop` (voir CHANGELOG alpha.205).
+
+## Navigation : icône LeftPanelOpen / LeftPanelClose (2026-11-27)
+
+- **Figma** : dessiner l'état « nav dans un Drawer » avec le bouton `LeftPanelClose` dans
+  l'en-tête (`SideNav.Header onClose` en code) ; aucun exemple ne le montre aujourd'hui.
+- **Applications** : remplacer l'icône `Menu` du bouton d'ouverture de la nav par
+  `LeftPanelOpen`, et `showToggle={false}` par `onClose` dans le Drawer.
+
+## Animations, stories de page, Grid (2026-11-30)
+
+- **Garde tokens ↔ DS** : une fois les tokens 0.52.0 publiés (PR tokens #11), monter le peer et
+  ajouter dans `breakpoints.test.ts` la vérification `--breakpoint-*` == `BREAKPOINTS`.
+- **PageToolbar compacte** : pas de variante compacte en code (Figma : `size=compact`, actions
+  secondaires en icône seule). Seuls les boutons `collapseLabel` se réduisent. À décider : variante
+  ou réduction automatique des boutons de la toolbar (exige un `aria-label` sur chacun).
+- **`--page-gutter`** suit l'écran (`@media` laptop) alors que la barre et les boutons suivent la
+  Page (`@container`) : basculer la gouttière en container query.
+- **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
+  (plancher 160). À traiter avec la variante compacte.
+- **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).
+- **SideNav** : `shortTitle` et le contenu `rail` des sections changent de texte sans morph ;
+  l'indicateur de sélection peut avoir une image de retard (ResizeObserver).
+- **Drawer** : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
+  `bottom` reposent sur la même règle. Revue visuelle humaine à faire.
+- **Grid** : pas de gouttière par breakpoint ni de préréglage « grille de mise en page »
+  4 / 8 / 12 colonnes (gouttières 16 / 24 / 32, Figma) ; la story force `column-gap` en CSS.
+  Proposition : `columnGap` responsive et un préréglage `layout`.
+- **Figma, styles de grille** : relier colonnes et gouttières à des variables locales (liens vers
+  des collections absentes « Tokens », « Measurements »), corriger le nombre de colonnes
+  `desktop` lié à `size150`, renommer `desktop` en `laptop`.
+- **Figma, Page.Bar** : icône réglages présente dans Figma, absente des actions globales des
+  stories.
+
+## Cadres de présentation : voile plus foncé dans Figma (2026-11-30)
+
+- Les cadres Figma (21140:1176, 21140:1244, 21140:1786) utilisent le même voile que le code
+  (`surface/mask/default`, `grey/alpha/500A`, 49 %), mais leur élévation `elevation-5` a
+  « Show behind transparent areas » coché : l'ombre se dessine aussi sous le voile translucide
+  et l'assombrit. En CSS, `box-shadow` n'est jamais peint sous l'élément : Storybook montre le
+  voile seul. À trancher : décocher l'option dans Figma (Figma = code, recommandé), ou foncer le
+  cadre des stories avec un token dédié.

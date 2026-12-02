@@ -5,6 +5,19 @@
    ========================================================================== */
 
 /* ==========================================================================
+   Durées d'animation — entrée plus longue (décélération, le panneau parcourt
+   tout son côté), sortie plus courte (accélération), comme les tiroirs MUI /
+   Material (225 / 195 ms) ramenés à l'échelle des tokens.
+   ========================================================================== */
+
+.overlay,
+.overlayTransparent,
+.modal {
+  --_drawer-enter-duration: var(--duration-slow);
+  --_drawer-exit-duration: var(--duration-normal);
+}
+
+/* ==========================================================================
    Overlay (blanket partagé)
    ========================================================================== */
 
@@ -14,12 +27,14 @@
   z-index: var(--z-index-overlay);
   background-color: var(--blanket-default);
 
+  /* Le voile anime sa COULEUR, pas son opacité : une opacité sur l'overlay
+     s'appliquerait aussi au panneau qu'il contient (effet de fondu). */
   &[data-entering] {
-    animation: overlay-fade-in 200ms ease-out;
+    animation: overlay-fade-in var(--_drawer-enter-duration) var(--easing-entrance);
   }
 
   &[data-exiting] {
-    animation: overlay-fade-out 150ms ease-in;
+    animation: overlay-fade-out var(--_drawer-exit-duration) var(--easing-exit) forwards;
   }
 }
 
@@ -32,19 +47,13 @@
 
 @keyframes overlay-fade-in {
   from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+    background-color: transparent;
   }
 }
 
 @keyframes overlay-fade-out {
-  from {
-    opacity: 1;
-  }
   to {
-    opacity: 0;
+    background-color: transparent;
   }
 }
 
@@ -55,6 +64,28 @@
 .modal {
   z-index: var(--z-index-modal);
   outline: none;
+}
+
+/* React Aria pose `data-entering` / `data-exiting` sur l'overlay et sur ce
+   `Modal`, jamais sur le `Dialog` (le panneau). Il garde ces attributs, et
+   retarde le démontage, tant que CET élément a une animation en cours : on lui
+   donne donc une animation neutre de même durée que le glissement du panneau,
+   y compris sans voile (drawers empilés, overlay transparent). */
+.modal[data-entering] {
+  animation: drawer-hold var(--_drawer-enter-duration) linear;
+}
+
+.modal[data-exiting] {
+  animation: drawer-hold var(--_drawer-exit-duration) linear forwards;
+}
+
+@keyframes drawer-hold {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+  }
 }
 
 /* ==========================================================================
@@ -74,11 +105,9 @@
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  transition:
-    top 200ms ease-out,
-    bottom 200ms ease-out,
-    left 200ms ease-out,
-    right 200ms ease-out;
+  transition-property: top, bottom, left, right;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--easing-default);
 }
 
 /* Depth shade overlay — darkens drawers that sit behind the topmost */
@@ -90,7 +119,7 @@
   border-radius: inherit;
   pointer-events: none;
   z-index: 1;
-  transition: background-color 200ms ease-out;
+  transition: background-color var(--duration-normal) var(--easing-default);
 }
 
 /* ==========================================================================
@@ -208,35 +237,47 @@
 }
 
 /* ==========================================================================
-   Slide animations — per placement
+   Slide animations — le panneau entre et sort par SON côté (hors écran),
+   opaque, sans fondu. Décélération à l'entrée, accélération à la sortie.
    ========================================================================== */
 
-.drawer[data-entering].left {
-  animation: slide-in-left 200ms ease-out;
+.modal[data-entering] .drawer.left {
+  animation: slide-in-left var(--_drawer-enter-duration) var(--easing-entrance);
 }
-.drawer[data-exiting].left {
-  animation: slide-out-left 150ms ease-in;
-}
-
-.drawer[data-entering].right {
-  animation: slide-in-right 200ms ease-out;
-}
-.drawer[data-exiting].right {
-  animation: slide-out-right 150ms ease-in;
+.modal[data-exiting] .drawer.left {
+  animation: slide-out-left var(--_drawer-exit-duration) var(--easing-exit) forwards;
 }
 
-.drawer[data-entering].top {
-  animation: slide-in-top 200ms ease-out;
+.modal[data-entering] .drawer.right {
+  animation: slide-in-right var(--_drawer-enter-duration) var(--easing-entrance);
 }
-.drawer[data-exiting].top {
-  animation: slide-out-top 150ms ease-in;
+.modal[data-exiting] .drawer.right {
+  animation: slide-out-right var(--_drawer-exit-duration) var(--easing-exit) forwards;
 }
 
-.drawer[data-entering].bottom {
-  animation: slide-in-bottom 200ms ease-out;
+.modal[data-entering] .drawer.top {
+  animation: slide-in-top var(--_drawer-enter-duration) var(--easing-entrance);
 }
-.drawer[data-exiting].bottom {
-  animation: slide-out-bottom 150ms ease-in;
+.modal[data-exiting] .drawer.top {
+  animation: slide-out-top var(--_drawer-exit-duration) var(--easing-exit) forwards;
+}
+
+.modal[data-entering] .drawer.bottom {
+  animation: slide-in-bottom var(--_drawer-enter-duration) var(--easing-entrance);
+}
+.modal[data-exiting] .drawer.bottom {
+  animation: slide-out-bottom var(--_drawer-exit-duration) var(--easing-exit) forwards;
+}
+
+/* Mouvement réduit : pas de glissement, le panneau apparaît en place ; seul le
+   voile garde un fondu court. Les durées de maintien tombent à `instant`. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .overlayTransparent,
+  .modal {
+    --_drawer-enter-duration: var(--duration-instant);
+    --_drawer-exit-duration: var(--duration-instant);
+  }
 }
 
 @keyframes slide-in-left {

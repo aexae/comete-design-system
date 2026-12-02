@@ -9,6 +9,71 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.211, breakpoints et navigation)
+
+- **Tokens 0.53.0** : texte blanc fixe (`--text-on-dark-surface-neutral-boldest-default`) sur les
+  boutons contained colorés, comme dans Figma. Nouvelles bordures `--border-on-dark-surface`,
+  `--border-on-light-surface` et leurs variantes par couleur. Renommage 0.52.0 appliqué aux
+  fichiers propres à cette branche.
+- **Icônes 0.15.0** : couleurs calées sur les tokens 0.53.0. `default`, `subtle`, `subtlest` et
+  `bold` gardent leur nom et lisent `--icon-neutral-*`. `day`, `night`, `brandBoldest` et
+  `cometeBoldest` disparaissent de `IconColor` (inutilisées dans le DS). Nouvelles couleurs
+  `on-dark-surface-<couleur>` et `on-light-surface-<couleur>`.
+
+### Changements cassants (BREAKING, alpha.211)
+
+- **Nouvelle échelle `BREAKPOINTS`**, aux noms explicites et alignée sur Figma et les tokens
+  (`--breakpoint-*`, tokens 0.49.0) : `{ watch: 0, mobile: 280, tablet: 600, laptop: 1200,
+desktop: 1536, tv: 1920 }`. Les clés `sm` / `md` / `lg` disparaissent (`sm` → `tablet`,
+  `lg` → `laptop`, `md` fusionné dans `tablet`).
+- **`Table hideBelow`** : `"sm" | "md" | "lg"` → `"tablet" | "laptop"`. Les colonnes en `"sm"` ou
+  `"md"` passent en `"tablet"` (masquées sous 600 px de conteneur), celles en `"lg"` en
+  `"laptop"` (masquées sous 1200 px). Le palier 900 px n'existe plus : les colonnes ex-`md`
+  restent visibles entre 600 et 900 px.
+- **`Grid`** : la clé responsive `desktop` devient `laptop` (même seuil, 1200 px) :
+  `columns={{ mobile, tablet, laptop }}`.
+- **Seuils sous `tablet` (600 px de conteneur)** : variante compacte de `Page.Bar` et repli
+  `collapseLabel` du `Button` (au lieu de 768 px). Entre 600 et 767 px de conteneur, la barre
+  reste donc large et les boutons gardent leur libellé.
+
+### Ajouté (alpha.211)
+
+- **`SideNav.Header` : prop `onClose`** pour la nav affichée dans un `Drawer` (web sous `laptop`) :
+  l'en-tête affiche un bouton `LeftPanelClose` « Fermer la navigation » à la place de la bascule
+  rail. Remplace l'usage `showToggle={false}` dans le Drawer (toujours disponible).
+- **`breakpointUp(bp)` / `breakpointDown(bp)`** (exportés avec `BREAKPOINTS`) : chaînes de media
+  query (`"(min-width: 600px)"`, `"(max-width: 599px)"`) pour `window.matchMedia`, afin que les
+  applications branchent leurs bascules (navigation, mise en page) sur l'échelle du DS sans
+  recopier de valeur.
+
+### Modifié (alpha.211)
+
+- **`Drawer` : le panneau glisse depuis son côté** (`left`, `right`, `top`, `bottom`), à l'entrée
+  comme à la sortie, au lieu d'un fondu. Le voile fond sans rendre le panneau transparent. Entrée
+  `--duration-slow` + `--easing-entrance`, sortie `--duration-normal` + `--easing-exit` ; les
+  valeurs en dur (200 ms) disparaissent. Les règles de glissement ne s'appliquaient pas (React
+  Aria pose `data-entering`/`data-exiting` sur le `Modal`, pas sur le panneau).
+- **`SideNav` : la bascule déployé ⇄ rail devient un morph** : items, icônes, libellés, titres de
+  section, séparateurs et pied interpolent taille et position ; logo, nom et description en
+  fondu. `prefers-reduced-motion` coupe toutes les transitions.
+- **Stories** : BottomNav, PageBar et PageToolbar présentées dans un cadre centré comme dans Figma
+  (helper `_stage`) ; nouvelles stories PageBar « With back », « With logo », PageToolbar
+  « Compact », Page « Mobile » (boutons sans libellé dans la toolbar), Grid « Layout grid »
+  mobile / tablet / laptop avec la grille Figma visible ; « PageBar › With toolbar » retirée ;
+  corps des pages en placeholder (sauf « Sticky bar »).
+- **Icône d'ouverture de la navigation cohérente à toutes les largeurs** : l'icône montre
+  l'action. `LeftPanelOpen` quand la nav est masquée ou en rail (bouton de la `Page.Bar` qui ouvre
+  le `Drawer`, bascule rail → déployé), `LeftPanelClose` quand elle est visible (bascule
+  déployé → rail, fermeture du `Drawer`). L'icône `Menu` (hamburger) n'est plus utilisée.
+- **Règle de navigation des applications** (documentation) : `BottomNav` sous `tablet`,
+  `SideNav` dès `tablet` (au lieu de ≤ 768 / ≥ 769 px) : la tablette portrait passe en
+  `SideNav` (story `SideNav › Application tablet, portrait`, qui remplace
+  `BottomNav › Application tablet, portrait`). Web : `Drawer` sous `laptop`, `SideNav`
+  persistante dès `laptop` (inchangé).
+- **Garde anti-drift étendue** : `breakpoints.test.ts` refuse toute largeur de `@media` /
+  `@container` hors `BREAKPOINTS` (valeur ou valeur − 1) dans `src` et les stories. Le hero
+  de la page Welcome passe de 760 px à `tablet`.
+
 ### Modifié (alpha.210)
 
 - **Tokens 0.55.0** : `surface.raise` en gris clair (`grey.solid.50`) et en `dark-grey.solid.300`

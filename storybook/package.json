@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@aexae/comete-design-tokens": "0.55.0",
-    "@aexae/comete-icons": "0.14.0",
+    "@aexae/comete-icons": "0.15.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
     "@mdx-js/react": "^3.1.1",

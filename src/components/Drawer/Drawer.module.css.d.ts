@@ -4,6 +4,7 @@ declare const styles: {
   readonly "bottom": string;
   readonly "closeButton": string;
   readonly "drawer": string;
+  readonly "drawer-hold": string;
   readonly "extended": string;
   readonly "footer": string;
   readonly "full": string;

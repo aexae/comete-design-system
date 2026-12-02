@@ -41,6 +41,54 @@
 - **Pas de token de graisse dédié** : le libellé lit la primitive `--font-weight-medium`,
   comme il lisait déjà `--font-weight-regular` et comme Figma (`font-weight/medium`).
 
+## 2026-11-30 — Animations Drawer et SideNav, présentation des stories
+
+- **Drawer** (Axel) : apparition depuis l'extérieur de l'écran, du côté du `placement`, comme le
+  drawer MUI. Asymétrie Material : entrée `slow` qui décélère, sortie `normal` qui accélère.
+  Mobbin n'a fourni que des écrans fixes (AWS, Contra, n8n, Particle News), pas de durées.
+- **SideNav** (Axel) : morph des dimensions et positions entre déployé et rail, fondu pour le
+  logo. Technique : transitions CSS sur une structure DOM identique dans les deux modes. FLIP
+  écarté (correction d'échelle image par image du contenu), View Transitions écarté
+  (transition au niveau du document, à ne pas imposer à l'application).
+- **Stories** (Axel) : BottomNav, PageBar, PageToolbar dans un cadre centré façon Figma
+  (`_stage`) ; corps des pages en placeholder sauf la story qui vérifie le comportement sticky ;
+  stories PageBar alignées sur les stickers Figma.
+- **Rattrapage** : les PR #396 (DS) et #10 (tokens) ont été mergées avant leurs derniers commits.
+  Réappliqués sur `breakpoints-navigation` (alpha.207) et `breakpoints-named` (tokens 0.52.0).
+
+## 2026-11-27 — Icône d'ouverture / fermeture de la navigation
+
+- **Décision** (Axel) : plus d'icône hamburger (`Menu`). À toutes les largeurs, l'icône montre
+  l'action : `LeftPanelOpen` quand la nav est masquée ou en rail (Page.Bar sous `laptop`, bascule
+  rail → déployé), `LeftPanelClose` quand elle est visible (bascule déployé → rail, fermeture du
+  `Drawer` depuis l'en-tête de la nav via `SideNav.Header onClose`).
+- **Figma** : les `Page.Bar` de « ◆ Exemples de pages » (tablette, mobile) utilisent
+  `LeftPanelOpen` (vérifié le 27/11). Reste à dessiner le bouton `LeftPanelClose` dans l'en-tête
+  de la nav affichée dans un Drawer.
+
+## 2026-11-27 — Échelle de breakpoints watch → tv, toutes les largeurs branchées dessus
+
+- **Décision** (Axel) : une seule échelle, mêmes noms dans Figma (`base/breakpoints`), les
+  tokens (`--breakpoint-*`, 0.49.0) et le code (`BREAKPOINTS`) : `watch` 0, `mobile` 280,
+  `tablet` 600, `laptop` 1200, `desktop` 1536, `tv` 1920. Les quatre noms historiques
+  `mobile` / `tablet` / `laptop` / `desktop` sont gardés ; `watch` (montres) et `tv` (démos,
+  présentations) sont ajoutés. Le tableau Figma hérité de comete_webapp (8 crans) est réduit.
+- **Valeurs** : `mobile` 280 pour couvrir l'écran externe des pliants (≈ 280 px) au-dessus des
+  montres (≈ 160–240 px) ; `tablet` 600 et `laptop` 1200 inchangés ; `desktop` 1536, début du
+  petit desktop (plutôt que 1920, grand desktop) ; `tv` 1920, vidéoprojecteurs et TV Full HD
+  (un moniteur 1920 l'atteint aussi, assumé).
+- **`md` (900) supprimé et fusionné dans `tablet`** : `Page.Bar` compact, `Button
+collapseLabel`, `Table hideBelow` (ex-`sm` et ex-`md`) et la navigation de l'application
+  (`BottomNav` sous `tablet`, `SideNav` dès `tablet`, tablette portrait comprise). Web inchangé
+  (`laptop`).
+- **`Grid`** : clé `desktop` renommée `laptop` (même seuil 1200), pour ne pas contredire le
+  breakpoint `desktop` à 1536.
+- **Aucune largeur en dur** : CSS = valeur d'un breakpoint (ou valeur − 1 pour « sous »),
+  garanti par `breakpoints.test.ts` sur tout `src` et les stories ; JS = `BREAKPOINTS`,
+  `breakpointUp`, `breakpointDown` ; commentaires et docs = noms.
+- **Raison** : un vocabulaire unique Figma / tokens / code, et un changement futur de valeur
+  qui se propage sans chasse aux nombres.
+
 ## 2026-11-27 — `subtler` devient `subtle`, tokens 0.50.0 (alpha.206, CASSANT)
 
 - **Décision** (Axel) : l'échelle d'emphase des fonds est `subtlest` / `subtle` / `bold` /
@@ -57,7 +105,7 @@
   25/11 et servait encore les tokens 0.41.0, où `--text-inverted-default` n'existe pas. Le
   texte héritait alors de la couleur du bouton parent. Un redémarrage suffit.
 
-## 2026-11-27 — Seuil compact de Page et Button sur `md`, AGENTS.md en renvoi
+## 2026-11-27 — Seuil compact de Page et Button (remplacé, voir ci-dessus), AGENTS.md en renvoi
 
 - **Décision** (Axel) : la variante compacte de `Page.Bar` et le repli `collapseLabel` du
   `Button` basculent sous `BREAKPOINTS.md` (900 px, `@container (max-width: 899px)`) au lieu
@@ -80,7 +128,7 @@ Figma. Un fichier séparé évite d'alourdir `CLAUDE.md` et se relit indépendam
   de l'ancienne règle « sémantique d'abord »), dans `CLAUDE.md` et les règles Figma.
 - **Versionnement** : `docs/figma-mcp-rules.md` est versionné malgré la règle `/docs/*`
   du `.gitignore` (exception ajoutée).
-- **Breakpoints** : les tokens deviennent `--breakpoint-sm/md/lg` aux valeurs de
+- **Breakpoints** (remplacé par l'échelle watch → tv ci-dessus) : les tokens devenaient `--breakpoint-sm/md/lg` aux valeurs de
   `BREAKPOINTS` (600/900/1200), tokens 0.49.0. `BREAKPOINTS` reste la source côté DS :
   une condition `@media` / `@container` ne lit pas `var()`.
 
