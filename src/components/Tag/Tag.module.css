@@ -74,14 +74,14 @@
 }
 
 .bold.comete {
-  background: var(--background-comete-bold-default);
+  background: var(--background-comete-primary-bold-default);
   color: var(--text-inverted-boldest-default);
 }
 .bold.comete.interactive:hover {
-  background: var(--background-comete-bold-hovered);
+  background: var(--background-comete-primary-bold-hovered);
 }
 .bold.comete.interactive:active {
-  background: var(--background-comete-bold-pressed);
+  background: var(--background-comete-primary-bold-pressed);
 }
 
 .bold.success {
@@ -199,14 +199,14 @@
 }
 
 .subtle.comete {
-  background: var(--background-comete-subtlest-default);
-  color: var(--text-comete-bold-default);
+  background: var(--background-comete-primary-subtlest-default);
+  color: var(--text-comete-primary-bold-default);
 }
 .subtle.comete.interactive:hover {
-  background: var(--background-comete-subtlest-hovered);
+  background: var(--background-comete-primary-subtlest-hovered);
 }
 .subtle.comete.interactive:active {
-  background: var(--background-comete-subtlest-pressed);
+  background: var(--background-comete-primary-subtlest-pressed);
 }
 
 .subtle.success {
@@ -326,14 +326,14 @@
 
 .outlined.comete {
   background: transparent;
-  border-color: var(--border-comete-bold);
-  color: var(--text-comete-bold-default);
+  border-color: var(--border-comete-primary-bold);
+  color: var(--text-comete-primary-bold-default);
 }
 .outlined.comete.interactive:hover {
-  background: var(--background-comete-subtlest-hovered);
+  background: var(--background-comete-primary-subtlest-hovered);
 }
 .outlined.comete.interactive:active {
-  background: var(--background-comete-subtlest-pressed);
+  background: var(--background-comete-primary-subtlest-pressed);
 }
 
 .outlined.success {

@@ -311,7 +311,7 @@ function useTokenValue(token: string): string {
 /** La valeur « en dur » de l'exemple À éviter : celle du thème clair, figée. */
 const HARDCODED = "#2467d1";
 
-const DEMO_TOKEN = "--background-comete-bold-default";
+const DEMO_TOKEN = "--background-comete-primary-bold-default";
 
 function DoDontCard({ good }: { good: boolean }): ReactElement {
   const value = useTokenValue(DEMO_TOKEN);

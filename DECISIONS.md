@@ -2,6 +2,20 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Tokens 0.63.0 : comete.primary, comete.secondary (alpha.218)
+
+- **Décision** (Axel) : les tokens `comete.*` deviennent `comete.primary.*`, et `comete.secondary.*`
+  est créé sur le jaune Comète pour les filets, la décoration et le texte d'accent sur surface navy.
+  Le DS migre tous ses usages vers les nouveaux noms dans la même version, sans s'appuyer sur les
+  alias dépréciés.
+- **Décision** (Axel) : `background.comete.bold` passe en `comete-blue-700`. Doctrine rappelée :
+  une surface inerte prend `surface.comete`, un élément cliquable prend
+  `background.comete.primary.bold`.
+- **Story Welcome** (Axel : « du texte hors conventions ici ») : l'accent du titre passe d'un token
+  de fond warning au token de texte `text.on-dark-surface.comete.secondary.subtle.default`.
+- **Prop `color="comete"` inchangée** : seuls les tokens sémantiques sont renommés, pas l'API des
+  composants ni les tokens de composant (`button.color.contained.comete.*`).
+
 ## 2026-12-02 — Page.Bar compacte en border-box (alpha.217)
 
 - **Décision** : `.bar` passe en `box-sizing: border-box` ; la hauteur minimale compacte vaut

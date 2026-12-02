@@ -169,34 +169,34 @@ export const AllStates: StoryObj = {
 
       <CellPreview
         label="Sélectionné"
-        background="var(--background-comete-subtlest-default)"
+        background="var(--background-comete-primary-subtlest-default)"
         color="var(--text-information-bold-default)"
       />
 
       <CellPreview
         label="Plage — début"
-        background="var(--border-comete-bold)"
+        background="var(--border-comete-primary-bold)"
         borderRadius="var(--radius0375) 0 0 var(--radius0375)"
         color="var(--text-inverted-boldest-default)"
       />
 
       <CellPreview
         label="Plage — milieu"
-        background="var(--background-comete-subtlest-hovered)"
+        background="var(--background-comete-primary-subtlest-hovered)"
         borderRadius="0"
         color="var(--text-default-boldest-default)"
       />
 
       <CellPreview
         label="Plage — fin"
-        background="var(--border-comete-bold)"
+        background="var(--border-comete-primary-bold)"
         borderRadius="0 var(--radius0375) var(--radius0375) 0"
         color="var(--text-inverted-boldest-default)"
       />
 
       <CellPreview
         label="Plage — seule"
-        background="var(--border-comete-bold)"
+        background="var(--border-comete-primary-bold)"
         color="var(--text-inverted-boldest-default)"
       />
 

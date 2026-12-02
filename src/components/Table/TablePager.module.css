@@ -57,7 +57,7 @@
 
 /* Page courante : pleine (comète), texte inversé. Déclarée après hover/pressed. */
 .button[aria-current="page"] {
-  background-color: var(--background-comete-bold-default);
+  background-color: var(--background-comete-primary-bold-default);
   color: var(--text-inverted-boldest-default);
   cursor: default;
 }
