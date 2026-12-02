@@ -599,3 +599,8 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
   et l'assombrit. En CSS, `box-shadow` n'est jamais peint sous l'élément : Storybook montre le
   voile seul. À trancher : décocher l'option dans Figma (Figma = code, recommandé), ou foncer le
   cadre des stories avec un token dédié.
+
+## Contrastes restants (tokens 0.57.0, 2026-12-02)
+
+- **Icône du bouton d'action de la BottomNav en sombre** : `icon.inverted` (cool-grey.900, #374043) sur `background.comete.bold` (#2c7ee4) à 2,64:1, sous le 3:1 exigé pour un élément graphique (WCAG 1.4.11). 3,79:1 en clair. Piste : `bottom-nav.color.action.icon` sur `icon.on-dark-surface` (blanc fixe, environ 4:1 sur #2c7ee4), comme le texte des boutons contained. Arbitrage Axel.
+- **Icônes de l'Avatar en clair** : turquoise 2,25:1 et magenta 2,86:1, sous 3:1. purple 3,27, teal 3,02, selected 3,39 : limites. Textes de l'Avatar : tous au-dessus de 4,5:1 depuis le passage en `boldest` (0.55.0).
