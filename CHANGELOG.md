@@ -9,7 +9,7 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Modifié (alpha.217)
+### Modifié (alpha.218)
 
 - **Tokens 0.63.0** : les tokens sémantiques `--*-comete-*` deviennent `--*-comete-primary-*`
   (anciens noms gardés en alias dépréciés côté tokens). Le DS lit désormais les nouveaux noms
@@ -21,6 +21,13 @@ entre versions alpha.
   et action de la BottomNav changent de teinte, le texte blanc posé dessus passe AA.
 - **Story Welcome** : l'accent du titre lisait un token de fond (`--background-warning-bold-default`)
   pour colorer du texte. Il lit maintenant `--text-on-dark-surface-comete-secondary-subtle-default`.
+
+### Corrigé (alpha.217)
+
+- **Page.Bar compacte à 56 px de haut, comme dans Figma** : la hauteur minimale ne comptait ni le
+  padding ni le filet bas (`box-sizing: content-box`), la barre montait à 73 px. Elle passe en
+  `border-box`, la zone de sécurité iOS s'ajoute toujours en plus des 56 px. La story Compact
+  vérifie maintenant hauteur, gouttière et retrait vertical.
 
 ### Modifié (alpha.216)
 

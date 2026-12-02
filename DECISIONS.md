@@ -2,7 +2,7 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
-## 2026-12-02 — Tokens 0.63.0 : comete.primary, comete.secondary (alpha.217)
+## 2026-12-02 — Tokens 0.63.0 : comete.primary, comete.secondary (alpha.218)
 
 - **Décision** (Axel) : les tokens `comete.*` deviennent `comete.primary.*`, et `comete.secondary.*`
   est créé sur le jaune Comète pour les filets, la décoration et le texte d'accent sur surface navy.
@@ -15,6 +15,14 @@
   de fond warning au token de texte `text.on-dark-surface.comete.secondary.subtle.default`.
 - **Prop `color="comete"` inchangée** : seuls les tokens sémantiques sont renommés, pas l'API des
   composants ni les tokens de composant (`button.color.contained.comete.*`).
+
+## 2026-12-02 — Page.Bar compacte en border-box (alpha.217)
+
+- **Décision** : `.bar` passe en `box-sizing: border-box` ; la hauteur minimale compacte vaut
+  `--page-bar-size-compact-min-height` + `env(safe-area-inset-top)`.
+- **Raison** : contrôle de la story Compact contre Figma (18638:10883). Paddings et gouttière
+  conformes, mais la barre faisait 73 px au lieu de 56 (min-height hors padding et filet). Le token
+  précise « hors zone de sécurité iOS » : l'encoche s'ajoute aux 56 px au lieu d'être absorbée.
 
 ## 2026-12-02 — Card : doctrine, apparences, interaction, rayon (arbitrages d'Axel)
 
