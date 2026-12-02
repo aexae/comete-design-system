@@ -26,6 +26,7 @@ declare module "@aexae/comete-design-tokens/flat" {
       tier: string;
       alias: string | null;
       since?: string;
+      pairs?: Record<string, string[]>;
     }[];
   };
   export default flat;

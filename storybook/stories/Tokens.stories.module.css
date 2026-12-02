@@ -381,7 +381,7 @@
 .valueGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space150);
+  gap: var(--space300);
 }
 
 .valueGridThemed {
@@ -418,4 +418,95 @@
 /* Filtres sous la barre de recherche (non collés). */
 .filters {
   padding-block: var(--space150) var(--space200);
+}
+
+/* --------------------------------------------------------------------------
+   Détail (maquette Figma 21627:3662) */
+
+.valueCardFull {
+  width: 100%;
+  padding: var(--space100);
+}
+
+/* Ligne de description : icône de 16 px puis texte. */
+.detailLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space100);
+}
+
+.pairGlyph {
+  flex-shrink: 0;
+  width: var(--size200);
+  font-size: var(--font-size-ui-xxs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-boldest-default);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Signalement */
+
+.reportField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space050);
+}
+
+.reportLabel {
+  font-size: var(--font-size-ui-xxs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-boldest-default);
+}
+
+.reportTextarea {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: var(--space050);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.mediaList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mediaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space100);
+}
+
+.mediaThumb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size500);
+  height: var(--size500);
+  object-fit: cover;
+  border: 1px solid var(--border-neutral-subtlest);
+  border-radius: var(--radius050);
+  background-color: var(--background-neutral-subtlest-default);
+}
+
+/* Token cité dans une description : même corps que le texte, souligné par le lien. */
+.refText {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xxs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xxs);
+  overflow-wrap: anywhere;
 }

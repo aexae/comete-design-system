@@ -18,6 +18,13 @@ entre versions alpha.
   états (default, hovered, pressed) partagent une seule description, celle de l'état par défaut,
   suivie de « Introduit dans la version X ». La doctrine de la famille ouvre chaque section. En
   recherche, la description reste dans la ligne. Le détail affiche aussi la version.
+- **Détail d'un token selon la maquette Figma** (nœud 21627:3662) : chemin à points en titre,
+  version d'introduction, usage (icône Notes) séparé de la paire de texte (« Aa Texte en … »),
+  tokens cités en liens, colonnes Thème clair et Thème sombre avec copie de chaque valeur.
+- **« J'ai un problème avec ce token »** : popup avec un champ de saisie et l'ajout de médias.
+  Elle ouvre la conversation Teams avec Axel Cremont, message prérempli (token, version, texte).
+  Un lien Teams ne transporte pas de fichier : chaque image se copie dans le presse-papiers pour
+  être collée dans Teams, une vidéo se joint depuis Teams.
 - **Tokens 0.66.0** : champ `since` (version d'introduction) sur chaque token et groupe de
   `tokens.flat.json`. Aucun nom de token lu par le DS ne change.
 

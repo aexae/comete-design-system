@@ -13,6 +13,12 @@
   l'hex. Le CSS sémantique est résolu, la primitive se retrouve par sa valeur, celle de l'alias
   clair de l'export plat en priorité. L'hex reste dans l'infobulle et le détail.
 - **Version** : champ `since` ajouté aux tokens (0.66.0), calculé depuis les tags git.
+- **Signalement d'un token** (Axel : « ça peut rediriger sur la conversation Teams de mon
+  collaborateur avec moi ? ») : pas d'email. Le Storybook est statique, un email avec pièces jointes
+  demanderait un service tiers. Le bouton ouvre le lien Teams
+  `teams.microsoft.com/l/chat/0/0?users=axel.cremont@logiciel-comete.fr&message=…`, soit la
+  conversation privée entre la personne qui clique et Axel. Les médias se copient un par un dans le
+  presse-papiers (PNG) pour être collés.
 
 ## 2026-12-02 — Tokens 0.63.0 : comete.primary, comete.secondary (alpha.218)
 

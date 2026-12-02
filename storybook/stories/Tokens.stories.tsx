@@ -22,11 +22,19 @@ import {
   useRef,
   useState,
 } from "react";
-import { VisuallyHidden, type Selection } from "react-aria-components";
+import {
+  FileTrigger,
+  Label,
+  TextArea,
+  TextField as AriaTextField,
+  VisuallyHidden,
+  type Selection,
+} from "react-aria-components";
 import { expect, userEvent, within } from "storybook/test";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import {
   Button,
+  ButtonGroup,
   Card,
   Cluster,
   Code,
@@ -34,14 +42,18 @@ import {
   DrawerBody,
   DrawerHeader,
   DrawerProvider,
+  Divider,
   Heading,
+  Icon,
   InformativeState,
+  InputContainer,
   List,
   ListHead,
   ListItem,
   ListItemButton,
   ListItemSecondaryAction,
   ListItemTrailing,
+  ModalDialog,
   SearchField,
   SectionMessage,
   Select,
@@ -784,18 +796,21 @@ function CopyButton({
   label,
   copyState,
   iconOnly = false,
+  isFullWidth = false,
 }: {
   id: string;
   text: string;
   label?: string;
   copyState: CopyState;
   iconOnly?: boolean;
+  isFullWidth?: boolean;
 }): ReactElement {
   const copied = copyState.copiedId === id;
   return (
     <Button
       appearance={iconOnly ? "subtle" : "outlined"}
       density="compact"
+      isFullWidth={isFullWidth}
       iconBefore={copied ? "Check" : "ContentCopy"}
       aria-label={iconOnly ? (copied ? `${text} copié` : `Copier ${text}`) : undefined}
       onPress={() => copyState.copy(id, text)}
@@ -828,9 +843,11 @@ function TokenTags({ token, withFamily = false }: { token: Token; withFamily?: b
 function RichDescription({
   text,
   onNavigate,
+  color = "subtle",
 }: {
   text: string;
   onNavigate: (name: string) => void;
+  color?: "default" | "subtle";
 }): ReactElement {
   const parts: ReactNode[] = [];
   let cursor = 0;
@@ -846,14 +863,14 @@ function RichDescription({
         onPress={() => onNavigate(target)}
         aria-label={`Voir le token ${target}`}
       >
-        <span className={css["inlineCode"]}>{m[0]}</span>
+        <span className={css["refText"]}>{m[0]}</span>
       </Button>
     );
     cursor = m.index + m[0].length;
   }
   if (cursor < text.length) parts.push(text.slice(cursor));
   return (
-    <Text size="small" color="subtle">
+    <Text size="small" color={color}>
       {parts}
     </Text>
   );
@@ -863,6 +880,7 @@ function RichDescription({
 // Détail d'un token
 // =======================================================================
 
+/** Colonne de valeur du détail (maquette Figma 21627:3662) : thème, carte, copie. */
 function ValueBlock({
   token,
   theme,
@@ -875,33 +893,26 @@ function ValueBlock({
   copyState: CopyState;
 }): ReactElement {
   const value = formatValue(theme === "dark" ? token.dark : token.light, colorFormat);
-  const raw = theme === "dark" ? token.rawDark : token.rawLight;
   return (
-    <Stack gap="075">
-      <Text size="xsmall" weight="medium" color="subtle">
+    <Stack gap="100">
+      <Text size="medium">
         {theme === "dark" ? "Thème sombre" : token.themed ? "Thème clair" : "Valeur"}
       </Text>
       {token.kind === "color" ? (
-        <span className={[css["preview"], css["previewLarge"]].join(" ")} aria-hidden="true">
-          <ColorSample token={token} theme={theme} />
+        <ValueCard token={token} theme={theme} colorFormat={colorFormat} showValue />
+      ) : (
+        <span className={[css["valueCard"], css["valueCardFull"]].join(" ")}>
+          <Preview token={token} large />
+          <span className={css["valueLabel"]}>{value}</span>
         </span>
-      ) : null}
-      <Text size="small" as="div">
-        <span className={css["inlineCode"]}>{value}</span>
-      </Text>
-      {raw !== value && raw.startsWith("var(") && (
-        <Text size="xsmall" color="subtlest" as="div">
-          <span className={css["inlineCode"]}>{raw}</span>
-        </Text>
       )}
-      <div>
-        <CopyButton
-          id={`${token.name}:${theme}`}
-          text={value}
-          label="Copier la valeur"
-          copyState={copyState}
-        />
-      </div>
+      <CopyButton
+        id={`${token.name}:${theme}`}
+        text={value}
+        label="Copier la valeur"
+        copyState={copyState}
+        isFullWidth
+      />
     </Stack>
   );
 }
@@ -917,6 +928,222 @@ function TokenLink({
     <Button appearance="link" isInline onPress={() => onNavigate(name)}>
       <span className={css["inlineCode"]}>{name}</span>
     </Button>
+  );
+}
+
+/** Phrase de paire dans une description : « Texte en text.x.y. » */
+const PAIR_SENTENCE_RE = /^Texte en /;
+
+/** Destinataire des signalements : la conversation Teams avec lui s'ouvre, message prérempli. */
+const REPORT_CONTACT = "axel.cremont@logiciel-comete.fr";
+
+interface Media {
+  id: string;
+  file: File;
+  url: string;
+}
+
+/** Convertit une image en PNG, seul format d'image accepté par le presse-papiers. */
+async function toPng(file: File): Promise<Blob> {
+  if (file.type === "image/png") return file;
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+  return new Promise((done, fail) => {
+    canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error("Conversion PNG"))), "image/png");
+  });
+}
+
+/**
+ * Signalement d'un problème sur un token. Un lien Teams ne transporte pas de fichier : le
+ * bouton ouvre la conversation avec le message prérempli, puis chaque image se copie pour
+ * être collée dans Teams (une vidéo se joint depuis Teams).
+ */
+function ReportDialog({
+  token,
+  isOpen,
+  onOpenChange,
+}: {
+  token: Token;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+}): ReactElement {
+  const [message, setMessage] = useState("");
+  const [media, setMedia] = useState<Media[]>([]);
+  const [isSent, setSent] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
+
+  // Libère les aperçus à la fermeture du détail.
+  useEffect(
+    () => () => {
+      for (const m of mediaRef.current) URL.revokeObjectURL(m.url);
+    },
+    []
+  );
+
+  const close = () => {
+    for (const m of media) URL.revokeObjectURL(m.url);
+    setMedia([]);
+    setMessage("");
+    setSent(false);
+    setCopied(null);
+    setCopyError(null);
+    onOpenChange(false);
+  };
+
+  const add = (files: FileList | null) => {
+    if (!files) return;
+    const added = [...files].map((file) => ({
+      id: `${file.name}:${file.size}:${file.lastModified}`,
+      file,
+      url: URL.createObjectURL(file),
+    }));
+    setMedia((current) => [
+      ...current,
+      ...added.filter((m) => !current.some((c) => c.id === m.id)),
+    ]);
+  };
+
+  const remove = (target: Media) => {
+    URL.revokeObjectURL(target.url);
+    setMedia((current) => current.filter((m) => m.id !== target.id));
+  };
+
+  const copyMedia = async (target: Media) => {
+    setCopyError(null);
+    try {
+      const blob = await toPng(target.file);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      setCopied(target.id);
+    } catch {
+      setCopyError("Copie impossible dans ce navigateur : joignez le fichier depuis Teams.");
+    }
+  };
+
+  const send = () => {
+    const text = [
+      `Problème sur le token ${token.path} (var(${token.name})), tokens ${flat.version}.`,
+      message.trim(),
+      media.length > 0
+        ? `${media.length} média${media.length > 1 ? "s" : ""} à suivre dans la conversation.`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const url = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(
+      REPORT_CONTACT
+    )}&message=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSent(true);
+  };
+
+  return (
+    <ModalDialog
+      isOpen={isOpen}
+      onOpenChange={(open) => (open ? onOpenChange(true) : close())}
+      onClose={close}
+      title="Signaler un problème"
+      footer={
+        <ButtonGroup>
+          <Button appearance="subtle" onPress={close}>
+            {isSent ? "Fermer" : "Annuler"}
+          </Button>
+          <Button
+            color="comete"
+            iconBefore="OpenInNew"
+            isDisabled={!message.trim() && media.length === 0}
+            onPress={send}
+          >
+            {isSent ? "Rouvrir Teams" : "Ouvrir la conversation Teams"}
+          </Button>
+        </ButtonGroup>
+      }
+    >
+      <Stack gap="200">
+        <Text size="medium" color="subtle">
+          Token <span className={css["inlineCode"]}>{token.path}</span>. Le message s’ouvre dans
+          votre conversation Teams avec Axel Cremont, prêt à envoyer.
+        </Text>
+        <AriaTextField value={message} onChange={setMessage} className={css["reportField"]}>
+          <Label className={css["reportLabel"]}>Problème constaté</Label>
+          <InputContainer>
+            <TextArea
+              className={css["reportTextarea"]}
+              rows={5}
+              placeholder="Ce qui ne va pas : valeur, description, usage, contraste…"
+            />
+          </InputContainer>
+        </AriaTextField>
+        <Stack gap="100">
+          <div>
+            <FileTrigger acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={add}>
+              <Button appearance="outlined" iconBefore="AttachFile">
+                Ajouter des médias
+              </Button>
+            </FileTrigger>
+          </div>
+          {media.length > 0 && (
+            <ul className={css["mediaList"]} aria-label="Médias ajoutés">
+              {media.map((m) => {
+                const isImage = m.file.type.startsWith("image/");
+                return (
+                  <li key={m.id} className={css["mediaItem"]}>
+                    {isImage ? (
+                      <img className={css["mediaThumb"]} src={m.url} alt="" />
+                    ) : (
+                      <span className={css["mediaThumb"]} aria-hidden="true">
+                        <Icon icon="Image" />
+                      </span>
+                    )}
+                    <Text size="small" as="span" grow>
+                      {m.file.name}
+                    </Text>
+                    {isImage ? (
+                      <Button
+                        appearance="outlined"
+                        density="compact"
+                        iconBefore={copied === m.id ? "Check" : "ContentCopy"}
+                        onPress={() => void copyMedia(m)}
+                      >
+                        {copied === m.id ? "Copiée, collez-la" : "Copier"}
+                      </Button>
+                    ) : (
+                      <Text size="xsmall" color="subtle" as="span">
+                        À joindre depuis Teams
+                      </Text>
+                    )}
+                    <Button
+                      appearance="subtle"
+                      density="compact"
+                      iconBefore="Delete"
+                      aria-label={`Retirer ${m.file.name}`}
+                      onPress={() => remove(m)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {copyError && (
+            <Text size="small" color="critical">
+              {copyError}
+            </Text>
+          )}
+        </Stack>
+        {isSent && media.length > 0 && (
+          <SectionMessage appearance="information" title="Conversation ouverte">
+            <Text size="small">
+              Copiez chaque image ici, puis collez-la dans Teams (Ctrl+V ou Cmd+V) avant d’envoyer.
+            </Text>
+          </SectionMessage>
+        )}
+      </Stack>
+    </ModalDialog>
   );
 }
 
@@ -946,8 +1173,14 @@ function TokenDetail({
       ? TOKENS.filter((t) => t.family === "color" && t.group === token.group)
       : [];
 
+  // La description se lit en deux temps : l'usage, puis les paires (« Texte en … »).
+  const sentences = token.description.split(/(?<=\.)\s+/).filter(Boolean);
+  const usage = sentences.filter((x) => !PAIR_SENTENCE_RE.test(x)).join(" ");
+  const pairs = sentences.filter((x) => PAIR_SENTENCE_RE.test(x));
+  const [isReportOpen, setReportOpen] = useState(false);
+
   return (
-    <Stack gap="250">
+    <Stack gap="200">
       {onBack && (
         <div>
           <Button appearance="subtle" density="compact" iconBefore="ArrowBack" onPress={onBack}>
@@ -957,8 +1190,8 @@ function TokenDetail({
       )}
       <Stack gap="100">
         {showTitle && (
-          <Heading size="xsmall" as="h2">
-            <span className={css["detailName"]}>{token.name}</span>
+          <Heading size="xxsmall" as="h2">
+            {token.path}
           </Heading>
         )}
         <TokenTags token={token} withFamily />
@@ -972,23 +1205,38 @@ function TokenDetail({
           <RichDescription text={token.description} onNavigate={onNavigate} />
         </SectionMessage>
       ) : token.description ? (
-        <RichDescription text={token.description} onNavigate={onNavigate} />
+        <>
+          {usage && (
+            <div className={css["detailLine"]}>
+              <Icon icon="Notes" />
+              <RichDescription text={usage} onNavigate={onNavigate} color="default" />
+            </div>
+          )}
+          {pairs.map((pair) => (
+            <div key={pair} className={css["detailLine"]}>
+              <span className={css["pairGlyph"]} aria-hidden="true">
+                Aa
+              </span>
+              <RichDescription text={pair} onNavigate={onNavigate} color="default" />
+            </div>
+          ))}
+        </>
       ) : (
         <Text size="small" color="subtlest">
           Pas de description.
         </Text>
       )}
 
-      <Cluster gap="100">
+      <div>
         <CopyButton
           id={`${token.name}:var`}
           text={`var(${token.name})`}
           label="Copier la variable CSS"
           copyState={copyState}
         />
-      </Cluster>
+      </div>
 
-      {token.kind !== "color" && <Preview token={token} large />}
+      <Divider />
 
       <div
         className={[css["valueGrid"], token.themed ? css["valueGridThemed"] : undefined]
@@ -1063,6 +1311,15 @@ function TokenDetail({
           </Stack>
         </Stack>
       )}
+
+      <Divider />
+
+      <div>
+        <Button appearance="subtle" color="comete" onPress={() => setReportOpen(true)}>
+          J’ai un problème avec ce token
+        </Button>
+      </div>
+      <ReportDialog token={token} isOpen={isReportOpen} onOpenChange={setReportOpen} />
     </Stack>
   );
 }
@@ -1132,10 +1389,13 @@ function ValueCard({
   token,
   theme,
   colorFormat,
+  showValue = false,
 }: {
   token: Token;
   theme: Theme;
   colorFormat: ColorFormat;
+  /** Détail : pleine largeur, valeur formatée au lieu de la primitive. */
+  showValue?: boolean;
 }): ReactElement {
   const frame = frameBackground(token, theme);
   const ink: Theme = isDarkColor(frame) ? "dark" : "light";
@@ -1144,7 +1404,9 @@ function ValueCard({
   const themeLabel = theme === "dark" ? "Sombre" : "Clair";
   return (
     <span
-      className={css["valueCard"]}
+      className={[css["valueCard"], showValue ? css["valueCardFull"] : undefined]
+        .filter(Boolean)
+        .join(" ")}
       style={{
         backgroundColor: frame,
         borderColor: border,
@@ -1153,7 +1415,11 @@ function ValueCard({
       title={`${themeLabel} : ${formatValue(color, colorFormat)}`}
     >
       <span className={css["valueBar"]} style={{ backgroundColor: color, borderColor: border }} />
-      <span className={css["valueLabel"]}>{valueLabel(token, theme, colorFormat)}</span>
+      <span className={css["valueLabel"]}>
+        {showValue
+          ? formatValue(theme === "dark" ? token.dark : token.light, colorFormat)
+          : valueLabel(token, theme, colorFormat)}
+      </span>
     </span>
   );
 }
@@ -1746,7 +2012,7 @@ function TokenExplorer(): ReactElement {
             aria-label={`Détail de ${selectedToken.name}`}
           >
             <DrawerHeader onClose={() => setDrawerOpen(false)}>
-              <span className={css["detailName"]}>{selectedToken.name}</span>
+              <span className={css["detailName"]}>{selectedToken.path}</span>
             </DrawerHeader>
             <DrawerBody>{detail}</DrawerBody>
           </Drawer>
