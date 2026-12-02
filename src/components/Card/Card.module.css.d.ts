@@ -18,9 +18,10 @@ declare const styles: {
   readonly "dragArea": string;
   readonly "dragIconRotated": string;
   readonly "dragLeft": string;
-  readonly "dragPreview": string;
   readonly "dragTop": string;
+  readonly "group": string;
   readonly "outlined": string;
+  readonly "raised": string;
   readonly "skeleton": string;
   readonly "subtle": string;
 };

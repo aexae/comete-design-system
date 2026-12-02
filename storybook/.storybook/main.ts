@@ -35,6 +35,9 @@ const config: StorybookConfig = {
         exclude: ["@aexae/comete-design-system"],
         include: [
           "react-aria-components",
+          // Dépendance directe du DS (exclu de l'optimisation) : sans ce pré-bundle, Vite la
+          // découvre en cours de test et recharge la page (VITEST_BROWSER_CONNECTION_CLOSED).
+          "@aexae/comete-design-system > react-aria",
           "@aexae/comete-icons",
           "@aexae/comete-logos",
           "@aexae/comete-illustrations",

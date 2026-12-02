@@ -3,7 +3,9 @@ import type React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CardDrag, CardAppearance, CardColor } from "@aexae/comete-design-system/components";
 import {
+  Button,
   Card,
+  CardGroup,
   Stack,
   Heading,
   Text,
@@ -36,13 +38,29 @@ const ALL_COLORS: CardColor[] = [
   "accentBlueGrey",
   "brand",
 ];
-const ALL_APPEARANCES: CardAppearance[] = ["outlined", "subtle", "bold"];
+const COLORED_APPEARANCES: CardAppearance[] = ["outlined", "subtle", "bold"];
+const ALL_APPEARANCES: CardAppearance[] = ["outlined", "raised", "subtle", "bold"];
 
 // -----------------------------------------------------------------------
 // Helpers
 
 function CC({ children }: { children: React.ReactNode }) {
   return <div style={{ padding: "var(--space200)", minWidth: 180 }}>{children}</div>;
+}
+
+function Body({ title, description }: { title: string; description: string }) {
+  return (
+    <CC>
+      <Stack gap="075">
+        <Heading size="xsmall" as="span">
+          {title}
+        </Heading>
+        <Text size="small" as="span" color="subtlest">
+          {description}
+        </Text>
+      </Stack>
+    </CC>
+  );
 }
 
 // -----------------------------------------------------------------------
@@ -56,7 +74,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les cartes regroupent des informations et des actions liées dans un conteneur délimité. Elles servent de points d'entrée vers un contenu plus détaillé et s'organisent facilement en grilles ou en listes.",
+          "Les cartes regroupent un contenu lié dans un conteneur délimité. Une carte neutre est une surface (`outlined`, `raised`), une carte colorée est un fond qui porte un sens (`subtle`, `bold`). Une carte est soit statique (elle peut contenir des boutons et des liens), soit actionnable en entier (`href` ou `onPress`, sans élément interactif à l'intérieur), soit sélectionnable dans un `CardGroup`, soit déplaçable par sa poignée.",
       },
       page: () => (
         <DocsTabsPage
@@ -64,20 +82,11 @@ const meta = {
             <GuidelinesFlat
               doExample={{
                 example: (
-                  <Card appearance="outlined">
-                    <div style={{ padding: "var(--space200)", maxWidth: 220 }}>
-                      <Stack gap="075">
-                        <Heading size="xsmall" as="span">
-                          Rapport mensuel
-                        </Heading>
-                        <Text size="small" as="span" color="subtlest">
-                          Généré le 3 mars
-                        </Text>
-                      </Stack>
-                    </div>
+                  <Card appearance="raised" href="#">
+                    <Body title="Rapport mensuel" description="Généré le 3 mars" />
                   </Card>
                 ),
-                caption: "Regrouper un contenu lié dans un conteneur autonome.",
+                caption: "Une carte actionnable a une seule cible : la carte entière.",
               }}
               dontExample={{
                 example: (
@@ -97,20 +106,25 @@ const meta = {
               }}
               when={[
                 "Regrouper un contenu lié et ses actions dans un conteneur autonome (résumé, aperçu, tuile).",
-                "Rendre un bloc cliquable (`onPress`) ou déplaçable (`drag`) comme une entité.",
+                "Rendre un bloc entier cliquable (`href` pour naviguer, `onPress` pour agir).",
+                "Proposer un choix parmi des options riches (`CardGroup`, choix unique ou multiple).",
+                "Réordonner des éléments (`drag`, poignée utilisable au clavier).",
               ]}
               avoid={[
                 "Une liste d'éléments homogènes → List.",
                 "De la mise en page générale → Grid/Stack.",
+                "Un message de statut → Banner ou SectionMessage.",
               ]}
               best={[
-                "`appearance` outlined par défaut ; subtle/bold selon l'emphase ; `color` pour un accent sémantique.",
-                "Composer le contenu (Heading + Text + actions) avec une action principale claire.",
+                "`outlined` par défaut pour regrouper, `raised` pour une tuile cliquable neutre, `subtle` et `bold` quand la couleur porte un sens.",
+                "Dans une carte colorée, les contrôles sont `inverted` ou `outlined`.",
                 "Aplatir la hiérarchie : ne pas imbriquer de cartes.",
               ]}
               accessibility={[
-                "Carte cliquable (`onPress`) : un seul élément focusable la représente.",
-                "Ne pas imbriquer de contrôles interactifs dans une carte cliquable.",
+                "Carte actionnable : un seul élément focusable, nommé par son contenu ou par `aria-label`.",
+                "Aucun élément interactif dans une carte actionnable : sinon, carte statique avec ses boutons.",
+                "Carte sélectionnable : boutons radio (flèches) ou cases à cocher (Espace), avec une bordure de sélection distincte du focus.",
+                "Carte déplaçable : la poignée se prend au clavier (Enter), le dépôt se fait sur les zones `useDrop` de l'application.",
               ]}
             />
           }
@@ -121,41 +135,22 @@ const meta = {
     design: { type: "figma", url: figmaUrl("5467:27892") },
   },
   argTypes: {
-    drag: {
-      control: "select",
-      options: ["none", "top", "left"] satisfies CardDrag[],
-    },
-    appearance: {
-      control: "select",
-      options: ALL_APPEARANCES,
-    },
-    color: {
-      control: "select",
-      options: ALL_COLORS,
-    },
+    appearance: { control: "select", options: ALL_APPEARANCES },
+    color: { control: "select", options: ALL_COLORS },
+    drag: { control: "select", options: ["none", "top", "left"] satisfies CardDrag[] },
+    href: { control: "text" },
     className: { control: "text" },
     onPress: { action: "onPress" },
     onDrag: { action: "onDrag" },
     onDragEnd: { action: "onDragEnd" },
     isDisabled: { control: "boolean" },
-    isSelected: { control: "boolean" },
+    isLoading: { control: "boolean" },
   },
   args: {
-    drag: "none",
     appearance: "outlined",
     color: "neutral",
-    children: (
-      <CC>
-        <Stack gap="075">
-          <Heading size="xsmall" as="span">
-            Titre de la carte
-          </Heading>
-          <Text size="small" as="span" color="subtlest">
-            Description secondaire
-          </Text>
-        </Stack>
-      </CC>
-    ),
+    drag: "none",
+    children: <Body title="Titre de la carte" description="Description secondaire" />,
   },
 } satisfies Meta<typeof Card>;
 
@@ -163,24 +158,42 @@ export default meta;
 type Story = StoryObj<typeof Card>;
 
 // -----------------------------------------------------------------------
-// Stories
+// Apparences
 
-/** Carte outlined statique (non-actionnable). */
+/** Carte outlined statique : bordure, fond transparent. */
 export const Default: Story = {};
 
-/** Carte avec fond subtil. */
-export const Subtle: Story = {
-  args: { appearance: "subtle" },
+/** Carte raised : surface surélevée neutre, ombre légère. Ignore `color`. */
+export const Raised: Story = {
+  args: { appearance: "raised" },
 };
 
-/** Carte avec fond bold (texte inversé). */
+/** Carte subtle : fond discret de la couleur. */
+export const Subtle: Story = {
+  args: { appearance: "subtle", color: "success" },
+};
+
+/** Carte bold : fond appuyé, texte et icônes en blanc. */
 export const Bold: Story = {
   args: { appearance: "bold", color: "comete" },
 };
 
-/** Carte cliquable avec hover, press et focus ring. Vérifie que onPress est appelé au clic. */
+// -----------------------------------------------------------------------
+// Interaction
+
+/** Carte-lien : la carte entière est un lien (`href`). */
+export const Link: Story = {
+  args: { appearance: "raised", href: "#rapport" },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const link = canvas.getByRole("link");
+    await expect(link).toHaveAttribute("href", "#rapport");
+  },
+};
+
+/** Carte-bouton : survol, appui et anneau de focus. Vérifie l'appel de `onPress` au clic. */
 export const Actionable: Story = {
-  args: { onPress: fn() },
+  args: { appearance: "raised", onPress: fn() },
   play: async ({
     canvasElement,
     args,
@@ -194,37 +207,119 @@ export const Actionable: Story = {
   },
 };
 
-/** Carte sélectionnée (anneau focus ring). */
-export const Selected: Story = {
-  args: { isSelected: true },
+/** Vérifie l'activation au clavier (Enter). */
+export const KeyboardNavigation: Story = {
+  name: "Keyboard navigation",
+  args: { onPress: fn() },
+  play: async ({
+    canvasElement,
+    args,
+  }: {
+    canvasElement: HTMLElement;
+    args: { onPress?: () => void };
+  }) => {
+    const canvas = within(canvasElement);
+    canvas.getByRole("button").focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onPress).toHaveBeenCalledOnce();
+  },
 };
 
-/** Carte désactivée (tokens disabled sur bordure/fond/texte/icônes). */
+/** Choix unique : chaque carte est un bouton radio. Flèches pour naviguer. */
+export const SelectableSingle: Story = {
+  name: "Selectable (single)",
+  render: () => (
+    <CardGroup
+      selectionMode="single"
+      aria-label="Formule"
+      defaultValue="pro"
+      style={{ flexDirection: "row" }}
+    >
+      <Card value="essentiel" appearance="raised">
+        <Body title="Essentiel" description="Planning et pointage" />
+      </Card>
+      <Card value="pro" appearance="raised">
+        <Body title="Pro" description="Facturation incluse" />
+      </Card>
+      <Card value="entreprise" appearance="raised">
+        <Body title="Entreprise" description="Multi-agences" />
+      </Card>
+    </CardGroup>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByText("Entreprise"));
+    await expect(canvas.getByRole("radio", { name: /Entreprise/ })).toBeChecked();
+  },
+};
+
+/** Choix multiple : chaque carte est une case à cocher. Espace pour cocher. */
+export const SelectableMultiple: Story = {
+  name: "Selectable (multiple)",
+  render: () => (
+    <CardGroup
+      selectionMode="multiple"
+      aria-label="Modules"
+      defaultValue={["planning"]}
+      style={{ flexDirection: "row" }}
+    >
+      <Card value="planning">
+        <Body title="Planning" description="Inclus" />
+      </Card>
+      <Card value="paie">
+        <Body title="Paie" description="Export mensuel" />
+      </Card>
+      <Card value="bi">
+        <Body title="Comète BI" description="Tableaux de bord" />
+      </Card>
+    </CardGroup>
+  ),
+};
+
+/** Carte désactivée : couleurs conservées, carte estompée par opacité. */
 export const Disabled: Story = {
-  args: { isDisabled: true },
+  args: { isDisabled: true, onPress: fn() },
 };
 
-/** Poignée de drag en haut. */
+/** Poignée de glissement en haut. La poignée se prend aussi au clavier (Enter). */
 export const DragTop: Story = {
   name: "Drag top",
-  args: { drag: "top", appearance: "subtle", onDrag: fn(), onDragEnd: fn() },
+  args: { drag: "top", appearance: "raised", onDrag: fn(), onDragEnd: fn() },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: /Déplacer la carte/ })).toHaveAttribute(
+      "tabindex",
+      "0"
+    );
+  },
 };
 
-/** Poignée de drag à gauche. */
+/** Poignée de glissement à gauche. */
 export const DragLeft: Story = {
   name: "Drag left",
-  args: { drag: "left", appearance: "subtle", onDrag: fn(), onDragEnd: fn() },
+  args: { drag: "left", appearance: "raised", onDrag: fn(), onDragEnd: fn() },
+};
+
+/**
+ * État de **chargement** (`isLoading`) : le contenu est remplacé par des squelettes, la
+ * carte n'est ni actionnable ni déplaçable et porte `aria-busy`.
+ */
+export const Loading: Story = {
+  args: { isLoading: true },
 };
 
 // -----------------------------------------------------------------------
 // Composition réaliste
 
-/** Carte avec contenu riche (icône, tags, divider). */
+/**
+ * Carte statique avec ses actions, et carte colorée dont les contrôles sont `inverted`
+ * ou `outlined` (un bouton contained de la même couleur s'y confondrait).
+ */
 export const RichContent: Story = {
   name: "Rich content",
   render: () => (
     <Cluster gap="200" align="start">
-      <Card appearance="outlined" color="neutral" onPress={() => {}}>
+      <Card appearance="outlined">
         <CC>
           <Stack gap="150">
             <Cluster justify="between" align="center">
@@ -238,11 +333,15 @@ export const RichContent: Story = {
             </Text>
             <Divider />
             <Stack direction="row" gap="075" align="center">
-              <Icon icon="LocationOn" size={16} color="subtlest" />
+              <Icon icon="LocationOn" color="subtlest" />
               <Text size="small" as="span" color="subtlest">
                 Ile de France
               </Text>
             </Stack>
+            <Cluster gap="100">
+              <Button appearance="outlined">Modifier</Button>
+              <Button>Voir le site</Button>
+            </Cluster>
           </Stack>
         </CC>
       </Card>
@@ -250,13 +349,14 @@ export const RichContent: Story = {
       <Card appearance="bold" color="comete">
         <CC>
           <Stack gap="100" align="center">
-            <Icon icon="Star" size={24} />
+            <Icon icon="Star" />
             <Heading size="small" as="span">
               Upgrade
             </Heading>
             <Text size="small" as="span">
               Passez au plan Pro
             </Text>
+            <Button color="inverted">Découvrir</Button>
           </Stack>
         </CC>
       </Card>
@@ -264,61 +364,15 @@ export const RichContent: Story = {
   ),
 };
 
-/**
- * État de **chargement** via la prop `isLoading` : le contenu (`children`) est
- * remplacé par des squelettes, la carte n'est ni actionnable ni draggable et est
- * marquée `aria-busy` (`role="status"` annonce le chargement). Bascule
- * `isLoading` dans les contrôles pour voir le contenu réel.
- */
-export const Loading: Story = {
-  args: { isLoading: true },
-  render: (args) => (
-    <Card {...args}>
-      <CC>
-        <Stack gap="075">
-          <Heading size="xsmall" as="span">
-            Carrefour Market
-          </Heading>
-          <Text size="small" as="span" color="subtlest">
-            Vindémia Distribution
-          </Text>
-        </Stack>
-      </CC>
-    </Card>
-  ),
-};
-
-// -----------------------------------------------------------------------
-// Play function — navigation clavier
-
-/** Vérifie la navigation clavier (Enter). */
-export const KeyboardNavigation: Story = {
-  name: "Keyboard navigation",
-  args: { onPress: fn() },
-  play: async ({
-    canvasElement,
-    args,
-  }: {
-    canvasElement: HTMLElement;
-    args: { onPress?: () => void };
-  }) => {
-    const canvas = within(canvasElement);
-    const card = canvas.getByRole("button");
-    card.focus();
-    await userEvent.keyboard("{Enter}");
-    await expect(args.onPress).toHaveBeenCalledOnce();
-  },
-};
-
 // -----------------------------------------------------------------------
 // Couleurs × apparences
 
-/** Toutes les couleurs pour chaque apparence. */
+/** Toutes les couleurs pour chaque apparence colorée, et la carte raised. */
 export const AllColors: Story = {
   name: "All colors",
   render: () => (
     <Stack gap="400">
-      {ALL_APPEARANCES.map((a) => (
+      {COLORED_APPEARANCES.map((a) => (
         <Stack key={a} gap="200">
           <Text size="small" weight="medium" as="span" color="subtlest">
             appearance=&quot;{a}&quot;
@@ -326,21 +380,20 @@ export const AllColors: Story = {
           <Cluster gap="150">
             {ALL_COLORS.map((c) => (
               <Card key={`${a}-${c}`} appearance={a} color={c}>
-                <CC>
-                  <Stack gap="050">
-                    <Heading size="xsmall" as="span">
-                      {c}
-                    </Heading>
-                    <Text size="small" as="span" color="subtlest">
-                      {a}
-                    </Text>
-                  </Stack>
-                </CC>
+                <Body title={c} description={a} />
               </Card>
             ))}
           </Cluster>
         </Stack>
       ))}
+      <Stack gap="200">
+        <Text size="small" weight="medium" as="span" color="subtlest">
+          appearance=&quot;raised&quot;
+        </Text>
+        <Card appearance="raised">
+          <Body title="raised" description="neutre" />
+        </Card>
+      </Stack>
     </Stack>
   ),
 };
@@ -348,47 +401,33 @@ export const AllColors: Story = {
 // -----------------------------------------------------------------------
 // États
 
-/** Tous les états (default, actionable, selected, disabled, drag) par apparence. */
+/** États par apparence : statique, actionnable, sélectionnée, désactivée. */
 export const AllStates: Story = {
-  render: () => {
-    const states: { label: string; props: Partial<React.ComponentProps<typeof Card>> }[] = [
-      { label: "Default", props: {} },
-      { label: "Actionable", props: { onPress: () => {} } },
-      { label: "Selected", props: { isSelected: true } },
-      { label: "Disabled", props: { isDisabled: true } },
-    ];
-
-    return (
-      <Stack gap="400">
-        {ALL_APPEARANCES.map((a) => (
-          <Stack key={a} gap="150">
-            <Text size="small" weight="medium" as="span" color="subtlest">
-              appearance=&quot;{a}&quot;
-            </Text>
-            <Cluster gap="150" align="start">
-              {states.map((s) => (
-                <Stack key={`${a}-${s.label}`} gap="075" align="center">
-                  <Card appearance={a} color="neutral" {...s.props}>
-                    <CC>
-                      <Stack gap="050">
-                        <Heading size="xsmall" as="span">
-                          {s.label}
-                        </Heading>
-                        <Text size="small" as="span" color="subtlest">
-                          {a}
-                        </Text>
-                      </Stack>
-                    </CC>
-                  </Card>
-                  <Text size="xsmall" as="span" color="subtlest">
-                    {s.label}
-                  </Text>
-                </Stack>
-              ))}
-            </Cluster>
-          </Stack>
-        ))}
-      </Stack>
-    );
-  },
+  render: () => (
+    <Stack gap="400">
+      {ALL_APPEARANCES.map((a) => (
+        <Stack key={a} gap="150">
+          <Text size="small" weight="medium" as="span" color="subtlest">
+            appearance=&quot;{a}&quot;
+          </Text>
+          <Cluster gap="150" align="start">
+            <Card appearance={a}>
+              <Body title="Statique" description={a} />
+            </Card>
+            <Card appearance={a} onPress={() => {}}>
+              <Body title="Actionnable" description={a} />
+            </Card>
+            <CardGroup selectionMode="multiple" aria-label={`Sélection ${a}`} defaultValue={["s"]}>
+              <Card appearance={a} value="s">
+                <Body title="Sélectionnée" description={a} />
+              </Card>
+            </CardGroup>
+            <Card appearance={a} onPress={() => {}} isDisabled>
+              <Body title="Désactivée" description={a} />
+            </Card>
+          </Cluster>
+        </Stack>
+      ))}
+    </Stack>
+  ),
 };
