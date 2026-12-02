@@ -64,7 +64,7 @@
 
 /* Précédente / suivante désactivées : icône atténuée, pas de hover. */
 .button[data-disabled] {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
   background: transparent;
   cursor: not-allowed;
 }

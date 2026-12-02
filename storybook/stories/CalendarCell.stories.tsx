@@ -202,14 +202,14 @@ export const AllStates: StoryObj = {
 
       <CellPreview
         label="Désactivé"
-        color="var(--icon-disabled)"
+        color="var(--text-default-boldest-default)"
         opacity="var(--opacity-disabled)"
         cursor="not-allowed"
       />
 
       <CellPreview
         label="Indisponible"
-        color="var(--icon-disabled)"
+        color="var(--text-default-subtlest-default)"
         textDecoration="line-through"
         cursor="default"
       />

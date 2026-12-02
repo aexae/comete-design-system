@@ -213,6 +213,5 @@
    ========================================================================== */
 
 .badge.disabled {
-  background-color: var(--background-disabled-default);
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }

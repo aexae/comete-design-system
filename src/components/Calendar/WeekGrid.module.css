@@ -288,5 +288,5 @@
 
 /* Hors du mois courant */
 .weekDayCell[data-outside-month] .weekDayText {
-  color: var(--icon-disabled);
+  color: var(--text-default-subtlest-default);
 }

@@ -1195,8 +1195,14 @@ function ExamplesTab(): ReactElement {
           <span style={{ color: "var(--text-default-subtlest-default)", fontSize: 13 }}>
             text-subtlest — Texte tertiaire, placeholders
           </span>
-          <span style={{ color: "var(--text-disabled)", fontSize: 13 }}>
-            text-disabled — Texte désactivé
+          <span
+            style={{
+              color: "var(--text-default-boldest-default)",
+              opacity: "var(--opacity-disabled)",
+              fontSize: 13,
+            }}
+          >
+            opacity-disabled — Texte désactivé (couleur conservée, estompée)
           </span>
         </div>
       </ExampleCard>

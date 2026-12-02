@@ -9,6 +9,31 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.210)
+
+- **Tokens 0.55.0** : `surface.raise` en gris clair (`grey.solid.50`) et en `dark-grey.solid.300`
+  en sombre, avec `hovered` et `pressed`. `surface.overlay` sombre en `dark-grey.solid.300`. Textes
+  et icônes des Banner announcement, success et information en blanc fixe. Textes des Avatar
+  comete et accents au niveau `boldest`.
+- **Tokens 0.54.0** : surfaces sombres plus foncées (`dark-grey.solid` 50/100/200 calés sur
+  Figma), marges latérales de la `BottomNav` à 12 px, fond des items du `QuickActionsMenu` en
+  `background.neutral.subtlest` au repos, `blanket` devenu un token de composant (mêmes noms
+  CSS), palette primitive `yellow` supprimée (inutilisée). Inclut les changements de 0.53.0
+  (texte blanc des boutons contained colorés, bordures `on-dark-surface` / `on-light-surface`).
+- **Disabled par opacité dans tout le DS** : les 25 composants qui lisaient `--text-disabled`,
+  `--icon-disabled`, `--border-disabled` ou `--background-disabled-default` (dépréciés) gardent
+  leurs couleurs et s'estompent avec `--opacity-disabled` : Accordion, Badge, Calendar
+  (TimeCalendar, TimeDrumPicker), Card, Checkbox, InputContainer et les champs (TextField, Select,
+  DatePicker, TimePicker, WeekPicker, MonthPicker, YearPicker), List, Menu, Radio, Stepper, Switch,
+  TablePager, Tabs, ToggleButtonGroup, Text `color="disabled"`. Les jours hors mois et
+  indisponibles du calendrier et l'état vide du Select passent en `--text-default-subtlest-default`.
+- **`Icon`** : dans un champ désactivé, l'icône garde sa couleur (le champ entier est estompé).
+- **`Button`** désactivé par son champ (`InputContext`) ne s'estompe pas une seconde fois.
+- **`BrandProvider`** : `generateBrandTheme` couvre `--border-on-dark-surface-brand` et
+  `--border-on-light-surface-brand` (tokens 0.53.0).
+- **Gardes** : `deprecatedDisabledTokens.test.ts` supprimé, les tokens disabled tombent sous la
+  garde générale des tokens dépréciés.
+
 ### Modifié (alpha.208)
 
 - **Tokens 0.52.0, textes, icônes et bordures calés sur Figma** : le DS lit les nouveaux noms

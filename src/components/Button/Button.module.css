@@ -54,6 +54,11 @@
   cursor: not-allowed;
   opacity: var(--button-opacity-disabled);
 }
+/* Désactivé par le champ (InputContext) : InputContainer estompe déjà tout le
+   champ, le bouton ne s'estompe pas une seconde fois. */
+.button.inheritedDisabled[data-disabled] {
+  opacity: var(--opacity-100);
+}
 
 /* ==========================================================================
    Densité — hauteur, padding, radius, icône, gap via les tokens de composant

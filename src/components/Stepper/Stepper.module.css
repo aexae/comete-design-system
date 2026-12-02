@@ -200,8 +200,7 @@ button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
 }
 
 .indicator[data-disabled] {
-  background-color: var(--background-disabled-default);
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -250,7 +249,7 @@ button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
 }
 
 .label[data-disabled] {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------

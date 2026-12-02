@@ -48,20 +48,12 @@
   color: var(--text-default-boldest-default);
 }
 
-.datePicker[data-disabled] .dateInput {
-  color: var(--text-disabled);
-}
-
 /* Séparateur entre start et end en mode plage (isRange) */
 .rangeSeparator {
   flex-shrink: 0;
   padding: 0 var(--space050);
   color: var(--text-default-subtle-default);
   user-select: none;
-}
-
-.datePicker[data-disabled] .rangeSeparator {
-  color: var(--text-disabled);
 }
 
 /* ==========================================================================
@@ -88,10 +80,6 @@
 .segment[data-type="literal"] {
   color: var(--text-default-subtlest-default);
   padding-inline: 0;
-}
-
-.datePicker[data-disabled] .segment[data-type="literal"] {
-  color: var(--text-disabled);
 }
 
 /* ==========================================================================

@@ -1,17 +1,10 @@
 // Garde : aucun `var()` du DS ne lit un token déprécié de comete-design-tokens
 // (alias gardés le temps de la migration, ex. `--text-default-default` devenu
-// `--text-default-boldest-default` en tokens 0.52.0). Les tokens disabled ont
-// leur propre garde, qui fige les usages restants (deprecatedDisabledTokens.test.ts).
+// `--text-default-boldest-default` en tokens 0.52.0). Les tokens disabled
+// (`--text-disabled`…) en font partie : le disabled passe par l'opacité.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { listSourceFiles, readDeprecatedTokens, referencedProperties } from "./cssTokens.testUtils";
-
-const TRACKED_ELSEWHERE = new Set([
-  "--background-disabled-default",
-  "--text-disabled",
-  "--border-disabled",
-  "--icon-disabled",
-]);
 
 describe("tokens dépréciés", () => {
   it("should find deprecated tokens in the tokens build", () => {
@@ -26,8 +19,7 @@ describe("tokens dépréciés", () => {
     const offenders: string[] = [];
     for (const path of files) {
       for (const name of referencedProperties(readFileSync(path, "utf8"))) {
-        if (deprecated.has(name) && !TRACKED_ELSEWHERE.has(name))
-          offenders.push(`${path} → ${name}`);
+        if (deprecated.has(name)) offenders.push(`${path} → ${name}`);
       }
     }
     expect(offenders).toEqual([]);

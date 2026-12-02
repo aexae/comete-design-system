@@ -118,9 +118,8 @@
    -------------------------------------------------------------------------- */
 
 .item[data-disabled] {
-  background: var(--background-disabled-default);
-  border-color: var(--border-disabled);
   cursor: default;
+  opacity: var(--opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -142,9 +141,4 @@
 [data-selected] .label {
   font-weight: var(--font-weight-medium);
   color: var(--text-inverted-boldest-default);
-}
-
-/* Disabled label */
-[data-disabled] .label {
-  color: var(--text-disabled);
 }

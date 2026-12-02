@@ -56,6 +56,6 @@
 }
 
 .timeOption:disabled {
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
   cursor: default;
 }

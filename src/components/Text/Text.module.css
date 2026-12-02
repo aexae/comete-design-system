@@ -18,7 +18,8 @@
   color: var(--text-default-subtlest-default);
 }
 .color-disabled {
-  color: var(--text-disabled);
+  color: var(--text-default-boldest-default);
+  opacity: var(--opacity-disabled);
 }
 .color-inverted {
   color: var(--text-inverted-boldest-default);

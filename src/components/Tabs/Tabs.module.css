@@ -35,6 +35,7 @@
 
   &[data-disabled] {
     cursor: default;
+    opacity: var(--opacity-disabled);
   }
 }
 
@@ -76,11 +77,6 @@
   [data-selected] & {
     color: var(--text-information-bold-default);
   }
-
-  /* Disabled */
-  [data-disabled] & {
-    color: var(--text-disabled);
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -107,11 +103,6 @@
   /* Selected */
   [data-selected] & {
     background: var(--border-selected-default);
-  }
-
-  /* Disabled + selected */
-  [data-disabled][data-selected] & {
-    background: var(--border-disabled);
   }
 
   /* Disabled — unselected: no indicator */

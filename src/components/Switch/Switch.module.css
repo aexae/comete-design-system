@@ -23,7 +23,7 @@
 
 .root[data-disabled] {
   cursor: not-allowed;
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -78,13 +78,6 @@
 
 .track[data-appearance="critical"][data-indeterminate] {
   background-color: var(--background-critical-bold-default);
-}
-
-/* Disabled — remplace tout (déclaré après pour gagner à spécificité égale) */
-.track[data-disabled],
-.track[data-disabled][data-selected],
-.track[data-disabled][data-indeterminate] {
-  background-color: var(--background-disabled-default);
 }
 
 /* --------------------------------------------------------------------------
@@ -162,11 +155,6 @@
   .thumb {
   background-color: var(--background-critical-subtlest-default);
   color: var(--icon-critical);
-}
-
-/* Disabled — glyphe estompé (spécificité gagne par ordre de source) */
-.track[data-disabled] .thumb {
-  color: var(--icon-disabled);
 }
 
 /* --------------------------------------------------------------------------

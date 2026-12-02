@@ -2,6 +2,20 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Disabled par opacité, tokens 0.55.0 (alpha.210)
+
+- **Décision** (Axel) : « remplace les tokens de disable déprécié par leur nouvelle version de
+  remplacement ». Le remplacement documenté de `--text-disabled`, `--icon-disabled`,
+  `--border-disabled` et `--background-disabled-default` est l'opacité
+  (`--opacity-disabled`, décision tokens 0.24.1). 25 composants migrés : l'élément racine
+  désactivé s'estompe, ses couleurs ne changent plus.
+- **Usages qui n'étaient pas un état disabled** (jours hors mois et indisponibles, état vide du
+  Select) : `--text-default-subtlest-default`, le texte tertiaire.
+- **Opacité imbriquée** : un `Button` désactivé par son champ ne s'estompe pas deux fois
+  (`InputContainer` estompe déjà le champ). L'`Icon` d'un champ désactivé garde sa couleur.
+- **Écart Figma** : plusieurs composants Figma rendent encore le disabled avec les variables
+  `DEPRECATED-*` (gris), pas par opacité. Signalé dans TODO.md.
+
 ## 2026-12-02 — Migration sur les tokens 0.52.0 (alpha.208)
 
 - **Décision** (Axel) : « migre le DS » après le calage des tokens sur la collection Figma

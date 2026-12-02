@@ -35,6 +35,7 @@
 
 .checkbox[data-disabled] {
   cursor: not-allowed;
+  opacity: var(--opacity-disabled);
 }
 
 /* ==========================================================================
@@ -160,10 +161,6 @@
    Disabled — priorité maximale, déclaré en dernier
    ========================================================================== */
 
-.checkbox[data-disabled] .indicator {
-  color: var(--background-disabled-default);
-}
-
 /* ==========================================================================
    Label + Description
    ========================================================================== */
@@ -191,10 +188,6 @@
   color: var(--text-default-boldest-default);
 }
 
-.checkbox[data-disabled] .label {
-  color: var(--text-disabled);
-}
-
 .required {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
@@ -203,17 +196,9 @@
   color: var(--text-critical-bold-default);
 }
 
-.checkbox[data-disabled] .required {
-  color: var(--text-disabled);
-}
-
 .description {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
   color: var(--text-default-subtle-default);
-}
-
-.checkbox[data-disabled] .description {
-  color: var(--text-disabled);
 }
