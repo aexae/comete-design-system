@@ -165,9 +165,10 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
 - **Typography.stories** : valeurs de line-height recopiées à la main et fausses (H1 36 au lieu de
   40, H3 28 au lieu de 32, Body M 20 au lieu de 18). Lire la valeur calculée. La page n'utilise
   aucun composant DS (onglets, encart, titres) et ~130 px en dur.
-- **Explorateurs Tokens, Logo, Illustration, Icon** : `<input type="search">`, `<button>` et
-  onglets maison au lieu de `SearchField`, `Button`, `Tabs`, `ToggleButtonGroup`, ~135 px en dur
-  dans Tokens.stories. ~~`--text-disabled` (déprécié) affiché sans mention~~ (remplacé par l'exemple `opacity-disabled`, alpha.210).
+- **Explorateurs ~~Tokens~~, Logo, Illustration, Icon** : `<input type="search">`, `<button>` et
+  onglets maison au lieu de `SearchField`, `Button`, `Tabs`, `ToggleButtonGroup`. ~~~135 px en dur
+  dans Tokens.stories~~ (FAIT : explorateur de tokens refondu sur les composants du DS, 100 %
+  tokens). Reste Logo, Illustration, Icon. ~~`--text-disabled` (déprécié) affiché sans mention~~ (remplacé par l'exemple `opacity-disabled`, alpha.210).
 - **Breadcrumbs.stories:170** : bouton custom `outline: none` sans FocusRing (pas de focus
   clavier visible).
 - **CalendarCell.stories** : recopie les styles du composant (`CellPreview`) au lieu de
@@ -688,3 +689,22 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 
 - **Icône du bouton d'action de la BottomNav en sombre** : `icon.inverted` (cool-grey.900, #374043) sur `background.comete.bold` (#2c7ee4) à 2,64:1, sous le 3:1 exigé pour un élément graphique (WCAG 1.4.11). 3,79:1 en clair. Piste : `bottom-nav.color.action.icon` sur `icon.on-dark-surface` (blanc fixe, environ 4:1 sur #2c7ee4), comme le texte des boutons contained. Arbitrage Axel.
 - **Icônes de l'Avatar en clair** : turquoise 2,25:1 et magenta 2,86:1, sous 3:1. purple 3,27, teal 3,02, selected 3,39 : limites. Textes de l'Avatar : tous au-dessus de 4,5:1 depuis le passage en `boldest` (0.55.0).
+
+## Explorateur de tokens (refonte du 2026-12-02)
+
+- **Pas de lien profond** : le token sélectionné, la recherche et les filtres ne sont pas dans l'URL.
+  Un lien partagé ne rouvre pas le même token (Atlassian et Polaris le font).
+- **Rendu par pages de 120** : au-delà, bouton « Afficher plus ». Une virtualisation rendrait la
+  liste complète fluide, sans dépendance ajoutée aujourd'hui.
+- **Aperçus des tokens de composant** en valeurs résolues depuis le CSS : un `BrandProvider` qui
+  surcharge `brand-*` au runtime n'y est pas reflété.
+- **Descriptions** : les références de tokens y sont écrites en notation pointée
+  (`text.default.boldest.default`), parfois sans état (`surface.mask`). L'explorateur retombe sur
+  `-default`. Une référence ambiguë ou périmée n'est pas cliquable et n'est pas signalée : un test
+  qui vérifie que chaque référence citée existe éviterait la dérive.
+- **`--avatar-group-spacing-overlap-*`** : valeurs négatives en px brutes (pas d'alias vers
+  l'échelle `size`), et `--page-toolbar-size-search-*`, `--side-nav-size-*` en px bruts.
+- **Pas de filtre « dépréciés seulement »** : on les isole en cherchant « deprecated » une fois
+  l'interrupteur activé.
+- **Captures de contrôle** : vérifiées en 375 et 1440 px, clair et sombre, avec Playwright headless
+  (le Chrome de l'agent n'atteint pas le serveur Storybook du bac à sable).
