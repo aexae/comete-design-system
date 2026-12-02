@@ -10,6 +10,7 @@
 // - Shopify Polaris : aperçu adapté au type (couleur, espacement, rayon, ombre, typo…).
 // - Radix Colors / Tailwind : nuancier des palettes primitives, copie de la valeur.
 import tokensRaw from "@aexae/comete-design-tokens/css?raw";
+import flat from "@aexae/comete-design-tokens/flat";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import {
@@ -37,6 +38,7 @@ import {
   InformativeState,
   List,
   ListHead,
+  ListItem,
   ListItemButton,
   ListItemSecondaryAction,
   ListItemTrailing,
@@ -167,6 +169,10 @@ type Kind =
 
 interface Token {
   name: string;
+  /** Chemin à points (`background.neutral.subtlest.default`), comme dans Figma et les descriptions. */
+  path: string;
+  /** Version des tokens qui a introduit ce token sous ce nom. */
+  since: string;
   level: Level;
   family: string;
   group: string;
@@ -337,6 +343,34 @@ function aliasChain(name: string, theme: Theme): string[] {
 
 const DEPRECATED_RE = /^DEPRECATED\s*:\s*/i;
 
+/** Export plat : chemin à points et version d'introduction de chaque variable CSS. */
+const FLAT_BY_CSS = new Map(flat.tokens.map((t) => [t.css, t]));
+const TIER_OF_LEVEL: Record<Level, string> = {
+  primitive: "base",
+  semantic: "theme",
+  component: "component",
+};
+
+/** Famille documentée (groupe DTCG avec description) la plus précise qui contient le token. */
+function flatGroupOf(path: string, level: Level): (typeof flat.groups)[number] | undefined {
+  let best: (typeof flat.groups)[number] | undefined;
+  for (const g of flat.groups) {
+    if (g.tier !== TIER_OF_LEVEL[level] || !path.startsWith(`${g.path}.`)) continue;
+    if (!best || g.path.length > best.path.length) best = g;
+  }
+  return best;
+}
+
+/** Compare deux versions `x.y.z`. */
+function compareVersions(a: string, b: string): number {
+  const [x, y] = [a.split(".").map(Number), b.split(".").map(Number)];
+  for (let i = 0; i < 3; i++) {
+    const d = (x[i] ?? 0) - (y[i] ?? 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+
 const TOKENS: Token[] = PARSED.decls.map((d, order) => {
   const rawLight = d.value;
   const rawDark = PARSED.dark.get(d.name) ?? d.value;
@@ -346,8 +380,11 @@ const TOKENS: Token[] = PARSED.decls.map((d, order) => {
   const description = d.description.replace(DEPRECATED_RE, "");
   const { family, group } = classify(d.name, d.level, light);
   const bare = d.name.slice(2);
+  const flatToken = FLAT_BY_CSS.get(d.name);
   return {
     name: d.name,
+    path: flatToken?.path ?? bare.replace(/-/g, "."),
+    since: flatToken?.since ?? flat.version,
     level: d.level,
     family,
     group,
@@ -925,6 +962,9 @@ function TokenDetail({
           </Heading>
         )}
         <TokenTags token={token} withFamily />
+        <Text size="small" color="subtle">
+          Introduit dans la version {token.since}
+        </Text>
       </Stack>
 
       {token.deprecated ? (
@@ -1033,11 +1073,97 @@ function TokenDetail({
 
 const PAGE_SIZE = 120;
 
+/** Couleur sombre (luminance relative sous 0,5) : choisit l'encre lisible sur un cadre. */
+function isDarkColor(color: string): boolean {
+  const c = parseRgb(color);
+  if (!c) return false;
+  const [r, g, b] = c;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
+}
+
+const FLAT_BY_PATH = new Map(flat.tokens.map((t) => [t.path, t]));
+
+/** Primitives couleur par valeur (hex minuscule), dans l'ordre du CSS. */
+const PRIMITIVES_BY_VALUE: Map<string, string[]> = (() => {
+  const map = new Map<string, string[]>();
+  for (const t of TOKENS) {
+    if (t.level !== "primitive" || t.kind !== "color" || t.deprecated) continue;
+    const key = formatValue(t.light, "hex").toLowerCase();
+    map.set(key, [...(map.get(key) ?? []), t.path]);
+  }
+  return map;
+})();
+
+/** Primitive au bout de la chaîne d'alias de l'export plat (thème clair). */
+function basePrimitive(path: string): string | undefined {
+  let current = FLAT_BY_PATH.get(path);
+  for (let i = 0; current?.alias && i < 20; i++) {
+    const next = FLAT_BY_PATH.get(current.alias);
+    if (!next) break;
+    current = next;
+  }
+  return current && current.tier === "base" && current.path !== path ? current.path : undefined;
+}
+
+/**
+ * Nom affiché d'une valeur : la primitive qui porte cette valeur dans le thème (chemin à
+ * points), sinon la valeur formatée. Le CSS sémantique est résolu (pas de `var()`) : la
+ * primitive se retrouve par sa valeur, celle de l'alias clair d'abord, puis sa palette.
+ */
+function valueLabel(token: Token, theme: Theme, format: ColorFormat): string {
+  const value = theme === "dark" ? token.dark : token.light;
+  if (token.level === "primitive") return formatValue(value, format);
+  const candidates = PRIMITIVES_BY_VALUE.get(formatValue(value, "hex").toLowerCase()) ?? [];
+  const aliased = basePrimitive(token.path);
+  if (aliased && candidates.includes(aliased)) return aliased;
+  const palette = aliased?.split(".")[0];
+  return (
+    candidates.find((c) => palette && c.startsWith(`${palette}.`)) ??
+    candidates[0] ??
+    formatValue(value, format)
+  );
+}
+
+/**
+ * Carte de valeur d'un thème (maquette Figma 21625:3631) : cadre de la surface du thème,
+ * barre de la couleur, nom de la primitive aliasée.
+ */
+function ValueCard({
+  token,
+  theme,
+  colorFormat,
+}: {
+  token: Token;
+  theme: Theme;
+  colorFormat: ColorFormat;
+}): ReactElement {
+  const frame = frameBackground(token, theme);
+  const ink: Theme = isDarkColor(frame) ? "dark" : "light";
+  const border = resolve("var(--border-neutral-subtlest)", ink);
+  const color = theme === "dark" ? token.dark : token.light;
+  const themeLabel = theme === "dark" ? "Sombre" : "Clair";
+  return (
+    <span
+      className={css["valueCard"]}
+      style={{
+        backgroundColor: frame,
+        borderColor: border,
+        color: resolve("var(--text-default-boldest-default)", ink),
+      }}
+      title={`${themeLabel} : ${formatValue(color, colorFormat)}`}
+    >
+      <span className={css["valueBar"]} style={{ backgroundColor: color, borderColor: border }} />
+      <span className={css["valueLabel"]}>{valueLabel(token, theme, colorFormat)}</span>
+    </span>
+  );
+}
+
 function TokenRow({
   token,
   terms,
   isSelected,
   isCard,
+  showDescription,
   colorFormat,
   copyState,
   onSelect,
@@ -1046,12 +1172,26 @@ function TokenRow({
   terms: string[];
   isSelected: boolean;
   isCard: boolean;
+  /** Description du token dans la ligne : en recherche, sans pied de famille. */
+  showDescription: boolean;
   colorFormat: ColorFormat;
   copyState: CopyState;
   onSelect: (name: string) => void;
 }): ReactElement {
-  const value = formatValue(token.light, colorFormat);
-  const darkValue = token.themed ? formatValue(token.dark, colorFormat) : null;
+  const values =
+    token.kind === "color" ? (
+      <>
+        <ValueCard token={token} theme="light" colorFormat={colorFormat} />
+        {(token.themed || token.level !== "primitive") && (
+          <ValueCard token={token} theme="dark" colorFormat={colorFormat} />
+        )}
+      </>
+    ) : (
+      <span className={css["valueCard"]}>
+        <Preview token={token} />
+        <span className={css["valueLabel"]}>{highlight(token.light, terms)}</span>
+      </span>
+    );
   return (
     <ListItemButton
       isSelected={isSelected}
@@ -1064,24 +1204,19 @@ function TokenRow({
         .filter(Boolean)
         .join(" ")}
     >
-      <Preview token={token} />
       <span className={css["rowMain"]}>
-        <span className={css["name"]}>{highlight(token.name, terms)}</span>
-        {token.description && (
+        <span className={css["nameTag"]}>{highlight(token.path, terms)}</span>
+        {showDescription && token.description && (
           <span className={css["description"]}>{highlight(token.description, terms)}</span>
         )}
+        {token.deprecated && (
+          <span>
+            <Tag label="Déprécié" color="warning" appearance="subtle" />
+          </span>
+        )}
       </span>
-      <ListItemTrailing align={isCard ? "start" : "end"} className={css["trailing"]}>
-        <span className={css["value"]}>
-          {highlight(value, terms)}
-          {darkValue !== null && (
-            <>
-              {" · "}
-              {highlight(darkValue, terms)}
-            </>
-          )}
-        </span>
-        {token.deprecated && <Tag label="Déprécié" color="warning" appearance="subtle" />}
+      <ListItemTrailing align={isCard ? "start" : "end"}>
+        <span className={css["values"]}>{values}</span>
       </ListItemTrailing>
       <ListItemSecondaryAction>
         <CopyButton
@@ -1094,6 +1229,54 @@ function TokenRow({
     </ListItemButton>
   );
 }
+
+/**
+ * Pied d'un token et de ses états (default, hovered, pressed), à la manière d'Atlassian :
+ * une seule description d'usage, celle de l'état par défaut, et la version d'introduction.
+ */
+function StateGroupFooter({
+  description,
+  since,
+}: {
+  description: string;
+  since: string;
+}): ReactElement {
+  return (
+    <ListItem className={css["groupFooter"]}>
+      {description && <span className={css["groupDescription"]}>{description}</span>}
+      <span className={css["groupSince"]}>Introduit dans la version {since}</span>
+    </ListItem>
+  );
+}
+
+/** Tête de section : doctrine de la famille (groupe DTCG) et intitulés des colonnes. */
+function SectionIntro({
+  description,
+  columns,
+}: {
+  description: string | undefined;
+  columns: string[] | null;
+}): ReactElement {
+  return (
+    <ListItem className={css["sectionIntro"]}>
+      {description && <span className={css["sectionDescription"]}>{description}</span>}
+      {columns && (
+        <span className={css["columns"]} aria-hidden="true">
+          <span className={css["columnMain"]}>Token et description</span>
+          {columns.map((c) => (
+            <span key={c} className={css["columnValue"]}>
+              {c}
+            </span>
+          ))}
+        </span>
+      )}
+    </ListItem>
+  );
+}
+
+/** Clé d'un token sans son état : regroupe default, hovered et pressed. */
+const STATE_RE = /\.(default|hovered|pressed)$/;
+const stateKey = (t: Token): string => `${t.level}:${t.path.replace(STATE_RE, "")}`;
 
 /** Nuancier des palettes primitives (à la Radix / Tailwind). */
 function PaletteView({
@@ -1376,28 +1559,64 @@ function TokenExplorer(): ReactElement {
 
   // ---- Résultats --------------------------------------------------------
 
-  const groupedRows: ReactNode[] = [];
-  let lastHeader = "";
+  // Sections : en-tête de famille, lignes, puis pied (description de la famille, version).
+  const sections: { header: string; tokens: Token[] }[] = [];
   for (const t of shown) {
     const famLabel = FAMILY_BY_ID.get(t.family)?.label ?? t.family;
     const header = terms.length > 0 ? "" : t.group ? `${famLabel} / ${t.group}` : famLabel;
-    if (header && header !== lastHeader) {
-      groupedRows.push(<ListHead key={`h:${header}`}>{header}</ListHead>);
-      lastHeader = header;
-    }
-    groupedRows.push(
+    const current = sections[sections.length - 1];
+    if (current && current.header === header) current.tokens.push(t);
+    else sections.push({ header, tokens: [t] });
+  }
+  const groupedRows: ReactNode[] = [];
+  const describedGroups = new Set<string>();
+  sections.forEach(({ header, tokens }, index) => {
+    const row = (t: Token) => (
       <TokenRow
         key={t.name}
         token={t}
         terms={terms}
         isSelected={t.name === selected}
         isCard={isNarrow}
+        showDescription={!header}
         colorFormat={colorFormat}
         copyState={copyState}
         onSelect={select}
       />
     );
-  }
+    if (!header) {
+      groupedRows.push(...tokens.map(row));
+      return;
+    }
+    groupedRows.push(<ListHead key={`h:${index}`}>{header}</ListHead>);
+    const first = tokens[0];
+    const group = first ? flatGroupOf(first.path, first.level) : undefined;
+    const intro = group && !describedGroups.has(group.path) ? group.description : undefined;
+    if (group) describedGroups.add(group.path);
+    const hasDark = tokens.some((t) => t.kind === "color" && (t.themed || t.level !== "primitive"));
+    const columns = isNarrow ? null : hasDark ? ["Clair", "Sombre"] : ["Valeur"];
+    groupedRows.push(<SectionIntro key={`i:${index}`} description={intro} columns={columns} />);
+    // Un token et ses états, puis une seule description et la version d'introduction.
+    let i = 0;
+    while (i < tokens.length) {
+      const key = stateKey(tokens[i]);
+      const states: Token[] = [];
+      while (i < tokens.length && stateKey(tokens[i]) === key) {
+        states.push(tokens[i]);
+        i++;
+      }
+      groupedRows.push(...states.map(row));
+      const main = states.find((t) => t.path.endsWith(".default")) ?? states[0];
+      const since = states.map((t) => t.since).sort(compareVersions)[0] ?? flat.version;
+      groupedRows.push(
+        <StateGroupFooter
+          key={`f:${main?.name ?? i}`}
+          description={main?.description ?? ""}
+          since={since}
+        />
+      );
+    }
+  });
 
   const resultsSummary = `${results.length} token${results.length > 1 ? "s" : ""}${
     deferredQuery ? ` pour « ${deferredQuery} »` : ""
@@ -1424,7 +1643,7 @@ function TokenExplorer(): ReactElement {
       <Stack gap="200">
         <List
           aria-label="Tokens"
-          hasDividers={!isNarrow}
+          hasDividers={!isNarrow && terms.length > 0}
           gap={isNarrow ? "100" : undefined}
           isBordered={!isNarrow}
         >

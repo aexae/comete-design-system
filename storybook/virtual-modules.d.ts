@@ -14,3 +14,19 @@ declare module "virtual:welcome-releases" {
 // livre pas de types pour cette entrée CSS, et TypeScript 6 vérifie par défaut que les
 // imports side-effect se résolvent (`noUncheckedSideEffectImports`).
 declare module "@aexae/comete-design-tokens/css";
+
+// Export plat des tokens (JSON) : chemin à points, version d'introduction, descriptions de familles.
+declare module "@aexae/comete-design-tokens/flat" {
+  const flat: {
+    version: string;
+    groups: { path: string; tier: string; description: string; since?: string }[];
+    tokens: {
+      path: string;
+      css: string;
+      tier: string;
+      alias: string | null;
+      since?: string;
+    }[];
+  };
+  export default flat;
+}

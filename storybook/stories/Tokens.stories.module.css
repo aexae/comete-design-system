@@ -85,18 +85,24 @@
 }
 
 .rowCard .rowMain {
-  flex-basis: calc(100% - var(--size1000) - var(--space150));
+  flex-basis: 100%;
 }
 
-.name {
-  font-family: var(--font-family-code), monospace;
-  font-size: var(--font-size-ui-xs);
-  line-height: var(--line-height-ui-xs);
+/* Nom du token en pastille (maquette Figma 21625:3631, ❖ Tag neutre subtle). */
+.nameTag {
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space025);
+  border-radius: var(--radius025);
+  background-color: var(--background-neutral-subtle-default);
   color: var(--text-default-boldest-default);
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
   overflow-wrap: anywhere;
 }
 
-.deprecated .name {
+.deprecated .nameTag {
   color: var(--text-default-subtlest-default);
   text-decoration: line-through;
 }
@@ -112,35 +118,104 @@
   color: var(--text-default-subtle-default);
 }
 
-.trailing {
+/* Cartes de valeur, une par thème, côte à côte (colonnes Clair et Sombre). */
+.values {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space100);
+}
+
+.rowCard .values {
+  flex-wrap: wrap;
+}
+
+/* Tête de section : doctrine de la famille, puis intitulés des colonnes. */
+.sectionIntro {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space100);
+}
+
+.sectionDescription {
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+  color: var(--text-default-subtle-default);
+}
+
+/* Intitulés alignés sur les cartes de valeur (même largeur, même écart, réserve du bouton copier). */
+.columns {
+  display: flex;
+  gap: var(--space100);
+  padding-right: var(--size500);
+  font-size: var(--font-size-ui-xxs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-subtle-default);
+}
+
+.columnMain {
+  flex: 1 1 0;
+}
+
+.columnValue {
+  width: calc(var(--size1600) + var(--size150));
+}
+
+/* Fond, bordure et encre posés en ligne pour les couleurs (valeurs du thème montré). */
+.valueCard {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  align-items: flex-end;
-  gap: var(--space050);
-  max-width: calc(var(--size1600) + var(--size1000));
+  gap: var(--space100);
+  box-sizing: border-box;
+  width: calc(var(--size1600) + var(--size150));
+  padding: var(--space050) var(--space050) var(--space100);
+  overflow: hidden;
+  border: 1px solid var(--border-neutral-subtlest);
+  border-radius: var(--radius050);
+  background-color: var(--surface-default);
+  color: var(--text-default-boldest-default);
 }
 
-.rowCard .trailing {
-  flex-basis: 100%;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  max-width: none;
+.valueBar {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size200);
+  border: 1px solid transparent;
+  border-radius: var(--radius025);
 }
 
-.value {
+.valueLabel {
+  overflow: hidden;
   font-family: var(--font-family-code), monospace;
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
-  overflow-wrap: anywhere;
-  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.rowCard .value {
-  text-align: start;
+/* Pied de section : description de la famille et version d'introduction. */
+.groupFooter {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space050);
+}
+
+/* Hors recherche, la liste n'a pas de filets : un seul après chaque token et ses états. */
+.groupFooter,
+.sectionIntro {
+  border-bottom: 1px solid var(--border-neutral-subtlest);
+}
+
+.groupDescription {
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-boldest-default);
+}
+
+.groupSince {
+  font-size: var(--font-size-ui-xxxs);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--text-default-subtle-default);
 }
 
 .mark {

@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Explorateur de tokens : lignes de la maquette Figma, segmentation Atlassian (alpha.221)
+
+- **Décision** (Axel, maquette Figma 21625:3631, puis « inspire-toi d'Atlassian all-tokens pour
+  segmenter les familles à décrire et pour le layout ») : la description quitte la ligne. Un token
+  et ses états forment un bloc, décrit une fois (description de l'état `default`) avec sa version
+  d'introduction, comme « Introduced vX » chez Atlassian. La description de famille (groupe DTCG)
+  ouvre la section, suivie des colonnes « Token et description », « Clair », « Sombre ».
+- **Valeur affichée** : la primitive qui porte la valeur dans le thème (chemin à points), pas
+  l'hex. Le CSS sémantique est résolu, la primitive se retrouve par sa valeur, celle de l'alias
+  clair de l'export plat en priorité. L'hex reste dans l'infobulle et le détail.
+- **Version** : champ `since` ajouté aux tokens (0.66.0), calculé depuis les tags git.
+
 ## 2026-12-02 — Tokens 0.63.0 : comete.primary, comete.secondary (alpha.218)
 
 - **Décision** (Axel) : les tokens `comete.*` deviennent `comete.primary.*`, et `comete.secondary.*`

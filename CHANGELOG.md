@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.221)
+
+- **Explorateur de tokens aligné sur la maquette Figma** (nœud 21625:3631) et sur la liste
+  d'Atlassian (`Foundation/Tokens`) : nom du token en pastille, chemin à points
+  (`background.neutral.subtlest.default`). Une carte de valeur par thème, colonnes Clair et
+  Sombre : surface du thème, barre de couleur, primitive portée (`cool-grey.50`). Un token et ses
+  états (default, hovered, pressed) partagent une seule description, celle de l'état par défaut,
+  suivie de « Introduit dans la version X ». La doctrine de la famille ouvre chaque section. En
+  recherche, la description reste dans la ligne. Le détail affiche aussi la version.
+- **Tokens 0.66.0** : champ `since` (version d'introduction) sur chaque token et groupe de
+  `tokens.flat.json`. Aucun nom de token lu par le DS ne change.
+
 ### Modifié (alpha.220)
 
 - **Contour des surfaces surélevées et des couches modales en clair** (demande d'Axel) : depuis
