@@ -347,8 +347,8 @@ export const BleedDesktop: Story = {
         <Page.Body>
           <Stack gap="300">
             <Text as="span" color="subtle">
-              Le contenu respecte les gouttières de Page (24 px quand la Page atteint laptop). Les sections{" "}
-              <code>&lt;Bleed isFull&gt;</code> les traversent pour aller bord-à-bord.
+              Le contenu respecte les gouttières de Page (24 px quand la Page atteint laptop). Les
+              sections <code>&lt;Bleed isFull&gt;</code> les traversent pour aller bord-à-bord.
             </Text>
 
             <Stack gap="200">
