@@ -2,6 +2,24 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Explorateur de tokens : périmètre de la refonte
+
+- **Décision** : une story « Token Explorer » (recherche, filtres, détail) et une story
+  « Utilisation ». Les onglets « Examples » et « Changelog » de l'ancien explorateur sont retirés.
+- **Contexte / raison** : les aperçus par type remplacent les exemples, et le changelog codé en dur
+  était inexact (versions 0.3 à 0.4.6, renommage `--text-default` → `--text-default`). Le changelog
+  des tokens vit dans `comete-design-tokens`.
+- **Décision** : la mise en page (barre latérale, panneau de détail ou Drawer, cartes empilées) est
+  choisie en JS par la largeur du conteneur comparée à `BREAKPOINTS.tablet` et `BREAKPOINTS.laptop`,
+  pas par des `@container` en CSS.
+- **Contexte / raison** : la structure change (Select ou liste de familles, panneau ou Drawer), pas
+  seulement le style, et le nombre de seuils écrits en CSS reste nul.
+- **Décision** : les aperçus de couleur clair et sombre utilisent les valeurs résolues depuis le CSS
+  (alias suivis dans chaque thème), posées en ligne.
+- **Contexte / raison** : un token de composant aliasé en `:root` est résolu une fois pour toutes
+  dans le thème clair, un sous-arbre `data-theme="dark"` ne suffit donc pas à montrer sa valeur
+  sombre.
+
 ## 2026-12-02 — Page.Bar compacte en border-box (alpha.217)
 
 - **Décision** : `.bar` passe en `box-sizing: border-box` ; la hauteur minimale compacte vaut

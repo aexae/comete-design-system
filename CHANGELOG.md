@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Storybook
+
+- **Explorateur de tokens refondu** (`Foundation/Tokens`) : description de chaque token (lue dans
+  les commentaires du CSS), recherche par nom, usage et valeur (insensible à la casse et aux
+  accents, termes mis en évidence), filtres par niveau (sémantique, composant, primitive) et par
+  famille avec compteurs, dépréciés masqués par défaut et signalés, aperçus adaptés au type (clair et
+  sombre côte à côte pour les couleurs), nuancier des palettes primitives, détail du token (valeurs,
+  alias, tokens cités cliquables, tokens qui l'utilisent), copie de `var(--nom)` en un clic. Mise en
+  page responsive (cartes sous `tablet`, trois colonnes dès `laptop`) bâtie sur les composants du DS
+  et 100 % tokens. Nouvelle story « Utilisation ». Onglets « Examples » et « Changelog » retirés
+  (redondant pour le premier, historique inexact pour le second).
+
 ### Corrigé (alpha.217)
 
 - **Page.Bar compacte à 56 px de haut, comme dans Figma** : la hauteur minimale ne comptait ni le
