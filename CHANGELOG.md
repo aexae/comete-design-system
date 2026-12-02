@@ -11,6 +11,10 @@ entre versions alpha.
 
 ### Modifié (alpha.210)
 
+- **Tokens 0.55.0** : `surface.raise` en gris clair (`grey.solid.50`) et en `dark-grey.solid.300`
+  en sombre, avec `hovered` et `pressed`. `surface.overlay` sombre en `dark-grey.solid.300`. Textes
+  et icônes des Banner announcement, success et information en blanc fixe. Textes des Avatar
+  comete et accents au niveau `boldest`.
 - **Tokens 0.54.0** : surfaces sombres plus foncées (`dark-grey.solid` 50/100/200 calés sur
   Figma), marges latérales de la `BottomNav` à 12 px, fond des items du `QuickActionsMenu` en
   `background.neutral.subtlest` au repos, `blanket` devenu un token de composant (mêmes noms

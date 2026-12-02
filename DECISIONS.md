@@ -2,7 +2,7 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
-## 2026-12-02 — Disabled par opacité, tokens 0.54.0 (alpha.210)
+## 2026-12-02 — Disabled par opacité, tokens 0.55.0 (alpha.210)
 
 - **Décision** (Axel) : « remplace les tokens de disable déprécié par leur nouvelle version de
   remplacement ». Le remplacement documenté de `--text-disabled`, `--icon-disabled`,

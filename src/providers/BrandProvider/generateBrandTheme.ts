@@ -39,7 +39,7 @@ function buildScale(seedHex: string): Record<Stop, string> {
 }
 
 // Mapping token → palier, miroir rôle pour rôle de la famille `comete-*` des tokens
-// (tokens/theme/light.json et dark.json, 0.54.0) : un composant rendu en `brand` sans
+// (tokens/theme/light.json et dark.json, 0.55.0) : un composant rendu en `brand` sans
 // BrandProvider doit rendre comme en `comete`. Tenir les deux en phase.
 // Suffixe de custom property → palier de la rampe.
 type Triple = readonly [Stop, Stop, Stop];
