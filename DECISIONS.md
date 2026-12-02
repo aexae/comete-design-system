@@ -2,6 +2,52 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Card : doctrine, apparences, interaction, rayon (arbitrages d'Axel)
+
+- **Contexte** : audit comparatif des Card de 11 DS (Atlassian, Material 3, Carbon, Polaris,
+  Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR, Radix), voir `TODO.md`.
+- **Doctrine amendée (option A)** : une surface ne porte pas de sens, mais elle peut porter un état
+  d'interaction quand le conteneur entier est la cible (carte, tuile). C'est le modèle majoritaire
+  (Atlassian `elevation.surface.raised.hovered`, Polaris, Fluent, Carbon). Cela valide
+  `surface.raise.hovered` et `surface.raise.pressed` (tokens 0.55.0) et proscrit le mélange
+  surface au repos, background en état.
+- **Apparences** :
+  - `outlined` (par défaut) : transparente avec bordure, survol par l'ombre seule.
+  - `raised` (nouvelle) : `surface.raise.*`, sans ombre, survol par la couleur.
+  - `subtle` × couleur : `background.<c>.subtlest.*`.
+  - `bold` × couleur : `background.<c>.bold.*`.
+  - Un seul signal au survol par apparence (règle d'Atlassian).
+- **Interaction** : une carte est statique ou actionnable avec une seule cible, `href` (lien étendu
+  façon `fr-enlarge-link` du DSFR) ou `onPress` (React Aria). Aucun élément interactif dans une
+  carte actionnable. Un groupe de cartes sélectionnables à sémantique case ou radio, avec une
+  bordure de sélection distincte du focus.
+- **Rayon** : 8 px (`radius100`) dans le code et dans Figma (étaient 4 px et 12 ou 16 px).
+- **Tokens** : une famille `card.*` est à créer, liste soumise à Axel avant création.
+- **Second arbitrage** :
+  - `subtle neutral` est conservée, distincte de `raised`. `raised` porte `elevation.xsmall` au
+    repos, constante dans les états (option A d'Atlassian), alors que `subtle` n'a pas d'ombre.
+  - La décision du 19/11 (« navy jamais sur une surface interactive ») est amendée : une carte
+    navy (`bold comete` / `brand`) peut être cliquable.
+  - L'ombre au survol de `outlined` suit le code (`elevation.small`).
+  - La largeur minimale de 200 px de l'état de chargement est supprimée.
+- **Conflits de fond (vérifiés)** : une carte neutre statique (surface) n'entre pas en conflit avec
+  les contrôles qu'elle contient (background). Les vrais conflits viennent des cartes colorées :
+  - un Button contained de la même couleur sur une carte `bold` donne un ratio de 1,00 dans les
+    12 couleurs ;
+  - un Button neutral ou un Badge sur une carte `subtle` colorée donne un ratio de 1,00 à 1,04.
+  - **Règle retenue** (Axel) : les deux règles restent séparées, et dans une carte colorée les
+    contrôles sont en `inverted` ou en `outlined`.
+- **`surface.raise` en clair** (corrigé par Axel dans Figma) : le repos passe en blanc, le survol en
+  `grey/solid/50`, l'appui en `grey/solid/100`. Figma ajoute aussi les états de `surface.comete`
+  (`comete/blue/900` et `800`). J'ai corrigé leur code syntax, qui pointait sur
+  `var(--surface-comete)`.
+- **Troisième arbitrage** :
+  - Axel supprime les états de `surface.comete` : la carte `bold comete` n'est plus navy et prend
+    `background.comete.bold`, comme les autres couleurs.
+  - Les primitives `grey/solid` sont réordonnées dans Figma, et `surface.sunken` suit Figma.
+  - Les overlays colorés sont dépréciés.
+  - Livré en tokens 0.58.0.
+
 ## 2026-12-02 — Gouttière de Page calée sur la largeur de la Page (alpha.211)
 
 - **Décision** : `--page-gutter` bascule en gouttière laptop via `@container page (min-width: 1200px)`

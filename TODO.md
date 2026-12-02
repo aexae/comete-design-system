@@ -1,5 +1,34 @@
 # TODO
 
+## Card : audit comparatif et refonte (2026-12-02)
+
+Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. Doctrine, apparences, interaction et rayon (8 px) arbitrés le 2026-12-02 (voir DECISIONS). Tokens `card.*` (127) livrés en 0.59.0 et 0.59.1, et variables Figma `card/*` créées (collection `component`). Reste : bump du DS en tokens 0.59.1, refonte du composant (code : React Aria, `href`, `raised`, sélection, glissement au clavier, tokens `card.*`) et du composant Figma (variantes calées sur le code, rayon de 8 px, variables `card/*` à la place des `DEPRECATED-card/*`). Constats d'origine :
+
+- **Doctrine** : une carte neutre au repos est une surface (`surface.raise` ou `surface.default`), une carte colorée est un `background`. À trancher : une surface peut-elle porter des états d'interaction quand la carte entière est la cible ? C'est le modèle d'Atlassian, Polaris, Fluent et Carbon, déjà amorcé par `surface.raise.hovered` et `surface.raise.pressed` (tokens 0.55.0).
+- **Survol** : un seul signal par apparence, la couleur ou l'élévation. Le code cumule aujourd'hui l'ombre et le fond sur `subtle` et `bold`, ce qu'Atlassian interdit.
+- **`subtle neutral` incohérent** : la carte `subtle neutral` utilise `background.neutral.subtle`, alors que toutes les autres couleurs en `subtle` utilisent `subtlest`.
+- **Accessibilité de la carte actionnable** :
+  - `role="button"` est posé sur une `div`, avec un clavier codé à la main au lieu de React Aria.
+  - Rien n'empêche de placer un élément interactif dans une carte actionnable.
+  - Il n'existe pas de carte-lien (`href`, lien étendu comme `fr-enlarge-link` du DSFR).
+  - Le drag n'a pas d'alternative au clavier.
+- **Sélection** : `isSelected` réutilise l'anneau de focus. Il n'y a ni sémantique case ou radio, ni bordure de sélection distincte du focus.
+- **Valeurs en dur** :
+  - transition 150 ms `ease-in-out` ;
+  - opacité de drag 0.6 ;
+  - aperçu de drag 160 × 70 px, opacité 0.96 ;
+  - `FocusRing borderRadius={4}` ;
+  - `min-width: 200px` du chargement.
+- **Figma ↔ code** :
+  - **Variantes** : Figma propose `neutral`/`outlined`, alors que le code propose `outlined`/`subtle`/`bold` × `color`.
+  - **Variables** : les variables `DEPRECATED-card/*` pointent vers `surface/sunken` (avec états) et `surface/raise`.
+  - **Rayons** : 16 et 12 px dans Figma, contre 4 px (`radius050`) dans le code.
+  - **Élévation** : le survol et le drag sont en elevation-3 dans Figma, alors que le code met l'ombre `small` au survol et une opacité de 0.6 en drag.
+  - **Tokens de composant** : aucun token de composant `card` dans `comete-design-tokens`.
+- **InputContainer, mélange de familles** : le fond est `background.field.default` au repos et `surface.sunken.hovered` au survol. C'est le seul consommateur des états de `surface.sunken`, et `surface.sunken.pressed` n'a aucun consommateur. Il faut un `background.field.hovered`, ou garder le fond fixe et ne changer que la bordure (à arbitrer).
+- **Card bold `comete` / `brand` en `background.*.bold` (non navy)** : le texte blanc est à 4,03:1 au repos dans les deux thèmes, sous AA pour du texte courant. En sombre, `text.inverted` est à 3,60:1 et `icon.inverted` à 2,64:1. ASSUMÉ par Axel le 2026-12-02, comme pour le Button contained comete : rampe inchangée pour le moment.
+- **Doc fautive** : la JSDoc de `Bleed` donne l'exemple `<Card color="sunken">`, une couleur qui n'existe pas.
+
 ## Suites de la migration sur les tokens 0.52.0 (2026-12-02)
 
 - **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
@@ -59,7 +88,7 @@
 Aucun `var(--…)` vers un token inexistant ni déprécié dans `src/` et `storybook/` (hors gabarits
 dynamiques `--space${n}` et fixtures de test). Écarts restants :
 
-- **Card bold `comete` / `brand` actionnable** : fond navy (`*-boldest-*`, survol et pressé
+- ~~**Card bold `comete` / `brand` actionnable**~~ : TRANCHÉ le 2026-12-02, le navy cliquable est permis (voir DECISIONS). Fond navy (`*-boldest-*`, survol et pressé
   compris) alors que la décision du 19/11 dit « navy jamais sur une surface interactive ». À
   arbitrer : garder l'exception ou passer en `*-bold-*` quand la carte est actionnable.
 - ~~**Warning : code et Figma divergent**~~ FAIT alpha.200 (tokens 0.41.0) : toute la famille

@@ -1,246 +1,358 @@
 /* ==========================================================================
    Card — Comète Design System
-   Conteneur de surface interactif pour grouper du contenu connexe.
-   Toutes les valeurs proviennent de @aexae/comete-design-tokens.
+   Toutes les valeurs proviennent des tokens card.* de @aexae/comete-design-tokens.
+   Chaque apparence et chaque couleur règle des variables privées (--_*), les états
+   (survol, appui, sélection, glissement) les lisent une seule fois.
+   Un seul signal de survol par apparence : l'ombre (outlined) ou la couleur (les autres).
    ========================================================================== */
 
 /* Base */
 .card {
+  --_bg: transparent;
+  --_bg-hovered: var(--_bg);
+  --_bg-pressed: var(--_bg);
+  --_elevation: var(--elevation-none);
+  --_elevation-hovered: var(--_elevation);
+  --_elevation-pressed: var(--_elevation);
+  --_drag-icon: var(--card-drag-handle-color-icon);
+
   display: flex;
   flex-direction: column;
   position: relative;
-  border-radius: var(--radius050);
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+  background-color: var(--_bg);
+  box-shadow: var(--_elevation);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Bordure de sélection : par-dessus le contenu, distincte de l'anneau de focus. */
+.card[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--card-border-width-selected) solid var(--card-color-border-selected);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 /* ==========================================================================
-   Apparence
+   Apparences
    ========================================================================== */
 
-/* Outlined — bordure colorée, fond transparent */
+/* Outlined : bordure colorée, fond transparent, survol par l'ombre. */
 .outlined {
-  background-color: transparent;
-  border: var(--size0125) solid;
+  border: var(--card-border-width-default) solid var(--_border);
+  --_elevation-hovered: var(--card-outlined-elevation-hovered);
+  --_elevation-pressed: var(--card-outlined-elevation-pressed);
 }
 
-/* Subtle — fond subtlest, sans élévation au repos (l'élévation apparaît au
-   hover/press pour les cartes actionnables). */
-.subtle {
-  border: none;
+/* Raised : surface surélevée neutre, ombre constante, survol par la couleur. */
+.raised {
+  --_bg: var(--card-raised-color-surface-default);
+  --_bg-hovered: var(--card-raised-color-surface-hovered);
+  --_bg-pressed: var(--card-raised-color-surface-pressed);
+  --_elevation: var(--card-raised-elevation);
 }
 
-/* Bold — fond bold, élévation xsmall, texte inversé */
+/* Bold : fond appuyé, ombre constante, texte et icônes posés dessus. */
 .bold {
-  border: none;
-  box-shadow: var(--elevation-xsmall);
-  color: var(--text-inverted-boldest-default);
-  --text-default-boldest-default: var(--text-inverted-boldest-default);
-  --text-default-subtle-default: var(--text-inverted-boldest-default);
-  --text-default-subtlest-default: var(--text-inverted-boldest-default);
-  --icon-neutral-bold: var(--icon-inverted);
-  --icon-neutral-subtle: var(--icon-inverted);
-  --icon-neutral-subtlest: var(--icon-inverted);
-  --border-neutral-subtle: var(--border-inverted);
+  --_elevation: var(--card-bold-elevation);
+  --_drag-icon: var(--_icon);
+  color: var(--_text);
+  --text-default-boldest-default: var(--_text);
+  --text-default-subtle-default: var(--_text);
+  --text-default-subtlest-default: var(--_text);
+  --icon-neutral-bold: var(--_icon);
+  --icon-neutral-subtle: var(--_icon);
+  --icon-neutral-subtlest: var(--_icon);
 }
 
 /* ==========================================================================
-   Couleurs — outlined : bordure / subtle : fond subtlest / bold : fond bold
+   Couleurs
    ========================================================================== */
 
 /* ---- neutral ---- */
 .outlined.color-neutral {
-  border-color: var(--border-neutral-subtle);
+  --_border: var(--card-outlined-neutral-color-border);
 }
 .subtle.color-neutral {
-  background-color: var(--background-neutral-subtle-default);
+  --_bg: var(--card-subtle-neutral-color-background-default);
+  --_bg-hovered: var(--card-subtle-neutral-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-neutral-color-background-pressed);
 }
 .bold.color-neutral {
-  background-color: var(--background-neutral-bold-default);
+  --_bg: var(--card-bold-neutral-color-background-default);
+  --_bg-hovered: var(--card-bold-neutral-color-background-hovered);
+  --_bg-pressed: var(--card-bold-neutral-color-background-pressed);
+  --_text: var(--card-bold-neutral-color-text);
+  --_icon: var(--card-bold-neutral-color-icon);
 }
 
 /* ---- comete ---- */
 .outlined.color-comete {
-  border-color: var(--border-comete-bold);
+  --_border: var(--card-outlined-comete-color-border);
 }
 .subtle.color-comete {
-  background-color: var(--background-comete-subtlest-default);
+  --_bg: var(--card-subtle-comete-color-background-default);
+  --_bg-hovered: var(--card-subtle-comete-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-comete-color-background-pressed);
 }
 .bold.color-comete {
-  background-color: var(--background-comete-boldest-default);
+  --_bg: var(--card-bold-comete-color-background-default);
+  --_bg-hovered: var(--card-bold-comete-color-background-hovered);
+  --_bg-pressed: var(--card-bold-comete-color-background-pressed);
+  --_text: var(--card-bold-comete-color-text);
+  --_icon: var(--card-bold-comete-color-icon);
+}
+
+/* ---- brand ---- */
+.outlined.color-brand {
+  --_border: var(--card-outlined-brand-color-border);
+}
+.subtle.color-brand {
+  --_bg: var(--card-subtle-brand-color-background-default);
+  --_bg-hovered: var(--card-subtle-brand-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-brand-color-background-pressed);
+}
+.bold.color-brand {
+  --_bg: var(--card-bold-brand-color-background-default);
+  --_bg-hovered: var(--card-bold-brand-color-background-hovered);
+  --_bg-pressed: var(--card-bold-brand-color-background-pressed);
+  --_text: var(--card-bold-brand-color-text);
+  --_icon: var(--card-bold-brand-color-icon);
 }
 
 /* ---- success ---- */
 .outlined.color-success {
-  border-color: var(--border-success-bold);
+  --_border: var(--card-outlined-success-color-border);
 }
 .subtle.color-success {
-  background-color: var(--background-success-subtlest-default);
+  --_bg: var(--card-subtle-success-color-background-default);
+  --_bg-hovered: var(--card-subtle-success-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-success-color-background-pressed);
 }
 .bold.color-success {
-  background-color: var(--background-success-bold-default);
+  --_bg: var(--card-bold-success-color-background-default);
+  --_bg-hovered: var(--card-bold-success-color-background-hovered);
+  --_bg-pressed: var(--card-bold-success-color-background-pressed);
+  --_text: var(--card-bold-success-color-text);
+  --_icon: var(--card-bold-success-color-icon);
 }
 
 /* ---- warning ---- */
 .outlined.color-warning {
-  border-color: var(--border-warning-bold);
+  --_border: var(--card-outlined-warning-color-border);
 }
 .subtle.color-warning {
-  background-color: var(--background-warning-subtlest-default);
+  --_bg: var(--card-subtle-warning-color-background-default);
+  --_bg-hovered: var(--card-subtle-warning-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-warning-color-background-pressed);
 }
 .bold.color-warning {
-  background-color: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface-neutral-boldest-default);
-  --text-default-boldest-default: var(--text-on-light-surface-neutral-boldest-default);
-  --text-default-subtle-default: var(--text-on-light-surface-neutral-boldest-default);
-  --text-default-subtlest-default: var(--text-on-light-surface-neutral-boldest-default);
-  --icon-neutral-bold: var(--icon-on-light-surface);
-  --icon-neutral-subtle: var(--icon-on-light-surface);
-  --icon-neutral-subtlest: var(--icon-on-light-surface);
+  --_bg: var(--card-bold-warning-color-background-default);
+  --_bg-hovered: var(--card-bold-warning-color-background-hovered);
+  --_bg-pressed: var(--card-bold-warning-color-background-pressed);
+  --_text: var(--card-bold-warning-color-text);
+  --_icon: var(--card-bold-warning-color-icon);
 }
 
 /* ---- critical ---- */
 .outlined.color-critical {
-  border-color: var(--border-critical-bold);
+  --_border: var(--card-outlined-critical-color-border);
 }
 .subtle.color-critical {
-  background-color: var(--background-critical-subtlest-default);
+  --_bg: var(--card-subtle-critical-color-background-default);
+  --_bg-hovered: var(--card-subtle-critical-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-critical-color-background-pressed);
 }
 .bold.color-critical {
-  background-color: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface-neutral-boldest-default);
-  --text-default-boldest-default: var(--text-on-dark-surface-neutral-boldest-default);
-  --text-default-subtle-default: var(--text-on-dark-surface-neutral-boldest-default);
-  --text-default-subtlest-default: var(--text-on-dark-surface-neutral-boldest-default);
-  --icon-neutral-bold: var(--icon-on-dark-surface);
-  --icon-neutral-subtle: var(--icon-on-dark-surface);
-  --icon-neutral-subtlest: var(--icon-on-dark-surface);
+  --_bg: var(--card-bold-critical-color-background-default);
+  --_bg-hovered: var(--card-bold-critical-color-background-hovered);
+  --_bg-pressed: var(--card-bold-critical-color-background-pressed);
+  --_text: var(--card-bold-critical-color-text);
+  --_icon: var(--card-bold-critical-color-icon);
 }
 
 /* ---- information ---- */
 .outlined.color-information {
-  border-color: var(--border-information-bold);
+  --_border: var(--card-outlined-information-color-border);
 }
 .subtle.color-information {
-  background-color: var(--background-information-subtlest-default);
+  --_bg: var(--card-subtle-information-color-background-default);
+  --_bg-hovered: var(--card-subtle-information-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-information-color-background-pressed);
 }
 .bold.color-information {
-  background-color: var(--background-information-bold-default);
+  --_bg: var(--card-bold-information-color-background-default);
+  --_bg-hovered: var(--card-bold-information-color-background-hovered);
+  --_bg-pressed: var(--card-bold-information-color-background-pressed);
+  --_text: var(--card-bold-information-color-text);
+  --_icon: var(--card-bold-information-color-icon);
 }
 
 /* ---- accentPurple ---- */
 .outlined.color-accentPurple {
-  border-color: var(--border-accent-purple-bold);
+  --_border: var(--card-outlined-accent-purple-color-border);
 }
 .subtle.color-accentPurple {
-  background-color: var(--background-accent-purple-subtlest-default);
+  --_bg: var(--card-subtle-accent-purple-color-background-default);
+  --_bg-hovered: var(--card-subtle-accent-purple-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-accent-purple-color-background-pressed);
 }
 .bold.color-accentPurple {
-  background-color: var(--background-accent-purple-bold-default);
+  --_bg: var(--card-bold-accent-purple-color-background-default);
+  --_bg-hovered: var(--card-bold-accent-purple-color-background-hovered);
+  --_bg-pressed: var(--card-bold-accent-purple-color-background-pressed);
+  --_text: var(--card-bold-accent-purple-color-text);
+  --_icon: var(--card-bold-accent-purple-color-icon);
 }
 
 /* ---- accentTeal ---- */
 .outlined.color-accentTeal {
-  border-color: var(--border-accent-teal-bold);
+  --_border: var(--card-outlined-accent-teal-color-border);
 }
 .subtle.color-accentTeal {
-  background-color: var(--background-accent-teal-subtlest-default);
+  --_bg: var(--card-subtle-accent-teal-color-background-default);
+  --_bg-hovered: var(--card-subtle-accent-teal-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-accent-teal-color-background-pressed);
 }
 .bold.color-accentTeal {
-  background-color: var(--background-accent-teal-bold-default);
+  --_bg: var(--card-bold-accent-teal-color-background-default);
+  --_bg-hovered: var(--card-bold-accent-teal-color-background-hovered);
+  --_bg-pressed: var(--card-bold-accent-teal-color-background-pressed);
+  --_text: var(--card-bold-accent-teal-color-text);
+  --_icon: var(--card-bold-accent-teal-color-icon);
 }
 
 /* ---- accentTurquoise ---- */
 .outlined.color-accentTurquoise {
-  border-color: var(--border-accent-turquoise-bold);
+  --_border: var(--card-outlined-accent-turquoise-color-border);
 }
 .subtle.color-accentTurquoise {
-  background-color: var(--background-accent-turquoise-subtlest-default);
+  --_bg: var(--card-subtle-accent-turquoise-color-background-default);
+  --_bg-hovered: var(--card-subtle-accent-turquoise-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-accent-turquoise-color-background-pressed);
 }
 .bold.color-accentTurquoise {
-  background-color: var(--background-accent-turquoise-bold-default);
+  --_bg: var(--card-bold-accent-turquoise-color-background-default);
+  --_bg-hovered: var(--card-bold-accent-turquoise-color-background-hovered);
+  --_bg-pressed: var(--card-bold-accent-turquoise-color-background-pressed);
+  --_text: var(--card-bold-accent-turquoise-color-text);
+  --_icon: var(--card-bold-accent-turquoise-color-icon);
 }
 
 /* ---- accentMagenta ---- */
 .outlined.color-accentMagenta {
-  border-color: var(--border-accent-magenta-bold);
+  --_border: var(--card-outlined-accent-magenta-color-border);
 }
 .subtle.color-accentMagenta {
-  background-color: var(--background-accent-magenta-subtlest-default);
+  --_bg: var(--card-subtle-accent-magenta-color-background-default);
+  --_bg-hovered: var(--card-subtle-accent-magenta-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-accent-magenta-color-background-pressed);
 }
 .bold.color-accentMagenta {
-  background-color: var(--background-accent-magenta-bold-default);
+  --_bg: var(--card-bold-accent-magenta-color-background-default);
+  --_bg-hovered: var(--card-bold-accent-magenta-color-background-hovered);
+  --_bg-pressed: var(--card-bold-accent-magenta-color-background-pressed);
+  --_text: var(--card-bold-accent-magenta-color-text);
+  --_icon: var(--card-bold-accent-magenta-color-icon);
 }
 
 /* ---- accentBlueGrey ---- */
 .outlined.color-accentBlueGrey {
-  border-color: var(--border-accent-blue-grey-bold);
+  --_border: var(--card-outlined-accent-blue-grey-color-border);
 }
 .subtle.color-accentBlueGrey {
-  background-color: var(--background-accent-blue-grey-subtlest-default);
+  --_bg: var(--card-subtle-accent-blue-grey-color-background-default);
+  --_bg-hovered: var(--card-subtle-accent-blue-grey-color-background-hovered);
+  --_bg-pressed: var(--card-subtle-accent-blue-grey-color-background-pressed);
 }
 .bold.color-accentBlueGrey {
-  background-color: var(--background-accent-blue-grey-bold-default);
+  --_bg: var(--card-bold-accent-blue-grey-color-background-default);
+  --_bg-hovered: var(--card-bold-accent-blue-grey-color-background-hovered);
+  --_bg-pressed: var(--card-bold-accent-blue-grey-color-background-pressed);
+  --_text: var(--card-bold-accent-blue-grey-color-text);
+  --_icon: var(--card-bold-accent-blue-grey-color-icon);
 }
-
-/* ---- brand (charte client, miroir de comete, Comète par défaut) ---- */
-.outlined.color-brand {
-  border-color: var(--border-brand-bold);
-}
-.subtle.color-brand {
-  background-color: var(--background-brand-subtlest-default);
-}
-.bold.color-brand {
-  background-color: var(--background-brand-boldest-default);
-}
-
-/* comete et brand bold : `boldest` suit le thème depuis les tokens 0.45.0 (navy en clair,
-   palier 200 en sombre). Le texte et les icônes restent donc ceux de `.bold`
-   (text.inverted / icon.inverted), pas les blancs fixes `on-dark-surface`. */
 
 /* ==========================================================================
-   Layout drag
+   États interactifs (lien, bouton, élément de CardGroup)
+   ========================================================================== */
+
+.card[data-interactive] {
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition-property: background-color, box-shadow;
+  transition-duration: var(--card-duration-transition);
+  transition-timing-function: var(--card-easing-transition);
+}
+
+.card[data-interactive][data-hovered] {
+  background-color: var(--_bg-hovered);
+  box-shadow: var(--_elevation-hovered);
+}
+
+.card[data-interactive][data-pressed] {
+  background-color: var(--_bg-pressed);
+  box-shadow: var(--_elevation-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-interactive] {
+    transition: none;
+  }
+}
+
+/* Groupe sélectionnable : mise en page par défaut, à surcharger par className. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space200);
+}
+
+/* ==========================================================================
+   Glissement
    ========================================================================== */
 
 .dragTop {
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
 .dragLeft {
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
 }
-
-/* ==========================================================================
-   Drag area (poignée)
-   ========================================================================== */
 
 .dragArea {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  position: relative;
+  border-radius: var(--card-radius);
   cursor: grab;
+  outline: none;
 }
 
 .dragArea:active {
   cursor: grabbing;
 }
 
-.dragTop > .dragArea {
-  width: 100%;
-}
-
-.dragLeft > .dragArea {
-  align-self: stretch;
+/* La couleur et la taille de l'icône viennent des tokens de la poignée (plus fort que la
+   classe de couleur de l'icône). */
+.dragArea svg {
+  width: var(--card-drag-handle-size-icon);
+  height: var(--card-drag-handle-size-icon);
+  color: var(--_drag-icon);
 }
 
 .dragIconRotated {
   transform: rotate(-90deg);
 }
-
-/* ==========================================================================
-   Content wrapper (quand un drag handle est présent)
-   ========================================================================== */
 
 .content {
   flex: 1 1 0%;
@@ -248,249 +360,27 @@
   min-height: 0;
 }
 
-/* ==========================================================================
-   Interactive states (quand onPress est fourni et pas disabled)
-   ========================================================================== */
-
-.card[data-interactive] {
-  cursor: pointer;
-  user-select: none;
-  transition-property: background-color, box-shadow, border-color;
-  transition-duration: 150ms;
-  transition-timing-function: ease-in-out;
-}
-
-/* ---- Hover : outlined → elevation-xsmall + border-neutral-bold ---- */
-
-.outlined[data-interactive]:not([data-dragging]):hover {
-  box-shadow: var(--elevation-small);
-}
-
-/* ---- Hover : subtle / bold → elevation-small ---- */
-
-.subtle[data-interactive]:not([data-dragging]):hover,
-.bold[data-interactive]:not([data-dragging]):hover {
-  box-shadow: var(--elevation-small);
-}
-
-/* ---- Hover background : subtle ---- */
-
-.subtle.color-neutral[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-neutral-subtle-hovered);
-}
-.subtle.color-comete[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-comete-subtlest-hovered);
-}
-.subtle.color-success[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-success-subtlest-hovered);
-}
-.subtle.color-warning[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-warning-subtlest-hovered);
-}
-.subtle.color-critical[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-critical-subtlest-hovered);
-}
-.subtle.color-information[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-information-subtlest-hovered);
-}
-.subtle.color-accentPurple[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-purple-subtlest-hovered);
-}
-.subtle.color-accentTeal[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-teal-subtlest-hovered);
-}
-.subtle.color-accentTurquoise[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-turquoise-subtlest-hovered);
-}
-.subtle.color-accentMagenta[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-magenta-subtlest-hovered);
-}
-.subtle.color-accentBlueGrey[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-blue-grey-subtlest-hovered);
-}
-.subtle.color-brand[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-brand-subtlest-hovered);
-}
-
-/* ---- Hover background : bold ---- */
-
-.bold.color-neutral[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-neutral-bold-hovered);
-}
-.bold.color-comete[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-comete-boldest-hovered);
-}
-.bold.color-success[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-success-bold-hovered);
-}
-.bold.color-warning[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-warning-bold-hovered);
-}
-.bold.color-critical[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-critical-bold-hovered);
-}
-.bold.color-information[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-information-bold-hovered);
-}
-.bold.color-accentPurple[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-purple-bold-hovered);
-}
-.bold.color-accentTeal[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-teal-bold-hovered);
-}
-.bold.color-accentTurquoise[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-turquoise-bold-hovered);
-}
-.bold.color-accentMagenta[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-magenta-bold-hovered);
-}
-.bold.color-accentBlueGrey[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-accent-blue-grey-bold-hovered);
-}
-.bold.color-brand[data-interactive]:not([data-dragging]):hover {
-  background-color: var(--background-brand-boldest-hovered);
-}
-
-/* ---- Pressed ---- */
-
-.outlined[data-interactive]:not([data-dragging]):active {
-  box-shadow: none;
-}
-
-.subtle[data-interactive]:not([data-dragging]):active,
-.bold[data-interactive]:not([data-dragging]):active {
-  box-shadow: none;
-}
-
-.subtle.color-neutral[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-neutral-subtle-pressed);
-}
-.subtle.color-comete[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-comete-subtlest-pressed);
-}
-.subtle.color-success[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-success-subtlest-pressed);
-}
-.subtle.color-warning[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-warning-subtlest-pressed);
-}
-.subtle.color-critical[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-critical-subtlest-pressed);
-}
-.subtle.color-information[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-information-subtlest-pressed);
-}
-.subtle.color-accentPurple[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-purple-subtlest-pressed);
-}
-.subtle.color-accentTeal[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-teal-subtlest-pressed);
-}
-.subtle.color-accentTurquoise[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-turquoise-subtlest-pressed);
-}
-.subtle.color-accentMagenta[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-magenta-subtlest-pressed);
-}
-.subtle.color-accentBlueGrey[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-blue-grey-subtlest-pressed);
-}
-.subtle.color-brand[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-brand-subtlest-pressed);
-}
-
-.bold.color-neutral[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-neutral-bold-pressed);
-}
-.bold.color-comete[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-comete-boldest-pressed);
-}
-.bold.color-success[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-success-bold-pressed);
-}
-.bold.color-warning[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-warning-bold-pressed);
-}
-.bold.color-critical[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-critical-bold-pressed);
-}
-.bold.color-information[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-information-bold-pressed);
-}
-.bold.color-accentPurple[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-purple-bold-pressed);
-}
-.bold.color-accentTeal[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-teal-bold-pressed);
-}
-.bold.color-accentTurquoise[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-turquoise-bold-pressed);
-}
-.bold.color-accentMagenta[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-magenta-bold-pressed);
-}
-.bold.color-accentBlueGrey[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-accent-blue-grey-bold-pressed);
-}
-.bold.color-brand[data-interactive]:not([data-dragging]):active {
-  background-color: var(--background-brand-boldest-pressed);
-}
-
-/* Focus visible — géré par le composant FocusRing */
-.card[data-interactive]:focus-visible {
-  outline: none;
-}
-
-/* ==========================================================================
-   Disabled — couleurs conservées, carte estompée par opacité
-   ========================================================================== */
-
-.disabled {
-  pointer-events: none;
-  opacity: var(--opacity-disabled);
-}
-
-.subtle.disabled,
-.bold.disabled {
-  box-shadow: none;
-}
-
-/* ==========================================================================
-   Dragging state
-   ========================================================================== */
-
 .card[data-dragging] {
-  opacity: 0.6;
+  box-shadow: var(--card-elevation-dragged);
 }
 
-/* Drag preview — mini-carte vide utilisée comme ghost image */
-.dragPreview {
-  position: absolute;
-  left: -9999px;
-  width: 160px;
-  height: 70px;
-  border-radius: var(--radius050);
-  box-shadow: var(--elevation-medium);
-  opacity: 0.96;
-}
+/* ==========================================================================
+   Chargement
+   ========================================================================== */
 
-.dragPreview.outlined {
-  background-color: transparent;
-  border: var(--size0125) solid var(--border-neutral-bold);
-}
-
-.dragPreview.subtle,
-.dragPreview.bold {
-  background-color: var(--background-neutral-subtlest-default);
-}
-
-/* État de chargement (isLoading) : pile de squelettes avec gouttière interne.
-   `min-width` évite que la carte ne s'effondre quand le contenu réel (qui lui
-   donnait sa largeur) est remplacé par des squelettes en largeur %. */
 .skeleton {
   display: flex;
   flex-direction: column;
-  gap: var(--space100);
-  padding: var(--space200);
-  min-width: 200px;
+  gap: var(--card-skeleton-spacing-gap);
+  padding: var(--card-skeleton-spacing-padding);
+}
+
+/* ==========================================================================
+   Désactivé — en dernier : couleurs conservées, carte estompée par opacité
+   ========================================================================== */
+
+.disabled,
+.card[data-disabled] {
+  pointer-events: none;
+  opacity: var(--card-opacity-disabled);
 }

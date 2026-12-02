@@ -75,7 +75,7 @@ export interface BleedProps {
  * <Page>
  *   <Page.Body>
  *     <Bleed isFull>
- *       <Card color="sunken">Edge-to-edge dans la zone de contenu</Card>
+ *       <Card appearance="raised">Edge-to-edge dans la zone de contenu</Card>
  *     </Bleed>
  *   </Page.Body>
  * </Page>
