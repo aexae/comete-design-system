@@ -168,6 +168,8 @@ for t,v in re.findall(r'(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;', root):
 "
 ```
 
+**Choisir un token** : lire `node_modules/@aexae/comete-design-tokens/build/TOKENS.md` (description de chaque token, valeurs claire et sombre, dépréciés à part) ou `build/tokens.flat.json`. Voir `docs/figma-mcp-rules.md` §2.
+
 **Priorité tokens** : token de composant (`--button-*`, `--side-nav-*`…) > token sémantique (`--background-*`, `--text-*`, `--border-*`) > primitive (`--cool-grey-*`, `--space*`…). Sans correspondance, demander avant de créer un token (dans `comete-design-tokens`).
 
 ### 2. Fichiers à créer

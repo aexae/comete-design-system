@@ -4,7 +4,7 @@
 
 - **Pas de reset `box-sizing` global** : le DS n'impose pas `border-box`. Une `min-height` issue d'un
   token Figma (qui compte padding et contour) donne alors une hauteur plus grande en code. Constaté
-  sur Page.Bar compacte (73 px au lieu de 56, corrigé en alpha.216). À auditer, `min-height` sans
+  sur Page.Bar compacte (73 px au lieu de 56, corrigé en alpha.217). À auditer, `min-height` sans
   `border-box` : Calendar, TimeCalendar, ToggleButtonGroup, TextField, QuickActionsMenu, Stepper,
   Button, Select. Piste : `box-sizing: border-box` sur la racine de chaque composant, plutôt qu'un
   reset global qui toucherait les applications.

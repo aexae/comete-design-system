@@ -2,7 +2,7 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
-## 2026-12-02 — Page.Bar compacte en border-box (alpha.216)
+## 2026-12-02 — Page.Bar compacte en border-box (alpha.217)
 
 - **Décision** : `.bar` passe en `box-sizing: border-box` ; la hauteur minimale compacte vaut
   `--page-bar-size-compact-min-height` + `env(safe-area-inset-top)`.

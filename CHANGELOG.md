@@ -9,12 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Corrigé (alpha.216)
+### Corrigé (alpha.217)
 
 - **Page.Bar compacte à 56 px de haut, comme dans Figma** : la hauteur minimale ne comptait ni le
   padding ni le filet bas (`box-sizing: content-box`), la barre montait à 73 px. Elle passe en
   `border-box`, la zone de sécurité iOS s'ajoute toujours en plus des 56 px. La story Compact
   vérifie maintenant hauteur, gouttière et retrait vertical.
+
+### Modifié (alpha.216)
+
+- **Tokens 0.62.0** : le paquet publie `build/tokens.flat.json` et `build/TOKENS.md` (descriptions,
+  valeurs claire et sombre, dépréciés). `CLAUDE.md` et `docs/figma-mcp-rules.md` y renvoient pour
+  choisir un token. Inclut 0.61.0. Aucun nom de token lu par le DS ne change.
 
 ### Modifié (alpha.215)
 
