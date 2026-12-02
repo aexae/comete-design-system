@@ -65,6 +65,11 @@
   - `build/omnis/*.omnis.json` — sortie pour Comète SQL (Omnis), couleurs en entier.
 - **Consommation** : `import "@aexae/comete-design-tokens/css";` une fois à la racine de
   l'app (fait dans `storybook/.storybook/preview.tsx`). Le DS l'a en `peerDependency`.
+- **Descriptions des tokens et des variables Figma** : toute `$description` créée ou modifiée dans
+  `../comete-design-tokens`, et toute description de variable Figma, suit la règle de
+  `../comete-design-tokens/AGENTS.md` (détail dans son README, section « Descriptions des tokens
+  (règle) »). Usage et exemples, jamais de valeur ni d'historique, même texte dans Figma et dans
+  le JSON. `tests/descriptions.test.ts` des tokens la vérifie.
 - **Garde anti-drift** : `src/tokens/cssTokens.test.ts` échoue si un `var(--x)` du DS
   référence un token inexistant. Les variables privées posées par le TSX s'écrivent
   `--_nom` ; les autres variables runtime doivent être déclarées dans
@@ -330,5 +335,6 @@ Dépôts voisins : ../comete-design-tokens, ../comete-icons, ../comete-illustrat
 5. Vérifier light **et** dark dans Storybook, ainsi que les densités et le clavier.
 6. `pnpm format && pnpm build && pnpm test && pnpm lint && pnpm format:check`, puis
    `cd storybook && pnpm lint && npx tsc --noEmit`.
-7. Consigner les écarts Figma ↔ code dans `TODO.md`, les arbitrages dans `DECISIONS.md`,
+7. Toute description de token ou de variable Figma écrite suit `../comete-design-tokens/AGENTS.md`.
+8. Consigner les écarts Figma ↔ code dans `TODO.md`, les arbitrages dans `DECISIONS.md`,
    et mettre à jour `CHANGELOG.md` (`[Unreleased]`).
