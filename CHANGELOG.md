@@ -15,9 +15,9 @@ entre versions alpha.
   tokens 0.58.0, `surface.raise` et `surface.overlay` sont blanches sur une page blanche, seule
   l'ombre les détachait. Bordure `border.surface.raise` sur la Card `raised`
   (`card.raised.color.border`), le Popover et les panneaux de DatePicker, MonthPicker, WeekPicker,
-  YearPicker et TimePicker. Bordure `border.surface.overlay` sur ModalDialog, Drawer et Spotlight.
+  YearPicker et TimePicker. Bordure `border.surface.overlay` sur ModalDialog, Drawer et Spotlight. Valeur `border.neutral.subtlest` en clair.
   Transparente en sombre.
-- **Tokens 0.65.0** (inclut 0.64.0 : contrastes calculés, descriptions de groupes).
+- **Tokens 0.65.1** (inclut 0.64.0 : contrastes calculés, descriptions de groupes).
 
 ### Modifié (alpha.218)
 
