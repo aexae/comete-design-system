@@ -9,6 +9,19 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.217)
+
+- **Tokens 0.63.0** : les tokens sémantiques `--*-comete-*` deviennent `--*-comete-primary-*`
+  (anciens noms gardés en alias dépréciés côté tokens). Le DS lit désormais les nouveaux noms
+  (41 usages, 16 fichiers). Nouvelles familles `--*-comete-secondary-*` (jaune Comète, filets et
+  décoration) et `--border-cycle-*`, `--icon-cycle-*`, `--text-cycle-*` (vacations de jour et de
+  nuit).
+- **Bleu des actions Comète** : `--background-comete-primary-bold-default` passe de
+  `comete-blue-600` à `comete-blue-700` (tokens 0.61.0). Button contained comete, Card bold comete
+  et action de la BottomNav changent de teinte, le texte blanc posé dessus passe AA.
+- **Story Welcome** : l'accent du titre lisait un token de fond (`--background-warning-bold-default`)
+  pour colorer du texte. Il lit maintenant `--text-on-dark-surface-comete-secondary-subtle-default`.
+
 ### Modifié (alpha.216)
 
 - **Tokens 0.62.0** : le paquet publie `build/tokens.flat.json` et `build/TOKENS.md` (descriptions,

@@ -60,7 +60,7 @@
   background-color: var(--background-neutral-subtlest-default);
 }
 .comete {
-  background-color: var(--background-comete-subtlest-default);
+  background-color: var(--background-comete-primary-subtlest-default);
 }
 .brand {
   background-color: var(--background-brand-subtlest-default);
@@ -115,7 +115,7 @@
   border-color: var(--border-neutral-boldest);
 }
 .bordered.comete {
-  border-color: var(--border-comete-bold);
+  border-color: var(--border-comete-primary-bold);
 }
 .bordered.brand {
   border-color: var(--border-brand-bold);

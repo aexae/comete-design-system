@@ -1,5 +1,12 @@
 # TODO
 
+## Tokens 0.63.0, comete.primary et comete.secondary (2026-12-02)
+
+- **Changement de teinte à vérifier** : Button contained comete, Card bold comete et action de la BottomNav passent de `comete-blue-600` à `comete-blue-700`. À contrôler dans Storybook, thème sombre compris (les états survolé et pressé s'y éclaircissent et repassent sous 4,5:1 avec du texte blanc).
+- **Prop `color="comete"`** : inchangée alors que les tokens parlent de `comete.primary`. Pas de valeur `comete-secondary` sur Tag, IconTile, Card ou Button. À arbitrer.
+- **Story Welcome** : accent du titre en `comete-yellow-500` (Or) au lieu de l'orange warning. Rendu à valider par Axel.
+- **Token Explorer et page Couleur** : les nouvelles familles `comete.secondary` et `cycle` n'ont pas de section dédiée dans la story Couleur.
+
 ## Card : audit comparatif et refonte (2026-12-02)
 
 Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. Doctrine, apparences, interaction et rayon (8 px) arbitrés le 2026-12-02 (voir DECISIONS). Tokens `card.*` (127) livrés en 0.59.0 et 0.59.1, et variables Figma `card/*` créées (collection `component`). Reste : bump du DS en tokens 0.59.1, refonte du composant (code : React Aria, `href`, `raised`, sélection, glissement au clavier, tokens `card.*`) et du composant Figma (variantes calées sur le code, rayon de 8 px, variables `card/*` à la place des `DEPRECATED-card/*`). Constats d'origine :

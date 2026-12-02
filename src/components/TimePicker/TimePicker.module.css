@@ -48,7 +48,7 @@
 }
 
 .segment[data-focused] {
-  background-color: var(--background-comete-bold-default);
+  background-color: var(--background-comete-primary-bold-default);
   color: var(--text-inverted-boldest-default);
 }
 

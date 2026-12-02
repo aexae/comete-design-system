@@ -25,7 +25,7 @@
   color: var(--text-inverted-boldest-default);
 }
 .color-comete {
-  color: var(--text-comete-bold-default);
+  color: var(--text-comete-primary-bold-default);
 }
 .color-brand {
   color: var(--text-brand-bold-default);
