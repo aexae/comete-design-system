@@ -58,10 +58,6 @@
   color: var(--text-default-subtlest-default);
 }
 
-.select[data-disabled] .value {
-  color: var(--text-disabled);
-}
-
 /* ==========================================================================
    Clear button — <span role="button"> pour éviter button imbriqué
    ========================================================================== */
@@ -149,6 +145,7 @@
 
 .option[data-disabled] {
   cursor: default;
+  opacity: var(--opacity-disabled);
 }
 
 .optionContent {
@@ -203,10 +200,6 @@
   color: var(--text-selected-default);
 }
 
-.option[data-disabled] .optionLabel {
-  color: var(--text-disabled);
-}
-
 /* ==========================================================================
    Group
    ========================================================================== */
@@ -247,5 +240,5 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-disabled);
+  color: var(--text-default-subtlest-default);
 }

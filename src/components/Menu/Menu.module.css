@@ -36,10 +36,7 @@
 
   &[data-disabled] {
     cursor: default;
-  }
-
-  &[data-disabled] .itemContainer {
-    background: var(--background-disabled-default);
+    opacity: var(--opacity-disabled);
   }
 
   /* Submenu trigger open state */
@@ -62,7 +59,6 @@
   }
 
   &[data-selected][data-disabled] .itemContainer {
-    background: var(--background-disabled-default);
     box-shadow: none;
   }
 }
@@ -113,11 +109,6 @@
   [data-selected] & {
     color: var(--text-selected-default);
   }
-
-  /* Disabled */
-  [data-disabled] & {
-    color: var(--text-disabled);
-  }
 }
 
 .description {
@@ -129,11 +120,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-
-  /* Disabled */
-  [data-disabled] & {
-    color: var(--text-disabled);
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -175,10 +161,6 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   color: var(--text-default-subtle-default);
-
-  [data-disabled] & {
-    color: var(--text-disabled);
-  }
 }
 
 /* ------------------------------------------------------------------ */

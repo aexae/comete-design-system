@@ -202,8 +202,8 @@ export const Loading: Story = {
 };
 
 /**
- * Avec icône elemBefore. L'icône hérite automatiquement de l'état disabled
- * via InputContext (color="disabled" quand le champ est disabled).
+ * Avec icône elemBefore. En disabled, l'icône garde sa couleur : tout le champ
+ * est estompé par opacité.
  */
 export const WithElemBefore: Story = {
   name: "With elemBefore",

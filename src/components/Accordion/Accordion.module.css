@@ -69,7 +69,7 @@
 
 .trigger[data-disabled] {
   cursor: not-allowed;
-  color: var(--text-disabled);
+  opacity: var(--opacity-disabled);
 }
 
 /* Slots */
@@ -100,13 +100,6 @@
    React Aria sur le <Disclosure>). */
 .item[data-expanded="true"] .triggerChevron {
   transform: rotate(180deg);
-}
-
-/* Icônes estompées quand l'item est désactivé (déclaré après pour gagner
-   à spécificité égale). */
-.item[data-disabled] .triggerChevron,
-.item[data-disabled] .triggerStart {
-  color: var(--icon-disabled);
 }
 
 /* --------------------------------------------------------------------------

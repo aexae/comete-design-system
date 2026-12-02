@@ -1,7 +1,6 @@
 import type { ReactElement } from "react";
 import type { IconColor, IconName, IconProps, IconSpacing, IconVariant } from "@aexae/comete-icons";
 import { iconRegistry } from "@aexae/comete-icons";
-import { useInputContext } from "../../contexts/InputContext.js";
 import styles from "./Icon.module.css";
 
 // ----------------------------------------------------------------------
@@ -64,12 +63,10 @@ export function Icon({
   style,
 }: IconComponentProps): ReactElement | null {
   const IconComponent = iconRegistry[icon];
-  const inputCtx = useInputContext();
 
-  // Le disabled du contexte (InputContainer) prime sur toute couleur explicite :
-  // dans un champ désactivé, toutes les icônes suivent l'état disabled.
-  // Sinon, couleur explicite > "default".
-  const resolvedColor: IconColor = inputCtx?.isDisabled ? "disabled" : (color ?? "default");
+  // Couleur explicite > "default". Dans un champ désactivé, l'icône garde sa
+  // couleur : InputContainer estompe tout le champ par opacité.
+  const resolvedColor: IconColor = color ?? "default";
 
   const iconProps: IconProps = { variant: appearance, color: resolvedColor, size, spacing };
 

@@ -108,15 +108,15 @@ describe("Icon", () => {
     expect(container.querySelector("svg")).toHaveClass("comete-icon--subtlest");
   });
 
-  it("should force the disabled color over an explicit color inside a disabled InputContext", () => {
+  it("should keep the explicit color inside a disabled InputContext (the field fades by opacity)", () => {
     const { container } = render(
       <InputContextProvider isDisabled isInvalid={false}>
         <Icon icon="Add" color="subtlest" />
       </InputContextProvider>
     );
     const svg = container.querySelector("svg");
-    expect(svg).toHaveClass("comete-icon--disabled");
-    expect(svg).not.toHaveClass("comete-icon--subtlest");
+    expect(svg).toHaveClass("comete-icon--subtlest");
+    expect(svg).not.toHaveClass("comete-icon--disabled");
   });
 
   it("should keep the explicit color when the InputContext is not disabled", () => {

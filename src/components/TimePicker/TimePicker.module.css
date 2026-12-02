@@ -28,10 +28,6 @@
   color: var(--text-default-boldest-default);
 }
 
-.timePicker[data-disabled] .timeInput {
-  color: var(--text-disabled);
-}
-
 /* ==========================================================================
    Time segment
    ========================================================================== */
@@ -59,15 +55,6 @@
 .segment[data-type="literal"] {
   color: var(--text-default-subtlest-default);
   padding-inline: 0;
-}
-
-/* Disabled — surclasse les couleurs de placeholder ET de literal pour que
-   tous les segments adoptent --text-disabled. Sans ces overrides, les
-   placeholders (HH/MM) restent en text-subtlest (spec (0,2,0)) et écrasent
-   l'héritage du .timeInput parent en text-disabled. */
-.timePicker[data-disabled] .segment[data-type="literal"],
-.timePicker[data-disabled] .segment[data-placeholder] {
-  color: var(--text-disabled);
 }
 
 /* Invalid — texte segments en critical pour signaler l'erreur (alignement
@@ -114,13 +101,6 @@
    Spécificité (0,3,1) — bat le hover (0,3,0). */
 .timePicker[data-invalid]:not([data-disabled]) .timeDisplay {
   color: var(--text-critical-bold-default);
-}
-
-/* Disabled (mode non-éditable) — texte en text-disabled.
-   Déclaré APRÈS la règle invalid pour gagner sur les conflits de spécificité
-   égale via l'ordre de source. */
-.timePicker[data-disabled] .timeDisplay {
-  color: var(--text-disabled);
 }
 
 .clockButton {

@@ -50,7 +50,6 @@
 }
 
 .monthInput:disabled {
-  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
@@ -67,10 +66,6 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   user-select: none;
   flex-shrink: 0;
-}
-
-.root[data-disabled] .separator {
-  color: var(--text-disabled);
 }
 
 /* Input année (mode saisie) */
@@ -93,7 +88,6 @@
 }
 
 .yearInput:disabled {
-  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
@@ -172,7 +166,6 @@
 }
 
 .rangeInput:disabled {
-  color: var(--text-disabled);
   cursor: not-allowed;
 }
 
@@ -189,10 +182,6 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   user-select: none;
   flex-shrink: 0;
-}
-
-.root[data-disabled] .rangeSeparator {
-  color: var(--text-disabled);
 }
 
 /* Dialog — reset outline */

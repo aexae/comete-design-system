@@ -41,17 +41,12 @@
 }
 
 .textField[data-disabled] .input {
-  color: var(--text-disabled);
   cursor: not-allowed;
-}
-
-.textField[data-disabled] .input::placeholder {
-  color: var(--text-disabled);
 }
 
 /* Invalid : texte en critical pour signaler l'erreur (en plus de la bordure
    gérée par InputContainer). AriaTextField pose `data-invalid` automatiquement.
-   Quand le champ est aussi désactivé, on garde la couleur disabled (priorité). */
+   Quand le champ est aussi désactivé, le critical ne s'applique pas (InputContainer estompe le champ). */
 .textField[data-invalid]:not([data-disabled]) .input {
   color: var(--text-critical-bold-default);
 }

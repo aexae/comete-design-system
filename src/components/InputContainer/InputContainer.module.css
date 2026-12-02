@@ -48,8 +48,6 @@
 }
 
 .bordered.disabled {
-  background-color: var(--background-neutral-subtlest-default);
-  border-color: var(--border-disabled);
   cursor: not-allowed;
 }
 
@@ -72,6 +70,12 @@
 
 .subtle.disabled {
   cursor: not-allowed;
+}
+
+/* Disabled : couleurs conservées, champ estompé par opacité (le texte, les
+   segments et les icônes du champ suivent sans surcharge). */
+.disabled {
+  opacity: var(--opacity-disabled);
 }
 
 /* ==========================================================================
