@@ -3,7 +3,7 @@
 ## Suites de la migration sur les tokens 0.52.0 (2026-12-02)
 
 - **`@aexae/comete-icons` lit des tokens dépréciés** : `--icon-default`, `--icon-subtle`, `--icon-subtlest` (17), `--icon-bold`, `--icon-comete-default`, `--icon-brand-default`, les `boldest`, `--icon-day`, `--icon-night` et `--background-cycle-day-bold-default` (8). À migrer dans le dépôt comete-icons (`IconColor`, duotone), puis bump. `IconColor` (`default`, `subtle`, `subtlest`…) devra suivre les niveaux `neutral`.
-- **`tools/powerbi-kit/config/theme-tokens.json`** : environ 70 anciens noms. Renommage pris en charge par la session du kit après le merge.
+- ~~**`tools/powerbi-kit/config/theme-tokens.json`** : environ 70 anciens noms. Renommage pris en charge par la session du kit après le merge.~~ Sans objet : kit supprimé (alpha.213).
 - ~~**Page Welcome de Storybook**~~ : FAIT en tokens 0.53.0, `--border-on-dark-surface` est de nouveau un token canonique (avec `--border-on-light-surface` et les variantes par couleur).
 - **Contraste du texte des boutons contained** (tokens 0.53.0, texte blanc comme dans Figma) : encore sous AA au repos pour comete (4,0), brand sombre (4,0), success et teal sombres (3,6), turquoise (2,5). À arbitrer côté tokens.
 - ~~**Branche `breakpoints-navigation`**~~ : FAIT, main fusionné et tokens renommés (alpha.209). La PR #11 des tokens (breakpoints) devra prendre le numéro 0.54.0.
@@ -17,13 +17,23 @@
 - **Largeur du libellé** : le medium est un peu plus large que le regular, un libellé à la limite peut se tronquer seulement quand il est sélectionné.
 - **Token de graisse** : le libellé lit des primitives (`--font-weight-regular`, `--font-weight-medium`). Un token de composant `bottom-nav.font-weight.item.label.{default,selected}` serait plus conforme à la règle de priorité, à créer avec accord.
 
+## Évaluation React Aria → MUI (2026-12-01)
+
+- **Arbitrage en attente** : évaluation rendue le 01/12, recommandation de ne pas migrer (voir l'échange). Aucune décision prise par Axel à ce stade.
+- **`@internationalized/date` en `devDependencies` seulement** : 15 fichiers de `src/` l'importent (hors tests) et `dist/` le référence en import externe (`TimePicker.js`, `TimeCalendar.js`, `MonthCalendar.js`). Une application sous pnpm strict ne le résout que par chance, via `react-aria-components`. À déclarer en `dependencies` (ou `peerDependencies`).
+- **API publique calquée sur React Aria** : `isDisabled` (53 déclarations), `onPress` (22), `isOpen`, `isSelected`, `selectedKeys`. Le DS expose les conventions de sa librairie sous-jacente, ce qui rend tout changement de socle cassant pour les applications. À assumer explicitement ou à documenter avant la première consommation réelle.
+- **Tests couplés au socle** : 16 fichiers de tests assertent sur les data-attributes React Aria (`data-pressed`, `data-hovered`, `data-selected`…). Ils vérifient le comportement de la librairie autant que celui du DS.
+- **`comete_webapp`, licence MUI X à vérifier** : `@mui/x-date-pickers-pro` en `^7.29.4` avec `@mui/x-license-pro` en `^6.10.2`. En v7 le paquet de licence est `@mui/x-license`. Vérifier que la clé est bien posée avec le bon paquet (sinon filigrane et avertissement console) et que la licence couvre la v7.
+- **`comete_webapp`, `@mui/lab` sur une préversion datée** (`6.0.0-dev.20240529`) : à remplacer par une version stable.
+- **Pas de pont tokens → thème MUI** : `comete_webapp` (MUI 6.5) ne peut pas consommer les tokens Comète autrement qu'à la main. Piste : un `createTheme` généré depuis `@aexae/comete-design-tokens` (thème MUI en variables CSS), livrable indépendant du DS.
+
 ## Renommage `subtler` → `subtle`, tokens 0.50.0 (2026-11-27)
 
 - **Applications consommatrices** : toute application qui lit `--background-*-subtler-*`, `--background-selected-subtlest-*` ou qui passe `background="subtler"` à `Bleed` casse en silence (variable CSS non définie, pas d'erreur de build côté CSS). À chercher dans chaque application avant de monter en alpha.206.
 - **Storybook de dev et tokens périmés** : un Storybook lancé avant un bump de tokens continue de servir l'ancienne version (constaté : 0.41.0 servi deux jours après, badge au texte hérité). Rien ne le signale. Piste : afficher la version des tokens chargée dans la barre d'outils, ou un garde au démarrage.
 - **Variable CSS non définie** : `color: var(--token-absent)` retombe sur la couleur héritée sans erreur. Le garde `cssTokens.test.ts` couvre le code du DS, pas un environnement de dev périmé ni les applications.
 - **Branche `docs/figma-mcp-rules`** (autre session, trois commits breakpoints non fusionnés) : elle porte les anciens noms et la version alpha.205. À rebaser sur main, conflits attendus sur les CSS renommés et sur la version.
-- **Kit Power BI** : régénéré avec les tokens 0.50.0, sortie non comparée à la version livrée au consultant. À valider avant relivraison (s'ajoute à l'entrée existante sur les écarts de sortie).
+- ~~**Kit Power BI** : régénéré avec les tokens 0.50.0, sortie non comparée à la version livrée au consultant. À valider avant relivraison (s'ajoute à l'entrée existante sur les écarts de sortie).~~ Sans objet : kit supprimé (alpha.213).
 - **Texte sur `bold` en sombre** : toujours sous AA (encre sur palier 600), arbitrage en attente côté tokens.
 
 ## QuickActionsMenu, BottomNav et bump tokens 0.47.0 (2026-11-26)
@@ -390,12 +400,32 @@ not a function` dans `eslint-plugin-react` 7.37.5, sa dernière version).
   Le correctif est dans ces deux dépôts (peer en `>=0.17.0`) et demande une publication
   de chacun. Rien à faire côté DS.
 
-- **`tools/powerbi-kit` figé sur logos 0.12.4 et tokens ^0.13.0** (2026-11-19)
+- ~~**`tools/powerbi-kit` figé sur logos 0.12.4 et tokens ^0.13.0** (2026-11-19)~~ Sans objet : kit supprimé du dépôt le 2026-12-02 (alpha.213, demande d'Axel). Historique conservé ci-dessous.
+  Complément (2026-12-02) : tokens 0.52.0 renomme textes, icônes et bordures, anciens
+  noms en alias dépréciés. Le mapping du kit (`config/theme-tokens.json`, ~70 entrées)
+  devra migrer vers les nouveaux noms au dégel, en une passe avec la migration logos
+  ci-dessous. Accord inter-sessions : le kit reste hors de la branche de migration DS,
+  la passe se fera ensuite ici. FAIT (2026-12-02) : passe 0.52 du kit faite sur la branche
+  `powerbi-kit-tokens-052` (poussée, PR à ouvrir : création refusée par le classifieur de
+  permissions). Reste de l'entrée toujours valable pour le dégel LOGOS (0.12.4). NOUVEAU point :
+  le disabled du bouton Power BI repose sur --text-disabled et --background-disabled-default,
+  dépréciés en 0.52 au profit d'une opacité par composant sans équivalent Power BI : arbitrage
+  design Axel nécessaire (hex figés, dépréciés tolérés, ou token plat à demander).
   Essai de passage en `latest` annulé : logos 0.15.0 a renommé l'apparence `inverse` en
   `inverted`, `tsc` échoue dans `src/logos.ts`. Le kit lit aussi les classes CSS internes
   des logos et les noms de tokens : une migration demande de revérifier les sorties
   (`pnpm verify`, PNG, thème). Tant qu'il reste figé, le second avertissement de peers
   (tokens 0.13.2) persiste.
+  Complément (2026-12-02, tokens 0.54.0) : le kit (épinglé 0.53.0) n'est pas impacté par
+  la suppression de la palette `--yellow-*` (il utilise `--comete-yellow-*`, conservée)
+  ni par le passage de blanket en token de composant (non utilisé, noms inchangés).
+  En revanche les nouvelles valeurs `--dark-grey-solid-50/100/200` assombrissent les
+  surfaces du thème SOMBRE généré (le mapping du kit référence surface-default et
+  surface-sunken-default) : le bump 0.54 du kit changera la sortie dark, go d'Axel requis
+  (le livrable actuel est le thème clair).
+  Complément (2026-12-02, tokens 0.55.0) : sans effet sur le kit, même après bump. Les
+  tokens modifiés (surface-raise-*, surface-overlay-default sombre, Banner, Avatar)
+  n'apparaissent pas dans le mapping.
 
 - **`src/vitest-jest-dom.d.ts` : rustine de typage à retirer** (2026-11-19)
   `@testing-library/jest-dom` (6.9 comme 7.0) n'est pas typé pour Vitest 5. Le fichier
@@ -504,7 +534,7 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
     `getComputedStyle`. Les play functions ne doivent plus asserter sur ces mots-clés
     (cas corrigé : `Table to list`, assertion géométrique).
 
-- **Kit Power BI : écarts de sortie après migration tokens 0.40 et logos 0.15 (25/11/2026)**
+- ~~**Kit Power BI : écarts de sortie après migration tokens 0.40 et logos 0.15 (25/11/2026)**~~ Sans objet : kit supprimé (alpha.213).
   Le kit généré (`tools/powerbi-kit/dist`, non versionné) n'est plus identique à celui
   livré au consultant. À valider avant toute nouvelle livraison :
   - Thème clair : sélection du segment (`--background-brand-bold-default`) passe de
@@ -573,8 +603,9 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - **PageToolbar compacte** : pas de variante compacte en code (Figma : `size=compact`, actions
   secondaires en icône seule). Seuls les boutons `collapseLabel` se réduisent. À décider : variante
   ou réduction automatique des boutons de la toolbar (exige un `aria-label` sur chacun).
-- **`--page-gutter`** suit l'écran (`@media` laptop) alors que la barre et les boutons suivent la
-  Page (`@container`) : basculer la gouttière en container query.
+- ~~**`--page-gutter`** suit l'écran~~ : FAIT (alpha.211), la gouttière suit la largeur de la Page
+  (container query). À vérifier dans Figma : les modèles de page laptop avec SideNav dépliée
+  (Page < 1200 px) doivent utiliser `page/spacing/gutter/mobile`.
 - **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
   (plancher 160). À traiter avec la variante compacte.
 - **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).

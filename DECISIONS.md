@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Gouttière de Page calée sur la largeur de la Page (alpha.211)
+
+- **Décision** : `--page-gutter` bascule en gouttière laptop via `@container page (min-width: 1200px)`
+  (posée sur les enfants directs de `.page`), et non plus via `@media`.
+- **Raison** : la story PageBar Compact (Page de largeur téléphone, écran desktop) affichait 24 px
+  au lieu du `page/spacing/gutter/mobile` (12 px) de Figma. La Bar compacte et `collapseLabel`
+  suivaient déjà la Page ; la gouttière était le seul réglage calé sur l'écran.
+- **Conséquence** : sur écran laptop avec SideNav dépliée, une Page de moins de 1200 px passe de 24 à
+  12 px de gouttière. Validé par Axel (option 1).
+
 ## 2026-12-02 — Disabled par opacité, tokens 0.55.0 (alpha.210)
 
 - **Décision** (Axel) : « remplace les tokens de disable déprécié par leur nouvelle version de
@@ -980,3 +990,25 @@ principale une fois (garde `sessionStorage` de 30 s contre les boucles).
 déploiement précédent. Les onglets ouverts ou le HTML en cache pointaient vers des chunks
 absents, ce qui obligeait à recharger à la main (Cmd+R). C'est le mécanisme documenté par
 Vite pour ce cas.
+
+## 2026-12-02, migration tokens 0.52.0 : le kit Power BI migrera séparément
+
+**Décision** : la branche de migration du DS vers comete-design-tokens 0.52.0 n'inclut pas
+`tools/powerbi-kit`. La passe de renommage du mapping du kit (`config/theme-tokens.json`)
+sera faite ensuite, dans le même geste que le dégel logos et tokens déjà consigné au TODO.
+
+**Contexte / raison** : coordination inter-sessions avant le push du tag v0.52.0. Aucun
+travail kit en vol (PR #288 mergée le 23 septembre), le kit est figé sur tokens ^0.13.0,
+possède son propre outillage de validation (`build` + `verify`), et les alias dépréciés
+garantissent qu'il continue de builder entre-temps. Migrer son mapping dans la branche DS
+aurait grossi la revue sans bénéfice.
+
+## 2026-12-02, suppression du kit Power BI (alpha.213)
+
+**Décision** (Axel) : « supprime le dossier power-bi-kit, je n'en aurai plus l'utilité ».
+`tools/powerbi-kit` est retiré du dépôt et du workspace pnpm. La décision précédente (migration
+séparée du kit) devient sans objet, comme la branche distante `powerbi-kit-tokens-052`.
+
+**Contexte / raison** : plus d'usage prévu. Le code reste dans l'historique git si un besoin
+réapparaît. Une suppression évite qu'il soit pris en compte par les migrations de tokens et les
+audits à venir, ce qu'un simple marquage « déprécié » n'aurait pas garanti.

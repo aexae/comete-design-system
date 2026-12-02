@@ -284,4 +284,4 @@ La PR doit inclure dans son body :
 
 ### Distribution
 
-Publication sur GitHub Packages (registry configuré dans `.npmrc`). Les apps consommatrices installent via `pnpm add @aexae/comete-design-system`.
+Publication sur GitHub Packages (registry configuré dans `.npmrc`). Les apps consommatrices installent via `pnpm add @aexae/comete-design-system`. Ce design-system est un outil utile aux designers pour exprimer leurs besoins, il n'a pas vocation à être consommé pour le moment.

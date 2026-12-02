@@ -9,6 +9,19 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING, alpha.213)
+
+- **Gouttière de Page (`--page-gutter`) calée sur la largeur de la Page**, comme la Bar compacte
+  (container query `page`), et non plus sur celle de l'écran : 24 px seulement si la Page atteint
+  `laptop`. Une Page plus étroite sur grand écran (SideNav dépliée, panneau, split view) passe à
+  12 px. La Bar compacte n'a plus jamais la gouttière laptop.
+  Commit poussé sur `breakpoints-navigation` juste après la fusion de la #398, récupéré ici.
+
+### Supprimé (alpha.213)
+
+- **`tools/powerbi-kit`** (kit de thème Power BI) : retiré du dépôt et du workspace pnpm, plus
+  utilisé (demande d'Axel du 2026-12-02). Il reste dans l'historique git.
+
 ### Modifié (alpha.212)
 
 - **Tokens 0.57.0** (inclut 0.56.0) : libellés de navigation (label par défaut de la `BottomNav`,

@@ -190,7 +190,8 @@ export const Default: Story = {
  * bord-à-bord dans la zone de contenu. En mobile, cela correspond
  * au viewport complet (pas de SideNav).
  *
- * - **`--page-gutter`** : `var(--space150)` (12px), fixe quelle que soit la largeur
+ * - **`--page-gutter`** : 12 px (`--page-spacing-gutter-mobile`), 24 px (`--page-spacing-gutter-laptop`)
+ *   quand la **Page** atteint le breakpoint `laptop` (container query, pas la largeur de l'écran)
  * - Le contenu standard reste indenté par les gouttières
  * - `<Bleed isFull>` atteint les bords du viewport
  */
@@ -223,7 +224,7 @@ export const BleedMobile: Story = {
               Bonjour Axel
             </Heading>
             <Text as="span" color="subtle">
-              Contenu standard — indenté par les gouttières (16px).
+              Contenu standard — indenté par les gouttières.
             </Text>
 
             <SampleCard title="Carte normale" subtitle="Respecte les gouttières de Page" />
@@ -310,7 +311,8 @@ export const BleedMobile: Story = {
  * bord-à-bord dans la **zone de contenu** (viewport − SideNav).
  * Le bleed ne passe PAS sous la SideNav.
  *
- * - **`--page-gutter`** : `var(--space150)` (12px), fixe quelle que soit la largeur
+ * - **`--page-gutter`** : 12 px (`--page-spacing-gutter-mobile`), 24 px (`--page-spacing-gutter-laptop`)
+ *   quand la **Page** atteint le breakpoint `laptop` (container query, pas la largeur de l'écran)
  * - Page.Body utilise un content-grid : gouttières = colonnes CSS Grid
  * - `Bleed isFull` compense `--page-gutter` via margins négatives (CSS pur)
  */
@@ -345,8 +347,8 @@ export const BleedDesktop: Story = {
         <Page.Body>
           <Stack gap="300">
             <Text as="span" color="subtle">
-              Le contenu respecte les gouttières de Page (24px desktop). Les sections{" "}
-              <code>&lt;Bleed isFull&gt;</code> les traversent pour aller bord-à-bord.
+              Le contenu respecte les gouttières de Page (24 px quand la Page atteint laptop). Les
+              sections <code>&lt;Bleed isFull&gt;</code> les traversent pour aller bord-à-bord.
             </Text>
 
             <Stack gap="200">

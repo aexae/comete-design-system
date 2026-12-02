@@ -52,6 +52,12 @@ describe("garde anti-drift — CSS reflète BREAKPOINTS", () => {
     );
   });
 
+  it("Page gutter switches to laptop on the Page width, not the viewport", () => {
+    const css = readCss("src/components/Page/Page.module.css");
+    expect(css).toContain(`@container page ${breakpointUp("laptop")}`);
+    expect(css).not.toMatch(/@media[^{]*\{\s*\.page\s*\{\s*--page-gutter/);
+  });
+
   it("every @media / @container width in src and stories is a breakpoint", () => {
     // Seuils admis : BREAKPOINTS[x] (« à partir de ») et
     // BREAKPOINTS[x] - 1 (« sous », cf. breakpointDown). Tout autre seuil de

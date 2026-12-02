@@ -316,8 +316,7 @@ comete-design-system/
 │   ├── tokens/       # BREAKPOINTS + gardes anti-drift
 │   └── index.ts      # exports : ".", "./components", "./providers", "./hooks"
 ├── storybook/        # stories/ + .storybook/
-├── docs/adr/         # décisions d'architecture
-└── tools/powerbi-kit/
+└── docs/adr/         # décisions d'architecture
 Dépôts voisins : ../comete-design-tokens, ../comete-icons, ../comete-illustrations, ../comete-logos
 ```
 
