@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.212)
+
+- **Tokens 0.57.0** (inclut 0.56.0) : libellés de navigation (label par défaut de la `BottomNav`,
+  sous-titre de la `SideNav`, description de l'état vide) en `text.default.subtle`,
+  `text.selected.default` clair au palier 800, `background.success.bold` sombre en 700/600/500
+  (Banner success à 5,5:1). 0.56.0 renomme les breakpoints (`--breakpoint-watch` → `-tv`), que le DS
+  ne lit pas. Aucun nom de token lu par le DS ne change.
+
 ### Modifié (alpha.211, breakpoints et navigation)
 
 - **Tokens 0.53.0** : texte blanc fixe (`--text-on-dark-surface-neutral-boldest-default`) sur les
