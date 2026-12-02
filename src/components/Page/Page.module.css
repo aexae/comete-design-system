@@ -7,8 +7,10 @@
 
    Layout global :
    - `--page-gutter` — gouttière unique partagée par Bar, Toolbar et Body,
-     responsive : `--page-spacing-gutter-mobile` sous `BREAKPOINTS.laptop`,
-     `--page-spacing-gutter-laptop` à partir de `laptop`. Héritée par tous les descendants : Bleed isFull la compense, les
+     responsive selon la largeur de la PAGE (container query, comme la
+     variante compacte de la Bar) : `--page-spacing-gutter-mobile` sous
+     `BREAKPOINTS.laptop`, `--page-spacing-gutter-laptop` à partir de `laptop`.
+     Héritée par tous les descendants : Bleed isFull la compense, les
      stories l'utilisent pour aligner du contenu sur le Body.
    - Body utilise `overflow-x: clip` (pas `hidden`) pour que
      `overflow-y: auto` ne force pas `overflow-x: auto` par la spec.
@@ -29,8 +31,13 @@
   container: page / inline-size;
 }
 
-@media (min-width: 1200px) {
-  .page {
+/* Gouttière laptop selon la largeur de la Page, pas celle de l'écran : une Page
+   étroite sur grand écran (SideNav dépliée, panneau, split view) garde la
+   gouttière mobile, cohérente avec sa Bar compacte. Un conteneur ne pouvant pas
+   se requêter lui-même, la valeur est posée sur ses enfants directs (Bar,
+   Toolbar, Body…), qui la transmettent à leurs descendants. */
+@container page (min-width: 1200px) {
+  .page > * {
     --page-gutter: var(--page-spacing-gutter-laptop);
   }
 }

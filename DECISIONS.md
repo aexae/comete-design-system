@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-02 — Gouttière de Page calée sur la largeur de la Page (alpha.211)
+
+- **Décision** : `--page-gutter` bascule en gouttière laptop via `@container page (min-width: 1200px)`
+  (posée sur les enfants directs de `.page`), et non plus via `@media`.
+- **Raison** : la story PageBar Compact (Page de largeur téléphone, écran desktop) affichait 24 px
+  au lieu du `page/spacing/gutter/mobile` (12 px) de Figma. La Bar compacte et `collapseLabel`
+  suivaient déjà la Page ; la gouttière était le seul réglage calé sur l'écran.
+- **Conséquence** : sur écran laptop avec SideNav dépliée, une Page de moins de 1200 px passe de 24 à
+  12 px de gouttière. Validé par Axel (option 1).
+
 ## 2026-12-02 — Disabled par opacité, tokens 0.55.0 (alpha.210)
 
 - **Décision** (Axel) : « remplace les tokens de disable déprécié par leur nouvelle version de

@@ -573,8 +573,9 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - **PageToolbar compacte** : pas de variante compacte en code (Figma : `size=compact`, actions
   secondaires en icône seule). Seuls les boutons `collapseLabel` se réduisent. À décider : variante
   ou réduction automatique des boutons de la toolbar (exige un `aria-label` sur chacun).
-- **`--page-gutter`** suit l'écran (`@media` laptop) alors que la barre et les boutons suivent la
-  Page (`@container`) : basculer la gouttière en container query.
+- ~~**`--page-gutter`** suit l'écran~~ : FAIT (alpha.211), la gouttière suit la largeur de la Page
+  (container query). À vérifier dans Figma : les modèles de page laptop avec SideNav dépliée
+  (Page < 1200 px) doivent utiliser `page/spacing/gutter/mobile`.
 - **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
   (plancher 160). À traiter avec la variante compacte.
 - **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).
