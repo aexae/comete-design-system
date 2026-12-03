@@ -15,9 +15,15 @@
 - **Navigateurs sans `@property`** (avant Safari 16.4 / Firefox 128) : `--page-gutter` n'est
   pas figée, `100cqi` se recalcule contre le conteneur le plus proche. Sans effet tant qu'aucun
   conteneur de requête n'est imbriqué dans le Body.
-- **La story Welcome** : valeurs en dur restantes (`min-height: 440px`, `320px`, orbites
-  `520px` / `340px`, glow `240px`, `top: -5px`, filets `1px`, `@media (max-width: 599px)` au lieu
-  d'un `@container page`).
+- **La story Welcome** : valeurs en dur restantes (`min-height: 440px`, `320px`, glow `240px`,
+  filets `1px`, `@media (max-width: 599px)` au lieu d'un `@container page`). Le cosmos (alpha.230)
+  ajoute des durées de cycle en dur (240 s, 160 s, 110 s, 48 s, 9 s) et un déplacement de houle de
+  la comète en px : les tokens `--duration-*` ne couvrent que des transitions courtes. Pas de
+  token à créer pour un décor propre à la Welcome, à revoir si une autre page anime un fond.
+- **Cosmos de la Welcome** : trois couches animées en `transform` (compositeur, coût faible), mais
+  elles tournent tant que l'onglet est ouvert. Si la Welcome sert un jour de page d'accueil d'une
+  application, envisager de suspendre l'animation hors écran (`IntersectionObserver` ou
+  `animation-timeline: view()`).
 
 ## Familles de primitives codées en dur dans l'explorateur (2026-12-03, alpha.228)
 

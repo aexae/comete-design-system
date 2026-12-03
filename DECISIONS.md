@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Hero de la Welcome : cosmos au lieu d'orbites (alpha.230)
+
+- **Décision** (Axel) : les orbites n'ont pas de sens pour une comète. Le cosmos défile lentement
+  derrière le logo, la comète change lentement d'orientation, pour un rendu contemplatif.
+- **Mise en œuvre** : trois plans d'étoiles en dégradés radiaux répétés, décalés d'une tuile par
+  cycle (boucle sans raccord), vitesses différentes pour la parallaxe. Dérive vers le haut à
+  gauche car la tête de la comète pointe en bas à droite. Le cosmos couvre tout le hero mais
+  s'estompe sous le texte (masque) pour garder la lisibilité. Couleur et tailles des étoiles en
+  tokens (`--text-on-dark-surface-neutral-boldest-default`, `--size0125`, `--size025`, tuiles
+  `--size3200` à `--size6400`).
+
 ## 2026-12-03 — Largeur maximale du contenu de Page (alpha.229)
 
 - **Décision** (Axel) : prop générique `contentWidth` sur `Page` plutôt qu'un réglage propre à la
