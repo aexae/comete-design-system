@@ -36,6 +36,7 @@ import {
   DrawerProvider,
   Divider,
   Heading,
+  Hero,
   Icon,
   InformativeState,
   List,
@@ -44,6 +45,7 @@ import {
   ListItemButton,
   ListItemSecondaryAction,
   ListItemTrailing,
+  ModalDialog,
   SearchField,
   SectionMessage,
   Select,
@@ -447,8 +449,8 @@ const FAMILIES: FamilyDef[] = (() => {
       level: TOKENS.find((t) => t.family === id)?.level ?? "primitive",
     }));
   return [
-    ...SEMANTIC_FAMILIES.filter((f) => present.has(f.id)),
     ...components,
+    ...SEMANTIC_FAMILIES.filter((f) => present.has(f.id)),
     ...PRIMITIVE_FAMILIES.filter((f) => present.has(f.id)).map(({ id, label, level }) => ({
       id,
       label,
@@ -461,14 +463,14 @@ const FAMILIES: FamilyDef[] = (() => {
 const FAMILY_BY_ID = new Map(FAMILIES.map((f) => [f.id, f]));
 const FAMILY_RANK = new Map(FAMILIES.map((f, i) => [f.id, i]));
 
-// Ordre d'affichage : familles (sémantiques, composants, primitives), puis ordre du CSS.
+// Ordre d'affichage : familles (composants, sémantiques, primitives), puis ordre du CSS.
 TOKENS.sort(
   (a, b) => (FAMILY_RANK.get(a.family) ?? 0) - (FAMILY_RANK.get(b.family) ?? 0) || a.order - b.order
 );
 TOKENS.forEach((t, i) => {
   t.order = i;
 });
-const LEVEL_ORDER: Level[] = ["semantic", "component", "primitive"];
+const LEVEL_ORDER: Level[] = ["component", "semantic", "primitive"];
 const DEPRECATED_COUNT = TOKENS.filter((t) => t.deprecated).length;
 
 // =======================================================================
@@ -1042,7 +1044,7 @@ function TokenDetail({
             </div>
           )}
           {pairs.map((pair) => (
-            <div key={pair} className={css["detailLine"]}>
+            <div key={pair} className={[css["detailLine"], css["detailLinePair"]].join(" ")}>
               <span className={css["pairGlyph"]} aria-hidden="true">
                 Aa
               </span>
@@ -1348,17 +1350,49 @@ function StateGroupFooter({
   );
 }
 
+/**
+ * Documentation d'une famille : groupe DTCG le plus précis (Button, red, font-size), sinon la
+ * description commune à tous ses tokens (échelles space, size, radius).
+ */
+function familyDoc(token: Token): { key: string; description: string; since: string } | undefined {
+  const group = flatGroupOf(token.path, token.level);
+  if (group?.description) {
+    return { key: group.path, description: group.description, since: group.since ?? token.since };
+  }
+  const siblings = TOKENS.filter(
+    (t) => t.family === token.family && t.group === token.group && !t.deprecated
+  );
+  const shared = siblings[0]?.description;
+  if (!shared || siblings.some((t) => t.description !== shared)) return undefined;
+  return {
+    key: `${token.family}:${token.group}`,
+    description: shared,
+    since: siblings.map((t) => t.since).sort(compareVersions)[0] ?? token.since,
+  };
+}
+
 /** Tête de section : doctrine de la famille (groupe DTCG) et intitulés des colonnes. */
 function SectionIntro({
   description,
+  since,
   columns,
+  isPlain = false,
 }: {
   description: string | undefined;
+  /** Version d'introduction de la famille (composants et primitives). */
+  since?: string;
   columns: string[] | null;
+  /** Sans filet : composants et primitives n'ont pas de séparateur entre tokens. */
+  isPlain?: boolean;
 }): ReactElement {
   return (
-    <ListItem className={css["sectionIntro"]}>
+    <ListItem
+      className={[css["sectionIntro"], isPlain ? css["sectionIntroPlain"] : undefined]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {description && <span className={css["sectionDescription"]}>{description}</span>}
+      {since && <span className={css["groupSince"]}>Introduit dans la version {since}</span>}
       {columns && (
         <span className={css["columns"]} aria-hidden="true">
           <span className={css["columnMain"]}>Token et description</span>
@@ -1399,6 +1433,11 @@ function PaletteView({
           <Heading size="xxsmall" as="h3">
             {group}
           </Heading>
+          {list[0] && familyDoc(list[0]) && (
+            <Text size="small" color="subtle">
+              {familyDoc(list[0])?.description}
+            </Text>
+          )}
           <div className={css["palette"]}>
             {list.map((t) => (
               <Card
@@ -1424,16 +1463,292 @@ function PaletteView({
 }
 
 // =======================================================================
+// Token picker : questions successives jusqu'au token (à la manière d'Atlassian)
+// =======================================================================
+
+/** Tokens proposés : couleurs sémantiques et élévations, hors dépréciés. */
+const PICKER_TOKENS = TOKENS.filter(
+  (t) => !t.deprecated && (t.level === "semantic" || t.path.startsWith("elevation."))
+);
+const PICKER_BY_PATH = new Map(PICKER_TOKENS.map((t) => [t.path, t]));
+/** Réponse « ce token » quand un chemin est à la fois un token et un parent (icon.on-dark-surface). */
+const SELF = "=";
+
+const PICKER_LABELS: Record<string, string> = {
+  background: "Fond d’un élément",
+  surface: "Surface (conteneur)",
+  text: "Texte",
+  border: "Bordure",
+  icon: "Icône",
+  logo: "Logo",
+  elevation: "Ombre (élévation)",
+  neutral: "Neutre",
+  default: "Par défaut",
+  comete: "Comète (interactif)",
+  brand: "Charte du client",
+  selected: "Sélection",
+  success: "Succès",
+  warning: "Avertissement",
+  critical: "Critique",
+  information: "Information",
+  accent: "Accent",
+  inverted: "Inversé",
+  field: "Champ de saisie",
+  cycle: "Jour et nuit",
+  focused: "Focus",
+  "on-dark-surface": "Sur une surface sombre fixe",
+  "on-light-surface": "Sur une surface claire fixe",
+  invisible: "Invisible",
+  sunken: "En creux",
+  raise: "Surélevée",
+  overlay: "Couche modale",
+  mask: "Voile",
+  placeholder: "Logo de démo",
+  subtlest: "Très discret (subtlest)",
+  subtle: "Discret (subtle)",
+  bold: "Marqué (bold)",
+  boldest: "Très marqué (boldest)",
+  hovered: "Survolé",
+  pressed: "Pressé",
+  primary: "Principal (primary)",
+  secondary: "Secondaire (secondary)",
+  [SELF]: "Sans variante",
+};
+
+const PICKER_STATES = new Set(["default", "hovered", "pressed"]);
+const PICKER_LEVELS = new Set(["subtlest", "subtle", "bold", "boldest"]);
+
+/** Segments possibles après un préfixe, dans l'ordre des tokens. */
+function pickerOptions(prefix: string[]): string[] {
+  if (prefix[prefix.length - 1] === SELF) return [];
+  const base = prefix.join(".");
+  const segments: string[] = [];
+  for (const t of PICKER_TOKENS) {
+    if (base && !t.path.startsWith(`${base}.`)) continue;
+    const seg = t.path.split(".")[prefix.length];
+    if (seg !== undefined && !segments.includes(seg)) segments.push(seg);
+  }
+  if (segments.length > 0 && PICKER_BY_PATH.has(base)) segments.unshift(SELF);
+  return segments;
+}
+
+function pickerQuestion(prefix: string[], options: string[]): { title: string; short: string } {
+  if (prefix.length === 0) return { title: "À quoi sert la couleur ?", short: "Élément" };
+  if (options.every((o) => PICKER_STATES.has(o)))
+    return { title: "Dans quel état ?", short: "État" };
+  if (options.every((o) => PICKER_LEVELS.has(o) || o === SELF)) {
+    return { title: "Quelle intensité ?", short: "Intensité" };
+  }
+  if (prefix[0] === "elevation") return { title: "Quelle hauteur ?", short: "Hauteur" };
+  if (prefix.length === 1) {
+    return prefix[0] === "surface"
+      ? { title: "Quelle profondeur ?", short: "Profondeur" }
+      : { title: "Quel rôle porte la couleur ?", short: "Rôle" };
+  }
+  return { title: "Laquelle ?", short: "Variante" };
+}
+
+/** Première phrase de la doctrine du groupe, sinon du token (ou de son état par défaut). */
+function pickerHint(path: string): string {
+  const group = flat.groups.find(
+    (g) => g.path === path && (g.tier === "theme" || path.startsWith("elevation"))
+  );
+  const text =
+    group?.description ??
+    PICKER_BY_PATH.get(path)?.description ??
+    PICKER_BY_PATH.get(`${path}.default`)?.description ??
+    "";
+  return text.split(/(?<=\.)\s+/)[0] ?? "";
+}
+
+interface PickerStep {
+  depth: number;
+  options: string[];
+  choice?: string;
+}
+
+/** Étapes déduites des réponses ; une question à une seule réponse se répond seule. */
+function pickerSteps(answers: string[]): { steps: PickerStep[]; path: string[] } {
+  const path = [...answers];
+  const steps: PickerStep[] = [];
+  for (let depth = 0; depth < 12; depth++) {
+    const options = pickerOptions(path.slice(0, depth));
+    if (options.length === 0) break;
+    if (depth === path.length) {
+      const only = options.length === 1 ? options[0] : undefined;
+      if (only === undefined) {
+        steps.push({ depth, options });
+        break;
+      }
+      path.push(only);
+    }
+    steps.push({ depth, options, choice: path[depth] });
+  }
+  return { steps, path };
+}
+
+function TokenPicker({
+  isOpen,
+  onOpenChange,
+  colorFormat,
+  copyState,
+  onShow,
+}: {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  colorFormat: ColorFormat;
+  copyState: CopyState;
+  onShow: (name: string) => void;
+}): ReactElement {
+  const [answers, setAnswers] = useState<string[]>([]);
+  const { steps, path } = pickerSteps(answers);
+  const current = steps.find((s) => s.choice === undefined);
+  const result = current ? undefined : PICKER_BY_PATH.get(path.filter((s) => s !== SELF).join("."));
+  const label = (seg: string) => PICKER_LABELS[seg] ?? seg;
+  const answered = steps.filter((s) => s.choice !== undefined);
+
+  return (
+    <ModalDialog
+      title="Token picker"
+      width="xlarge"
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      onClose={() => onOpenChange(false)}
+    >
+      <div className={css["picker"]}>
+        <Stack gap="150">
+          {answered.length > 0 && (
+            <List aria-label="Vos réponses" isBordered hasDividers>
+              {answered.map((s) => (
+                <ListItemButton
+                  key={s.depth}
+                  className={css["pickerAnswer"]}
+                  isDisabled={s.options.length === 1}
+                  onPress={() => setAnswers(path.slice(0, s.depth))}
+                  aria-label={`Modifier : ${pickerQuestion(path.slice(0, s.depth), s.options).short}, ${label(s.choice ?? "")}`}
+                >
+                  <Text size="small" weight="medium" as="span" grow>
+                    {pickerQuestion(path.slice(0, s.depth), s.options).short}
+                  </Text>
+                  <Text size="small" as="span" color="subtle">
+                    {label(s.choice ?? "")}
+                  </Text>
+                  {s.options.length > 1 && <Icon icon="ChevronRight" size={16} spacing="none" />}
+                </ListItemButton>
+              ))}
+            </List>
+          )}
+          {current && (
+            <div className={css["pickerQuestion"]}>
+              <Heading size="xsmall" as="h3" color="inverted">
+                {pickerQuestion(path.slice(0, current.depth), current.options).title}
+              </Heading>
+            </div>
+          )}
+        </Stack>
+
+        <div className={css["pickerPanel"]}>
+          {current ? (
+            <Stack gap="100">
+              <Text size="small" color="subtle">
+                Choisissez une réponse
+              </Text>
+              <List aria-label="Réponses" isBordered hasDividers>
+                {current.options.map((seg) => {
+                  const hint = pickerHint(
+                    seg === SELF
+                      ? path.slice(0, current.depth).join(".")
+                      : [...path.slice(0, current.depth), seg].join(".")
+                  );
+                  return (
+                    <ListItemButton
+                      key={seg}
+                      onPress={() => setAnswers([...path.slice(0, current.depth), seg])}
+                    >
+                      <span className={css["pickerOption"]}>
+                        <Text size="medium" weight="medium" as="span">
+                          {label(seg)}
+                        </Text>
+                        {hint && (
+                          <Text size="small" color="subtle" as="span">
+                            {hint}
+                          </Text>
+                        )}
+                      </span>
+                    </ListItemButton>
+                  );
+                })}
+              </List>
+            </Stack>
+          ) : result ? (
+            <Stack gap="200">
+              <Cluster gap="100" align="center">
+                <Heading size="small" as="h3" grow>
+                  Votre token
+                </Heading>
+                <Button appearance="subtle" density="compact" onPress={() => setAnswers([])}>
+                  Recommencer
+                </Button>
+              </Cluster>
+              <span className={css["nameTag"]}>{result.path}</span>
+              <span className={css["values"]}>
+                {result.kind === "color" ? (
+                  <>
+                    <ValueCard token={result} theme="light" colorFormat={colorFormat} showValue />
+                    <ValueCard token={result} theme="dark" colorFormat={colorFormat} showValue />
+                  </>
+                ) : (
+                  <span className={[css["valueCard"], css["valueCardFull"]].join(" ")}>
+                    <Preview token={result} />
+                  </span>
+                )}
+              </span>
+              {result.description && (
+                <Stack gap="050">
+                  <Heading size="xxsmall" as="h4">
+                    Description
+                  </Heading>
+                  <Text size="small">{result.description}</Text>
+                </Stack>
+              )}
+              <Cluster gap="100">
+                <CopyButton
+                  id={`${result.name}:picker`}
+                  text={`var(${result.name})`}
+                  label="Copier la variable CSS"
+                  copyState={copyState}
+                />
+                <Button
+                  appearance="outlined"
+                  density="compact"
+                  onPress={() => {
+                    onShow(result.name);
+                    onOpenChange(false);
+                  }}
+                >
+                  Voir le détail
+                </Button>
+              </Cluster>
+            </Stack>
+          ) : null}
+        </div>
+      </div>
+    </ModalDialog>
+  );
+}
+
+// =======================================================================
 // Explorateur
 // =======================================================================
 
 type LevelFilter = Level | "all";
 
+/** Ordre de la maquette : composants (par défaut), sémantiques, primitives, puis tous. */
 const LEVEL_FILTERS: { id: LevelFilter; label: string }[] = [
-  { id: "all", label: "Tous" },
-  { id: "semantic", label: "Sémantiques" },
   { id: "component", label: "Composants" },
+  { id: "semantic", label: "Sémantiques" },
   { id: "primitive", label: "Primitives" },
+  { id: "all", label: "Tous" },
 ];
 
 const COLOR_FORMATS: { id: ColorFormat; label: string }[] = [
@@ -1457,13 +1772,14 @@ function TokenExplorer(): ReactElement {
 
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
-  const [level, setLevel] = useState<LevelFilter>("all");
+  const [level, setLevel] = useState<LevelFilter>("component");
   const [family, setFamily] = useState<string>("all");
   const [showDeprecated, setShowDeprecated] = useState(false);
   const [colorFormat, setColorFormat] = useState<ColorFormat>("hex");
   const [selected, setSelected] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const copyState = useCopy();
 
   const terms = useMemo(() => queryTerms(deferredQuery), [deferredQuery]);
@@ -1605,7 +1921,7 @@ function TokenExplorer(): ReactElement {
   );
 
   const familySelectItems: SelectItems = [
-    { value: "all", label: `Toutes les familles (${matching.length})` },
+    { value: "all", label: `Tous (${matching.length})` },
     ...LEVEL_ORDER.filter((l) => level === "all" || l === level).map((l) => ({
       label: `${LEVEL_LABELS[l]}s`,
       options: visibleFamilies
@@ -1622,7 +1938,7 @@ function TokenExplorer(): ReactElement {
       <List isDense aria-label="Familles">
         <ListItemButton isSelected={family === "all"} onPress={() => setFamily("all")}>
           <Text size="small" as="span" grow>
-            Toutes
+            Tous
           </Text>
           <Text size="xsmall" as="span" color="subtlest">
             {matching.length}
@@ -1689,13 +2005,27 @@ function TokenExplorer(): ReactElement {
     }
     groupedRows.push(<ListHead key={`h:${index}`}>{header}</ListHead>);
     const first = tokens[0];
-    const group = first ? flatGroupOf(first.path, first.level) : undefined;
-    const intro = group && !describedGroups.has(group.path) ? group.description : undefined;
-    if (group) describedGroups.add(group.path);
+    const family = first ? familyDoc(first) : undefined;
+    const isNew = family !== undefined && !describedGroups.has(family.key);
+    if (family) describedGroups.add(family.key);
     const hasDark = tokens.some((t) => t.kind === "color" && (t.themed || t.level !== "primitive"));
     const columns = isNarrow ? null : hasDark ? ["Clair", "Sombre"] : ["Valeur"];
-    groupedRows.push(<SectionIntro key={`i:${index}`} description={intro} columns={columns} />);
-    // Un token et ses états, puis une seule description et la version d'introduction.
+    // Composants et primitives : une description par famille (Button, red), sans pied par token.
+    const perFamily = first?.level !== "semantic";
+    groupedRows.push(
+      <SectionIntro
+        key={`i:${index}`}
+        description={isNew ? family?.description : undefined}
+        since={isNew && perFamily ? family?.since : undefined}
+        columns={columns}
+        isPlain={perFamily}
+      />
+    );
+    if (perFamily) {
+      groupedRows.push(...tokens.map(row));
+      return;
+    }
+    // Sémantiques : un token et ses états, puis une seule description et la version d'introduction.
     let i = 0;
     while (i < tokens.length) {
       const key = stateKey(tokens[i]);
@@ -1768,11 +2098,11 @@ function TokenExplorer(): ReactElement {
     <DrawerProvider>
       <div ref={rootRef} className={css["explorer"]}>
         <header className={[css["header"], isWide ? css["headerWide"] : undefined].join(" ")}>
-          <Stack gap="100">
-            <Heading size="large" as="h1">
+          <Stack gap="200">
+            <Hero size="xxsmall" as="h1">
               Tokens
-            </Heading>
-            <Text size="medium" color="subtle">
+            </Hero>
+            <Text size="large" color="subtle">
               {TOKENS.length} tokens de @aexae/comete-design-tokens. Cherchez par nom ou par usage
               (« carte », « focus », « Banner »), cliquez sur une ligne pour le détail, sur l’icône
               pour copier <Code>var(--nom)</Code>.
@@ -1794,6 +2124,13 @@ function TokenExplorer(): ReactElement {
                     onChange={setQuery}
                   />
                 </div>
+                <Button
+                  appearance="outlined"
+                  iconBefore="Lightbulb"
+                  onPress={() => setPickerOpen(true)}
+                >
+                  Token picker
+                </Button>
                 {!isNarrow && formatToggle}
               </Cluster>
             </div>
@@ -1850,6 +2187,23 @@ function TokenExplorer(): ReactElement {
             <DrawerBody>{detail}</DrawerBody>
           </Drawer>
         )}
+
+        <TokenPicker
+          isOpen={pickerOpen}
+          onOpenChange={setPickerOpen}
+          colorFormat={colorFormat}
+          copyState={copyState}
+          onShow={(name) => {
+            // Le token choisi s'affiche dans la liste : son niveau et sa famille.
+            const token = TOKEN_BY_NAME.get(name);
+            if (token) {
+              setQuery("");
+              setLevel(token.level);
+              setFamily(token.family);
+            }
+            select(name);
+          }}
+        />
 
         <VisuallyHidden>
           <span aria-live="polite">{copyState.announcement}</span>

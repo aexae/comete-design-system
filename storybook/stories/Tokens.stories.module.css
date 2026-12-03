@@ -12,7 +12,7 @@
 }
 
 .header {
-  padding: var(--space300) var(--space200) var(--space100);
+  padding: var(--space600) var(--space200);
 }
 
 .layout {
@@ -29,7 +29,8 @@
 }
 
 .header.headerWide {
-  padding-inline: var(--space300);
+  /* Comme l'en-tête d'Atlassian (All tokens) : 80 px au-dessus et au-dessous. */
+  padding: var(--space1000) var(--space300);
 }
 
 /* Colonnes latérales (≥ BREAKPOINTS.laptop) : collées en haut, défilement propre. */
@@ -204,6 +205,11 @@
 .groupFooter,
 .sectionIntro {
   border-bottom: 1px solid var(--border-neutral-subtlest);
+}
+
+/* Composants et primitives : description par famille, aucun filet. */
+.sectionIntro.sectionIntroPlain {
+  border-bottom: none;
 }
 
 .groupDescription {
@@ -444,6 +450,11 @@
   color: var(--icon-neutral-bold);
 }
 
+/* Paires « Aa Texte en … » : « Aa » sur la ligne de base du texte. */
+.detailLinePair {
+  align-items: baseline;
+}
+
 .pairGlyph {
   flex-shrink: 0;
   width: var(--size200);
@@ -461,4 +472,38 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xxs);
   overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Token picker (questions à gauche, réponses ou résultat à droite) */
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size3200)), 1fr));
+  width: calc(var(--size6400) + var(--size3200));
+  max-width: 100%;
+  align-items: start;
+  gap: var(--space200);
+}
+
+.pickerQuestion {
+  padding: var(--space150) var(--space200);
+  border-radius: var(--radius100);
+  background-color: var(--background-selected-bold-default);
+}
+
+.pickerPanel {
+  box-sizing: border-box;
+  min-height: calc(var(--size3200) + var(--size1600));
+  padding: var(--space200);
+  border: 1px solid var(--border-neutral-subtlest);
+  border-radius: var(--radius100);
+}
+
+.pickerOption {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space025);
+  min-width: 0;
 }

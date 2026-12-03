@@ -1,5 +1,18 @@
 # TODO
 
+## Token picker et explorateur (2026-12-03, alpha.224)
+
+- **Picker limité aux couleurs sémantiques et aux élévations** : il ne mène ni aux tokens de
+  composant ni aux dimensions (espacements, rayons). À étendre si le besoin se confirme.
+- **Libellés des réponses** : traduits par un dictionnaire dans la story. Un nouveau segment de
+  chemin s'affiche brut tant qu'il n'y est pas ajouté.
+- **Recherche filtrée par niveau** : avec « Composants » par défaut, une recherche ne montre que
+  les tokens de composant. Basculer sur « Tous » pour chercher partout. À surveiller à l'usage.
+- **Switch en 14 px** : la hauteur du libellé passe de 20 à 18 px. Vérifier les écrans qui alignent
+  un Switch sur d'autres contrôles.
+- **Chemins des espacements et tailles** : l'export plat les nomme `Space0`, `Size100` (majuscule),
+  incohérent avec les autres familles. À corriger dans comete-design-tokens.
+
 ## Explorateur de tokens, détail et signalement Teams (2026-12-02, alpha.221 et 222)
 
 - **Canal Teams réservé à l'équipe** : seuls les membres de l'équipe propriétaire du canal peuvent l'ouvrir. Une personne extérieure (prestataire, client) ou sans Teams n'a pas de repli.

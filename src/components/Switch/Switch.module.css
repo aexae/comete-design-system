@@ -14,8 +14,8 @@
   align-items: center;
   gap: var(--space100);
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-ui-s);
-  line-height: var(--line-height-ui-s);
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
   color: var(--text-default-boldest-default);
   cursor: pointer;
   user-select: none;

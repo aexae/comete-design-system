@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Explorateur : composants par défaut, description par famille, Token picker (alpha.224)
+
+- **Décision** (Axel) : l'explorateur s'ouvre sur les tokens de composant (ordre Composants,
+  Sémantiques, Primitives, Tous). Composants et primitives ont une description par famille (Button,
+  red), pas par token ni par teinte, et pas de filets. Les sémantiques gardent le pied par token.
+- **Token picker** : construit à partir de l'arborescence des chemins sémantiques (et des
+  élévations), une question par segment, réponses décrites par la doctrine du groupe DTCG. Pas
+  d'arbre écrit à la main, donc pas de dérive quand les tokens changent. Une question à une seule
+  réponse se répond seule.
+- **En-tête** : repris d'Atlassian (titre 40 px, chapeau 16 px, marges de 80 px).
+- **Switch** : libellé en Body/M 14 px, conformément à Figma.
+
 ## 2026-12-03 — Popover et sélecteurs sur `surface.overlay` (alpha.223)
 
 - **Décision** (Axel, planche « Surfaces » de la page Variables de Figma, nœud 20784:4873) : le
