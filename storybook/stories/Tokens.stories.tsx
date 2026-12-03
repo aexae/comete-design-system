@@ -1305,7 +1305,14 @@ function TokenRow({
         )}
       </>
     ) : (
-      <span className={css["valueCard"]}>
+      <span
+        className={[
+          css["valueCard"],
+          token.kind === "shadow" || token.kind === "easing" ? css["valueCardWide"] : undefined,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <Preview token={token} />
         <span className={css["valueLabel"]}>{highlight(token.light, terms)}</span>
       </span>
@@ -1379,7 +1386,8 @@ function TypographySample({ token }: { token: Token }): ReactElement {
             fontWeight: "var(--font-weight-semibold)",
           }}
         >
-          {label}
+          {/* Les tailles hero (jusqu'à 120 px) ne tiennent pas en toutes lettres dans la colonne. */}
+          {token.path.includes(".hero.") ? "Ag" : label}
         </span>
       );
     case "line-height":
@@ -1391,7 +1399,9 @@ function TypographySample({ token }: { token: Token }): ReactElement {
             fontSize: pairedVar(token.name, "--line-height-", "--font-size-"),
           }}
         >
-          Hauteur de ligne {label}, sur deux lignes
+          Ag
+          <br />
+          Ag
         </span>
       );
     case "font-weight":
@@ -1454,6 +1464,86 @@ function TypographyRow({
       <span className={css["typePreview"]} aria-hidden="true">
         <TypographySample token={token} />
         <span className={css["valueLabel"]}>{token.light}</span>
+      </span>
+      <ListItemSecondaryAction>
+        <CopyButton
+          id={`${token.name}:row`}
+          text={`var(${token.name})`}
+          copyState={copyState}
+          iconOnly
+        />
+      </ListItemSecondaryAction>
+    </ListItemButton>
+  );
+}
+
+/** Familles en vue dense (maquette Figma 21650:12982) : valeur et repère sur une ligne. */
+const DENSE_FAMILIES = new Set(["space", "size", "opacity", "z-index", "breakpoint", "control"]);
+const isDense = (t: Token): boolean => DENSE_FAMILIES.has(t.family) || t.kind === "duration";
+
+/** Largeur de la zone de repère : au-delà, la barre s'estompe (Size12800). */
+const DENSE_BAR_MAX = 64;
+
+/** Repère visuel d'une ligne dense : barre (dimension), pastille (opacité, rayon) ou rien. */
+function DenseMark({ token }: { token: Token }): ReactElement | null {
+  const v = `var(${token.name})`;
+  const px = /^(-?[\d.]+)px$/.exec(token.light)?.[1];
+  if (token.kind === "opacity") {
+    return <span className={css["denseDot"]} style={{ opacity: v }} />;
+  }
+  if (token.kind === "radius") {
+    return <span className={css["denseRadius"]} style={{ borderRadius: v }} />;
+  }
+  if ((token.kind === "space" || token.kind === "size") && px !== undefined && Number(px) > 0) {
+    const isClipped = Number(px) > DENSE_BAR_MAX;
+    return (
+      <span className={css["denseBarArea"]}>
+        <span
+          className={[css["denseBar"], isClipped ? css["denseBarClipped"] : undefined]
+            .filter(Boolean)
+            .join(" ")}
+          style={{ width: isClipped ? "100%" : v }}
+        />
+      </span>
+    );
+  }
+  return null;
+}
+
+/**
+ * Ligne dense (maquette Figma 21650:12982) : nom, cadre avec la valeur et son repère, copie.
+ * Sans doctrine commune à la famille (contrôles, z-index), la description suit le nom.
+ */
+function DenseRow({
+  token,
+  isSelected,
+  showDescription,
+  copyState,
+  onSelect,
+}: {
+  token: Token;
+  isSelected: boolean;
+  showDescription: boolean;
+  copyState: CopyState;
+  onSelect: (name: string) => void;
+}): ReactElement {
+  return (
+    <ListItemButton
+      isSelected={isSelected}
+      onPress={() => onSelect(token.name)}
+      className={[css["row"], css["radiusRow"], token.deprecated && css["deprecated"]]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <span className={css["denseMain"]}>
+        <span className={css["radiusName"]}>{token.path}</span>
+        {showDescription && token.description && (
+          <span className={css["description"]}>{token.description}</span>
+        )}
+      </span>
+      <span className={css["denseCard"]} aria-hidden="true">
+        <span className={css["denseValue"]}>{token.light}</span>
+        <DenseMark token={token} />
       </span>
       <ListItemSecondaryAction>
         <CopyButton
@@ -2270,7 +2360,7 @@ function TokenExplorer(): ReactElement {
     if (family) describedGroups.add(family.key);
     const hasDark = tokens.some((t) => t.kind === "color" && (t.themed || t.level !== "primitive"));
     const columns =
-      isNarrow || first?.family === "radius"
+      isNarrow || first?.family === "radius" || (first !== undefined && isDense(first))
         ? null
         : first?.family === "typography"
           ? ["Aperçu"]
@@ -2291,7 +2381,9 @@ function TokenExplorer(): ReactElement {
           since={introSince}
           columns={columns}
           isPlain={perFamily}
-          isWideColumn={first?.family === "typography"}
+          isWideColumn={
+            first?.family === "typography" || first?.kind === "shadow" || first?.kind === "easing"
+          }
         />
       );
     if (first?.family === "typography") {
@@ -2302,6 +2394,21 @@ function TokenExplorer(): ReactElement {
             key={t.name}
             token={t}
             isSelected={t.name === selected}
+            copyState={copyState}
+            onSelect={select}
+          />
+        ))
+      );
+      return;
+    }
+    if (first && isDense(first)) {
+      groupedRows.push(
+        ...tokens.map((t) => (
+          <DenseRow
+            key={t.name}
+            token={t}
+            isSelected={t.name === selected}
+            showDescription={!family?.description}
             copyState={copyState}
             onSelect={select}
           />

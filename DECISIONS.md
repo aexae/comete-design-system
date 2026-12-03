@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Explorateur : vue dense pour les échelles simples (alpha.226)
+
+- **Décision** : la vue dense de la maquette 21650:12982 (tailles) s'applique aussi aux
+  espacements, opacités, z-index, breakpoints, contrôles et durées : une valeur, un repère (barre,
+  pastille, rayon ou rien), sans second libellé. Easing et ombres gardent leur aperçu, en carte
+  large.
+- **Raison** : demande d'Axel. Ces tokens n'ont qu'une valeur scalaire, l'aperçu en carte la
+  répétait (z-index, durée).
+- **Contrôle visuel** : Claude in Chrome n'atteint pas le Storybook de la session (6006 et 6060 en
+  page d'erreur). Contrôle fait avec Playwright dans le manager Storybook à 2000 px.
+
 ## 2026-12-03 — Explorateur : layout Atlassian en onglets, sidebar alphabétique, tokens size conservés (alpha.225)
 
 - **Décision** : l'explorateur reprend le layout d'Atlassian modifié par la maquette Figma

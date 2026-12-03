@@ -21,6 +21,18 @@ entre versions alpha.
 - Tokens `--border-width-default`, `--border-width-selected`, `--border-width-focused`, utilisés par
   la Card via `--card-border-width-*`.
 
+### Modifié (alpha.226)
+
+- **Explorateur de tokens** :
+  - vue dense de la maquette Figma 21650:12982 (nom, cadre avec la valeur et son repère, copie)
+    pour les tailles, espacements, opacités, z-index, breakpoints, contrôles et durées. Les barres
+    partent de la gauche, à l'échelle réelle jusqu'à 64 px, estompées au-delà. Plus de valeur
+    affichée deux fois ;
+  - easing et ombres : carte de valeur élargie, libellé complet sur plusieurs lignes ;
+  - hauteurs de ligne lisibles (deux lignes « Ag » à la taille assortie, au lieu d'une phrase coupée
+    lettre par lettre) et tailles hero en « Ag » ;
+  - volet de détail : aperçu des rayons en 64 × 64.
+
 ### Modifié (alpha.225)
 
 - **Explorateur de tokens** (`Foundation/Tokens`), selon la maquette Figma 21653:9756 :
