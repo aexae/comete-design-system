@@ -1,5 +1,19 @@
 # TODO
 
+## Explorateur en onglets (2026-12-03, alpha.225)
+
+- **Historique des changements** : liste les tokens introduits par version d'après `since`. Les
+  dépréciations, renommages et changements de valeur n'y figurent pas, faute de CHANGELOG dans
+  comete-design-tokens. Un CHANGELOG des tokens (ou un champ `deprecatedSince`) le compléterait.
+- **Sous-catégories** : visibles sous la famille ouverte seulement, et absentes du Select des
+  familles en largeur étroite (sous `laptop`).
+- **Rayons** : `radius.round` n'a pas la description commune de l'échelle, donc la famille Rayons
+  n'affiche aucune doctrine. Un groupe DTCG `radius` décrit dans les tokens la ferait apparaître.
+- **Typographie** : les descriptions de `font-size.ui.*` et `font-size.hero.*` sont identiques d'un
+  cran à l'autre ; au modèle d'Atlassian, chaque cran gagnerait un usage propre (titre de page,
+  corps, légende…).
+- **Onglets non reflétés dans l'URL** : un lien vers l'onglet Omnis ou Historique n'existe pas.
+
 ## Token picker et explorateur (2026-12-03, alpha.224)
 
 - **Picker limité aux couleurs sémantiques et aux élévations** : il ne mène ni aux tokens de

@@ -9,6 +9,25 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.225)
+
+- **Explorateur de tokens** (`Foundation/Tokens`), selon la maquette Figma 21653:9756 :
+  - onglets **Tous les tokens**, **Javascript** (ex-story « Utilisation », complétée de l'export
+    plat), **Omnis** (fichiers JSON de Comète SQL, clés, couleurs entières) et **Historique des
+    changements** (tokens introduits par version, cliquables). La story « Utilisation » disparaît ;
+  - colonne centrale : niveaux, titre de 32 px (niveau, famille ou sous-catégorie), dépréciés et
+    Token picker à droite, puis recherche et format des couleurs ;
+  - barre latérale triée par ordre alphabétique, séparée par un filet, avec les sous-catégories de
+    la famille ouverte (Typographie > Font-size, Couleurs > blue, Button > color…) qui filtrent la
+    liste ;
+  - typographie au modèle d'Atlassian : description et version par token, texte composé avec le
+    token en aperçu (taille avec sa hauteur de ligne, graisse, police, style, interlettrage) ;
+  - rayons en vue dense (maquette 21650:12983) : nom, cadre arrondi et valeur, copie ;
+  - courbes d'easing visibles (trait de 2 px au lieu de 0,08 px, marge pour les dépassements,
+    diagonale de référence) ;
+  - plus aucun token déprécié dans le CSS de l'explorateur (`icon.comete`,
+    `background.comete.bold.default`, `border.comete.bold`).
+
 ### Modifié (alpha.224)
 
 - **Switch** : libellé en Body/M (14 px, `font-size.ui.xs`), comme dans Figma. Il était en 16 px.

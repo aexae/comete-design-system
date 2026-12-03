@@ -51,6 +51,10 @@ import {
   Select,
   Stack,
   Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
   Tag,
   Text,
   ToggleButton,
@@ -448,17 +452,20 @@ const FAMILIES: FamilyDef[] = (() => {
       label: pascal(id),
       level: TOKENS.find((t) => t.family === id)?.level ?? "primitive",
     }));
+  // Ordre alphabétique des libellés dans chaque niveau (barre latérale et résultats).
+  const byLabel = (a: FamilyDef, b: FamilyDef) => a.label.localeCompare(b.label, "fr");
   return [
-    ...components,
-    ...SEMANTIC_FAMILIES.filter((f) => present.has(f.id)),
-    ...PRIMITIVE_FAMILIES.filter((f) => present.has(f.id)).map(({ id, label, level }) => ({
-      id,
-      label,
-      level,
-    })),
-    ...extras,
+    ...components.sort(byLabel),
+    ...SEMANTIC_FAMILIES.filter((f) => present.has(f.id)).sort(byLabel),
+    ...PRIMITIVE_FAMILIES.filter((f) => present.has(f.id))
+      .map(({ id, label, level }) => ({ id, label, level }))
+      .sort(byLabel),
+    ...extras.sort(byLabel),
   ];
 })();
+
+/** Libellé d'une sous-catégorie (groupe) : `cool-grey` → `Cool-grey`, `font-size` → `Font-size`. */
+const groupLabel = (group: string): string => group.charAt(0).toUpperCase() + group.slice(1);
 
 const FAMILY_BY_ID = new Map(FAMILIES.map((f) => [f.id, f]));
 const FAMILY_RANK = new Map(FAMILIES.map((f, i) => [f.id, i]));
@@ -686,13 +693,23 @@ function ColorSample({ token, theme }: { token: Token; theme: Theme }): ReactEle
 function EasingCurve({ value }: { value: string }): ReactElement | null {
   const nums = /cubic-bezier\(([^)]+)\)/.exec(value)?.[1]?.split(",").map(Number) ?? [0, 0, 1, 1];
   const [x1 = 0, y1 = 0, x2 = 1, y2 = 1] = nums;
+  // Marge autour du carré unité : les courbes qui dépassent (emphasized) restent visibles.
+  // Le trait est en pixels écran (non-scaling-stroke), pas en unités du viewBox.
   return (
-    <svg className={css["curve"]} viewBox="0 0 1 1" aria-hidden="true" preserveAspectRatio="none">
+    <svg className={css["curve"]} viewBox="-0.1 -0.2 1.2 1.4" aria-hidden="true">
+      <path
+        d="M0,1 L1,0"
+        fill="none"
+        className={css["curveGuide"]}
+        strokeWidth={1}
+        vectorEffect="non-scaling-stroke"
+      />
       <path
         d={`M0,1 C${x1},${1 - y1} ${x2},${1 - y2} 1,0`}
         fill="none"
         stroke="currentColor"
-        strokeWidth={0.08}
+        strokeWidth={2}
+        strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
       />
     </svg>
@@ -1331,6 +1348,162 @@ function TokenRow({
   );
 }
 
+/** Hauteur de ligne assortie à une taille de texte (`--font-size-ui-xl` → `--line-height-ui-xl`). */
+function pairedVar(name: string, from: string, to: string): string | undefined {
+  const paired = name.replace(from, to);
+  return paired !== name && PARSED.light.has(paired) ? `var(${paired})` : undefined;
+}
+
+/** Échelle (ui, hero) et cran (xl, s) d'un token typographique : `font-size.hero.xl` → `Hero XL`. */
+function scaleLabel(path: string): string {
+  const parts = path.split(".").slice(1);
+  return parts
+    .map((p, i) =>
+      p === "ui" || (i === parts.length - 1 && p.length <= 4) ? p.toUpperCase() : groupLabel(p)
+    )
+    .join(" ");
+}
+
+/** Aperçu typographique à la manière d'Atlassian : un texte composé avec le token. */
+function TypographySample({ token }: { token: Token }): ReactElement {
+  const v = `var(${token.name})`;
+  const label = scaleLabel(token.path);
+  switch (token.kind) {
+    case "font-size":
+      return (
+        <span
+          className={css["typeSample"]}
+          style={{
+            fontSize: v,
+            lineHeight: pairedVar(token.name, "--font-size-", "--line-height-"),
+            fontWeight: "var(--font-weight-semibold)",
+          }}
+        >
+          {label}
+        </span>
+      );
+    case "line-height":
+      return (
+        <span
+          className={[css["typeSample"], css["typeSampleLines"]].join(" ")}
+          style={{
+            lineHeight: v,
+            fontSize: pairedVar(token.name, "--line-height-", "--font-size-"),
+          }}
+        >
+          Hauteur de ligne {label}, sur deux lignes
+        </span>
+      );
+    case "font-weight":
+      return (
+        <span className={css["typeSample"]} style={{ fontWeight: v }}>
+          Graisse {label}
+        </span>
+      );
+    case "font-family":
+      return (
+        <span className={css["typeSample"]} style={{ fontFamily: v }}>
+          Portez ce vieux whisky
+        </span>
+      );
+    case "font-style":
+      return (
+        <span className={css["typeSample"]} style={{ fontStyle: v }}>
+          Style {label}
+        </span>
+      );
+    case "letter-spacing":
+      return (
+        <span className={css["typeSample"]} style={{ letterSpacing: v }}>
+          Interlettrage {label}
+        </span>
+      );
+    default:
+      return <span className={css["valueLabel"]}>{token.light}</span>;
+  }
+}
+
+/**
+ * Ligne typographique (modèle Atlassian « Font ») : nom, description et version à gauche,
+ * texte composé avec le token à droite.
+ */
+function TypographyRow({
+  token,
+  isSelected,
+  copyState,
+  onSelect,
+}: {
+  token: Token;
+  isSelected: boolean;
+  copyState: CopyState;
+  onSelect: (name: string) => void;
+}): ReactElement {
+  return (
+    <ListItemButton
+      isSelected={isSelected}
+      onPress={() => onSelect(token.name)}
+      className={[css["row"], css["typeRow"], token.deprecated && css["deprecated"]]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <span className={css["rowMain"]}>
+        <span className={css["nameTag"]}>{token.path}</span>
+        {token.description && <span className={css["typeDescription"]}>{token.description}</span>}
+        <span className={css["groupSince"]}>Introduit dans la version {token.since}</span>
+      </span>
+      <span className={css["typePreview"]} aria-hidden="true">
+        <TypographySample token={token} />
+        <span className={css["valueLabel"]}>{token.light}</span>
+      </span>
+      <ListItemSecondaryAction>
+        <CopyButton
+          id={`${token.name}:row`}
+          text={`var(${token.name})`}
+          copyState={copyState}
+          iconOnly
+        />
+      </ListItemSecondaryAction>
+    </ListItemButton>
+  );
+}
+
+/** Ligne de rayon, dense (maquette Figma 21650:12983) : nom, cadre arrondi et valeur, copie. */
+function RadiusRow({
+  token,
+  isSelected,
+  copyState,
+  onSelect,
+}: {
+  token: Token;
+  isSelected: boolean;
+  copyState: CopyState;
+  onSelect: (name: string) => void;
+}): ReactElement {
+  return (
+    <ListItemButton
+      isSelected={isSelected}
+      onPress={() => onSelect(token.name)}
+      className={[css["row"], css["radiusRow"], token.deprecated && css["deprecated"]]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <span className={css["radiusName"]}>{token.path}</span>
+      <span className={css["radiusValue"]} aria-hidden="true">
+        <span className={css["radiusFrame"]} style={{ borderRadius: `var(${token.name})` }} />
+        <span className={css["radiusLabel"]}>{token.light}</span>
+      </span>
+      <ListItemSecondaryAction>
+        <CopyButton
+          id={`${token.name}:row`}
+          text={`var(${token.name})`}
+          copyState={copyState}
+          iconOnly
+        />
+      </ListItemSecondaryAction>
+    </ListItemButton>
+  );
+}
+
 /**
  * Pied d'un token et de ses états (default, hovered, pressed), à la manière d'Atlassian :
  * une seule description d'usage, celle de l'état par défaut, et la version d'introduction.
@@ -1377,6 +1550,7 @@ function SectionIntro({
   since,
   columns,
   isPlain = false,
+  isWideColumn = false,
 }: {
   description: string | undefined;
   /** Version d'introduction de la famille (composants et primitives). */
@@ -1384,6 +1558,8 @@ function SectionIntro({
   columns: string[] | null;
   /** Sans filet : composants et primitives n'ont pas de séparateur entre tokens. */
   isPlain?: boolean;
+  /** Colonne de valeur large (aperçus typographiques). */
+  isWideColumn?: boolean;
 }): ReactElement {
   return (
     <ListItem
@@ -1397,7 +1573,12 @@ function SectionIntro({
         <span className={css["columns"]} aria-hidden="true">
           <span className={css["columnMain"]}>Token et description</span>
           {columns.map((c) => (
-            <span key={c} className={css["columnValue"]}>
+            <span
+              key={c}
+              className={[css["columnValue"], isWideColumn ? css["columnValueWide"] : undefined]
+                .filter(Boolean)
+                .join(" ")}
+            >
               {c}
             </span>
           ))}
@@ -1751,6 +1932,14 @@ const LEVEL_FILTERS: { id: LevelFilter; label: string }[] = [
   { id: "all", label: "Tous" },
 ];
 
+/** Titre de la colonne centrale selon le niveau (maquette Figma 21653:9756). */
+const LEVEL_TITLES: Record<LevelFilter, string> = {
+  component: "Tokens de composants",
+  semantic: "Tokens sémantiques",
+  primitive: "Tokens primitifs",
+  all: "Tous les tokens",
+};
+
 const COLOR_FORMATS: { id: ColorFormat; label: string }[] = [
   { id: "hex", label: "HEX" },
   { id: "rgb", label: "RGB" },
@@ -1773,7 +1962,10 @@ function TokenExplorer(): ReactElement {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [level, setLevel] = useState<LevelFilter>("component");
-  const [family, setFamily] = useState<string>("all");
+  const [family, setFamilyState] = useState<string>("all");
+  /** Sous-catégorie de la famille choisie (groupe : color, neutral, cool-grey…), ou null. */
+  const [group, setGroup] = useState<string | null>(null);
+  const [tab, setTab] = useState<string>("all");
   const [showDeprecated, setShowDeprecated] = useState(false);
   const [colorFormat, setColorFormat] = useState<ColorFormat>("hex");
   const [selected, setSelected] = useState<string | null>(null);
@@ -1781,6 +1973,11 @@ function TokenExplorer(): ReactElement {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const copyState = useCopy();
+
+  const setFamily = useCallback((next: string) => {
+    setFamilyState(next);
+    setGroup(null);
+  }, []);
 
   const terms = useMemo(() => queryTerms(deferredQuery), [deferredQuery]);
 
@@ -1809,13 +2006,28 @@ function TokenExplorer(): ReactElement {
     [level]
   );
 
+  /** Sous-catégories de chaque famille, triées, avec leur nombre de tokens. */
+  const groupCounts = useMemo(() => {
+    const counts = new Map<string, Map<string, number>>();
+    for (const t of matching) {
+      if (!t.group) continue;
+      const fam = counts.get(t.family) ?? new Map<string, number>();
+      fam.set(t.group, (fam.get(t.group) ?? 0) + 1);
+      counts.set(t.family, fam);
+    }
+    return counts;
+  }, [matching]);
+
   const results = useMemo(
-    () => (family === "all" ? matching : matching.filter((t) => t.family === family)),
-    [matching, family]
+    () =>
+      family === "all"
+        ? matching
+        : matching.filter((t) => t.family === family && (group === null || t.group === group)),
+    [matching, family, group]
   );
 
   // Pagination : remise à zéro dès qu'un filtre change.
-  const filterKey = `${deferredQuery}|${level}|${family}|${showDeprecated}`;
+  const filterKey = `${deferredQuery}|${level}|${family}|${group}|${showDeprecated}`;
   const [page, setPage] = useState({ key: filterKey, limit: PAGE_SIZE });
   const limit = page.key === filterKey ? page.limit : PAGE_SIZE;
   const shown = results.slice(0, limit);
@@ -1858,6 +2070,25 @@ function TokenExplorer(): ReactElement {
   };
 
   const showPalette = family === "color" && terms.length === 0;
+
+  /** Affiche un token dans la liste (niveau et famille) et ouvre son détail. */
+  const showToken = (name: string) => {
+    const token = TOKEN_BY_NAME.get(name);
+    if (token) {
+      setQuery("");
+      setLevel(token.level);
+      setFamily(token.family);
+    }
+    setTab("all");
+    select(name);
+  };
+
+  const familyLabel = FAMILY_BY_ID.get(family)?.label;
+  const title = familyLabel
+    ? group
+      ? `${familyLabel} / ${groupLabel(group)}`
+      : familyLabel
+    : LEVEL_TITLES[level];
   const prevName = history[history.length - 1];
 
   const detail = selectedToken ? (
@@ -1951,19 +2182,48 @@ function TokenExplorer(): ReactElement {
               .filter((f) => f.level === l)
               .map((f) => {
                 const count = familyCounts.get(f.id) ?? 0;
+                // Sous-catégories (comme Color > Background chez Atlassian) : famille ouverte.
+                const subs =
+                  family === f.id
+                    ? [...(groupCounts.get(f.id) ?? [])].sort(([a], [b]) =>
+                        a.localeCompare(b, "fr")
+                      )
+                    : [];
                 return (
-                  <ListItemButton
-                    key={f.id}
-                    isSelected={family === f.id}
-                    onPress={() => setFamily(f.id)}
-                  >
-                    <Text size="small" as="span" grow color={count === 0 ? "subtlest" : "default"}>
-                      {f.label}
-                    </Text>
-                    <Text size="xsmall" as="span" color="subtlest">
-                      {count}
-                    </Text>
-                  </ListItemButton>
+                  <Fragment key={f.id}>
+                    <ListItemButton
+                      isSelected={family === f.id && group === null}
+                      onPress={() => setFamily(f.id)}
+                    >
+                      <Text
+                        size="small"
+                        as="span"
+                        grow
+                        color={count === 0 ? "subtlest" : "default"}
+                      >
+                        {f.label}
+                      </Text>
+                      <Text size="xsmall" as="span" color="subtlest">
+                        {count}
+                      </Text>
+                    </ListItemButton>
+                    {subs.length > 1 &&
+                      subs.map(([g, n]) => (
+                        <ListItemButton
+                          key={`${f.id}:${g}`}
+                          className={css["subItem"]}
+                          isSelected={group === g}
+                          onPress={() => setGroup(g)}
+                        >
+                          <Text size="small" as="span" grow color="subtle">
+                            {groupLabel(g)}
+                          </Text>
+                          <Text size="xsmall" as="span" color="subtlest">
+                            {n}
+                          </Text>
+                        </ListItemButton>
+                      ))}
+                  </Fragment>
                 );
               })}
           </Fragment>
@@ -2009,18 +2269,60 @@ function TokenExplorer(): ReactElement {
     const isNew = family !== undefined && !describedGroups.has(family.key);
     if (family) describedGroups.add(family.key);
     const hasDark = tokens.some((t) => t.kind === "color" && (t.themed || t.level !== "primitive"));
-    const columns = isNarrow ? null : hasDark ? ["Clair", "Sombre"] : ["Valeur"];
+    const columns =
+      isNarrow || first?.family === "radius"
+        ? null
+        : first?.family === "typography"
+          ? ["Aperçu"]
+          : hasDark
+            ? ["Clair", "Sombre"]
+            : ["Valeur"];
     // Composants et primitives : une description par famille (Button, red), sans pied par token.
     const perFamily = first?.level !== "semantic";
-    groupedRows.push(
-      <SectionIntro
-        key={`i:${index}`}
-        description={isNew ? family?.description : undefined}
-        since={isNew && perFamily ? family?.since : undefined}
-        columns={columns}
-        isPlain={perFamily}
-      />
-    );
+    const introSince =
+      isNew && perFamily && first?.family !== "typography" ? family?.since : undefined;
+    const introDescription = isNew ? family?.description : undefined;
+    // Rien à dire (rayons sans doctrine commune, famille déjà décrite) : pas de tête vide.
+    if (introDescription || introSince || columns)
+      groupedRows.push(
+        <SectionIntro
+          key={`i:${index}`}
+          description={introDescription}
+          since={introSince}
+          columns={columns}
+          isPlain={perFamily}
+          isWideColumn={first?.family === "typography"}
+        />
+      );
+    if (first?.family === "typography") {
+      // Modèle Atlassian « Font » : description et version par token, aperçu composé.
+      groupedRows.push(
+        ...tokens.map((t) => (
+          <TypographyRow
+            key={t.name}
+            token={t}
+            isSelected={t.name === selected}
+            copyState={copyState}
+            onSelect={select}
+          />
+        ))
+      );
+      return;
+    }
+    if (first?.family === "radius") {
+      groupedRows.push(
+        ...tokens.map((t) => (
+          <RadiusRow
+            key={t.name}
+            token={t}
+            isSelected={t.name === selected}
+            copyState={copyState}
+            onSelect={select}
+          />
+        ))
+      );
+      return;
+    }
     if (perFamily) {
       groupedRows.push(...tokens.map(row));
       return;
@@ -2110,68 +2412,99 @@ function TokenExplorer(): ReactElement {
           </Stack>
         </header>
 
-        <div className={[css["layout"], isWide ? css["layoutWide"] : undefined].join(" ")}>
-          {isWide && <aside className={css["aside"]}>{familyNav}</aside>}
+        <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(String(k))}>
+          <div className={[css["tabBar"], isWide ? css["tabBarWide"] : undefined].join(" ")}>
+            <TabList aria-label="Pages des tokens">
+              <Tab id="all">Tous les tokens</Tab>
+              <Tab id="javascript">Javascript</Tab>
+              <Tab id="omnis">Omnis</Tab>
+              <Tab id="history">Historique des changements</Tab>
+            </TabList>
+          </div>
 
-          <main>
-            <div className={css["toolbar"]}>
-              <Cluster gap="150" align="center">
-                <div className={css["search"]}>
-                  <SearchField
-                    aria-label="Rechercher un token par nom, usage ou valeur"
-                    placeholder="Rechercher un token, un usage, une valeur…"
-                    value={query}
-                    onChange={setQuery}
-                  />
-                </div>
-                <Button
-                  appearance="outlined"
-                  iconBefore="Lightbulb"
-                  onPress={() => setPickerOpen(true)}
-                >
-                  Token picker
-                </Button>
-                {!isNarrow && formatToggle}
-              </Cluster>
-            </div>
-            <div className={css["filters"]}>
-              <Stack gap="150">
-                {!isWide && (
-                  <Select
-                    label="Famille"
-                    items={familySelectItems}
-                    value={family}
-                    onChange={(v) => setFamily(v ?? "all")}
-                    density="compact"
-                  />
-                )}
-                <Cluster gap="200" align="center">
-                  {levelToggle}
-                  {deprecatedSwitch}
-                  {isNarrow && formatToggle}
-                </Cluster>
-                <Text size="small" color="subtle" as="div">
-                  <span role="status">{resultsSummary}</span>
-                </Text>
-              </Stack>
-            </div>
-            {resultList}
-          </main>
-
-          {isWide && (
-            <aside
-              className={[css["aside"], css["detailAside"]].join(" ")}
-              aria-label="Détail du token"
-            >
-              {detail ?? (
-                <InformativeState
-                  title="Aucun token sélectionné"
-                  description="Cliquez sur une ligne pour voir sa description complète, ses valeurs claire et sombre, ses alias et les tokens qui l’utilisent."
-                />
+          <TabPanel id="all">
+            <div className={[css["layout"], isWide ? css["layoutWide"] : undefined].join(" ")}>
+              {isWide && (
+                <aside className={[css["aside"], css["navAside"]].join(" ")}>{familyNav}</aside>
               )}
-            </aside>
-          )}
-        </div>
+
+              <main className={css["main"]}>
+                <Stack gap="200">
+                  {levelToggle}
+                  <div className={css["titleRow"]}>
+                    <Heading size="xxlarge" as="h2">
+                      {title}
+                    </Heading>
+                    <Cluster gap="200" align="center">
+                      {deprecatedSwitch}
+                      <Button
+                        appearance="outlined"
+                        iconBefore="Lightbulb"
+                        onPress={() => setPickerOpen(true)}
+                      >
+                        Token picker
+                      </Button>
+                    </Cluster>
+                  </div>
+                </Stack>
+                <div className={css["toolbar"]}>
+                  <Cluster gap="150" align="center">
+                    <div className={css["search"]}>
+                      <SearchField
+                        aria-label="Rechercher un token par nom, usage ou valeur"
+                        placeholder="Rechercher un token, un usage, une valeur…"
+                        value={query}
+                        onChange={setQuery}
+                      />
+                    </div>
+                    {formatToggle}
+                  </Cluster>
+                </div>
+                <div className={css["filters"]}>
+                  <Stack gap="150">
+                    {!isWide && (
+                      <Select
+                        label="Famille"
+                        items={familySelectItems}
+                        value={family}
+                        onChange={(v) => setFamily(v ?? "all")}
+                        density="compact"
+                      />
+                    )}
+                    <Text size="small" color="subtle" as="div">
+                      <span role="status">{resultsSummary}</span>
+                    </Text>
+                  </Stack>
+                </div>
+                {resultList}
+              </main>
+
+              {isWide && (
+                <aside
+                  className={[css["aside"], css["detailAside"]].join(" ")}
+                  aria-label="Détail du token"
+                >
+                  {detail ?? (
+                    <InformativeState
+                      title="Aucun token sélectionné"
+                      description="Cliquez sur une ligne pour voir sa description complète, ses valeurs claire et sombre, ses alias et les tokens qui l’utilisent."
+                    />
+                  )}
+                </aside>
+              )}
+            </div>
+          </TabPanel>
+
+          <TabPanel id="javascript">
+            <UsagePage />
+          </TabPanel>
+          <TabPanel id="omnis">
+            <OmnisPage />
+          </TabPanel>
+          <TabPanel id="history">
+            <HistoryPage onSelect={showToken} />
+          </TabPanel>
+        </Tabs>
 
         {!isWide && selectedToken && (
           <Drawer
@@ -2193,16 +2526,7 @@ function TokenExplorer(): ReactElement {
           onOpenChange={setPickerOpen}
           colorFormat={colorFormat}
           copyState={copyState}
-          onShow={(name) => {
-            // Le token choisi s'affiche dans la liste : son niveau et sa famille.
-            const token = TOKEN_BY_NAME.get(name);
-            if (token) {
-              setQuery("");
-              setLevel(token.level);
-              setFamily(token.family);
-            }
-            select(name);
-          }}
+          onShow={showToken}
         />
 
         <VisuallyHidden>
@@ -2238,22 +2562,21 @@ function UsageSection({ title, children }: { title: string; children: ReactNode 
 
 function UsagePage(): ReactElement {
   return (
-    <div className={css["explorer"]}>
-      <div className={css["usage"]}>
-        <Stack gap="400">
-          <Heading size="large" as="h1">
-            Utiliser les tokens
-          </Heading>
-          <UsageSection title="Installation">
-            <Snippet>{`pnpm add @aexae/comete-design-tokens`}</Snippet>
-            <Text size="medium" color="subtle">
-              Les tokens sont des CSS custom properties. Importez le fichier une fois, à la racine
-              de l’application.
-            </Text>
-            <Snippet>{`import "@aexae/comete-design-tokens/css";`}</Snippet>
-          </UsageSection>
-          <UsageSection title="Dans un CSS Module">
-            <Snippet>{`.panel {
+    <div className={css["usage"]}>
+      <Stack gap="400">
+        <Heading size="xxlarge" as="h2">
+          Javascript et CSS
+        </Heading>
+        <UsageSection title="Installation">
+          <Snippet>{`pnpm add @aexae/comete-design-tokens`}</Snippet>
+          <Text size="medium" color="subtle">
+            Les tokens sont des CSS custom properties. Importez le fichier une fois, à la racine de
+            l’application.
+          </Text>
+          <Snippet>{`import "@aexae/comete-design-tokens/css";`}</Snippet>
+        </UsageSection>
+        <UsageSection title="Dans un CSS Module">
+          <Snippet>{`.panel {
   background-color: var(--surface-raise-default);
   border: 1px solid var(--border-neutral-subtle);
   border-radius: var(--radius100);
@@ -2261,39 +2584,157 @@ function UsagePage(): ReactElement {
   padding: var(--space200);
   box-shadow: var(--elevation-small);
 }`}</Snippet>
-          </UsageSection>
-          <UsageSection title="Choisir le bon niveau">
-            <Text size="medium" color="subtle">
-              Token de composant (<Code>--button-*</Code>, <Code>--card-*</Code>…), sinon token
-              sémantique (<Code>--background-*</Code>, <Code>--text-*</Code>,{" "}
-              <Code>--border-*</Code>…), et une primitive seulement quand aucun des deux ne couvre
-              le besoin. Les primitives ne changent pas avec le thème. Un token déprécié ne doit
-              plus être utilisé : sa description indique le remplaçant.
-            </Text>
-          </UsageSection>
-          <UsageSection title="Thème clair et sombre">
-            <Text size="medium" color="subtle">
-              Les tokens sémantiques et de composant basculent selon l’attribut{" "}
-              <Code>data-theme</Code> posé sur <Code>&lt;html&gt;</Code> par le{" "}
-              <Code>ThemeProvider</Code>. Ne jamais écrire de couleur propre à un thème.
-            </Text>
-            <Snippet>{`import { ThemeProvider } from "@aexae/comete-design-system/providers";
+        </UsageSection>
+        <UsageSection title="Choisir le bon niveau">
+          <Text size="medium" color="subtle">
+            Token de composant (<Code>--button-*</Code>, <Code>--card-*</Code>…), sinon token
+            sémantique (<Code>--background-*</Code>, <Code>--text-*</Code>, <Code>--border-*</Code>
+            …), et une primitive seulement quand aucun des deux ne couvre le besoin. Les primitives
+            ne changent pas avec le thème. Un token déprécié ne doit plus être utilisé : sa
+            description indique le remplaçant.
+          </Text>
+        </UsageSection>
+        <UsageSection title="Thème clair et sombre">
+          <Text size="medium" color="subtle">
+            Les tokens sémantiques et de composant basculent selon l’attribut{" "}
+            <Code>data-theme</Code> posé sur <Code>&lt;html&gt;</Code> par le{" "}
+            <Code>ThemeProvider</Code>. Ne jamais écrire de couleur propre à un thème.
+          </Text>
+          <Snippet>{`import { ThemeProvider } from "@aexae/comete-design-system/providers";
 
 <ThemeProvider mode="dark">
   <App />
 </ThemeProvider>`}</Snippet>
-          </UsageSection>
-          <UsageSection title="Nommage">
-            <Snippet>{`--{famille}-{rôle}-{intensité}-{état}
+        </UsageSection>
+        <UsageSection title="Nommage">
+          <Snippet>{`--{famille}-{rôle}-{intensité}-{état}
 
 --background-neutral-subtle-default
 --text-default-boldest-default
 --border-focused
 --space200         (primitive : 16 px)
 --radius050        (primitive : 4 px)`}</Snippet>
-          </UsageSection>
+        </UsageSection>
+        <UsageSection title="Lire les tokens en JavaScript">
+          <Text size="medium" color="subtle">
+            L’export plat donne, pour chaque token, son chemin, sa variable CSS, ses valeurs claire
+            et sombre, sa description et sa version d’introduction. Il alimente cet explorateur.
+          </Text>
+          <Snippet>{`import flat from "@aexae/comete-design-tokens/flat";
+
+const token = flat.tokens.find((t) => t.path === "background.neutral.subtle.default");
+token?.css; // "--background-neutral-subtle-default"`}</Snippet>
+          <Text size="medium" color="subtle">
+            Pour une valeur calculée à l’exécution (canvas, graphique), lire la variable CSS plutôt
+            que recopier la valeur : elle suit le thème.
+          </Text>
+          <Snippet>{`getComputedStyle(document.documentElement)
+  .getPropertyValue("--text-default-boldest-default");`}</Snippet>
+        </UsageSection>
+      </Stack>
+    </div>
+  );
+}
+
+/** Onglet Omnis : le JSON plat et résolu lu par Comète SQL. */
+function OmnisPage(): ReactElement {
+  const base = `https://raw.githubusercontent.com/aexae/comete-design-tokens/v${flat.version}/build/omnis`;
+  return (
+    <div className={css["usage"]}>
+      <Stack gap="400">
+        <Heading size="xxlarge" as="h2">
+          Omnis
+        </Heading>
+        <UsageSection title="Fichiers">
+          <Text size="medium" color="subtle">
+            Comète SQL (Omnis Studio) ne lit ni le CSS ni le paquet npm : elle charge un fichier
+            JSON plat et résolu par thème, servi par une URL épinglée sur la version des tokens.
+          </Text>
+          <Snippet>{`${base}/comete-tokens.light.omnis.json
+${base}/comete-tokens.dark.omnis.json`}</Snippet>
+        </UsageSection>
+        <UsageSection title="Clés">
+          <Text size="medium" color="subtle">
+            Chaque clé est le chemin du token en camelCase, utilisable comme nom de colonne Omnis.
+          </Text>
+          <Snippet>{`cool-grey.100                    → coolGrey100
+text.default.boldest.default     → textDefaultBoldestDefault
+Control.Height.Compact           → controlHeightCompact`}</Snippet>
+        </UsageSection>
+        <UsageSection title="Couleurs">
+          <Text size="medium" color="subtle">
+            Une couleur est l’entier <Code>rgb()</Code> d’Omnis. Omnis 6 n’ayant pas de
+            transparence, une couleur translucide est aplatie sur la surface par défaut du thème (
+            <Code>backdrop</Code>). Le format « Omnis » de l’explorateur affiche et copie cette
+            valeur.
+          </Text>
+          <Snippet>{`entier = r + g × 256 + b × 65536`}</Snippet>
+        </UsageSection>
+        <UsageSection title="Contrat">
+          <Text size="medium" color="subtle">
+            Les clés lues par Comète sont listées dans <Code>consumers/omnis.json</Code> du dépôt
+            des tokens. La CI échoue si l’une d’elles disparaît : renommer un token consommé impose
+            un alias ou une coordination avec Comète.
+          </Text>
+        </UsageSection>
+      </Stack>
+    </div>
+  );
+}
+
+/** Nombre de tokens listés par version avant « et N autres ». */
+const HISTORY_LIMIT = 48;
+
+/** Onglet Historique : tokens introduits à chaque version, de la plus récente à la plus ancienne. */
+function HistoryPage({ onSelect }: { onSelect: (name: string) => void }): ReactElement {
+  const versions = useMemo(() => {
+    const map = new Map<string, Token[]>();
+    for (const t of TOKENS) map.set(t.since, [...(map.get(t.since) ?? []), t]);
+    return [...map].sort(([a], [b]) => compareVersions(b, a));
+  }, []);
+  return (
+    <div className={css["usage"]}>
+      <Stack gap="400">
+        <Stack gap="100">
+          <Heading size="xxlarge" as="h2">
+            Historique des changements
+          </Heading>
+          <Text size="medium" color="subtle">
+            Tokens introduits à chaque version de @aexae/comete-design-tokens, sous leur nom actuel.
+            Un renommage compte comme une introduction.
+          </Text>
         </Stack>
-      </div>
+        {versions.map(([version, list]) => (
+          <Stack key={version} gap="150">
+            <Cluster gap="100" align="center">
+              <Heading size="small" as="h3">
+                {version}
+              </Heading>
+              <Text size="small" color="subtle">
+                {list.length} token{list.length > 1 ? "s" : ""}
+              </Text>
+            </Cluster>
+            <Cluster gap="100">
+              {list.slice(0, HISTORY_LIMIT).map((t) => (
+                <Button
+                  key={t.name}
+                  appearance="subtle"
+                  density="compact"
+                  className={css["historyToken"]}
+                  onPress={() => onSelect(t.name)}
+                >
+                  {t.deprecated ? `${t.path} (déprécié)` : t.path}
+                </Button>
+              ))}
+              {list.length > HISTORY_LIMIT && (
+                <Text size="small" color="subtle">
+                  et {list.length - HISTORY_LIMIT} autres
+                </Text>
+              )}
+            </Cluster>
+          </Stack>
+        ))}
+      </Stack>
     </div>
   );
 }
@@ -2330,9 +2771,4 @@ export const AllTokens: Story = {
     await expect(canvas.queryByText("Aucun token")).not.toBeInTheDocument();
     await userEvent.clear(search);
   },
-};
-
-export const Usage: Story = {
-  name: "Utilisation",
-  render: () => <UsagePage />,
 };

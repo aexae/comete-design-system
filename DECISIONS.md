@@ -2,6 +2,21 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Explorateur : layout Atlassian en onglets, sidebar alphabétique, tokens size conservés (alpha.225)
+
+- **Décision** : l'explorateur reprend le layout d'Atlassian modifié par la maquette Figma
+  21653:9756 (onglets Tous les tokens / Javascript / Omnis / Historique des changements, barre
+  latérale à gauche, détail à droite). Familles triées par ordre alphabétique dans chaque niveau ;
+  sous-catégories affichées sous la famille ouverte seulement. La typographie suit le modèle
+  « Font » d'Atlassian, les rayons la vue dense 21650:12983. L'onglet Historique se déduit de la
+  version d'introduction (`since`) de l'export plat.
+- **Raison** : demande d'Axel (référence atlassian.design). Les sous-catégories de toutes les
+  familles ouvertes en permanence feraient plus de 150 entrées (16 composants, 20 palettes) ; le
+  dépôt des tokens n'a pas de CHANGELOG, `since` est la seule source versionnée.
+- **Tokens size au-delà de size1000** : tous utilisés, aucun supprimé. `size1200` (spinner,
+  avatar, space1200, List), `size1600` (avatar, space1600, List), `size3200` (Calendar,
+  InformativeState), `size6400` (InformativeState), `size12800` (radius.round).
+
 ## 2026-12-03 — Explorateur : composants par défaut, description par famille, Token picker (alpha.224)
 
 - **Décision** (Axel) : l'explorateur s'ouvre sur les tokens de composant (ordre Composants,
