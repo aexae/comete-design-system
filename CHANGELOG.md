@@ -9,18 +9,6 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Changements cassants (BREAKING) (alpha.226)
-
-- **Tokens `^0.67.0`** : les variables CSS de la Card passent en catégorie d'abord
-  (`--card-outlined-neutral-color-border` → `--card-color-outlined-neutral-border`,
-  `--card-raised-elevation` → `--card-elevation-raised`…). Une application qui surcharge une
-  variable `--card-*` doit la renommer. Rendu inchangé.
-
-### Ajouté (alpha.226)
-
-- Tokens `--border-width-default`, `--border-width-selected`, `--border-width-focused`, utilisés par
-  la Card via `--card-border-width-*`.
-
 ### Modifié (alpha.227)
 
 - **Explorateur de tokens** :
@@ -32,6 +20,18 @@ entre versions alpha.
   - hauteurs de ligne lisibles (deux lignes « Ag » à la taille assortie, au lieu d'une phrase coupée
     lettre par lettre) et tailles hero en « Ag » ;
   - volet de détail : aperçu des rayons en 64 × 64.
+
+### Changements cassants (BREAKING) (alpha.226)
+
+- **Tokens `^0.67.0`** : les variables CSS de la Card passent en catégorie d'abord
+  (`--card-outlined-neutral-color-border` → `--card-color-outlined-neutral-border`,
+  `--card-raised-elevation` → `--card-elevation-raised`…). Une application qui surcharge une
+  variable `--card-*` doit la renommer. Rendu inchangé.
+
+### Ajouté (alpha.226)
+
+- Tokens `--border-width-default`, `--border-width-selected`, `--border-width-focused`, utilisés par
+  la Card via `--card-border-width-*`.
 
 ### Modifié (alpha.225)
 
