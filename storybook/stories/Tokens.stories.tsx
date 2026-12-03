@@ -238,6 +238,12 @@ const PRIMITIVE_FAMILIES: (FamilyDef & { test: RegExp | null })[] = [
   { id: "opacity", label: "Opacité", level: "primitive", test: /^--opacity-/ },
   { id: "z-index", label: "Z-index", level: "primitive", test: /^--z-index-/ },
   { id: "breakpoint", label: "Breakpoints", level: "primitive", test: /^--breakpoint-/ },
+  {
+    id: "border-width",
+    label: "Épaisseurs de bordure",
+    level: "primitive",
+    test: /^--border-width-/,
+  },
   { id: "control", label: "Contrôles", level: "primitive", test: /^--control-/ },
 ];
 
@@ -285,7 +291,9 @@ function classify(
     return { family: "color", group: bare.replace(/-\d+(-a)?$/, "") };
   }
   const def = PRIMITIVE_FAMILIES.find((f) => f.test?.test(name));
-  const family = def?.id ?? "other";
+  // Famille inconnue de l'explorateur (nouveau groupe de tokens) : son premier segment plutôt
+  // qu'un fourre-tout « other », pour qu'elle reste identifiable dans la barre latérale.
+  const family = def?.id ?? bare.split("-")[0] ?? "other";
   const group = ["typography", "elevation", "animation"].includes(family)
     ? bare
         .split("-")
@@ -1478,7 +1486,15 @@ function TypographyRow({
 }
 
 /** Familles en vue dense (maquette Figma 21650:12982) : valeur et repère sur une ligne. */
-const DENSE_FAMILIES = new Set(["space", "size", "opacity", "z-index", "breakpoint", "control"]);
+const DENSE_FAMILIES = new Set([
+  "space",
+  "size",
+  "opacity",
+  "z-index",
+  "breakpoint",
+  "control",
+  "border-width",
+]);
 const isDense = (t: Token): boolean => DENSE_FAMILIES.has(t.family) || t.kind === "duration";
 
 /** Largeur de la zone de repère : au-delà, la barre s'estompe (Size12800). */
@@ -1493,6 +1509,9 @@ function DenseMark({ token }: { token: Token }): ReactElement | null {
   }
   if (token.kind === "radius") {
     return <span className={css["denseRadius"]} style={{ borderRadius: v }} />;
+  }
+  if (token.family === "border-width") {
+    return <span className={css["denseBorder"]} style={{ borderTopWidth: v }} />;
   }
   if ((token.kind === "space" || token.kind === "size") && px !== undefined && Number(px) > 0) {
     const isClipped = Number(px) > DENSE_BAR_MAX;
