@@ -17,12 +17,9 @@
   conteneur de requête n'est imbriqué dans le Body.
 - **La story Welcome** : valeurs en dur restantes (`min-height: 440px`, `320px`, glow `240px`,
   filets `1px`, `@media (max-width: 599px)` au lieu d'un `@container page`). Le cosmos (alpha.230)
-  ajoute des durées de cycle en dur (240 s, 160 s, 110 s, 48 s, 9 s) et un déplacement de houle de
-  la comète en px : les tokens `--duration-*` ne couvrent que des transitions courtes. Pas de
+  ajoute des durées de cycle en dur (240 s, 160 s, 110 s, 9 s) : les tokens `--duration-*` ne couvrent que des transitions courtes. Pas de
   token à créer pour un décor propre à la Welcome, à revoir si une autre page anime un fond.
-  La lumière de la comète (alpha.231) dépend de la géométrie du glyphe mesurée à 120 px
-  (`--_head-x: 19px`, `--_head-y: 16px`, `--_tail-angle: -136deg`) : à recalculer si le logo
-  `format="icon"` ou sa taille change.
+
 - **Cosmos de la Welcome** : trois couches animées en `transform` (compositeur, coût faible), mais
   elles tournent tant que l'onglet est ouvert. Si la Welcome sert un jour de page d'accueil d'une
   application, envisager de suspendre l'animation hors écran (`IntersectionObserver` ou

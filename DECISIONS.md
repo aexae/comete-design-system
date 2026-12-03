@@ -2,10 +2,11 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
-## 2026-12-04 — Lumière de la comète adoucie (alpha.232)
+## 2026-12-04 — Logo de la comète intact dans la Welcome (alpha.232)
 
-- **Décision** (Axel) : le blanc dans la comète réduisait le contraste et la lisibilité du logo.
-  Chevelure ramenée à une lueur dorée sans blanc, queue un peu atténuée (`--opacity-75`).
+- **Décision** (Axel) : le logo ne se modifie pas. Ni dégradé ni lumière posés sur la comète, ni
+  rotation. Annule l'éclairage d'alpha.231 et le changement de cap d'alpha.230. Le cosmos qui
+  défile reste le seul mouvement du hero.
 
 ## 2026-12-03 — Lumière de la comète de la Welcome (alpha.231)
 

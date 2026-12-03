@@ -151,79 +151,13 @@
     twinkle 9s ease-in-out infinite alternate;
 }
 
-/* La comète et sa lumière forment un seul groupe qui change de cap ensemble. Repère du groupe :
-   la tête arrondie du glyphe est à (--_head-x, --_head-y) du centre et la queue part dans l'axe
-   --_tail-angle (vers le haut à gauche), le même que la dérive du cosmos. Valeurs mesurées sur
-   le glyphe du logo à 120 px. */
+/* Logo de la comète, fixe et sans effet : la marque ne se modifie pas. Seul le cosmos bouge. */
 .heroIcon {
-  --_head-x: 19px;
-  --_head-y: 16px;
-  --_tail-angle: -136deg;
-  --_light: var(--text-on-dark-surface-neutral-boldest-default);
-  --_warm: var(--background-warning-bold-default);
-  --_cold: var(--text-on-dark-surface-comete-bold-default);
-
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: heading 48s ease-in-out infinite;
-}
-
-/* Chevelure : une lueur dorée discrète sur la tête arrondie. Pas de blanc : le logo jaune doit
-   garder son contraste sur le navy. */
-.coma {
-  position: absolute;
-  top: calc(50% + var(--_head-y));
-  left: calc(50% + var(--_head-x));
-  width: var(--size1600);
-  height: var(--size1600);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--_warm) 22%, transparent) 0,
-    color-mix(in srgb, var(--_warm) 10%, transparent) 40%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  translate: -50% -50%;
-}
-
-/* Queue : part de la tête et s'étire dans l'axe du glyphe en s'effilant. Un cœur chaud étroit
-   et un voile froid plus large, comme la queue de poussière et celle d'ions. */
-.tail {
-  position: absolute;
-  top: calc(50% + var(--_head-y));
-  left: calc(50% + var(--_head-x));
-  width: var(--size6400);
-  height: var(--size1600);
-  background:
-    radial-gradient(
-      ellipse 85% 22% at 0 50%,
-      color-mix(in srgb, var(--_light) 70%, transparent) 0,
-      color-mix(in srgb, var(--_warm) 30%, transparent) 40%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 100% 50% at 0 50%,
-      color-mix(in srgb, var(--_cold) 40%, transparent) 0,
-      color-mix(in srgb, var(--_cold) 12%, transparent) 50%,
-      transparent 100%
-    );
-  opacity: var(--opacity-75);
-  mix-blend-mode: screen;
-  /* La queue naît en fondu dans la chevelure, sans bord net au centre de la tête. */
-  mask-image: linear-gradient(to right, transparent, var(--_light) 18%);
-  transform-origin: 0 50%;
-  translate: 0 -50%;
-  rotate: var(--_tail-angle);
-}
-
-/* Le logo passe devant sa lumière (les calques positionnés sont peints au-dessus du flux). */
-.heroIcon > .logoOnLight,
-.heroIcon > .logoOnDark {
-  position: relative;
 }
 
 @keyframes rise {
@@ -235,23 +169,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* La comète change lentement de cap : quelques degrés d'un côté puis de l'autre, avec une légère
-   houle, sans jamais tourner sur elle-même. */
-@keyframes heading {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-6deg);
-  }
-
-  30% {
-    transform: translateY(-8px) rotate(6deg);
-  }
-
-  65% {
-    transform: translateY(6px) rotate(-14deg);
   }
 }
 
@@ -270,8 +187,7 @@
 @media (prefers-reduced-motion: reduce) {
   .heroText,
   .stars,
-  .starsNear,
-  .heroIcon {
+  .starsNear {
     animation: none;
   }
 }
