@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.232)
+
+- **Welcome** : lumière de la comète adoucie. La chevelure n'a plus de cœur blanc, juste une lueur
+  dorée discrète, pour que le logo jaune garde son contraste. La queue passe à `--opacity-75`.
+
 ### Modifié (alpha.231)
 
 - **Welcome** : la lumière de la comète part désormais de sa tête arrondie (l'ancien halo

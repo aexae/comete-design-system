@@ -171,7 +171,8 @@
   animation: heading 48s ease-in-out infinite;
 }
 
-/* Chevelure : la lumière naît sur la tête arrondie, blanche au cœur puis dorée. */
+/* Chevelure : une lueur dorée discrète sur la tête arrondie. Pas de blanc : le logo jaune doit
+   garder son contraste sur le navy. */
 .coma {
   position: absolute;
   top: calc(50% + var(--_head-y));
@@ -181,9 +182,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--_light) 90%, transparent) 0,
-    color-mix(in srgb, var(--_light) 50%, transparent) 18%,
-    color-mix(in srgb, var(--_warm) 30%, transparent) 40%,
+    color-mix(in srgb, var(--_warm) 22%, transparent) 0,
+    color-mix(in srgb, var(--_warm) 10%, transparent) 40%,
     transparent 70%
   );
   mix-blend-mode: screen;
@@ -211,6 +211,7 @@
       color-mix(in srgb, var(--_cold) 12%, transparent) 50%,
       transparent 100%
     );
+  opacity: var(--opacity-75);
   mix-blend-mode: screen;
   /* La queue naît en fondu dans la chevelure, sans bord net au centre de la tête. */
   mask-image: linear-gradient(to right, transparent, var(--_light) 18%);

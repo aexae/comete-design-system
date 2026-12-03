@@ -2,6 +2,11 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-04 — Lumière de la comète adoucie (alpha.232)
+
+- **Décision** (Axel) : le blanc dans la comète réduisait le contraste et la lisibilité du logo.
+  Chevelure ramenée à une lueur dorée sans blanc, queue un peu atténuée (`--opacity-75`).
+
 ## 2026-12-03 — Lumière de la comète de la Welcome (alpha.231)
 
 - **Décision** (Axel) : la zone lumineuse doit être du côté arrondi, avec un dégradé sur la comète
