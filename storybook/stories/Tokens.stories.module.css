@@ -435,6 +435,15 @@
   gap: var(--space100);
 }
 
+/* Icône de 16 px calée sur la première ligne (interligne de 16 px). */
+.detailIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--line-height-ui-xxs);
+  color: var(--icon-neutral-bold);
+}
+
 .pairGlyph {
   flex-shrink: 0;
   width: var(--size200);
@@ -443,63 +452,6 @@
   line-height: var(--line-height-ui-xxs);
   color: var(--text-default-boldest-default);
   text-align: center;
-}
-
-/* --------------------------------------------------------------------------
-   Signalement */
-
-.reportField {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space050);
-}
-
-.reportLabel {
-  font-size: var(--font-size-ui-xxs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-boldest-default);
-}
-
-.reportTextarea {
-  flex: 1 1 auto;
-  box-sizing: border-box;
-  width: 100%;
-  padding-block: var(--space050);
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  resize: vertical;
-}
-
-.mediaList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space100);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mediaItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space100);
-}
-
-.mediaThumb {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--size500);
-  height: var(--size500);
-  object-fit: cover;
-  border: 1px solid var(--border-neutral-subtlest);
-  border-radius: var(--radius050);
-  background-color: var(--background-neutral-subtlest-default);
 }
 
 /* Token cité dans une description : même corps que le texte, souligné par le lien. */

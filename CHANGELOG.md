@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.222)
+
+- **Détail d'un token** (retours d'Axel) : icône Notes en 16 px, calée sur la première ligne. Liens
+  d'alias et « Utilisé par » au corps du texte, en chemin à points. Filets entre les sections.
+- **« J'ai un problème avec ce token »** : plus de popup. Le bouton copie la référence du token
+  (chemin, variable, version des tokens) et ouvre le canal Teams « Design system, icônes, logos
+  et tokens ». Le message et les captures se rédigent dans Teams.
+
 ### Modifié (alpha.221)
 
 - **Explorateur de tokens aligné sur la maquette Figma** (nœud 21625:3631) et sur la liste
