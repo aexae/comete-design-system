@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.230)
+
+- **Welcome** : les orbites du hero sont remplacées par un cosmos. Trois plans d'étoiles dérivent
+  lentement en parallaxe vers le haut à gauche, à l'opposé de la course de la comète, qui change
+  doucement de cap (cycle de 48 s). Les étoiles s'estompent sous le texte. Tout s'arrête avec
+  `prefers-reduced-motion`.
+
 ### Ajouté (alpha.229)
 
 - **`Page contentWidth`** (`full` par défaut, `wide`, `medium`, `narrow`) : plafonne la largeur du

@@ -84,41 +84,71 @@
   min-height: 320px;
 }
 
-.orbit,
-.orbitInner {
+/* Cosmos : trois plans d'étoiles qui dérivent lentement vers le haut à gauche, à l'opposé de la
+   course de la comète (tête en bas à droite). Plus le plan est proche, plus ses étoiles sont
+   grosses, lumineuses et rapides : la parallaxe donne la profondeur. Chaque plan est une tuile
+   répétée, décalée d'exactement une tuile par cycle, donc la boucle est sans raccord. Le plan
+   déborde d'une tuile de chaque côté et le hero (overflow: hidden) le recadre. */
+.cosmos {
   position: absolute;
-  border-radius: 50%;
-  animation: orbit 60s linear infinite;
-}
-
-.orbit {
   inset: 0;
-  width: 520px;
-  height: 520px;
-  margin: auto;
-  border: 1px solid var(--border-on-dark-surface);
-  opacity: var(--opacity-50);
+  pointer-events: none;
+  /* Les étoiles s'estompent sous le texte (à gauche) pour ne pas gêner la lecture. Le masque ne lit
+     que l'opacité : la couleur du token est indifférente. */
+  mask-image: linear-gradient(
+    to right,
+    transparent -15%,
+    var(--text-on-dark-surface-neutral-boldest-default) 60%
+  );
 }
 
-.orbitDot {
+.stars {
+  --_star: var(--text-on-dark-surface-neutral-boldest-default);
+  --_edge: calc(var(--_r) + var(--size0125));
+
   position: absolute;
-  top: -5px;
-  left: 50%;
-  width: var(--space125);
-  height: var(--space125);
-  border-radius: 50%;
-  background: var(--background-warning-bold-default);
+  inset: calc(-1 * var(--_tile));
+  background-image:
+    radial-gradient(circle at 8% 14%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 27% 62%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 41% 33%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 58% 86%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 66% 9%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 79% 51%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 92% 74%, var(--_star) var(--_r), transparent var(--_edge)),
+    radial-gradient(circle at 15% 91%, var(--_star) var(--_r), transparent var(--_edge));
+  background-size: var(--_tile) var(--_tile);
+  animation: drift var(--_duration) linear infinite;
+  will-change: transform;
 }
 
-.orbitInner {
-  inset: 0;
-  width: 340px;
-  height: 340px;
-  margin: auto;
-  border: 1px dashed var(--border-on-dark-surface);
+.starsFar {
+  --_tile: var(--size3200);
+  --_r: var(--size0125);
+  --_duration: 240s;
+
+  opacity: var(--opacity-25);
+}
+
+.starsMid {
+  --_tile: calc(var(--size3200) + var(--size1600));
+  --_r: var(--size0125);
+  --_duration: 160s;
+
   opacity: var(--opacity-50);
-  animation-direction: reverse;
-  animation-duration: 90s;
+  background-position: 37% 21%;
+}
+
+.starsNear {
+  --_tile: var(--size6400);
+  --_r: var(--size025);
+  --_duration: 110s;
+
+  opacity: var(--opacity-75);
+  background-position: 71% 58%;
+  animation:
+    drift var(--_duration) linear infinite,
+    twinkle 9s ease-in-out infinite alternate;
 }
 
 .glow {
@@ -142,7 +172,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: float 7s ease-in-out infinite;
+  animation: heading 48s ease-in-out infinite;
 }
 
 @keyframes rise {
@@ -157,27 +187,39 @@
   }
 }
 
-@keyframes float {
+/* La comète change lentement de cap : quelques degrés d'un côté puis de l'autre, avec une légère
+   houle, sans jamais tourner sur elle-même. */
+@keyframes heading {
   0%,
   100% {
     transform: translateY(0) rotate(-6deg);
   }
 
-  50% {
-    transform: translateY(-14px) rotate(2deg);
+  30% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+
+  65% {
+    transform: translateY(6px) rotate(-14deg);
   }
 }
 
-@keyframes orbit {
+@keyframes drift {
   to {
-    transform: rotate(360deg);
+    transform: translate(calc(-1 * var(--_tile)), calc(-1 * var(--_tile)));
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: var(--opacity-100);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heroText,
-  .orbit,
-  .orbitInner,
+  .stars,
+  .starsNear,
   .heroIcon {
     animation: none;
   }

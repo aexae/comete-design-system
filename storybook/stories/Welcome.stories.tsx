@@ -192,6 +192,12 @@ function Hero(): ReactElement {
   return (
     <Bleed isFull>
       <header className={css["hero"]}>
+        {/* Cosmos décoratif sur toute la largeur du hero, derrière le texte et la comète. */}
+        <div className={css["cosmos"]} aria-hidden="true">
+          <span className={`${css["stars"]} ${css["starsFar"]}`} />
+          <span className={`${css["stars"]} ${css["starsMid"]}`} />
+          <span className={`${css["stars"]} ${css["starsNear"]}`} />
+        </div>
         <div className={css["heroText"]}>
           <HeroLogo size={44} aria-label="Comète" />
           <Heading size="xxlarge" as="h1" className={css["heroTitle"]}>
@@ -208,10 +214,6 @@ function Hero(): ReactElement {
           </Text>
         </div>
         <div className={css["heroArt"]} aria-hidden="true">
-          <span className={css["orbit"]}>
-            <span className={css["orbitDot"]} />
-          </span>
-          <span className={css["orbitInner"]} />
           <span className={css["glow"]} />
           <span className={css["heroIcon"]}>
             <HeroLogo format="icon" size={120} />
