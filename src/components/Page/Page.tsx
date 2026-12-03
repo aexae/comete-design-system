@@ -18,9 +18,25 @@ declare const process: { env: { NODE_ENV?: string } };
 // -----------------------------------------------------------------------
 // Types publics
 
+/**
+ * Largeur maximale du contenu de la Page.
+ * - `full` : toute la largeur, seule la gouttière de base s'applique (écrans de données, tableaux).
+ * - `wide` : plafond calé sur `BREAKPOINTS.laptop` (page d'accueil, tableau de bord éditorial).
+ * - `medium` : page de détail, assistant en plusieurs étapes.
+ * - `narrow` : formulaire, réglages, lecture.
+ */
+export type PageContentWidth = "full" | "wide" | "medium" | "narrow";
+
 export interface PageProps {
   /** Sections de la page (typiquement Page.Bar / Page.Toolbar / Page.Body). */
   children: ReactNode;
+  /**
+   * Largeur maximale du contenu. Le plafond élargit la gouttière (`--page-gutter`) au lieu de
+   * contraindre les sections : Bar, Toolbar et Body restent alignés, les fonds restent pleine
+   * largeur et `Bleed isFull` sort toujours jusqu'au bord de la Page.
+   * @default "full"
+   */
+  contentWidth?: PageContentWidth;
   /**
    * Actions globales portées par le layout et injectées dans le `trailing` de
    * chaque `Page.Bar` : notifications, réglages, avatar. Définies **une seule
@@ -202,8 +218,23 @@ const PageContext = createContext<PageContextValue>({
  * </Page>
  * ```
  */
-export function Page({ children, globalActions, className, style }: PageProps): ReactElement {
-  const classNames = [styles.page, className].filter(Boolean).join(" ");
+const CONTENT_WIDTH_CLASS: Record<PageContentWidth, string | undefined> = {
+  full: undefined,
+  wide: styles.contentWide,
+  medium: styles.contentMedium,
+  narrow: styles.contentNarrow,
+};
+
+export function Page({
+  children,
+  contentWidth = "full",
+  globalActions,
+  className,
+  style,
+}: PageProps): ReactElement {
+  const classNames = [styles.page, CONTENT_WIDTH_CLASS[contentWidth], className]
+    .filter(Boolean)
+    .join(" ");
   const contextValue = useMemo<PageContextValue>(
     () => ({
       globalActions: globalActions === undefined ? <DefaultGlobalActions /> : globalActions,

@@ -29,6 +29,40 @@ describe("Page", () => {
     );
     expect((container.firstChild as HTMLElement).className).toContain("custom");
   });
+
+  it("should not add a content width class when contentWidth is omitted", () => {
+    const { container } = render(
+      <Page>
+        <p>x</p>
+      </Page>
+    );
+    expect((container.firstChild as HTMLElement).className).not.toMatch(/content/);
+  });
+
+  it("should not add a content width class when contentWidth is full", () => {
+    const { container } = render(
+      <Page contentWidth="full">
+        <p>x</p>
+      </Page>
+    );
+    expect((container.firstChild as HTMLElement).className).not.toMatch(/content/);
+  });
+
+  it.each([
+    ["wide", "contentWide"],
+    ["medium", "contentMedium"],
+    ["narrow", "contentNarrow"],
+  ] as const)("should add the content width class when contentWidth is %s", (width, cls) => {
+    const { container } = render(
+      <Page contentWidth={width} className="custom">
+        <p>x</p>
+      </Page>
+    );
+    const root = container.firstChild as HTMLElement;
+    expect(root.className).toContain(cls);
+    expect(root.className).toContain("page");
+    expect(root.className).toContain("custom");
+  });
 });
 
 describe("Page.Bar", () => {

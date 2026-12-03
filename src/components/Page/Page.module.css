@@ -12,13 +12,27 @@
      `BREAKPOINTS.laptop`, `--page-spacing-gutter-laptop` à partir de `laptop`.
      Héritée par tous les descendants : Bleed isFull la compense, les
      stories l'utilisent pour aligner du contenu sur le Body.
+   - `contentWidth` (wide / medium / narrow) plafonne le contenu en ÉLARGISSANT
+     la gouttière, pas avec un max-width : Bar, Toolbar et Body restent alignés
+     sur la même colonne et Bleed isFull va toujours jusqu'au bord de la Page.
    - Body utilise `overflow-x: clip` (pas `hidden`) pour que
      `overflow-y: auto` ne force pas `overflow-x: auto` par la spec.
      Les margins négatives de Bleed restent donc visibles.
    ========================================================================== */
 
+/* Typée en longueur : la valeur (avec `cqi`) est calculée en px là où elle est
+   déclarée, sur les enfants directs de la Page, puis héritée telle quelle. Non
+   typée, `100cqi` serait recalculé chez chaque descendant contre son propre
+   conteneur de requête (Bleed isFull, Table…) et la gouttière dériverait. */
+@property --page-gutter {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .page {
-  --page-gutter: var(--page-spacing-gutter-mobile);
+  --_page-gutter-base: var(--page-spacing-gutter-mobile);
+  --page-gutter: var(--_page-gutter-base);
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -38,8 +52,32 @@
    Toolbar, Body…), qui la transmettent à leurs descendants. */
 @container page (min-width: 1200px) {
   .page > * {
-    --page-gutter: var(--page-spacing-gutter-laptop);
+    --_page-gutter-base: var(--page-spacing-gutter-laptop);
   }
+}
+
+/* Gouttière effective : la gouttière de base, ou plus si la Page est plus large
+   que `contentWidth` (même calcul que `margin-inline: auto`). Sans contentWidth
+   (full), le repli `100cqi` donne 0 et la gouttière de base l'emporte.
+   `100cqi` = largeur de la Page, seul conteneur de requête de ses enfants directs. */
+.page > * {
+  --page-gutter: max(
+    var(--_page-gutter-base),
+    (100cqi - var(--_page-content-max-width, 100cqi)) / 2
+  );
+}
+
+/* Largeurs de contenu (prop `contentWidth`), héritées par Bar, Toolbar et Body. */
+.contentWide {
+  --_page-content-max-width: var(--page-size-content-max-width-wide);
+}
+
+.contentMedium {
+  --_page-content-max-width: var(--page-size-content-max-width-medium);
+}
+
+.contentNarrow {
+  --_page-content-max-width: var(--page-size-content-max-width-narrow);
 }
 
 /* Slot `leading` (partagé par Page.Bar) : affordance de navigation à gauche du titre. */

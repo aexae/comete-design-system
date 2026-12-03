@@ -2,6 +2,21 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Largeur maximale du contenu de Page (alpha.229)
+
+- **Décision** (Axel) : prop générique `contentWidth` sur `Page` plutôt qu'un réglage propre à la
+  Welcome ou un composant `Container` séparé. Valeurs calées sur les breakpoints : `wide` = 1200
+  (`laptop`), `medium` = 960, `narrow` = 720, `full` par défaut (écrans de données inchangés).
+- **Mécanique** : pattern d'Apple. Le plafond élargit `--page-gutter`
+  (`max(gouttière, (100cqi - largeur) / 2)`) au lieu d'un `max-width`, pour que Bar, Toolbar et
+  Body partagent le même bord et que `Bleed isFull` sorte jusqu'au bord. `@property` `<length>`
+  fige la valeur en px, sinon `cqi` serait recalculé contre le conteneur de chaque descendant.
+- **Figma** : variante `contentWidth` sur `❖ Page`, ajoutée seulement en desktop (en mobile et
+  tablette, la largeur d'écran reste sous les plafonds ou très proche). Sections plafonnées par
+  `maxWidth` lié à `page/size/content-max-width/*` et centrées, gouttière à 0 sur ces variantes :
+  la largeur de contenu est exacte, la gouttière minimale n'est pas représentée.
+- **Welcome** : premier usage, en `wide`.
+
 ## 2026-12-03 — Explorateur : vue dense pour les échelles simples (alpha.227)
 
 - **Décision** : la vue dense de la maquette 21650:12982 (tailles) s'applique aussi aux

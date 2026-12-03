@@ -19,3 +19,11 @@
     display: none;
   }
 }
+
+/* Story « Content width » : bandeau pleine largeur, texte aligné sur le contenu de la Page. */
+.bleedBand {
+  padding: var(--space300) var(--page-gutter);
+  color: var(--text-default-subtle-default);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xs);
+}

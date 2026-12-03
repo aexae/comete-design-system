@@ -8,6 +8,7 @@ import { addons } from "storybook/preview-api";
 import { SELECT_STORY } from "storybook/internal/core-events";
 import {
   Avatar,
+  Bleed,
   Button,
   Card,
   Cluster,
@@ -17,6 +18,7 @@ import {
   Icon,
   IconTile,
   Logo,
+  Page,
   SectionMessage,
   Stack,
   Tag,
@@ -185,34 +187,38 @@ function HeroLogo(props: Omit<ComponentProps<typeof Logo>, "appearance">): React
 }
 
 function Hero(): ReactElement {
+  // Bandeau pleine largeur (Bleed isFull) dont le contenu s'aligne sur la colonne de la Page
+  // (padding = --page-gutter, élargie par contentWidth).
   return (
-    <header className={css["hero"]}>
-      <div className={css["heroText"]}>
-        <HeroLogo size={44} aria-label="Comète" />
-        <Heading size="xxlarge" as="h1" className={css["heroTitle"]}>
-          Une seule identité pour{" "}
-          <span className={css["heroAccent"]}>tous les logiciels Comète.</span>
-        </Heading>
-        <Text size="large" className={css["heroLead"]}>
-          Logos, couleurs, typographie, icônes et composants : la source unique pour concevoir et
-          développer chaque logiciel de la marque.
-        </Text>
-        <Text size="medium" italic className={css["heroQuote"]}>
-          «&nbsp;Le logiciel Comète s&rsquo;adapte à votre fonctionnement, et non
-          l&rsquo;inverse.&nbsp;»
-        </Text>
-      </div>
-      <div className={css["heroArt"]} aria-hidden="true">
-        <span className={css["orbit"]}>
-          <span className={css["orbitDot"]} />
-        </span>
-        <span className={css["orbitInner"]} />
-        <span className={css["glow"]} />
-        <span className={css["heroIcon"]}>
-          <HeroLogo format="icon" size={120} />
-        </span>
-      </div>
-    </header>
+    <Bleed isFull>
+      <header className={css["hero"]}>
+        <div className={css["heroText"]}>
+          <HeroLogo size={44} aria-label="Comète" />
+          <Heading size="xxlarge" as="h1" className={css["heroTitle"]}>
+            Une seule identité pour{" "}
+            <span className={css["heroAccent"]}>tous les logiciels Comète.</span>
+          </Heading>
+          <Text size="large" className={css["heroLead"]}>
+            Logos, couleurs, typographie, icônes et composants : la source unique pour concevoir et
+            développer chaque logiciel de la marque.
+          </Text>
+          <Text size="medium" italic className={css["heroQuote"]}>
+            «&nbsp;Le logiciel Comète s&rsquo;adapte à votre fonctionnement, et non
+            l&rsquo;inverse.&nbsp;»
+          </Text>
+        </div>
+        <div className={css["heroArt"]} aria-hidden="true">
+          <span className={css["orbit"]}>
+            <span className={css["orbitDot"]} />
+          </span>
+          <span className={css["orbitInner"]} />
+          <span className={css["glow"]} />
+          <span className={css["heroIcon"]}>
+            <HeroLogo format="icon" size={120} />
+          </span>
+        </div>
+      </header>
+    </Bleed>
   );
 }
 
@@ -800,27 +806,31 @@ function Help(): ReactElement {
 function WelcomePage(): ReactElement {
   const index = useIndex();
   return (
-    <div className={css["page"]}>
-      <Stack gap="800">
-        <Stack gap="150">
-          <Hero />
-          <Contents index={index} />
+    // Page du DS plafonnée en `wide` : sur grand écran le contenu reste sur une colonne lisible,
+    // seuls les fonds (hero) vont d'un bord à l'autre.
+    <Page globalActions={null} contentWidth="wide" className={css["page"]}>
+      <Page.Body className={css["body"]}>
+        <Stack gap="800">
+          <Stack gap="150">
+            <Hero />
+            <Contents index={index} />
+          </Stack>
+          <Profiles index={index} />
+          <Personas />
+          <Principles index={index} />
+          <Stack gap="300">
+            <Releases />
+            <Help />
+          </Stack>
+          <Text size="small" color="subtlest">
+            <Text as="span" size="small" weight="bold">
+              Comète
+            </Text>{" "}
+            · gestion pour la sécurité privée · Design System · v{pkg.version}
+          </Text>
         </Stack>
-        <Profiles index={index} />
-        <Personas />
-        <Principles index={index} />
-        <Stack gap="300">
-          <Releases />
-          <Help />
-        </Stack>
-        <Text size="small" color="subtlest">
-          <Text as="span" size="small" weight="bold">
-            Comète
-          </Text>{" "}
-          · gestion pour la sécurité privée · Design System · v{pkg.version}
-        </Text>
-      </Stack>
-    </div>
+      </Page.Body>
+    </Page>
   );
 }
 
