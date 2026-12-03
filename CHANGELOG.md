@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.232)
+
+- **Welcome** : le logo de la comète n'est plus modifié. Lumière (chevelure et queue) et
+  changement de cap retirés, le logo est fixe. Seul le cosmos défile derrière lui.
+
 ### Modifié (alpha.231)
 
 - **Welcome** : la lumière de la comète part désormais de sa tête arrondie (l'ancien halo

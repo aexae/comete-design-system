@@ -215,8 +215,6 @@ function Hero(): ReactElement {
         </div>
         <div className={css["heroArt"]} aria-hidden="true">
           <span className={css["heroIcon"]}>
-            <span className={css["tail"]} />
-            <span className={css["coma"]} />
             <HeroLogo format="icon" size={120} />
           </span>
         </div>
