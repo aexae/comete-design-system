@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Signalement d'un token dans le canal Teams (alpha.222)
+
+- **Décision** (Axel) : les signalements vont dans le canal Teams « Design system, icônes, logos et
+  tokens », créé pour ça, plutôt que dans sa conversation personnelle. Champ de saisie et ajout de
+  médias retirés (« ils pourront le faire directement dans Teams »).
+- **Fonctionnement** : un lien de canal ne préremplit pas de message. Le bouton copie la référence
+  du token puis ouvre le canal. L'adresse email d'Axel n'est plus dans le Storybook publié.
+
 ## 2026-12-02 — Explorateur de tokens : lignes de la maquette Figma, segmentation Atlassian (alpha.221)
 
 - **Décision** (Axel, maquette Figma 21625:3631, puis « inspire-toi d'Atlassian all-tokens pour

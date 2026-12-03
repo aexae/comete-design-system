@@ -22,19 +22,11 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  FileTrigger,
-  Label,
-  TextArea,
-  TextField as AriaTextField,
-  VisuallyHidden,
-  type Selection,
-} from "react-aria-components";
+import { VisuallyHidden, type Selection } from "react-aria-components";
 import { expect, userEvent, within } from "storybook/test";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import {
   Button,
-  ButtonGroup,
   Card,
   Cluster,
   Code,
@@ -46,14 +38,12 @@ import {
   Heading,
   Icon,
   InformativeState,
-  InputContainer,
   List,
   ListHead,
   ListItem,
   ListItemButton,
   ListItemSecondaryAction,
   ListItemTrailing,
-  ModalDialog,
   SearchField,
   SectionMessage,
   Select,
@@ -926,7 +916,7 @@ function TokenLink({
 }): ReactElement {
   return (
     <Button appearance="link" isInline onPress={() => onNavigate(name)}>
-      <span className={css["inlineCode"]}>{name}</span>
+      <span className={css["refText"]}>{TOKEN_BY_NAME.get(name)?.path ?? name}</span>
     </Button>
   );
 }
@@ -934,216 +924,54 @@ function TokenLink({
 /** Phrase de paire dans une description : « Texte en text.x.y. » */
 const PAIR_SENTENCE_RE = /^Texte en /;
 
-/** Destinataire des signalements : la conversation Teams avec lui s'ouvre, message prérempli. */
-const REPORT_CONTACT = "axel.cremont@logiciel-comete.fr";
-
-interface Media {
-  id: string;
-  file: File;
-  url: string;
-}
-
-/** Convertit une image en PNG, seul format d'image accepté par le presse-papiers. */
-async function toPng(file: File): Promise<Blob> {
-  if (file.type === "image/png") return file;
-  const bitmap = await createImageBitmap(file);
-  const canvas = document.createElement("canvas");
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
-  return new Promise((done, fail) => {
-    canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error("Conversion PNG"))), "image/png");
-  });
-}
+/**
+ * Canal Teams des signalements (« Design system, icônes, logos et tokens »). Un lien de canal
+ * ne prérempli pas de message : le texte est copié, puis collé dans le canal.
+ */
+const REPORT_CHANNEL =
+  "https://teams.microsoft.com/l/channel/19%3AbwBkcsbMjS0jsvobGrAgNuH3sIfMfXj3Wm2y_zOEztc1%40thread.tacv2/Design%20system%2C%20ic%C3%B4nes%2C%20logos%20et%20tokens?groupId=48d91ecf-f8d1-4494-9932-74e7016f6dd3&tenantId=a557c269-4546-4d0d-8c71-c648b78e708b&ngc=true&allowXTenantAccess=true";
 
 /**
- * Signalement d'un problème sur un token. Un lien Teams ne transporte pas de fichier : le
- * bouton ouvre la conversation avec le message prérempli, puis chaque image se copie pour
- * être collée dans Teams (une vidéo se joint depuis Teams).
+ * Signalement d'un problème sur un token : la référence du token est copiée dans le
+ * presse-papiers et le canal Teams s'ouvre. Le message et les captures se rédigent dans Teams.
  */
-function ReportDialog({
-  token,
-  isOpen,
-  onOpenChange,
-}: {
-  token: Token;
-  isOpen: boolean;
-  onOpenChange: (isOpen: boolean) => void;
-}): ReactElement {
-  const [message, setMessage] = useState("");
-  const [media, setMedia] = useState<Media[]>([]);
-  const [isSent, setSent] = useState(false);
-  const [copied, setCopied] = useState<string | null>(null);
-  const [copyError, setCopyError] = useState<string | null>(null);
-  const mediaRef = useRef(media);
-  mediaRef.current = media;
+function ReportButton({ token }: { token: Token }): ReactElement {
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const reference = `Problème sur le token ${token.path} (var(${token.name})), tokens ${flat.version} :`;
+  useEffect(() => setStatus("idle"), [token.name]);
 
-  // Libère les aperçus à la fermeture du détail.
-  useEffect(
-    () => () => {
-      for (const m of mediaRef.current) URL.revokeObjectURL(m.url);
-    },
-    []
-  );
-
-  const close = () => {
-    for (const m of media) URL.revokeObjectURL(m.url);
-    setMedia([]);
-    setMessage("");
-    setSent(false);
-    setCopied(null);
-    setCopyError(null);
-    onOpenChange(false);
-  };
-
-  const add = (files: FileList | null) => {
-    if (!files) return;
-    const added = [...files].map((file) => ({
-      id: `${file.name}:${file.size}:${file.lastModified}`,
-      file,
-      url: URL.createObjectURL(file),
-    }));
-    setMedia((current) => [
-      ...current,
-      ...added.filter((m) => !current.some((c) => c.id === m.id)),
-    ]);
-  };
-
-  const remove = (target: Media) => {
-    URL.revokeObjectURL(target.url);
-    setMedia((current) => current.filter((m) => m.id !== target.id));
-  };
-
-  const copyMedia = async (target: Media) => {
-    setCopyError(null);
+  const report = async () => {
     try {
-      const blob = await toPng(target.file);
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      setCopied(target.id);
+      await navigator.clipboard.writeText(reference);
+      setStatus("copied");
     } catch {
-      setCopyError("Copie impossible dans ce navigateur : joignez le fichier depuis Teams.");
+      setStatus("manual");
     }
-  };
-
-  const send = () => {
-    const text = [
-      `Problème sur le token ${token.path} (var(${token.name})), tokens ${flat.version}.`,
-      message.trim(),
-      media.length > 0
-        ? `${media.length} média${media.length > 1 ? "s" : ""} à suivre dans la conversation.`
-        : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-    const url = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(
-      REPORT_CONTACT
-    )}&message=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSent(true);
+    window.open(REPORT_CHANNEL, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <ModalDialog
-      isOpen={isOpen}
-      onOpenChange={(open) => (open ? onOpenChange(true) : close())}
-      onClose={close}
-      title="Signaler un problème"
-      footer={
-        <ButtonGroup>
-          <Button appearance="subtle" onPress={close}>
-            {isSent ? "Fermer" : "Annuler"}
-          </Button>
-          <Button
-            color="comete"
-            iconBefore="OpenInNew"
-            isDisabled={!message.trim() && media.length === 0}
-            onPress={send}
-          >
-            {isSent ? "Rouvrir Teams" : "Ouvrir la conversation Teams"}
-          </Button>
-        </ButtonGroup>
-      }
-    >
-      <Stack gap="200">
-        <Text size="medium" color="subtle">
-          Token <span className={css["inlineCode"]}>{token.path}</span>. Le message s’ouvre dans
-          votre conversation Teams avec Axel Cremont, prêt à envoyer.
-        </Text>
-        <AriaTextField value={message} onChange={setMessage} className={css["reportField"]}>
-          <Label className={css["reportLabel"]}>Problème constaté</Label>
-          <InputContainer>
-            <TextArea
-              className={css["reportTextarea"]}
-              rows={5}
-              placeholder="Ce qui ne va pas : valeur, description, usage, contraste…"
-            />
-          </InputContainer>
-        </AriaTextField>
-        <Stack gap="100">
-          <div>
-            <FileTrigger acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={add}>
-              <Button appearance="outlined" iconBefore="AttachFile">
-                Ajouter des médias
-              </Button>
-            </FileTrigger>
-          </div>
-          {media.length > 0 && (
-            <ul className={css["mediaList"]} aria-label="Médias ajoutés">
-              {media.map((m) => {
-                const isImage = m.file.type.startsWith("image/");
-                return (
-                  <li key={m.id} className={css["mediaItem"]}>
-                    {isImage ? (
-                      <img className={css["mediaThumb"]} src={m.url} alt="" />
-                    ) : (
-                      <span className={css["mediaThumb"]} aria-hidden="true">
-                        <Icon icon="Image" />
-                      </span>
-                    )}
-                    <Text size="small" as="span" grow>
-                      {m.file.name}
-                    </Text>
-                    {isImage ? (
-                      <Button
-                        appearance="outlined"
-                        density="compact"
-                        iconBefore={copied === m.id ? "Check" : "ContentCopy"}
-                        onPress={() => void copyMedia(m)}
-                      >
-                        {copied === m.id ? "Copiée, collez-la" : "Copier"}
-                      </Button>
-                    ) : (
-                      <Text size="xsmall" color="subtle" as="span">
-                        À joindre depuis Teams
-                      </Text>
-                    )}
-                    <Button
-                      appearance="subtle"
-                      density="compact"
-                      iconBefore="Delete"
-                      aria-label={`Retirer ${m.file.name}`}
-                      onPress={() => remove(m)}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {copyError && (
-            <Text size="small" color="critical">
-              {copyError}
-            </Text>
-          )}
-        </Stack>
-        {isSent && media.length > 0 && (
-          <SectionMessage appearance="information" title="Conversation ouverte">
-            <Text size="small">
-              Copiez chaque image ici, puis collez-la dans Teams (Ctrl+V ou Cmd+V) avant d’envoyer.
-            </Text>
-          </SectionMessage>
+    <Stack gap="100">
+      <div>
+        <Button appearance="subtle" color="comete" onPress={() => void report()}>
+          J’ai un problème avec ce token
+        </Button>
+      </div>
+      <span role="status">
+        {status === "copied" && (
+          <Text size="small" color="subtle">
+            Référence du token copiée : collez-la dans le canal Teams « Design system, icônes, logos
+            et tokens », décrivez le problème et joignez vos captures.
+          </Text>
         )}
-      </Stack>
-    </ModalDialog>
+        {status === "manual" && (
+          <Text size="small" color="subtle">
+            Copiez cette référence dans le canal Teams :{" "}
+            <span className={css["inlineCode"]}>{reference}</span>
+          </Text>
+        )}
+      </span>
+    </Stack>
   );
 }
 
@@ -1177,7 +1005,6 @@ function TokenDetail({
   const sentences = token.description.split(/(?<=\.)\s+/).filter(Boolean);
   const usage = sentences.filter((x) => !PAIR_SENTENCE_RE.test(x)).join(" ");
   const pairs = sentences.filter((x) => PAIR_SENTENCE_RE.test(x));
-  const [isReportOpen, setReportOpen] = useState(false);
 
   return (
     <Stack gap="200">
@@ -1208,7 +1035,9 @@ function TokenDetail({
         <>
           {usage && (
             <div className={css["detailLine"]}>
-              <Icon icon="Notes" />
+              <span className={css["detailIcon"]} aria-hidden="true">
+                <Icon icon="Notes" size={16} spacing="none" />
+              </span>
               <RichDescription text={usage} onNavigate={onNavigate} color="default" />
             </div>
           )}
@@ -1250,76 +1079,80 @@ function TokenDetail({
       </div>
 
       {lightChain.length > 0 && (
-        <Stack gap="075">
-          <Heading size="xxsmall" as="h3">
-            Alias
-          </Heading>
-          {[
-            { label: sameChain ? null : "Clair", chain: lightChain },
-            ...(sameChain ? [] : [{ label: "Sombre", chain: darkChain }]),
-          ].map(({ label, chain }) => (
-            <Text key={label ?? "all"} size="small" as="div">
-              {label && <strong>{label} : </strong>}
-              {chain.map((ref, i) => (
-                <Fragment key={ref}>
-                  {i > 0 && " → "}
-                  <TokenLink name={ref} onNavigate={onNavigate} />
-                </Fragment>
-              ))}
-            </Text>
-          ))}
-        </Stack>
+        <>
+          <Divider />
+          <Stack gap="075">
+            <Heading size="xxsmall" as="h3">
+              Alias
+            </Heading>
+            {[
+              { label: sameChain ? null : "Clair", chain: lightChain },
+              ...(sameChain ? [] : [{ label: "Sombre", chain: darkChain }]),
+            ].map(({ label, chain }) => (
+              <Text key={label ?? "all"} size="small" as="div">
+                {label && <strong>{label} : </strong>}
+                {chain.map((ref, i) => (
+                  <Fragment key={ref}>
+                    {i > 0 && " → "}
+                    <TokenLink name={ref} onNavigate={onNavigate} />
+                  </Fragment>
+                ))}
+              </Text>
+            ))}
+          </Stack>
+        </>
       )}
 
       {palette.length > 1 && (
-        <Stack gap="075">
-          <Heading size="xxsmall" as="h3">
-            Palette {token.group}
-          </Heading>
-          <Cluster gap="050">
-            {palette.map((t) => (
-              <Button
-                key={t.name}
-                appearance={t.name === token.name ? "contained" : "outlined"}
-                density="compact"
-                onPress={() => onNavigate(t.name)}
-                aria-label={`Voir ${t.name}`}
-              >
-                {t.name.slice(token.group.length + 3)}
-              </Button>
-            ))}
-          </Cluster>
-        </Stack>
+        <>
+          <Divider />
+          <Stack gap="075">
+            <Heading size="xxsmall" as="h3">
+              Palette {token.group}
+            </Heading>
+            <Cluster gap="050">
+              {palette.map((t) => (
+                <Button
+                  key={t.name}
+                  appearance={t.name === token.name ? "contained" : "outlined"}
+                  density="compact"
+                  onPress={() => onNavigate(t.name)}
+                  aria-label={`Voir ${t.name}`}
+                >
+                  {t.name.slice(token.group.length + 3)}
+                </Button>
+              ))}
+            </Cluster>
+          </Stack>
+        </>
       )}
 
       {usedBy.length > 0 && (
-        <Stack gap="075">
-          <Heading size="xxsmall" as="h3">
-            Utilisé par {usedBy.length} token{usedBy.length > 1 ? "s" : ""}
-          </Heading>
-          <Stack gap="050">
-            {usedBy.slice(0, 12).map((n) => (
-              <div key={n}>
-                <TokenLink name={n} onNavigate={onNavigate} />
-              </div>
-            ))}
-            {usedBy.length > 12 && (
-              <Text size="xsmall" color="subtlest">
-                et {usedBy.length - 12} autres (rechercher {token.name} pour tous les voir)
-              </Text>
-            )}
+        <>
+          <Divider />
+          <Stack gap="075">
+            <Heading size="xxsmall" as="h3">
+              Utilisé par {usedBy.length} token{usedBy.length > 1 ? "s" : ""}
+            </Heading>
+            <Stack gap="050">
+              {usedBy.slice(0, 12).map((n) => (
+                <div key={n}>
+                  <TokenLink name={n} onNavigate={onNavigate} />
+                </div>
+              ))}
+              {usedBy.length > 12 && (
+                <Text size="xsmall" color="subtlest">
+                  et {usedBy.length - 12} autres (rechercher {token.name} pour tous les voir)
+                </Text>
+              )}
+            </Stack>
           </Stack>
-        </Stack>
+        </>
       )}
 
       <Divider />
 
-      <div>
-        <Button appearance="subtle" color="comete" onPress={() => setReportOpen(true)}>
-          J’ai un problème avec ce token
-        </Button>
-      </div>
-      <ReportDialog token={token} isOpen={isReportOpen} onOpenChange={setReportOpen} />
+      <ReportButton token={token} />
     </Stack>
   );
 }

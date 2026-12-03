@@ -1,10 +1,9 @@
 # TODO
 
-## Explorateur de tokens, détail et signalement Teams (2026-12-02, alpha.221)
+## Explorateur de tokens, détail et signalement Teams (2026-12-02, alpha.221 et 222)
 
-- **Adresse publique** : `axel.cremont@logiciel-comete.fr` est écrite dans le Storybook publié sur GitHub Pages (lien Teams). Exposition au spam si le Storybook est public. Pistes : Storybook derrière authentification, ou adresse de groupe dédiée.
-- **Lien Teams réservé au tenant** : une personne hors du tenant Comète (prestataire, client) ou sans Teams ne peut pas ouvrir la conversation. Pas de repli (mailto) pour l'instant.
-- **Médias** : un lien ne transporte pas de fichier. Les images se copient une par une (PNG, API Clipboard, contexte HTTPS requis), les vidéos se joignent depuis Teams. Un envoi direct demanderait un service (Power Automate, formulaire).
+- **Canal Teams réservé à l'équipe** : seuls les membres de l'équipe propriétaire du canal peuvent l'ouvrir. Une personne extérieure (prestataire, client) ou sans Teams n'a pas de repli.
+- **Copie de la référence** : l'API Clipboard demande HTTPS (GitHub Pages l'est). Si elle échoue, la référence s'affiche sous le bouton pour une copie manuelle.
 - **Libellé de la primitive** : retrouvée par valeur (le CSS sémantique est résolu). Deux primitives de même valeur, l'alias clair est privilégié, sinon la première de la palette. Un alias sombre dans l'export plat (`aliasDark`) lèverait l'ambiguïté.
 - **Version d'introduction** : un renommage compte comme une introduction (480 tokens de texte en 0.52.0), et tout ce qui précède 0.14.0 affiche 0.14.0.
 - **Maquette** : la colonne sombre est titrée « Thème clair » dans Figma (nœud 21627:4358), corrigée en « Thème sombre » dans le code.
