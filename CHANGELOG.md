@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.226)
+
+- **Tokens `^0.67.0`** : les variables CSS de la Card passent en catégorie d'abord
+  (`--card-outlined-neutral-color-border` → `--card-color-outlined-neutral-border`,
+  `--card-raised-elevation` → `--card-elevation-raised`…). Une application qui surcharge une
+  variable `--card-*` doit la renommer. Rendu inchangé.
+
+### Ajouté (alpha.226)
+
+- Tokens `--border-width-default`, `--border-width-selected`, `--border-width-focused`, utilisés par
+  la Card via `--card-border-width-*`.
+
 ### Modifié (alpha.225)
 
 - **Explorateur de tokens** (`Foundation/Tokens`), selon la maquette Figma 21653:9756 :

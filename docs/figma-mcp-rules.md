@@ -14,7 +14,9 @@
    `src/components/Nom/`. Chercher d'abord dans `src/components/index.ts`.
 3. **Zéro valeur en dur** dans les CSS Modules : couleurs, tailles, espacements, rayons,
    ombres, durées, z-index passent par `var(--…)`. Seules exceptions documentées : les
-   seuils `@media` / `@container` (voir §6) et `1px` / `2px` de bordure ou d'outline.
+   seuils `@media` / `@container` (voir §6). Épaisseurs : `--border-width-default`, `-selected`,
+   `-focused` (tokens ≥ 0.67.0) ou le token de composant. Les `1px` / `2px` encore écrits en dur
+   sont à migrer (TODO.md), pas à reproduire.
 4. **Priorité : token de composant > token sémantique > primitive.** Si le composant a sa
    famille (`--button-*`, `--side-nav-*`…), l'utiliser ; sinon un sémantique
    (`--text-default-boldest-default`, `--border-focused-default`…) ; une primitive (`--cool-grey-950`,
