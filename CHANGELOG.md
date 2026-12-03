@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.231)
+
+- **Welcome** : la lumière de la comète part désormais de sa tête arrondie (l'ancien halo
+  éclairait le côté de la queue). Une chevelure blanche et dorée sur la tête, et une queue qui
+  s'étire dans l'axe du glyphe (cœur chaud étroit, voile froid plus large), dans le même axe que la
+  dérive du cosmos. Lumière et logo pivotent ensemble.
+
 ### Modifié (alpha.230)
 
 - **Welcome** : les orbites du hero sont remplacées par un cosmos. Trois plans d'étoiles dérivent
