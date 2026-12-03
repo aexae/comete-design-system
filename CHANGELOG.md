@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.227)
+
+- **Explorateur de tokens** :
+  - vue dense de la maquette Figma 21650:12982 (nom, cadre avec la valeur et son repère, copie)
+    pour les tailles, espacements, opacités, z-index, breakpoints, contrôles et durées. Les barres
+    partent de la gauche, à l'échelle réelle jusqu'à 64 px, estompées au-delà. Plus de valeur
+    affichée deux fois ;
+  - easing et ombres : carte de valeur élargie, libellé complet sur plusieurs lignes ;
+  - hauteurs de ligne lisibles (deux lignes « Ag » à la taille assortie, au lieu d'une phrase coupée
+    lettre par lettre) et tailles hero en « Ag » ;
+  - volet de détail : aperçu des rayons en 64 × 64.
+
 ### Changements cassants (BREAKING) (alpha.226)
 
 - **Tokens `^0.67.0`** : les variables CSS de la Card passent en catégorie d'abord

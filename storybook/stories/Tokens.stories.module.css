@@ -415,7 +415,8 @@
 
 /* Hauteur de ligne : fond par ligne pour la rendre visible. */
 .typeSampleLines {
-  max-width: var(--size1600);
+  align-self: flex-start;
+  white-space: nowrap;
   background-image: linear-gradient(
     var(--background-comete-primary-subtlest-default),
     var(--background-comete-primary-subtlest-default)
@@ -632,4 +633,94 @@
 .previewLarge .curve {
   width: var(--size800);
   height: var(--size800);
+}
+
+/* Détail : cadre de rayon en 64 × 64. */
+.previewLarge .radiusSample {
+  width: var(--size800);
+  height: var(--size800);
+}
+
+/* Easing et ombres : valeur longue, carte large et libellé sur plusieurs lignes. */
+.valueCardWide {
+  width: var(--size3200);
+}
+
+.valueCardWide .valueLabel {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Vue dense (maquette Figma 21650:12982) : tailles, espacements, opacités, z-index… */
+
+.denseMain {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space025);
+  min-width: 0;
+}
+
+.denseCard {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space100);
+  box-sizing: border-box;
+  width: calc(var(--size1600) + var(--size300) + var(--size0125));
+  padding: var(--space100);
+  overflow: hidden;
+  border: 1px solid var(--border-neutral-subtle);
+  border-radius: var(--radius050);
+  background-color: var(--surface-default);
+}
+
+.denseValue {
+  width: var(--size800);
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Barres alignées à gauche, à l'échelle réelle jusqu'à 64 px. */
+.denseBarArea {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.denseBar {
+  flex-shrink: 0;
+  height: var(--size200);
+  border-radius: var(--radius025);
+  background-color: var(--background-comete-primary-bold-default);
+}
+
+/* Valeur plus large que la zone : la barre s'estompe vers la droite. */
+.denseBarClipped {
+  border-radius: var(--radius025) 0 0 var(--radius025);
+  mask-image: linear-gradient(
+    to right,
+    var(--background-comete-primary-bold-default) 80%,
+    transparent
+  );
+}
+
+.denseDot {
+  width: var(--size200);
+  height: var(--size200);
+  border-radius: var(--radius025);
+  background-color: var(--background-comete-primary-bold-default);
+}
+
+.denseRadius {
+  box-sizing: border-box;
+  width: var(--size300);
+  height: var(--size300);
+  border: 2px solid var(--border-comete-primary-bold);
 }
