@@ -1,5 +1,14 @@
 # TODO
 
+## Explorateur de tokens, détail et signalement Teams (2026-12-02, alpha.221)
+
+- **Adresse publique** : `axel.cremont@logiciel-comete.fr` est écrite dans le Storybook publié sur GitHub Pages (lien Teams). Exposition au spam si le Storybook est public. Pistes : Storybook derrière authentification, ou adresse de groupe dédiée.
+- **Lien Teams réservé au tenant** : une personne hors du tenant Comète (prestataire, client) ou sans Teams ne peut pas ouvrir la conversation. Pas de repli (mailto) pour l'instant.
+- **Médias** : un lien ne transporte pas de fichier. Les images se copient une par une (PNG, API Clipboard, contexte HTTPS requis), les vidéos se joignent depuis Teams. Un envoi direct demanderait un service (Power Automate, formulaire).
+- **Libellé de la primitive** : retrouvée par valeur (le CSS sémantique est résolu). Deux primitives de même valeur, l'alias clair est privilégié, sinon la première de la palette. Un alias sombre dans l'export plat (`aliasDark`) lèverait l'ambiguïté.
+- **Version d'introduction** : un renommage compte comme une introduction (480 tokens de texte en 0.52.0), et tout ce qui précède 0.14.0 affiche 0.14.0.
+- **Maquette** : la colonne sombre est titrée « Thème clair » dans Figma (nœud 21627:4358), corrigée en « Thème sombre » dans le code.
+
 ## Tokens 0.63.0, comete.primary et comete.secondary (2026-12-02)
 
 - **Changement de teinte à vérifier** : Button contained comete, Card bold comete et action de la BottomNav passent de `comete-blue-600` à `comete-blue-700`. À contrôler dans Storybook, thème sombre compris (les états survolé et pressé s'y éclaircissent et repassent sous 4,5:1 avec du texte blanc).

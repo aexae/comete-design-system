@@ -10,6 +10,7 @@
 // - Shopify Polaris : aperçu adapté au type (couleur, espacement, rayon, ombre, typo…).
 // - Radix Colors / Tailwind : nuancier des palettes primitives, copie de la valeur.
 import tokensRaw from "@aexae/comete-design-tokens/css?raw";
+import flat from "@aexae/comete-design-tokens/flat";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import {
@@ -21,11 +22,19 @@ import {
   useRef,
   useState,
 } from "react";
-import { VisuallyHidden, type Selection } from "react-aria-components";
+import {
+  FileTrigger,
+  Label,
+  TextArea,
+  TextField as AriaTextField,
+  VisuallyHidden,
+  type Selection,
+} from "react-aria-components";
 import { expect, userEvent, within } from "storybook/test";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import {
   Button,
+  ButtonGroup,
   Card,
   Cluster,
   Code,
@@ -33,13 +42,18 @@ import {
   DrawerBody,
   DrawerHeader,
   DrawerProvider,
+  Divider,
   Heading,
+  Icon,
   InformativeState,
+  InputContainer,
   List,
   ListHead,
+  ListItem,
   ListItemButton,
   ListItemSecondaryAction,
   ListItemTrailing,
+  ModalDialog,
   SearchField,
   SectionMessage,
   Select,
@@ -167,6 +181,10 @@ type Kind =
 
 interface Token {
   name: string;
+  /** Chemin à points (`background.neutral.subtlest.default`), comme dans Figma et les descriptions. */
+  path: string;
+  /** Version des tokens qui a introduit ce token sous ce nom. */
+  since: string;
   level: Level;
   family: string;
   group: string;
@@ -337,6 +355,34 @@ function aliasChain(name: string, theme: Theme): string[] {
 
 const DEPRECATED_RE = /^DEPRECATED\s*:\s*/i;
 
+/** Export plat : chemin à points et version d'introduction de chaque variable CSS. */
+const FLAT_BY_CSS = new Map(flat.tokens.map((t) => [t.css, t]));
+const TIER_OF_LEVEL: Record<Level, string> = {
+  primitive: "base",
+  semantic: "theme",
+  component: "component",
+};
+
+/** Famille documentée (groupe DTCG avec description) la plus précise qui contient le token. */
+function flatGroupOf(path: string, level: Level): (typeof flat.groups)[number] | undefined {
+  let best: (typeof flat.groups)[number] | undefined;
+  for (const g of flat.groups) {
+    if (g.tier !== TIER_OF_LEVEL[level] || !path.startsWith(`${g.path}.`)) continue;
+    if (!best || g.path.length > best.path.length) best = g;
+  }
+  return best;
+}
+
+/** Compare deux versions `x.y.z`. */
+function compareVersions(a: string, b: string): number {
+  const [x, y] = [a.split(".").map(Number), b.split(".").map(Number)];
+  for (let i = 0; i < 3; i++) {
+    const d = (x[i] ?? 0) - (y[i] ?? 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+
 const TOKENS: Token[] = PARSED.decls.map((d, order) => {
   const rawLight = d.value;
   const rawDark = PARSED.dark.get(d.name) ?? d.value;
@@ -346,8 +392,11 @@ const TOKENS: Token[] = PARSED.decls.map((d, order) => {
   const description = d.description.replace(DEPRECATED_RE, "");
   const { family, group } = classify(d.name, d.level, light);
   const bare = d.name.slice(2);
+  const flatToken = FLAT_BY_CSS.get(d.name);
   return {
     name: d.name,
+    path: flatToken?.path ?? bare.replace(/-/g, "."),
+    since: flatToken?.since ?? flat.version,
     level: d.level,
     family,
     group,
@@ -747,18 +796,21 @@ function CopyButton({
   label,
   copyState,
   iconOnly = false,
+  isFullWidth = false,
 }: {
   id: string;
   text: string;
   label?: string;
   copyState: CopyState;
   iconOnly?: boolean;
+  isFullWidth?: boolean;
 }): ReactElement {
   const copied = copyState.copiedId === id;
   return (
     <Button
       appearance={iconOnly ? "subtle" : "outlined"}
       density="compact"
+      isFullWidth={isFullWidth}
       iconBefore={copied ? "Check" : "ContentCopy"}
       aria-label={iconOnly ? (copied ? `${text} copié` : `Copier ${text}`) : undefined}
       onPress={() => copyState.copy(id, text)}
@@ -791,9 +843,11 @@ function TokenTags({ token, withFamily = false }: { token: Token; withFamily?: b
 function RichDescription({
   text,
   onNavigate,
+  color = "subtle",
 }: {
   text: string;
   onNavigate: (name: string) => void;
+  color?: "default" | "subtle";
 }): ReactElement {
   const parts: ReactNode[] = [];
   let cursor = 0;
@@ -809,14 +863,14 @@ function RichDescription({
         onPress={() => onNavigate(target)}
         aria-label={`Voir le token ${target}`}
       >
-        <span className={css["inlineCode"]}>{m[0]}</span>
+        <span className={css["refText"]}>{m[0]}</span>
       </Button>
     );
     cursor = m.index + m[0].length;
   }
   if (cursor < text.length) parts.push(text.slice(cursor));
   return (
-    <Text size="small" color="subtle">
+    <Text size="small" color={color}>
       {parts}
     </Text>
   );
@@ -826,6 +880,7 @@ function RichDescription({
 // Détail d'un token
 // =======================================================================
 
+/** Colonne de valeur du détail (maquette Figma 21627:3662) : thème, carte, copie. */
 function ValueBlock({
   token,
   theme,
@@ -838,33 +893,26 @@ function ValueBlock({
   copyState: CopyState;
 }): ReactElement {
   const value = formatValue(theme === "dark" ? token.dark : token.light, colorFormat);
-  const raw = theme === "dark" ? token.rawDark : token.rawLight;
   return (
-    <Stack gap="075">
-      <Text size="xsmall" weight="medium" color="subtle">
+    <Stack gap="100">
+      <Text size="medium">
         {theme === "dark" ? "Thème sombre" : token.themed ? "Thème clair" : "Valeur"}
       </Text>
       {token.kind === "color" ? (
-        <span className={[css["preview"], css["previewLarge"]].join(" ")} aria-hidden="true">
-          <ColorSample token={token} theme={theme} />
+        <ValueCard token={token} theme={theme} colorFormat={colorFormat} showValue />
+      ) : (
+        <span className={[css["valueCard"], css["valueCardFull"]].join(" ")}>
+          <Preview token={token} large />
+          <span className={css["valueLabel"]}>{value}</span>
         </span>
-      ) : null}
-      <Text size="small" as="div">
-        <span className={css["inlineCode"]}>{value}</span>
-      </Text>
-      {raw !== value && raw.startsWith("var(") && (
-        <Text size="xsmall" color="subtlest" as="div">
-          <span className={css["inlineCode"]}>{raw}</span>
-        </Text>
       )}
-      <div>
-        <CopyButton
-          id={`${token.name}:${theme}`}
-          text={value}
-          label="Copier la valeur"
-          copyState={copyState}
-        />
-      </div>
+      <CopyButton
+        id={`${token.name}:${theme}`}
+        text={value}
+        label="Copier la valeur"
+        copyState={copyState}
+        isFullWidth
+      />
     </Stack>
   );
 }
@@ -880,6 +928,222 @@ function TokenLink({
     <Button appearance="link" isInline onPress={() => onNavigate(name)}>
       <span className={css["inlineCode"]}>{name}</span>
     </Button>
+  );
+}
+
+/** Phrase de paire dans une description : « Texte en text.x.y. » */
+const PAIR_SENTENCE_RE = /^Texte en /;
+
+/** Destinataire des signalements : la conversation Teams avec lui s'ouvre, message prérempli. */
+const REPORT_CONTACT = "axel.cremont@logiciel-comete.fr";
+
+interface Media {
+  id: string;
+  file: File;
+  url: string;
+}
+
+/** Convertit une image en PNG, seul format d'image accepté par le presse-papiers. */
+async function toPng(file: File): Promise<Blob> {
+  if (file.type === "image/png") return file;
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+  return new Promise((done, fail) => {
+    canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error("Conversion PNG"))), "image/png");
+  });
+}
+
+/**
+ * Signalement d'un problème sur un token. Un lien Teams ne transporte pas de fichier : le
+ * bouton ouvre la conversation avec le message prérempli, puis chaque image se copie pour
+ * être collée dans Teams (une vidéo se joint depuis Teams).
+ */
+function ReportDialog({
+  token,
+  isOpen,
+  onOpenChange,
+}: {
+  token: Token;
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+}): ReactElement {
+  const [message, setMessage] = useState("");
+  const [media, setMedia] = useState<Media[]>([]);
+  const [isSent, setSent] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const mediaRef = useRef(media);
+  mediaRef.current = media;
+
+  // Libère les aperçus à la fermeture du détail.
+  useEffect(
+    () => () => {
+      for (const m of mediaRef.current) URL.revokeObjectURL(m.url);
+    },
+    []
+  );
+
+  const close = () => {
+    for (const m of media) URL.revokeObjectURL(m.url);
+    setMedia([]);
+    setMessage("");
+    setSent(false);
+    setCopied(null);
+    setCopyError(null);
+    onOpenChange(false);
+  };
+
+  const add = (files: FileList | null) => {
+    if (!files) return;
+    const added = [...files].map((file) => ({
+      id: `${file.name}:${file.size}:${file.lastModified}`,
+      file,
+      url: URL.createObjectURL(file),
+    }));
+    setMedia((current) => [
+      ...current,
+      ...added.filter((m) => !current.some((c) => c.id === m.id)),
+    ]);
+  };
+
+  const remove = (target: Media) => {
+    URL.revokeObjectURL(target.url);
+    setMedia((current) => current.filter((m) => m.id !== target.id));
+  };
+
+  const copyMedia = async (target: Media) => {
+    setCopyError(null);
+    try {
+      const blob = await toPng(target.file);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      setCopied(target.id);
+    } catch {
+      setCopyError("Copie impossible dans ce navigateur : joignez le fichier depuis Teams.");
+    }
+  };
+
+  const send = () => {
+    const text = [
+      `Problème sur le token ${token.path} (var(${token.name})), tokens ${flat.version}.`,
+      message.trim(),
+      media.length > 0
+        ? `${media.length} média${media.length > 1 ? "s" : ""} à suivre dans la conversation.`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const url = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(
+      REPORT_CONTACT
+    )}&message=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSent(true);
+  };
+
+  return (
+    <ModalDialog
+      isOpen={isOpen}
+      onOpenChange={(open) => (open ? onOpenChange(true) : close())}
+      onClose={close}
+      title="Signaler un problème"
+      footer={
+        <ButtonGroup>
+          <Button appearance="subtle" onPress={close}>
+            {isSent ? "Fermer" : "Annuler"}
+          </Button>
+          <Button
+            color="comete"
+            iconBefore="OpenInNew"
+            isDisabled={!message.trim() && media.length === 0}
+            onPress={send}
+          >
+            {isSent ? "Rouvrir Teams" : "Ouvrir la conversation Teams"}
+          </Button>
+        </ButtonGroup>
+      }
+    >
+      <Stack gap="200">
+        <Text size="medium" color="subtle">
+          Token <span className={css["inlineCode"]}>{token.path}</span>. Le message s’ouvre dans
+          votre conversation Teams avec Axel Cremont, prêt à envoyer.
+        </Text>
+        <AriaTextField value={message} onChange={setMessage} className={css["reportField"]}>
+          <Label className={css["reportLabel"]}>Problème constaté</Label>
+          <InputContainer>
+            <TextArea
+              className={css["reportTextarea"]}
+              rows={5}
+              placeholder="Ce qui ne va pas : valeur, description, usage, contraste…"
+            />
+          </InputContainer>
+        </AriaTextField>
+        <Stack gap="100">
+          <div>
+            <FileTrigger acceptedFileTypes={["image/*", "video/*"]} allowsMultiple onSelect={add}>
+              <Button appearance="outlined" iconBefore="AttachFile">
+                Ajouter des médias
+              </Button>
+            </FileTrigger>
+          </div>
+          {media.length > 0 && (
+            <ul className={css["mediaList"]} aria-label="Médias ajoutés">
+              {media.map((m) => {
+                const isImage = m.file.type.startsWith("image/");
+                return (
+                  <li key={m.id} className={css["mediaItem"]}>
+                    {isImage ? (
+                      <img className={css["mediaThumb"]} src={m.url} alt="" />
+                    ) : (
+                      <span className={css["mediaThumb"]} aria-hidden="true">
+                        <Icon icon="Image" />
+                      </span>
+                    )}
+                    <Text size="small" as="span" grow>
+                      {m.file.name}
+                    </Text>
+                    {isImage ? (
+                      <Button
+                        appearance="outlined"
+                        density="compact"
+                        iconBefore={copied === m.id ? "Check" : "ContentCopy"}
+                        onPress={() => void copyMedia(m)}
+                      >
+                        {copied === m.id ? "Copiée, collez-la" : "Copier"}
+                      </Button>
+                    ) : (
+                      <Text size="xsmall" color="subtle" as="span">
+                        À joindre depuis Teams
+                      </Text>
+                    )}
+                    <Button
+                      appearance="subtle"
+                      density="compact"
+                      iconBefore="Delete"
+                      aria-label={`Retirer ${m.file.name}`}
+                      onPress={() => remove(m)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {copyError && (
+            <Text size="small" color="critical">
+              {copyError}
+            </Text>
+          )}
+        </Stack>
+        {isSent && media.length > 0 && (
+          <SectionMessage appearance="information" title="Conversation ouverte">
+            <Text size="small">
+              Copiez chaque image ici, puis collez-la dans Teams (Ctrl+V ou Cmd+V) avant d’envoyer.
+            </Text>
+          </SectionMessage>
+        )}
+      </Stack>
+    </ModalDialog>
   );
 }
 
@@ -909,8 +1173,14 @@ function TokenDetail({
       ? TOKENS.filter((t) => t.family === "color" && t.group === token.group)
       : [];
 
+  // La description se lit en deux temps : l'usage, puis les paires (« Texte en … »).
+  const sentences = token.description.split(/(?<=\.)\s+/).filter(Boolean);
+  const usage = sentences.filter((x) => !PAIR_SENTENCE_RE.test(x)).join(" ");
+  const pairs = sentences.filter((x) => PAIR_SENTENCE_RE.test(x));
+  const [isReportOpen, setReportOpen] = useState(false);
+
   return (
-    <Stack gap="250">
+    <Stack gap="200">
       {onBack && (
         <div>
           <Button appearance="subtle" density="compact" iconBefore="ArrowBack" onPress={onBack}>
@@ -920,11 +1190,14 @@ function TokenDetail({
       )}
       <Stack gap="100">
         {showTitle && (
-          <Heading size="xsmall" as="h2">
-            <span className={css["detailName"]}>{token.name}</span>
+          <Heading size="xxsmall" as="h2">
+            {token.path}
           </Heading>
         )}
         <TokenTags token={token} withFamily />
+        <Text size="small" color="subtle">
+          Introduit dans la version {token.since}
+        </Text>
       </Stack>
 
       {token.deprecated ? (
@@ -932,23 +1205,38 @@ function TokenDetail({
           <RichDescription text={token.description} onNavigate={onNavigate} />
         </SectionMessage>
       ) : token.description ? (
-        <RichDescription text={token.description} onNavigate={onNavigate} />
+        <>
+          {usage && (
+            <div className={css["detailLine"]}>
+              <Icon icon="Notes" />
+              <RichDescription text={usage} onNavigate={onNavigate} color="default" />
+            </div>
+          )}
+          {pairs.map((pair) => (
+            <div key={pair} className={css["detailLine"]}>
+              <span className={css["pairGlyph"]} aria-hidden="true">
+                Aa
+              </span>
+              <RichDescription text={pair} onNavigate={onNavigate} color="default" />
+            </div>
+          ))}
+        </>
       ) : (
         <Text size="small" color="subtlest">
           Pas de description.
         </Text>
       )}
 
-      <Cluster gap="100">
+      <div>
         <CopyButton
           id={`${token.name}:var`}
           text={`var(${token.name})`}
           label="Copier la variable CSS"
           copyState={copyState}
         />
-      </Cluster>
+      </div>
 
-      {token.kind !== "color" && <Preview token={token} large />}
+      <Divider />
 
       <div
         className={[css["valueGrid"], token.themed ? css["valueGridThemed"] : undefined]
@@ -1023,6 +1311,15 @@ function TokenDetail({
           </Stack>
         </Stack>
       )}
+
+      <Divider />
+
+      <div>
+        <Button appearance="subtle" color="comete" onPress={() => setReportOpen(true)}>
+          J’ai un problème avec ce token
+        </Button>
+      </div>
+      <ReportDialog token={token} isOpen={isReportOpen} onOpenChange={setReportOpen} />
     </Stack>
   );
 }
@@ -1033,11 +1330,106 @@ function TokenDetail({
 
 const PAGE_SIZE = 120;
 
+/** Couleur sombre (luminance relative sous 0,5) : choisit l'encre lisible sur un cadre. */
+function isDarkColor(color: string): boolean {
+  const c = parseRgb(color);
+  if (!c) return false;
+  const [r, g, b] = c;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
+}
+
+const FLAT_BY_PATH = new Map(flat.tokens.map((t) => [t.path, t]));
+
+/** Primitives couleur par valeur (hex minuscule), dans l'ordre du CSS. */
+const PRIMITIVES_BY_VALUE: Map<string, string[]> = (() => {
+  const map = new Map<string, string[]>();
+  for (const t of TOKENS) {
+    if (t.level !== "primitive" || t.kind !== "color" || t.deprecated) continue;
+    const key = formatValue(t.light, "hex").toLowerCase();
+    map.set(key, [...(map.get(key) ?? []), t.path]);
+  }
+  return map;
+})();
+
+/** Primitive au bout de la chaîne d'alias de l'export plat (thème clair). */
+function basePrimitive(path: string): string | undefined {
+  let current = FLAT_BY_PATH.get(path);
+  for (let i = 0; current?.alias && i < 20; i++) {
+    const next = FLAT_BY_PATH.get(current.alias);
+    if (!next) break;
+    current = next;
+  }
+  return current && current.tier === "base" && current.path !== path ? current.path : undefined;
+}
+
+/**
+ * Nom affiché d'une valeur : la primitive qui porte cette valeur dans le thème (chemin à
+ * points), sinon la valeur formatée. Le CSS sémantique est résolu (pas de `var()`) : la
+ * primitive se retrouve par sa valeur, celle de l'alias clair d'abord, puis sa palette.
+ */
+function valueLabel(token: Token, theme: Theme, format: ColorFormat): string {
+  const value = theme === "dark" ? token.dark : token.light;
+  if (token.level === "primitive") return formatValue(value, format);
+  const candidates = PRIMITIVES_BY_VALUE.get(formatValue(value, "hex").toLowerCase()) ?? [];
+  const aliased = basePrimitive(token.path);
+  if (aliased && candidates.includes(aliased)) return aliased;
+  const palette = aliased?.split(".")[0];
+  return (
+    candidates.find((c) => palette && c.startsWith(`${palette}.`)) ??
+    candidates[0] ??
+    formatValue(value, format)
+  );
+}
+
+/**
+ * Carte de valeur d'un thème (maquette Figma 21625:3631) : cadre de la surface du thème,
+ * barre de la couleur, nom de la primitive aliasée.
+ */
+function ValueCard({
+  token,
+  theme,
+  colorFormat,
+  showValue = false,
+}: {
+  token: Token;
+  theme: Theme;
+  colorFormat: ColorFormat;
+  /** Détail : pleine largeur, valeur formatée au lieu de la primitive. */
+  showValue?: boolean;
+}): ReactElement {
+  const frame = frameBackground(token, theme);
+  const ink: Theme = isDarkColor(frame) ? "dark" : "light";
+  const border = resolve("var(--border-neutral-subtlest)", ink);
+  const color = theme === "dark" ? token.dark : token.light;
+  const themeLabel = theme === "dark" ? "Sombre" : "Clair";
+  return (
+    <span
+      className={[css["valueCard"], showValue ? css["valueCardFull"] : undefined]
+        .filter(Boolean)
+        .join(" ")}
+      style={{
+        backgroundColor: frame,
+        borderColor: border,
+        color: resolve("var(--text-default-boldest-default)", ink),
+      }}
+      title={`${themeLabel} : ${formatValue(color, colorFormat)}`}
+    >
+      <span className={css["valueBar"]} style={{ backgroundColor: color, borderColor: border }} />
+      <span className={css["valueLabel"]}>
+        {showValue
+          ? formatValue(theme === "dark" ? token.dark : token.light, colorFormat)
+          : valueLabel(token, theme, colorFormat)}
+      </span>
+    </span>
+  );
+}
+
 function TokenRow({
   token,
   terms,
   isSelected,
   isCard,
+  showDescription,
   colorFormat,
   copyState,
   onSelect,
@@ -1046,12 +1438,26 @@ function TokenRow({
   terms: string[];
   isSelected: boolean;
   isCard: boolean;
+  /** Description du token dans la ligne : en recherche, sans pied de famille. */
+  showDescription: boolean;
   colorFormat: ColorFormat;
   copyState: CopyState;
   onSelect: (name: string) => void;
 }): ReactElement {
-  const value = formatValue(token.light, colorFormat);
-  const darkValue = token.themed ? formatValue(token.dark, colorFormat) : null;
+  const values =
+    token.kind === "color" ? (
+      <>
+        <ValueCard token={token} theme="light" colorFormat={colorFormat} />
+        {(token.themed || token.level !== "primitive") && (
+          <ValueCard token={token} theme="dark" colorFormat={colorFormat} />
+        )}
+      </>
+    ) : (
+      <span className={css["valueCard"]}>
+        <Preview token={token} />
+        <span className={css["valueLabel"]}>{highlight(token.light, terms)}</span>
+      </span>
+    );
   return (
     <ListItemButton
       isSelected={isSelected}
@@ -1064,24 +1470,19 @@ function TokenRow({
         .filter(Boolean)
         .join(" ")}
     >
-      <Preview token={token} />
       <span className={css["rowMain"]}>
-        <span className={css["name"]}>{highlight(token.name, terms)}</span>
-        {token.description && (
+        <span className={css["nameTag"]}>{highlight(token.path, terms)}</span>
+        {showDescription && token.description && (
           <span className={css["description"]}>{highlight(token.description, terms)}</span>
         )}
+        {token.deprecated && (
+          <span>
+            <Tag label="Déprécié" color="warning" appearance="subtle" />
+          </span>
+        )}
       </span>
-      <ListItemTrailing align={isCard ? "start" : "end"} className={css["trailing"]}>
-        <span className={css["value"]}>
-          {highlight(value, terms)}
-          {darkValue !== null && (
-            <>
-              {" · "}
-              {highlight(darkValue, terms)}
-            </>
-          )}
-        </span>
-        {token.deprecated && <Tag label="Déprécié" color="warning" appearance="subtle" />}
+      <ListItemTrailing align={isCard ? "start" : "end"}>
+        <span className={css["values"]}>{values}</span>
       </ListItemTrailing>
       <ListItemSecondaryAction>
         <CopyButton
@@ -1094,6 +1495,54 @@ function TokenRow({
     </ListItemButton>
   );
 }
+
+/**
+ * Pied d'un token et de ses états (default, hovered, pressed), à la manière d'Atlassian :
+ * une seule description d'usage, celle de l'état par défaut, et la version d'introduction.
+ */
+function StateGroupFooter({
+  description,
+  since,
+}: {
+  description: string;
+  since: string;
+}): ReactElement {
+  return (
+    <ListItem className={css["groupFooter"]}>
+      {description && <span className={css["groupDescription"]}>{description}</span>}
+      <span className={css["groupSince"]}>Introduit dans la version {since}</span>
+    </ListItem>
+  );
+}
+
+/** Tête de section : doctrine de la famille (groupe DTCG) et intitulés des colonnes. */
+function SectionIntro({
+  description,
+  columns,
+}: {
+  description: string | undefined;
+  columns: string[] | null;
+}): ReactElement {
+  return (
+    <ListItem className={css["sectionIntro"]}>
+      {description && <span className={css["sectionDescription"]}>{description}</span>}
+      {columns && (
+        <span className={css["columns"]} aria-hidden="true">
+          <span className={css["columnMain"]}>Token et description</span>
+          {columns.map((c) => (
+            <span key={c} className={css["columnValue"]}>
+              {c}
+            </span>
+          ))}
+        </span>
+      )}
+    </ListItem>
+  );
+}
+
+/** Clé d'un token sans son état : regroupe default, hovered et pressed. */
+const STATE_RE = /\.(default|hovered|pressed)$/;
+const stateKey = (t: Token): string => `${t.level}:${t.path.replace(STATE_RE, "")}`;
 
 /** Nuancier des palettes primitives (à la Radix / Tailwind). */
 function PaletteView({
@@ -1376,28 +1825,64 @@ function TokenExplorer(): ReactElement {
 
   // ---- Résultats --------------------------------------------------------
 
-  const groupedRows: ReactNode[] = [];
-  let lastHeader = "";
+  // Sections : en-tête de famille, lignes, puis pied (description de la famille, version).
+  const sections: { header: string; tokens: Token[] }[] = [];
   for (const t of shown) {
     const famLabel = FAMILY_BY_ID.get(t.family)?.label ?? t.family;
     const header = terms.length > 0 ? "" : t.group ? `${famLabel} / ${t.group}` : famLabel;
-    if (header && header !== lastHeader) {
-      groupedRows.push(<ListHead key={`h:${header}`}>{header}</ListHead>);
-      lastHeader = header;
-    }
-    groupedRows.push(
+    const current = sections[sections.length - 1];
+    if (current && current.header === header) current.tokens.push(t);
+    else sections.push({ header, tokens: [t] });
+  }
+  const groupedRows: ReactNode[] = [];
+  const describedGroups = new Set<string>();
+  sections.forEach(({ header, tokens }, index) => {
+    const row = (t: Token) => (
       <TokenRow
         key={t.name}
         token={t}
         terms={terms}
         isSelected={t.name === selected}
         isCard={isNarrow}
+        showDescription={!header}
         colorFormat={colorFormat}
         copyState={copyState}
         onSelect={select}
       />
     );
-  }
+    if (!header) {
+      groupedRows.push(...tokens.map(row));
+      return;
+    }
+    groupedRows.push(<ListHead key={`h:${index}`}>{header}</ListHead>);
+    const first = tokens[0];
+    const group = first ? flatGroupOf(first.path, first.level) : undefined;
+    const intro = group && !describedGroups.has(group.path) ? group.description : undefined;
+    if (group) describedGroups.add(group.path);
+    const hasDark = tokens.some((t) => t.kind === "color" && (t.themed || t.level !== "primitive"));
+    const columns = isNarrow ? null : hasDark ? ["Clair", "Sombre"] : ["Valeur"];
+    groupedRows.push(<SectionIntro key={`i:${index}`} description={intro} columns={columns} />);
+    // Un token et ses états, puis une seule description et la version d'introduction.
+    let i = 0;
+    while (i < tokens.length) {
+      const key = stateKey(tokens[i]);
+      const states: Token[] = [];
+      while (i < tokens.length && stateKey(tokens[i]) === key) {
+        states.push(tokens[i]);
+        i++;
+      }
+      groupedRows.push(...states.map(row));
+      const main = states.find((t) => t.path.endsWith(".default")) ?? states[0];
+      const since = states.map((t) => t.since).sort(compareVersions)[0] ?? flat.version;
+      groupedRows.push(
+        <StateGroupFooter
+          key={`f:${main?.name ?? i}`}
+          description={main?.description ?? ""}
+          since={since}
+        />
+      );
+    }
+  });
 
   const resultsSummary = `${results.length} token${results.length > 1 ? "s" : ""}${
     deferredQuery ? ` pour « ${deferredQuery} »` : ""
@@ -1424,7 +1909,7 @@ function TokenExplorer(): ReactElement {
       <Stack gap="200">
         <List
           aria-label="Tokens"
-          hasDividers={!isNarrow}
+          hasDividers={!isNarrow && terms.length > 0}
           gap={isNarrow ? "100" : undefined}
           isBordered={!isNarrow}
         >
@@ -1527,7 +2012,7 @@ function TokenExplorer(): ReactElement {
             aria-label={`Détail de ${selectedToken.name}`}
           >
             <DrawerHeader onClose={() => setDrawerOpen(false)}>
-              <span className={css["detailName"]}>{selectedToken.name}</span>
+              <span className={css["detailName"]}>{selectedToken.path}</span>
             </DrawerHeader>
             <DrawerBody>{detail}</DrawerBody>
           </Drawer>
