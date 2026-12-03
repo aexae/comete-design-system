@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import {
   Page,
+  Bleed,
   Button,
   ButtonGroup,
   Cluster,
@@ -68,6 +69,15 @@ const meta = {
     },
     layout: "fullscreen",
     design: { type: "figma", url: figmaUrl("4559:6656") },
+  },
+  argTypes: {
+    contentWidth: {
+      control: "inline-radio",
+      options: ["full", "wide", "medium", "narrow"],
+      description:
+        "Largeur maximale du contenu (élargit la gouttière, Bar et Body restent alignés).",
+      table: { defaultValue: { summary: "full" } },
+    },
   },
 } satisfies Meta<typeof Page>;
 
@@ -285,6 +295,53 @@ export const FullPage: Story = {
   name: "Full page",
   parameters: { controls: { disable: true }, layout: "fullscreen" },
   render: () => <ListingPage leading={NAV_OPEN} />,
+};
+
+// -----------------------------------------------------------------------
+// Largeur du contenu
+
+/**
+ * `contentWidth` plafonne le contenu en élargissant la gouttière (`--page-gutter`) : le titre de
+ * la Bar, la Toolbar et le Body partagent le même bord gauche, et `Bleed isFull` (bandeau gris)
+ * va toujours d'un bord à l'autre de la Page. `full` (défaut) pour les écrans de données,
+ * `wide` pour une page d'accueil, `medium` pour une page de détail, `narrow` pour un formulaire.
+ * Élargir la fenêtre au-delà du plafond pour voir les marges grandir.
+ */
+export const ContentWidth: Story = {
+  name: "Content width",
+  parameters: { design: { type: "figma", url: figmaUrl("21684:5172") } },
+  args: { contentWidth: "wide" },
+  render: (args) => (
+    <Page {...args} globalActions={<PageGlobalActions />} style={FULL_HEIGHT}>
+      <Page.Bar title="Accueil" />
+      <Page.Body>
+        <Bleed isFull color="subtle">
+          <div className={css["bleedBand"]} data-testid="bleed">
+            Bandeau pleine largeur (Bleed isFull)
+          </div>
+        </Bleed>
+        <div data-testid="content">
+          <ContentPlaceholder label="Contenu plafonné par contentWidth" />
+        </div>
+      </Page.Body>
+    </Page>
+  ),
+  // Contrat : le contenu du Body commence sur le même bord que le titre de la Bar, et le Bleed
+  // isFull couvre toute la largeur de la Page malgré la gouttière élargie.
+  play: async ({ canvasElement }) => {
+    const title = canvasElement.querySelector<HTMLElement>("h1");
+    const content = canvasElement.querySelector<HTMLElement>('[data-testid="content"]');
+    const bleed = canvasElement.querySelector<HTMLElement>('[data-testid="bleed"]');
+    const page = title?.closest<HTMLElement>("header")?.parentElement;
+    await expect(title && content && bleed && page).toBeTruthy();
+    if (!title || !content || !bleed || !page) return;
+    const pageBox = page.getBoundingClientRect();
+    await expect(
+      Math.abs(content.getBoundingClientRect().left - title.getBoundingClientRect().left)
+    ).toBeLessThan(1);
+    await expect(Math.abs(bleed.getBoundingClientRect().left - pageBox.left)).toBeLessThan(1);
+    await expect(Math.abs(bleed.getBoundingClientRect().right - pageBox.right)).toBeLessThan(1);
+  },
 };
 
 // -----------------------------------------------------------------------

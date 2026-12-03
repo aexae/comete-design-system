@@ -5,6 +5,9 @@ declare const styles: {
   readonly "bodySkeleton": string;
   readonly "bodyState": string;
   readonly "compact": string;
+  readonly "contentMedium": string;
+  readonly "contentNarrow": string;
+  readonly "contentWide": string;
   readonly "large": string;
   readonly "leading": string;
   readonly "page": string;

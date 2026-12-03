@@ -9,6 +9,24 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.229)
+
+- **`Page contentWidth`** (`full` par défaut, `wide`, `medium`, `narrow`) : plafonne la largeur du
+  contenu en élargissant la gouttière `--page-gutter` au lieu de poser un `max-width`. Bar, Toolbar
+  et Body restent alignés sur la même colonne, les fonds restent pleine largeur et `Bleed isFull`
+  va toujours jusqu'au bord de la Page. Tokens `--page-size-content-max-width-*` (tokens 0.68.0),
+  `wide` calé sur `BREAKPOINTS.laptop`. Type exporté `PageContentWidth`. Story « Content width »
+  avec test d'alignement. Figma : propriété `contentWidth` sur `❖ Page`.
+- `--page-gutter` est désormais déclarée avec `@property` (type `<length>`) : sa valeur est figée
+  en px sur les enfants directs de la Page puis héritée, ce qui la rend fiable dans tout
+  descendant.
+
+### Modifié (alpha.229)
+
+- **Welcome** : construite sur `Page contentWidth="wide"`, hero en `Bleed isFull` aligné sur la
+  colonne du contenu. Gouttière du DS au lieu d'un padding recopié (12 px sous `laptop`).
+- Tokens `@aexae/comete-design-tokens` 0.68.0.
+
 ### Corrigé (alpha.228)
 
 - **Explorateur de tokens** : les épaisseurs de bordure (`border-width.*`, tokens 0.67.0) étaient

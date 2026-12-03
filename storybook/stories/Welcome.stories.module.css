@@ -2,13 +2,19 @@
    La mise en page passe par Stack / Grid / Cluster du DS : ce fichier ne porte que ce que les
    composants ne savent pas faire (hero animé, aperçus décoratifs). */
 
+/* Racine : la Page du DS (contentWidth="wide"). Les marges latérales viennent de sa gouttière
+   (--page-gutter), plus de padding recopié ici. */
 .page {
   min-height: 100vh;
-  padding: var(--space300);
   /* Page gris très clair ; seule l'intro (.hero) porte le bleu de marque, les cartes sont blanches. */
   background: var(--background-neutral-subtlest-default);
   color: var(--text-default-boldest-default);
   font-family: var(--font-family-primary);
+}
+
+/* Corps : le hero touche le haut de la page, retrait bas pour la dernière ligne. */
+.body {
+  padding-block: var(--space0) var(--space300);
 }
 
 /* ---- Hero ---- */
@@ -17,9 +23,10 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  column-gap: var(--space400);
   min-height: 440px;
-  /* Pleine largeur, collé en haut : on annule le padding de la page. */
-  margin: calc(var(--space300) * -1) calc(var(--space300) * -1) 0;
+  /* Pleine largeur via Bleed isFull. Le texte s'aligne sur la colonne de la Page. */
+  padding-inline: var(--page-gutter);
   overflow: hidden;
   /* Surface navy fixe dans les deux thèmes : texte blanc fixe. */
   background: var(--surface-comete);
@@ -34,7 +41,7 @@
   align-items: flex-start;
   gap: var(--space250);
   min-width: 0;
-  padding: var(--space600) 0 var(--space600) var(--space600);
+  padding-block: var(--space600);
   animation: rise var(--duration-slower) var(--easing-entrance) both;
 }
 
@@ -188,7 +195,7 @@
   }
 
   .heroText {
-    padding: var(--space400);
+    padding-block: var(--space400);
   }
 
   .heroArt {

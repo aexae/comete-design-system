@@ -1,5 +1,24 @@
 # TODO
 
+## Largeur maximale du contenu de page (2026-12-03, alpha.229)
+
+- ~~**Pas de notion de largeur max dans `Page`**~~ : FAIT, `Page contentWidth` (tokens 0.68.0).
+- **Figma, ordre des variables** : `page/size/content-max-width/*` a été créé après
+  `page/spacing/*`, donc affiché après dans le panneau, alors que le JSON trie `size` avant
+  `spacing`. À recréer dans l'ordre si l'écart gêne.
+- **Figma, variantes `contentWidth`** : desktop seulement, gouttière minimale non représentée
+  (sections à `paddingLeft/Right` = `space0`, centrées). `Bleed isFull` n'a pas d'équivalent
+  dans le composant.
+- **Scrollbar classique (Windows)** : le Body défile, sa barre réduit sa largeur utile alors que
+  `100cqi` mesure la Page. Le bord gauche reste aligné, le bord droit du Body est décalé de la
+  largeur de la barre par rapport à la Bar. À vérifier sur Windows.
+- **Navigateurs sans `@property`** (avant Safari 16.4 / Firefox 128) : `--page-gutter` n'est
+  pas figée, `100cqi` se recalcule contre le conteneur le plus proche. Sans effet tant qu'aucun
+  conteneur de requête n'est imbriqué dans le Body.
+- **La story Welcome** : valeurs en dur restantes (`min-height: 440px`, `320px`, orbites
+  `520px` / `340px`, glow `240px`, `top: -5px`, filets `1px`, `@media (max-width: 599px)` au lieu
+  d'un `@container page`).
+
 ## Familles de primitives codées en dur dans l'explorateur (2026-12-03, alpha.228)
 
 - `PRIMITIVE_FAMILIES` (Tokens.stories.tsx) liste les familles et leur préfixe CSS à la main. Un
