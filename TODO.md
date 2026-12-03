@@ -51,6 +51,10 @@
   Button, Select. Piste : `box-sizing: border-box` sur la racine de chaque composant, plutôt qu'un
   reset global qui toucherait les applications.
 
+## Épaisseurs de bordure en dur (2026-12-03)
+
+- Tokens 0.67.0 : `--border-width-default`, `--border-width-selected`, `--border-width-focused`. 26 déclarations `1px solid` / `2px solid` (bordures, outlines de focus) restent en dur dans `src/**/*.css`, Popover, pickers, ModalDialog, Drawer et Spotlight compris. À migrer, puis durcir la garde de `cssTokens.test.ts` pour refuser une épaisseur en px.
+
 ## Card : audit comparatif et refonte (2026-12-02)
 
 Audit des Card d'Atlassian, Material 3, Carbon, Polaris, Spectrum 2, Fluent 2, Primer, SLDS 2, Ant, DSFR et Radix. FAIT : tokens `card.*` (0.59.1), refonte du composant en alpha.214 (#406) et composant Figma ❖ Card refait (201 variantes appearance × color × state, poignée en neutre, variables `card/*`, rayon de 8 px). Restes :

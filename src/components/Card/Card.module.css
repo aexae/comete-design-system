@@ -44,23 +44,23 @@
 /* Outlined : bordure colorée, fond transparent, survol par l'ombre. */
 .outlined {
   border: var(--card-border-width-default) solid var(--_border);
-  --_elevation-hovered: var(--card-outlined-elevation-hovered);
-  --_elevation-pressed: var(--card-outlined-elevation-pressed);
+  --_elevation-hovered: var(--card-elevation-outlined-hovered);
+  --_elevation-pressed: var(--card-elevation-outlined-pressed);
 }
 
 /* Raised : surface surélevée neutre, contour (visible en clair seulement), ombre constante,
    survol par la couleur. */
 .raised {
-  border: var(--card-border-width-default) solid var(--card-raised-color-border);
-  --_bg: var(--card-raised-color-surface-default);
-  --_bg-hovered: var(--card-raised-color-surface-hovered);
-  --_bg-pressed: var(--card-raised-color-surface-pressed);
-  --_elevation: var(--card-raised-elevation);
+  border: var(--card-border-width-default) solid var(--card-color-raised-border);
+  --_bg: var(--card-color-raised-surface-default);
+  --_bg-hovered: var(--card-color-raised-surface-hovered);
+  --_bg-pressed: var(--card-color-raised-surface-pressed);
+  --_elevation: var(--card-elevation-raised);
 }
 
 /* Bold : fond appuyé, ombre constante, texte et icônes posés dessus. */
 .bold {
-  --_elevation: var(--card-bold-elevation);
+  --_elevation: var(--card-elevation-bold);
   --_drag-icon: var(--_icon);
   color: var(--_text);
   --text-default-boldest-default: var(--_text);
@@ -77,206 +77,206 @@
 
 /* ---- neutral ---- */
 .outlined.color-neutral {
-  --_border: var(--card-outlined-neutral-color-border);
+  --_border: var(--card-color-outlined-neutral-border);
 }
 .subtle.color-neutral {
-  --_bg: var(--card-subtle-neutral-color-background-default);
-  --_bg-hovered: var(--card-subtle-neutral-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-neutral-color-background-pressed);
+  --_bg: var(--card-color-subtle-neutral-background-default);
+  --_bg-hovered: var(--card-color-subtle-neutral-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-neutral-background-pressed);
 }
 .bold.color-neutral {
-  --_bg: var(--card-bold-neutral-color-background-default);
-  --_bg-hovered: var(--card-bold-neutral-color-background-hovered);
-  --_bg-pressed: var(--card-bold-neutral-color-background-pressed);
-  --_text: var(--card-bold-neutral-color-text);
-  --_icon: var(--card-bold-neutral-color-icon);
+  --_bg: var(--card-color-bold-neutral-background-default);
+  --_bg-hovered: var(--card-color-bold-neutral-background-hovered);
+  --_bg-pressed: var(--card-color-bold-neutral-background-pressed);
+  --_text: var(--card-color-bold-neutral-text);
+  --_icon: var(--card-color-bold-neutral-icon);
 }
 
 /* ---- comete ---- */
 .outlined.color-comete {
-  --_border: var(--card-outlined-comete-color-border);
+  --_border: var(--card-color-outlined-comete-border);
 }
 .subtle.color-comete {
-  --_bg: var(--card-subtle-comete-color-background-default);
-  --_bg-hovered: var(--card-subtle-comete-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-comete-color-background-pressed);
+  --_bg: var(--card-color-subtle-comete-background-default);
+  --_bg-hovered: var(--card-color-subtle-comete-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-comete-background-pressed);
 }
 .bold.color-comete {
-  --_bg: var(--card-bold-comete-color-background-default);
-  --_bg-hovered: var(--card-bold-comete-color-background-hovered);
-  --_bg-pressed: var(--card-bold-comete-color-background-pressed);
-  --_text: var(--card-bold-comete-color-text);
-  --_icon: var(--card-bold-comete-color-icon);
+  --_bg: var(--card-color-bold-comete-background-default);
+  --_bg-hovered: var(--card-color-bold-comete-background-hovered);
+  --_bg-pressed: var(--card-color-bold-comete-background-pressed);
+  --_text: var(--card-color-bold-comete-text);
+  --_icon: var(--card-color-bold-comete-icon);
 }
 
 /* ---- brand ---- */
 .outlined.color-brand {
-  --_border: var(--card-outlined-brand-color-border);
+  --_border: var(--card-color-outlined-brand-border);
 }
 .subtle.color-brand {
-  --_bg: var(--card-subtle-brand-color-background-default);
-  --_bg-hovered: var(--card-subtle-brand-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-brand-color-background-pressed);
+  --_bg: var(--card-color-subtle-brand-background-default);
+  --_bg-hovered: var(--card-color-subtle-brand-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-brand-background-pressed);
 }
 .bold.color-brand {
-  --_bg: var(--card-bold-brand-color-background-default);
-  --_bg-hovered: var(--card-bold-brand-color-background-hovered);
-  --_bg-pressed: var(--card-bold-brand-color-background-pressed);
-  --_text: var(--card-bold-brand-color-text);
-  --_icon: var(--card-bold-brand-color-icon);
+  --_bg: var(--card-color-bold-brand-background-default);
+  --_bg-hovered: var(--card-color-bold-brand-background-hovered);
+  --_bg-pressed: var(--card-color-bold-brand-background-pressed);
+  --_text: var(--card-color-bold-brand-text);
+  --_icon: var(--card-color-bold-brand-icon);
 }
 
 /* ---- success ---- */
 .outlined.color-success {
-  --_border: var(--card-outlined-success-color-border);
+  --_border: var(--card-color-outlined-success-border);
 }
 .subtle.color-success {
-  --_bg: var(--card-subtle-success-color-background-default);
-  --_bg-hovered: var(--card-subtle-success-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-success-color-background-pressed);
+  --_bg: var(--card-color-subtle-success-background-default);
+  --_bg-hovered: var(--card-color-subtle-success-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-success-background-pressed);
 }
 .bold.color-success {
-  --_bg: var(--card-bold-success-color-background-default);
-  --_bg-hovered: var(--card-bold-success-color-background-hovered);
-  --_bg-pressed: var(--card-bold-success-color-background-pressed);
-  --_text: var(--card-bold-success-color-text);
-  --_icon: var(--card-bold-success-color-icon);
+  --_bg: var(--card-color-bold-success-background-default);
+  --_bg-hovered: var(--card-color-bold-success-background-hovered);
+  --_bg-pressed: var(--card-color-bold-success-background-pressed);
+  --_text: var(--card-color-bold-success-text);
+  --_icon: var(--card-color-bold-success-icon);
 }
 
 /* ---- warning ---- */
 .outlined.color-warning {
-  --_border: var(--card-outlined-warning-color-border);
+  --_border: var(--card-color-outlined-warning-border);
 }
 .subtle.color-warning {
-  --_bg: var(--card-subtle-warning-color-background-default);
-  --_bg-hovered: var(--card-subtle-warning-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-warning-color-background-pressed);
+  --_bg: var(--card-color-subtle-warning-background-default);
+  --_bg-hovered: var(--card-color-subtle-warning-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-warning-background-pressed);
 }
 .bold.color-warning {
-  --_bg: var(--card-bold-warning-color-background-default);
-  --_bg-hovered: var(--card-bold-warning-color-background-hovered);
-  --_bg-pressed: var(--card-bold-warning-color-background-pressed);
-  --_text: var(--card-bold-warning-color-text);
-  --_icon: var(--card-bold-warning-color-icon);
+  --_bg: var(--card-color-bold-warning-background-default);
+  --_bg-hovered: var(--card-color-bold-warning-background-hovered);
+  --_bg-pressed: var(--card-color-bold-warning-background-pressed);
+  --_text: var(--card-color-bold-warning-text);
+  --_icon: var(--card-color-bold-warning-icon);
 }
 
 /* ---- critical ---- */
 .outlined.color-critical {
-  --_border: var(--card-outlined-critical-color-border);
+  --_border: var(--card-color-outlined-critical-border);
 }
 .subtle.color-critical {
-  --_bg: var(--card-subtle-critical-color-background-default);
-  --_bg-hovered: var(--card-subtle-critical-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-critical-color-background-pressed);
+  --_bg: var(--card-color-subtle-critical-background-default);
+  --_bg-hovered: var(--card-color-subtle-critical-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-critical-background-pressed);
 }
 .bold.color-critical {
-  --_bg: var(--card-bold-critical-color-background-default);
-  --_bg-hovered: var(--card-bold-critical-color-background-hovered);
-  --_bg-pressed: var(--card-bold-critical-color-background-pressed);
-  --_text: var(--card-bold-critical-color-text);
-  --_icon: var(--card-bold-critical-color-icon);
+  --_bg: var(--card-color-bold-critical-background-default);
+  --_bg-hovered: var(--card-color-bold-critical-background-hovered);
+  --_bg-pressed: var(--card-color-bold-critical-background-pressed);
+  --_text: var(--card-color-bold-critical-text);
+  --_icon: var(--card-color-bold-critical-icon);
 }
 
 /* ---- information ---- */
 .outlined.color-information {
-  --_border: var(--card-outlined-information-color-border);
+  --_border: var(--card-color-outlined-information-border);
 }
 .subtle.color-information {
-  --_bg: var(--card-subtle-information-color-background-default);
-  --_bg-hovered: var(--card-subtle-information-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-information-color-background-pressed);
+  --_bg: var(--card-color-subtle-information-background-default);
+  --_bg-hovered: var(--card-color-subtle-information-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-information-background-pressed);
 }
 .bold.color-information {
-  --_bg: var(--card-bold-information-color-background-default);
-  --_bg-hovered: var(--card-bold-information-color-background-hovered);
-  --_bg-pressed: var(--card-bold-information-color-background-pressed);
-  --_text: var(--card-bold-information-color-text);
-  --_icon: var(--card-bold-information-color-icon);
+  --_bg: var(--card-color-bold-information-background-default);
+  --_bg-hovered: var(--card-color-bold-information-background-hovered);
+  --_bg-pressed: var(--card-color-bold-information-background-pressed);
+  --_text: var(--card-color-bold-information-text);
+  --_icon: var(--card-color-bold-information-icon);
 }
 
 /* ---- accentPurple ---- */
 .outlined.color-accentPurple {
-  --_border: var(--card-outlined-accent-purple-color-border);
+  --_border: var(--card-color-outlined-accent-purple-border);
 }
 .subtle.color-accentPurple {
-  --_bg: var(--card-subtle-accent-purple-color-background-default);
-  --_bg-hovered: var(--card-subtle-accent-purple-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-accent-purple-color-background-pressed);
+  --_bg: var(--card-color-subtle-accent-purple-background-default);
+  --_bg-hovered: var(--card-color-subtle-accent-purple-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-accent-purple-background-pressed);
 }
 .bold.color-accentPurple {
-  --_bg: var(--card-bold-accent-purple-color-background-default);
-  --_bg-hovered: var(--card-bold-accent-purple-color-background-hovered);
-  --_bg-pressed: var(--card-bold-accent-purple-color-background-pressed);
-  --_text: var(--card-bold-accent-purple-color-text);
-  --_icon: var(--card-bold-accent-purple-color-icon);
+  --_bg: var(--card-color-bold-accent-purple-background-default);
+  --_bg-hovered: var(--card-color-bold-accent-purple-background-hovered);
+  --_bg-pressed: var(--card-color-bold-accent-purple-background-pressed);
+  --_text: var(--card-color-bold-accent-purple-text);
+  --_icon: var(--card-color-bold-accent-purple-icon);
 }
 
 /* ---- accentTeal ---- */
 .outlined.color-accentTeal {
-  --_border: var(--card-outlined-accent-teal-color-border);
+  --_border: var(--card-color-outlined-accent-teal-border);
 }
 .subtle.color-accentTeal {
-  --_bg: var(--card-subtle-accent-teal-color-background-default);
-  --_bg-hovered: var(--card-subtle-accent-teal-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-accent-teal-color-background-pressed);
+  --_bg: var(--card-color-subtle-accent-teal-background-default);
+  --_bg-hovered: var(--card-color-subtle-accent-teal-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-accent-teal-background-pressed);
 }
 .bold.color-accentTeal {
-  --_bg: var(--card-bold-accent-teal-color-background-default);
-  --_bg-hovered: var(--card-bold-accent-teal-color-background-hovered);
-  --_bg-pressed: var(--card-bold-accent-teal-color-background-pressed);
-  --_text: var(--card-bold-accent-teal-color-text);
-  --_icon: var(--card-bold-accent-teal-color-icon);
+  --_bg: var(--card-color-bold-accent-teal-background-default);
+  --_bg-hovered: var(--card-color-bold-accent-teal-background-hovered);
+  --_bg-pressed: var(--card-color-bold-accent-teal-background-pressed);
+  --_text: var(--card-color-bold-accent-teal-text);
+  --_icon: var(--card-color-bold-accent-teal-icon);
 }
 
 /* ---- accentTurquoise ---- */
 .outlined.color-accentTurquoise {
-  --_border: var(--card-outlined-accent-turquoise-color-border);
+  --_border: var(--card-color-outlined-accent-turquoise-border);
 }
 .subtle.color-accentTurquoise {
-  --_bg: var(--card-subtle-accent-turquoise-color-background-default);
-  --_bg-hovered: var(--card-subtle-accent-turquoise-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-accent-turquoise-color-background-pressed);
+  --_bg: var(--card-color-subtle-accent-turquoise-background-default);
+  --_bg-hovered: var(--card-color-subtle-accent-turquoise-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-accent-turquoise-background-pressed);
 }
 .bold.color-accentTurquoise {
-  --_bg: var(--card-bold-accent-turquoise-color-background-default);
-  --_bg-hovered: var(--card-bold-accent-turquoise-color-background-hovered);
-  --_bg-pressed: var(--card-bold-accent-turquoise-color-background-pressed);
-  --_text: var(--card-bold-accent-turquoise-color-text);
-  --_icon: var(--card-bold-accent-turquoise-color-icon);
+  --_bg: var(--card-color-bold-accent-turquoise-background-default);
+  --_bg-hovered: var(--card-color-bold-accent-turquoise-background-hovered);
+  --_bg-pressed: var(--card-color-bold-accent-turquoise-background-pressed);
+  --_text: var(--card-color-bold-accent-turquoise-text);
+  --_icon: var(--card-color-bold-accent-turquoise-icon);
 }
 
 /* ---- accentMagenta ---- */
 .outlined.color-accentMagenta {
-  --_border: var(--card-outlined-accent-magenta-color-border);
+  --_border: var(--card-color-outlined-accent-magenta-border);
 }
 .subtle.color-accentMagenta {
-  --_bg: var(--card-subtle-accent-magenta-color-background-default);
-  --_bg-hovered: var(--card-subtle-accent-magenta-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-accent-magenta-color-background-pressed);
+  --_bg: var(--card-color-subtle-accent-magenta-background-default);
+  --_bg-hovered: var(--card-color-subtle-accent-magenta-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-accent-magenta-background-pressed);
 }
 .bold.color-accentMagenta {
-  --_bg: var(--card-bold-accent-magenta-color-background-default);
-  --_bg-hovered: var(--card-bold-accent-magenta-color-background-hovered);
-  --_bg-pressed: var(--card-bold-accent-magenta-color-background-pressed);
-  --_text: var(--card-bold-accent-magenta-color-text);
-  --_icon: var(--card-bold-accent-magenta-color-icon);
+  --_bg: var(--card-color-bold-accent-magenta-background-default);
+  --_bg-hovered: var(--card-color-bold-accent-magenta-background-hovered);
+  --_bg-pressed: var(--card-color-bold-accent-magenta-background-pressed);
+  --_text: var(--card-color-bold-accent-magenta-text);
+  --_icon: var(--card-color-bold-accent-magenta-icon);
 }
 
 /* ---- accentBlueGrey ---- */
 .outlined.color-accentBlueGrey {
-  --_border: var(--card-outlined-accent-blue-grey-color-border);
+  --_border: var(--card-color-outlined-accent-blue-grey-border);
 }
 .subtle.color-accentBlueGrey {
-  --_bg: var(--card-subtle-accent-blue-grey-color-background-default);
-  --_bg-hovered: var(--card-subtle-accent-blue-grey-color-background-hovered);
-  --_bg-pressed: var(--card-subtle-accent-blue-grey-color-background-pressed);
+  --_bg: var(--card-color-subtle-accent-blue-grey-background-default);
+  --_bg-hovered: var(--card-color-subtle-accent-blue-grey-background-hovered);
+  --_bg-pressed: var(--card-color-subtle-accent-blue-grey-background-pressed);
 }
 .bold.color-accentBlueGrey {
-  --_bg: var(--card-bold-accent-blue-grey-color-background-default);
-  --_bg-hovered: var(--card-bold-accent-blue-grey-color-background-hovered);
-  --_bg-pressed: var(--card-bold-accent-blue-grey-color-background-pressed);
-  --_text: var(--card-bold-accent-blue-grey-color-text);
-  --_icon: var(--card-bold-accent-blue-grey-color-icon);
+  --_bg: var(--card-color-bold-accent-blue-grey-background-default);
+  --_bg-hovered: var(--card-color-bold-accent-blue-grey-background-hovered);
+  --_bg-pressed: var(--card-color-bold-accent-blue-grey-background-pressed);
+  --_text: var(--card-color-bold-accent-blue-grey-text);
+  --_icon: var(--card-color-bold-accent-blue-grey-icon);
 }
 
 /* ==========================================================================

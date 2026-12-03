@@ -29,6 +29,18 @@
 - **En-tête** : repris d'Atlassian (titre 40 px, chapeau 16 px, marges de 80 px).
 - **Switch** : libellé en Body/M 14 px, conformément à Figma.
 
+## 2026-12-03 — Tokens de la Card en catégorie d'abord (alpha.226)
+
+- **Décision** (Axel) : les tokens de composant suivent `composant . [enfant…] . catégorie .
+[variante…] . propriété . état`, comme le Button, et sont triés par ordre alphabétique sauf
+  suite logique (états, tailles, niveaux, rôles de couleur). Règles et garde dans le README et
+  `tests/component-naming.test.ts` des tokens (0.67.0).
+- **Card** : 116 variables CSS renommées (`--card-outlined-neutral-color-border` →
+  `--card-color-outlined-neutral-border`), rendu inchangé. Figma : variables `card/*` recréées
+  dans l'ordre (le panneau suit l'ordre de création), liaisons du ❖ Card reportées.
+- **Épaisseurs** : `border-width.default`, `selected` et `focused` (1, 2 et 2 px). `card.border-width.*`
+  pointe dessus. Les px en dur du DS restent à migrer (TODO).
+
 ## 2026-12-03 — Popover et sélecteurs sur `surface.overlay` (alpha.223)
 
 - **Décision** (Axel, planche « Surfaces » de la page Variables de Figma, nœud 20784:4873) : le
