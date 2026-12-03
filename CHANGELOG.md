@@ -9,6 +9,21 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.224)
+
+- **Switch** : libellé en Body/M (14 px, `font-size.ui.xs`), comme dans Figma. Il était en 16 px.
+- **Explorateur de tokens** (`Foundation/Tokens`) :
+  - niveaux dans l'ordre Composants (sélectionné par défaut), Sémantiques, Primitives, Tous ;
+    barre latérale dans l'ordre Tous, Composants, Sémantiques, Primitives ;
+  - composants et primitives : une description par famille (Button, red, space…) et sa version
+    d'introduction, sans pied ni filet par token. Les sémantiques gardent un pied par token et ses
+    états ;
+  - nouvel outil **Token picker** (à la manière d'Atlassian) : questions successives (élément,
+    rôle, intensité, état) jusqu'au token sémantique ou à l'élévation, avec valeurs claire et
+    sombre, description, copie et lien vers le détail ;
+  - en-tête au format d'Atlassian : titre Hero 40 px, chapeau 16 px, 80 px au-dessus et au-dessous ;
+  - détail : « Aa » sur la ligne de base du texte des paires.
+
 ### Modifié (alpha.223)
 
 - **Popover et panneaux des sélecteurs** (DatePicker, MonthPicker, WeekPicker, YearPicker,
