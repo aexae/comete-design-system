@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.223)
+
+- **Popover et panneaux des sélecteurs** (DatePicker, MonthPicker, WeekPicker, YearPicker,
+  TimePicker) : fond `surface.overlay.default` et contour `border.surface.overlay`, comme les
+  autres calques flottants. Même rendu aujourd'hui, les deux familles ayant les mêmes valeurs.
+- Tokens `^0.66.1` (descriptions des surfaces raise et overlay).
+
 ### Modifié (alpha.222)
 
 - **Détail d'un token** (retours d'Axel) : icône Notes en 16 px, calée sur la première ligne. Liens

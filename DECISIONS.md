@@ -2,6 +2,15 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Popover et sélecteurs sur `surface.overlay` (alpha.223)
+
+- **Décision** (Axel, planche « Surfaces » de la page Variables de Figma, nœud 20784:4873) : le
+  Popover et les panneaux des sélecteurs sont des calques flottants, donc `surface.overlay.default`
+  et `border.surface.overlay`, comme ModalDialog, Drawer et Spotlight. `surface.raise` reste aux
+  contenus posés dans la page (Card raised, tuile). Corrige l'alpha.220, qui les avait mis en raise.
+- **Tokens 0.66.1** : descriptions de `surface.raise`, `surface.overlay` et `border.surface.*`
+  alignées sur la planche et le README. Valeurs inchangées.
+
 ## 2026-12-03 — Signalement d'un token dans le canal Teams (alpha.222)
 
 - **Décision** (Axel) : les signalements vont dans le canal Teams « Design system, icônes, logos et
