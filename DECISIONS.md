@@ -2,6 +2,15 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-03 — Lumière de la comète de la Welcome (alpha.231)
+
+- **Décision** (Axel) : la zone lumineuse doit être du côté arrondi, avec un dégradé sur la comète
+  et un le long de la queue, à la manière d'une photo de comète.
+- **Mise en œuvre** : chevelure (dégradé radial centré sur la tête) et queue (deux ellipses
+  radiales qui s'effilent, chaude et froide) placées dans le repère du logo, à l'intérieur du
+  groupe qui pivote. Axe de la queue −136°, aligné sur la dérive des étoiles. Fusion `screen`
+  pour un rendu de lumière.
+
 ## 2026-12-03 — Hero de la Welcome : cosmos au lieu d'orbites (alpha.230)
 
 - **Décision** (Axel) : les orbites n'ont pas de sens pour une comète. Le cosmos défile lentement
