@@ -1,5 +1,12 @@
 # TODO
 
+## Familles de primitives codées en dur dans l'explorateur (2026-12-03, alpha.228)
+
+- `PRIMITIVE_FAMILIES` (Tokens.stories.tsx) liste les familles et leur préfixe CSS à la main. Un
+  nouveau groupe de tokens (comme `border-width` en 0.67.0) apparaît sous son premier segment,
+  avec un libellé brut, tant qu'il n'y est pas ajouté. Piste : dériver familles et libellés des
+  groupes DTCG de l'export plat (`flat.groups`, tier `base`), qui portent déjà une description.
+
 ## Explorateur en onglets (2026-12-03, alpha.225)
 
 - **Historique des changements** : liste les tokens introduits par version d'après `since`. Les

@@ -724,3 +724,10 @@
   height: var(--size300);
   border: 2px solid var(--border-comete-primary-bold);
 }
+
+/* Épaisseur de bordure : filet à l'épaisseur du token. */
+.denseBorder {
+  flex: 1 1 0;
+  border-top-style: solid;
+  border-top-color: var(--border-comete-primary-bold);
+}

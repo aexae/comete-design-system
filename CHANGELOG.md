@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.228)
+
+- **Explorateur de tokens** : les épaisseurs de bordure (`border-width.*`, tokens 0.67.0) étaient
+  rangées dans une famille « Other ». Elles ont leur famille « Épaisseurs de bordure » en vue dense,
+  avec un filet à l'épaisseur du token. Une primitive d'un groupe inconnu de l'explorateur prend
+  désormais le premier segment de son nom comme famille au lieu de « Other ».
+
 ### Modifié (alpha.227)
 
 - **Explorateur de tokens** :
