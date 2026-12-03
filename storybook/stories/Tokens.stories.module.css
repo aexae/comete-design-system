@@ -29,8 +29,42 @@
 }
 
 .header.headerWide {
-  /* Comme l'en-tête d'Atlassian (All tokens) : 80 px au-dessus et au-dessous. */
-  padding: var(--space1000) var(--space300);
+  /* Comme l'en-tête d'Atlassian (All tokens) : 80 px au-dessus, onglets juste dessous. */
+  padding: var(--space1000) var(--space300) var(--space500);
+}
+
+/* Onglets de pages (maquette Figma 21653:9756) : sous l'en-tête, filet sur toute la largeur. */
+.tabBar {
+  padding-inline: var(--space200);
+  margin-bottom: var(--space300);
+}
+
+.tabBar.tabBarWide {
+  padding-inline: var(--space300);
+}
+
+.main {
+  min-width: 0;
+}
+
+/* Titre de la colonne centrale, dépréciés et Token picker à droite. */
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space200);
+}
+
+/* Barre latérale des familles, séparée de la liste par un filet. */
+.navAside {
+  padding-right: var(--space200);
+  border-right: 1px solid var(--border-neutral-subtle);
+}
+
+/* Sous-catégorie d'une famille ouverte (Color > Background chez Atlassian). */
+.subItem {
+  padding-left: var(--space400);
 }
 
 /* Colonnes latérales (≥ BREAKPOINTS.laptop) : collées en haut, défilement propre. */
@@ -307,15 +341,15 @@
   max-width: 100%;
   height: var(--size150);
   border-radius: var(--radius025);
-  background-color: var(--background-comete-bold-default);
+  background-color: var(--background-comete-primary-bold-default);
 }
 
 .radiusSample {
   box-sizing: border-box;
   width: var(--size400);
   height: var(--size400);
-  border: 2px solid var(--border-comete-bold);
-  background-color: var(--background-comete-subtlest-default);
+  border: 2px solid var(--border-comete-primary-bold);
+  background-color: var(--background-comete-primary-subtlest-default);
 }
 
 .shadowSample {
@@ -329,7 +363,7 @@
   width: var(--size400);
   height: var(--size400);
   border-radius: var(--radius075);
-  background-color: var(--background-comete-bold-default);
+  background-color: var(--background-comete-primary-bold-default);
 }
 
 .valueText {
@@ -343,7 +377,93 @@
   width: var(--size400);
   height: var(--size400);
   overflow: visible;
-  color: var(--icon-comete);
+  color: var(--icon-comete-primary);
+}
+
+/* Diagonale de référence (linéaire) sous la courbe. */
+.curveGuide {
+  stroke: var(--border-neutral-subtle);
+  stroke-dasharray: 2 2;
+}
+
+/* --------------------------------------------------------------------------
+   Typographie (modèle Atlassian « Font ») */
+
+.typeRow {
+  align-items: flex-start;
+  gap: var(--space300);
+}
+
+.typeDescription {
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+  color: var(--text-default-boldest-default);
+}
+
+.typePreview {
+  display: flex;
+  flex: 0 0 var(--size3200);
+  flex-direction: column;
+  gap: var(--space050);
+  min-width: 0;
+  color: var(--text-default-boldest-default);
+}
+
+.typeSample {
+  overflow-wrap: anywhere;
+}
+
+/* Hauteur de ligne : fond par ligne pour la rendre visible. */
+.typeSampleLines {
+  max-width: var(--size1600);
+  background-image: linear-gradient(
+    var(--background-comete-primary-subtlest-default),
+    var(--background-comete-primary-subtlest-default)
+  );
+}
+
+.columnValueWide {
+  width: var(--size3200);
+}
+
+/* --------------------------------------------------------------------------
+   Rayons, vue dense (maquette Figma 21650:12983) */
+
+.radiusRow {
+  align-items: center;
+  gap: var(--space100);
+}
+
+.radiusName {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
+}
+
+.radiusValue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space050);
+}
+
+.radiusFrame {
+  box-sizing: border-box;
+  width: var(--size1600);
+  height: var(--size500);
+  border: 2px solid var(--border-comete-primary-bold);
+}
+
+.radiusLabel {
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Historique */
+
+.historyToken {
+  font-family: var(--font-family-code), monospace;
 }
 
 /* --------------------------------------------------------------------------
@@ -405,7 +525,7 @@
 .usage {
   box-sizing: border-box;
   max-width: calc(var(--size6400) + var(--size3200));
-  padding: var(--space300) var(--space200);
+  padding: 0 var(--space300) var(--space600);
 }
 
 .pre {
@@ -506,4 +626,10 @@
   flex-direction: column;
   gap: var(--space025);
   min-width: 0;
+}
+
+/* Détail : courbe d'easing à la taille du cadre d'aperçu. */
+.previewLarge .curve {
+  width: var(--size800);
+  height: var(--size800);
 }
