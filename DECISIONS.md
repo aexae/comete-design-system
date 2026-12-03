@@ -2,7 +2,7 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
-## 2026-12-03 — Explorateur : vue dense pour les échelles simples (alpha.226)
+## 2026-12-03 — Explorateur : vue dense pour les échelles simples (alpha.227)
 
 - **Décision** : la vue dense de la maquette 21650:12982 (tailles) s'applique aussi aux
   espacements, opacités, z-index, breakpoints, contrôles et durées : une valeur, un repère (barre,

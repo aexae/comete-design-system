@@ -21,7 +21,7 @@ entre versions alpha.
 - Tokens `--border-width-default`, `--border-width-selected`, `--border-width-focused`, utilisés par
   la Card via `--card-border-width-*`.
 
-### Modifié (alpha.226)
+### Modifié (alpha.227)
 
 - **Explorateur de tokens** :
   - vue dense de la maquette Figma 21650:12982 (nom, cadre avec la valeur et son repère, copie)
