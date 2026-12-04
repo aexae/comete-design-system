@@ -400,6 +400,15 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
   Les styles `Body/M/Medium Underline` (lh 18) et `Body/M/Medium` (lh 20) divergent :
   les nouveaux styles S et L suivent le Medium de leur taille.
 
+- ~~**Figma ❖ Button rebuild : variantes manquantes vs le code**~~ fait (2026-11-16, reporté le
+  05/12/2026 depuis `journal-2026-11-15`) : symétrie complète (2940 variants), les 4 instances
+  repliées sont repointées, ancien set `213:725` supprimé. Restes, tous traités depuis :
+  - ~~Tokens `--control-icon-*` 20 / 24 / 24~~ fait (2026-11-18) : tokens 0.21.0 à 16 / 20 / 24.
+  - ~~Correctif `.icon`~~ livré en alpha.177 (PR #356).
+  - ~~Spinner `loading` non tokenisé~~ fait (2026-11-18) : composant Spinner et tokens spinner.
+  - ~~Padding horizontal touch 16 vs 12~~ fait (2026-11-18) : retour dans l'échelle `control`.
+  - ~~Chromatic « UI Tests » en attente de quota~~ : Chromatic retiré le 25/11/2026.
+
 - ~~**Figma ❖ Button rebuild : link focus à souligner**~~ fait côté Axel (2026-11-15)
   `appearance=link, state=focus` (iconOnly=false) est maintenant `Body/M/Medium
 Underline`, aligné sur le code (underline en hover/pressed/focus).

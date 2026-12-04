@@ -834,6 +834,109 @@ tokens 0.22.0, DS alpha.178). Remplace l'exception du 2026-10-21.
 consomment. La règle padding X ≥ 2 × padding Y reste respectée (16 contre 8). Les champs
 touch passent de 12 à 16 px.
 
+## 2026-11-18 — Button : icônes 16 / 20 / 24, audit Figma des corrections manuelles, livraison alpha.177
+
+> Reporté le 05/12/2026 depuis la branche `journal-2026-11-15`, jamais fusionnée. Le set
+> `❖ Button (rebuild)` s'appelle aujourd'hui `❖ Button`.
+
+**Décisions** :
+
+- **Tailles d'icône 16 / 20 / 24 px** (compact / default / touch), demandé par Axel. Tokens
+  `control.icon.*` modifiés dans comete-design-tokens (publié en **0.21.0**, tag `v0.21.0`), et
+  variables Figma `control/icon/compact` → `size200`, `control/icon/default` → `size250`.
+- **Livraison alpha.177** (PR #356, squash, tag `v1.0.0-alpha.177`, publish vert) : correctif
+  `.icon` (consomme `--button-icon-size`) + bump tokens 0.21.0 (root + Storybook).
+- **Audit Figma après les corrections manuelles d'Axel**, complété sur les 2940 variantes :
+  - hauteur liée à `button/size/<densité>/height` (manquait sur les états non `default` en
+    compact et touch, soit 840 variantes), largeur et hauteur liées pour toutes les icon-only ;
+  - gap lié à la variable de sa densité (les icon-only compact et touch pointaient `default`) ;
+  - booléens `iconBefore` / `iconAfter` reliés sur toutes les variantes texte (manquaient sur
+    six couleurs en default et sur les états non `default` en compact et touch). Sur les
+    icon-only, seul le swap reste relié : le booléen `iconAfter` qui y traînait (120 variantes)
+    est retiré, une icon-only n'affiche qu'une icône ;
+  - instances d'icône liées à `button/size/<densité>/icon` partout (aucune ne l'était) ;
+  - colonnes touch texte réalignées sur la colonne icon-only touch corrigée par Axel (six
+    colonnes à +12 px, plus une variante isolée `link/information` à +32 px).
+    Vérification finale : 0 écart, 0 superposition, une seule ordonnée par densité et par ligne.
+- **Méthode** : environ 1 s par variante (la liaison de taille d'icône domine). Lots de 60 à 80
+  avec garde de temps à 100 s, quatre appels en parallèle, puis balayage des restes. Un lot sans
+  garde (980, puis 245) est annulé en bloc par Figma.
+
+**Faiblesses relevées** : spinner non tokenisé, padding touch 16 vs 12, Chromatic en attente de
+quota. Toutes traitées depuis (Spinner et padding touch le 18/11, Chromatic retiré le 25/11).
+
+## 2026-11-16 — Figma ❖ Button rebuild : symétrie complète avec le code (2940 variants), repointage, suppression de l'ancien set, icône par densité
+
+> Reporté le 05/12/2026 depuis la branche `journal-2026-11-15`, jamais fusionnée. Le set
+> `❖ Button (rebuild)` s'appelle aujourd'hui `❖ Button`.
+
+**Contexte** : suite de la migration (voir ci-dessous), Axel a demandé de combler le trou du
+rebuild, de supprimer l'ancien set et a signalé que l'icône ne suivait pas la densité en code.
+
+**Décisions** :
+
+- **Symétrie complète** (choix Axel parmi 3 périmètres) : le set `19940:889` couvre désormais
+  5 appearances × 14 couleurs × 3 densités × 7 états × 2 iconOnly = **2940 variants** (+1890).
+  Génération en 27 lots de 70 par clonage : états icon-only (disabled/loading/selected) clonés
+  depuis l'état texte puis convertis en carré 32 (icône visible sauf loading, label masqué,
+  `icon/selected` déjà porté par le vecteur) ; densités compact/touch clonées depuis l'état en
+  density default puis géométrie appliquée (texte : pad 0/4 et 8/16, rayons 4/8, hauteurs 24/48,
+  largeur hug ; icon-only : 24/48, icônes 16/24, rayons 4/8). Spinner `loading` mis à l'échelle
+  12 / 14 / 16. Un lot de 210 a échoué (limite d'exécution), d'où 70 par appel.
+- **Grille à 42 colonnes** (appearance-major en lignes inchangée) : `false` default 40..1000
+  (pas 160), compact 1220..1940 (120), touch 2140..3100 (160) ; `true` default 3300..3780 (80),
+  compact 3940..4324 (64), touch 4484..5060 (96). Existant déplacé en x uniquement. Set 5148 ×
+  4412, bandeau de colonnes reconstruit (50 libellés : iconOnly, density, état).
+- **Repointage** des 4 instances repliées lors de la migration vers leurs variantes exactes
+  (`3280:34163`, `3280:32985` → compact/focus icon-only ; `4238:5965`, `4254:21496` → disabled
+  icon-only). Plus aucun repli.
+- **Suppression de `❖ _Button (deprecated)` `213:725`** (0 instance re-vérifié) : `remove()`
+  l'a détaché de sa page (plus aucun COMPONENT_SET sur la page) mais le nœud reste résolvable,
+  `parent: null` : comportement Figma pour un composant publié, il disparaîtra à la prochaine
+  publication de la bibliothèque.
+- **Icône par densité (code)** : ce n'était ni une copie périmée ni une régression 0.20.0 :
+  depuis alpha.175, `.icon` déclarait `--button-icon-size` par densité sans jamais la consommer
+  (ni `width` ni `height`, le svg à 100 % retombait sur `size=24` de l'Icon). Correctif : `.icon
+{ width/height: var(--button-icon-size) }` (validé build, 1353 tests, lint, Prettier,
+  Storybook lint/tsc + 606 tests). Non commité, sur `main`. Point ouvert : les tokens
+  `--control-icon-*` valent 20 / 24 / 24 alors que le Figma rebuild est à 16 / 20 / 24 (repo
+  tokens, décision Axel).
+- **pnpm v11** : rafraîchir la copie `file:` du DS pour Storybook exige `rm -rf node_modules
+storybook/node_modules && pnpm install` (supprimer la seule entrée du store ne suffit plus).
+
+**Validation** : 2940 clés uniques, 0 manquante, 0 collision (x,y), 70 par combinaison, 42
+colonnes, capture du frame annoté.
+
+## 2026-11-15 — Figma : migration des 568 instances Button deprecated → rebuild
+
+> Reporté le 05/12/2026 depuis la branche `journal-2026-11-15`, jamais fusionnée. Le set
+> `❖ Button (rebuild)` s'appelle aujourd'hui `❖ Button`.
+
+**Contexte** : après la livraison alpha.176, bascule de toutes les instances du set
+`❖ _Button (deprecated)` (`213:725`, 630 variants) vers `❖ Button (rebuild)`
+(`19940:889`, 1050 variants). Inventaire par `getInstancesAsync` : 568 instances (et non
+~1150), dont 322 imbriquées dans d'autres composants maîtres (pickers, PageHeader,
+TopNavigation...).
+
+**Décisions de mapping** (Axel) : l'ancienne `appearance` combinée se scinde en
+`appearance` + `color` (`neutral` → `default`) ; `state` + `isDisabled/isLoading/isSelected`
+fusionnent dans `state` (priorité disabled > loading > selected, jamais combinés en
+pratique) ; `spacing` → `density` avec **`none` → `compact`** ; l'unique `accent` est
+**déduit du fill réel** de chaque instance : les 2 seules instances accent sont violettes
+(`#5e4db2`, `#d1d4f4`) → `accent-purple`. Label, `iconBefore/After` et swaps d'icône sont
+relus avant `swapComponent` puis réappliqués sur les nouveaux IDs de propriété.
+
+**Repli** : le rebuild n'a ni icon-only `disabled/loading/selected`, ni `compact/touch`
+hors `state=default`. Règle appliquée : garder la densité, ramener l'état à `default`.
+4 instances concernées (toutes icon-only `subtle`) : `3280:34163`, `3280:32985`
+(compact + focus), `4238:5965`, `4254:21496` (disabled). À repointer si ces variantes
+sont ajoutées au rebuild (cf. TODO).
+
+**Exécution** : pilote de 12 instances, relecture structurelle (composant maître dans le
+rebuild, labels réels conservés), puis passage idempotent sur les 556 restantes. Résultat :
+568/568, 0 erreur, 552 exactes + 4 replis, 0 instance restante sur l'ancien set. L'ancien
+set n'a pas été supprimé (décision à prendre, cf. TODO).
+
 ## 2026-11-15 — Livraison tokens 0.20.0 (alpha.176) + correctif Card
 
 **Contexte** : livraison de la migration `@aexae/comete-design-tokens` 0.20.0
