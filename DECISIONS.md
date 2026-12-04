@@ -2,6 +2,23 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-04 — Interlignes Body uniformisés, variables Figma alignées (alpha.235, tokens 0.69.0)
+
+- **Variables** (Axel) : Figma fait foi sur les écarts relevés. `background.brand.bold`,
+  `text.brand.boldest`, `text.critical.boldest` en sombre et `border.cycle.day.subtle` reprennent les
+  alias Figma (tokens 0.69.0). `easing/emphasized` est ajouté dans Figma. Les surfaces sont
+  différées : leurs valeurs Figma cassent 23 paires de contraste en sombre, arbitrage demandé.
+- **Body/L à 24 px, Body/XS à 16 px** : Figma est cohérent sur toutes leurs variantes, et 16/24 est
+  l'interligne de lecture courant. `text-large-*` et `text-xsmall-*` suivent.
+- **Body/M à 20 px** : Figma était partagé (18 ou 20 selon la variante). 20 retenu parce que
+  Body/M/Medium, le style le plus utilisé (Button, Tab, Option), est à 20, que le Button du code
+  pose déjà 14/20, et que 18 aurait réduit la hauteur des boutons Figma. Les sept styles Body/M
+  passent sur `line-height/ui/s` dans Figma, `text-medium-*` suit.
+- **Interlettrage de Body/M à `normal`** (contre Figma) : -0,5 px seulement sur M alors que toutes
+  les autres tailles Body sont à 0, et `letter-spacing.normal` est « l'interlettrage par défaut du
+  texte courant ». Corrigé dans Figma, rien à changer en code.
+- **Code/Operator et Code/Label** : styles de documentation Figma, sans équivalent en code.
+
 ## 2026-12-04 — Nouveaux styles de texte Figma dans le code (alpha.234)
 
 - **Body/XL, XXL et XXXL** deviennent les tailles `xlarge`, `xxlarge` et `xxxlarge` de `Text`. Le

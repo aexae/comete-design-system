@@ -1,41 +1,32 @@
 # TODO
 
-## Styles de texte et variables Figma (2026-12-04, alpha.234)
+## Styles de texte et variables Figma (2026-12-04, alpha.234 et alpha.235)
 
 Audit du 4 décembre : styles de texte du fichier DS et variables Figma (hors
-`DEPRECATED-components`) comparés aux tokens 0.68.0, valeurs résolues en clair et en sombre.
+`DEPRECATED-components`) comparés aux tokens. Traité en alpha.235 et tokens 0.69.0 : interlignes
+Body, Body/M uniformisé dans Figma, brand, critical et cycle sombres, `easing/emphasized` dans
+Figma. Reste :
 
-- **Body existants, Figma ≠ code** :
-  - Body/L : interligne 24 px (`line-height/ui/m`) dans Figma, 20 px (`ui/s`) dans `text-large-*`.
-  - Body/XS : interligne 16 px (`ui/xxs`) dans Figma, 14 px (`ui/xxxs`) dans `text-xsmall-*`.
-  - Body/M : approche `letter-spacing/negative/tight` (-0,5 px) dans Figma, aucune dans le code.
-    Figma est lui-même incohérent sur l'interligne : 18 px pour Regular, Bold et Medium Underline,
-    20 px pour Medium, Regular Underline et Regular Italic.
-- **Styles Code** : seul Code/Value (mono 14/18) existe en code (`Code`). Code/Operator (mono
-  semibold 14/18) et Code/Label (mono 16/20) n'ont pas d'équivalent.
-- **Variables Figma ≠ tokens 0.68.0** (sens de la correction à décider) :
-  - `surface/*` : Figma a `surface/overlay` et `surface/sunken` sans états, le code a
-    `surface.overlay.default` et `surface.sunken.{default,hovered,pressed}`. Valeurs différentes :
-    `surface/default` sombre (Figma #3d3f43, code #1d1d1f), `surface/inverted` clair (#3d3f43 contre
-    #252a2c), `surface/raise/*` sombre (#3b3d42, #505258, #6b6e76 contre #303134, #3d3f43,
-    #63666b), donc aussi `card/color/raised/surface/*`, `bottom-nav`, `side-nav` et `page-bar`
-    qui les aliasent.
-  - `background/brand/bold/*` sombre : comete-blue 700, 600, 500 dans Figma, 600, 500, 400 en
-    code.
-  - `text/brand/boldest/*` sombre : 200, 100, 50 dans Figma, 300, 200, 100 en code.
-  - `text/critical/boldest/*` sombre : red 200, 100, 50 dans Figma, 300, 200, 100 en code.
-  - `border/cycle/day/subtle` : orange 300 / 700 dans Figma, 100 / 900 en code.
-  - Absentes de Figma : `easing/emphasized`, `quick-actions-menu/item/elevation` (normal,
-    l'élévation est un style d'effet dans Figma).
-  - Absente du code 0.68.0 : `page-bar/color/subtitle` (travail en cours sur
-    `feat/page-bar-subtitle`).
-  - `elevation/*` : chaînes de noms dans Figma (« shadow-key-1, shadow-ambiant-1 »), ombres
-    composées en code. Format différent, pas une divergence.
-  - Arrondis d'alpha (`black/90`, `white/70`) : écart d'une unité sur 255, sans effet.
-- **Pas de garde automatique** : cet audit se fait à la main (export par le plugin, empreintes par
-  groupe). Un script versionné dans `comete-design-tokens` éviterait les dérives silencieuses.
-- **Typography.stories** reste une page écrite à la main (voir plus bas). Les trois nouvelles
-  tailles y sont ajoutées, le reste n'est pas recalé.
+- **Surfaces** (arbitrage Axel) : les valeurs Figma de `surface/default`, `sunken`, `raise` en
+  sombre et `surface/inverted` en clair font passer 23 paires de contraste sous le seuil en
+  sombre. Restées en 0.68.0. Détail dans le `TODO.md` des tokens. Tant que ce n'est pas tranché,
+  Card raised, BottomNav, SideNav et PageBar diffèrent de Figma en sombre.
+- **Structure des surfaces** : Figma a `surface/overlay` et `surface/sunken` sans états, le code
+  `surface.overlay.default` et `surface.sunken.{default,hovered,pressed}` (hovered consommé par
+  InputContainer). À ajouter dans Figma quand les valeurs seront arbitrées.
+- **Body/M/Regular Italic** : pas de variable de graisse liée dans Figma (style Italic).
+- **Libellés à 14/20 hors Text** : Button, Tab, Option posent eux-mêmes `font-size-ui-xs` et
+  `line-height-ui-s`. Ils pourraient réutiliser `text-medium-*` maintenant identique.
+- **Interligne par rang** : la description des tokens `line-height.ui.*` dit « à associer à la
+  taille de même rang », ce que Body/L (s/m), Body/M (xs/s) et Body/XS (xxxs/xxs) ne font plus.
+  Description à revoir dans les tokens, ou tokens d'interligne par style.
+- **Code/Operator et Code/Label** : styles de documentation Figma (vignettes « + » de la page
+  ❖ Code, libellés de variantes des planches Drawer et TextArea, partie interne Label). Pas
+  d'équivalent en code, normal. Pourraient être masqués de la publication de la bibliothèque.
+- `easing/emphasized` est créé après `easing/linear` dans Figma (l'API ne permet pas de le
+  replacer avant).
+- Absentes de Figma, normal : `quick-actions-menu/item/elevation` (style d'effet). Absente du code :
+  `page-bar/color/subtitle` (travail en cours sur `feat/page-bar-subtitle`).
 
 ## Largeur maximale du contenu de page (2026-12-03, alpha.229)
 

@@ -197,50 +197,50 @@
   line-height: var(--line-height-ui-m);
 }
 
-/* --- Large (16px) — LH: 20px ---------------------------------------- */
+/* --- Large (16px) — LH: 24px ---------------------------------------- */
 
 .text-large-regular {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-ui-s);
+  line-height: var(--line-height-ui-m);
 }
 
 .text-large-medium {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-ui-s);
+  line-height: var(--line-height-ui-m);
 }
 
 .text-large-bold {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-ui-s);
+  line-height: var(--line-height-ui-m);
 }
 
-/* --- Medium (14px) — LH: 18px --------------------------------------- */
+/* --- Medium (14px) — LH: 20px --------------------------------------- */
 
 .text-medium-regular {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-ui-xs);
+  line-height: var(--line-height-ui-s);
 }
 
 .text-medium-medium {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-ui-xs);
+  line-height: var(--line-height-ui-s);
 }
 
 .text-medium-bold {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-ui-xs);
+  line-height: var(--line-height-ui-s);
 }
 
 /* --- Small (12px) — LH: 16px ---------------------------------------- */
@@ -266,27 +266,27 @@
   line-height: var(--line-height-ui-xxs);
 }
 
-/* --- XSmall (10px) — LH: 14px --------------------------------------- */
+/* --- XSmall (10px) — LH: 16px --------------------------------------- */
 
 .text-xsmall-regular {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxxs);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-ui-xxxs);
+  line-height: var(--line-height-ui-xxs);
 }
 
 .text-xsmall-medium {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxxs);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-ui-xxxs);
+  line-height: var(--line-height-ui-xxs);
 }
 
 .text-xsmall-bold {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxxs);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-ui-xxxs);
+  line-height: var(--line-height-ui-xxs);
 }
 
 /* =======================================================================
