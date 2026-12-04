@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.236)
+
+- **Tokens 0.70.0** : en thème sombre, le voile `surface.mask` (et donc `blanket`, sous Drawer,
+  ModalDialog, QuickActionsMenu et Spotlight) passe sur les gris clairs translucides
+  `dark-grey.alpha`, comme dans Figma. Changement visible : le voile éclaircit la page au lieu de
+  l'assombrir. Nouvelle famille de tokens `illustration.*` pour les illustrations en aplats.
+
 ### Modifié (alpha.235)
 
 - **Text** : interlignes alignés sur les styles Figma. `large` passe de 20 à 24 px
