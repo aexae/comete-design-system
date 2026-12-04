@@ -100,9 +100,14 @@ describe("brandThemeToCss", () => {
 
   it("should scope both themes when a scope is given", () => {
     const css = brandThemeToCss("#1e3661", { scope: '[data-brand="acme"]' });
-    expect(css).toContain('[data-brand="acme"] {');
+    expect(css).toContain('[data-brand="acme"] [data-theme="light"], [data-brand="acme"] {');
     expect(css).toContain(
-      '[data-brand="acme"][data-theme="dark"], [data-theme="dark"] [data-brand="acme"] {'
+      '[data-brand="acme"][data-theme="dark"], [data-theme="dark"] [data-brand="acme"], [data-brand="acme"] [data-theme="dark"] {'
     );
+  });
+
+  it("should also target themed blocks so a nested theme keeps the brand", () => {
+    const css = brandThemeToCss("#1e3661");
+    expect(css).toContain('[data-theme="light"], :root {');
   });
 });

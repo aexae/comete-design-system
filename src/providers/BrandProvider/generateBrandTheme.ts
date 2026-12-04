@@ -148,13 +148,20 @@ export interface BrandThemeCssOptions {
 /**
  * Produit le CSS d'override de la famille `brand-*`, pour les thèmes clair et sombre.
  * Le bloc sombre est scopé sous `[data-theme="dark"]` (mécanisme du ThemeProvider).
+ *
+ * Les tokens redéclarent tout le sémantique sur chaque bloc `[data-theme]` (tokens 0.73.0) :
+ * l'override vise donc aussi ces blocs, sinon un bloc thémé retomberait sur la marque par défaut.
+ * `:root` reste en dernier dans la liste, le sélecteur se lit toujours `:root {`.
  */
 export function brandThemeToCss(seedHex: string, options: BrandThemeCssOptions = {}): string {
   const scope = options.scope ?? ":root";
   const { light, dark } = generateBrandTheme(seedHex);
-  const darkSelector =
-    scope === ":root"
-      ? '[data-theme="dark"]'
-      : `${scope}[data-theme="dark"], [data-theme="dark"] ${scope}`;
-  return `${block(scope, light)}\n${block(darkSelector, dark)}`;
+  const isRoot = scope === ":root";
+  const lightSelector = isRoot
+    ? '[data-theme="light"], :root'
+    : `${scope} [data-theme="light"], ${scope}`;
+  const darkSelector = isRoot
+    ? '[data-theme="dark"]'
+    : `${scope}[data-theme="dark"], [data-theme="dark"] ${scope}, ${scope} [data-theme="dark"]`;
+  return `${block(lightSelector, light)}\n${block(darkSelector, dark)}`;
 }

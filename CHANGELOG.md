@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.240)
+
+- **Storybook** : page « Foundation / Thème sur un bloc », avec deux tests joués en navigateur
+  (clair et sombre côte à côte, bloc clair dans un bloc sombre).
+
+### Modifié (alpha.240)
+
+- **Tokens 0.73.0** : un bloc portant son propre `data-theme` est thémé en entier. Les tokens de
+  composant et le sémantique clair y sont redéclarés, ils n'étaient résolus que sur `:root`.
+- **BrandProvider** : l'override de marque vise aussi les blocs `[data-theme]`, pour qu'un bloc
+  thémé garde la couleur du client.
+
 ### Ajouté (alpha.239)
 
 - **Storybook** : page « Illustration animée » pour `NfcBadgeScan` (états `prompt`, `success`,

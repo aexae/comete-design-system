@@ -807,3 +807,10 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
   l'interrupteur activé.
 - **Captures de contrôle** : vérifiées en 375 et 1440 px, clair et sombre, avec Playwright headless
   (le Chrome de l'agent n'atteint pas le serveur Storybook du bac à sable).
+
+## 2026-12-04 : thème posé sur un bloc (alpha.240)
+
+- [ ] `BrandProvider` avec `name` : un élément qui porte à la fois `data-brand` et `data-theme="light"` dans un ancêtre sombre garde la marque sombre (le sélecteur `[data-theme="dark"] [data-brand]` l'emporte). Cas non couvert.
+- [ ] Marque dans un bloc thémé : couverte par les tests unitaires des sélecteurs, pas par un test joué en navigateur.
+- [ ] `ThemeProvider` ne pose le thème que sur `<html>` : pas d'API pour thémer un bloc, il faut écrire `data-theme` à la main.
+- [ ] Les calques flottants (Popover, ModalDialog, Tooltip) sont rendus hors du bloc, dans `<body>` : ouverts depuis un bloc thémé, ils prennent le thème de la page.
