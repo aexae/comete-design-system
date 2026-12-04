@@ -72,6 +72,12 @@ export interface PageBarProps {
    */
   title: ReactNode;
   /**
+   * Sous-titre optionnel, affiché sous le titre en texte secondaire et tronqué
+   * sur une ligne. Contexte de la page : site actif, entité, utilisateur connecté…
+   * Omis, la barre garde sa structure et sa hauteur d'origine.
+   */
+  subtitle?: ReactNode;
+  /**
    * Zone unique à gauche du titre. Une seule affordance de navigation à la
    * fois (jamais deux) :
    * - **page racine** → bouton `LeftPanelOpen` (web sous `BREAKPOINTS.laptop` : ouvre la SideNav dans un `Drawer`) ;
@@ -272,7 +278,7 @@ Page.displayName = "Page";
  * Page.Bar — barre de page unifiée (titre + navigation + actions globales).
  *
  * Trois zones : `leading` (une seule affordance nav — ouverture de la nav `LeftPanelOpen` OU retour),
- * `title` (obligatoire, rendu en `<h1>`) et un `trailing` où le layout `Page`
+ * `title` (obligatoire, rendu en `<h1>`, suivi d'un `subtitle` optionnel) et un `trailing` où le layout `Page`
  * injecte les actions globales (notifications, réglages, avatar) ; la page peut
  * y ajouter des actions spécifiques via `trailing`.
  *
@@ -290,7 +296,14 @@ Page.displayName = "Page";
  * </Page>
  * ```
  */
-function PageBar({ title, leading, trailing, size, className }: PageBarProps): ReactElement {
+function PageBar({
+  title,
+  subtitle,
+  leading,
+  trailing,
+  size,
+  className,
+}: PageBarProps): ReactElement {
   const { globalActions } = useContext(PageContext);
   const sizeClass =
     size === "large" ? styles.large : size === "compact" ? styles.compact : undefined;
@@ -301,7 +314,14 @@ function PageBar({ title, leading, trailing, size, className }: PageBarProps): R
   return (
     <header className={classNames}>
       {leading !== undefined && <div className={styles.leading}>{leading}</div>}
-      <h1 className={styles.barTitle}>{title}</h1>
+      {subtitle !== undefined ? (
+        <div className={styles.barHeading}>
+          <h1 className={styles.barTitle}>{title}</h1>
+          <p className={styles.barSubtitle}>{subtitle}</p>
+        </div>
+      ) : (
+        <h1 className={styles.barTitle}>{title}</h1>
+      )}
       {hasTrailing && (
         <div className={styles.trailing}>
           {trailing}

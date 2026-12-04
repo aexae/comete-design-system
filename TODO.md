@@ -236,7 +236,7 @@ détail) et overlay (modale), en instances du DS. Écarts des composants Figma r
   et `color`. `neutral` est liée à `DEPRECATED-card/color/background/neutral` → `surface/sunken`,
   donc invisible sur une page sunken. Aucune élévation sur la variante par défaut. Le slot de
   contenu est à hauteur fixe (72 px) : il faut le passer en hug à chaque instance.
-- **ModalDialog** : le booléen `isBlanketHidden` est inversé. À `true` (valeur par défaut), le
+- **ModalDialog** : ~~le booléen `isBlanketHidden` est inversé~~ (corrigé par Axel dans Figma le 2026-12-04). À `true` (valeur par défaut), le
   voile est affiché, à `false` il est masqué. Renommer la propriété (`showBlanket`) ou inverser
   sa liaison. Pas d'étirement de la boîte au redimensionnement (largeur fixe, vérifié le
   2026-11-24).
@@ -771,6 +771,7 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
   (plancher 160). À traiter avec la variante compacte.
 - **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).
+- **PageBar, sous-titre** : le test `cssTokens` échoue tant que `@aexae/comete-design-tokens` n'est pas publié avec `--page-bar-color-subtitle` (branche `feat/page-bar-subtitle` du dépôt tokens). Publier les tokens, monter la dépendance, puis relancer `pnpm test`. Valider la hauteur compacte de 60 px avec sous-titre (test de la story Compact fixé à 56).
 - **SideNav** : `shortTitle` et le contenu `rail` des sections changent de texte sans morph ;
   l'indicateur de sélection peut avoir une image de retard (ResizeObserver).
 - **Drawer** : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
@@ -823,3 +824,18 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - [ ] Marque dans un bloc thémé : couverte par les tests unitaires des sélecteurs, pas par un test joué en navigateur.
 - [ ] `ThemeProvider` ne pose le thème que sur `<html>` : pas d'API pour thémer un bloc, il faut écrire `data-theme` à la main.
 - [ ] Les calques flottants (Popover, ModalDialog, Tooltip) sont rendus hors du bloc, dans `<body>` : ouverts depuis un bloc thémé, ils prennent le thème de la page.
+
+## Tokens en `latest` (04/12/2026)
+
+- **`latest` ne met rien à jour tout seul** : le lockfile fige la version, et la CI installe en
+  `--frozen-lockfile`. Il faut toujours lancer `pnpm update -r @aexae/comete-design-tokens`, ou
+  automatiser : workflow planifié (et à la main) qui compare la version installée à
+  `pnpm view @aexae/comete-design-tokens version`, met à jour, passe lint, tests et build, puis
+  ouvre une PR. Une PR ouverte avec `GITHUB_TOKEN` ne relance pas la CI, d'où les vérifications
+  dans le workflow. Proposé le 04/12, en attente d'accord.
+- **Renovate configuré mais inactif** : `renovate.json` groupe déjà les tokens, mais aucune PR
+  Renovate n'existe. L'app n'est sans doute pas installée, ou ne lit pas GitHub Packages.
+- **Pas de borne haute sur la peer** : un renommage cassant dans les tokens ne sera plus signalé
+  à l'installation chez les consommateurs.
+- **Builds non reproductibles hors lockfile** : un `pnpm install` sans lockfile prend la dernière
+  version publiée, y compris un changement cassant des tokens.

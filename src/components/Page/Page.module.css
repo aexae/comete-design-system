@@ -145,6 +145,32 @@
   padding-block: var(--page-bar-spacing-title-padding-y);
 }
 
+/* Titre + sous-titre empilés : le groupe prend la place du titre seul. */
+.barHeading {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.barHeading .barTitle {
+  flex: none;
+}
+
+/* Sous-titre — contexte (site, entité), tronqué sur une ligne. Même taille en
+   large et en compact. */
+.barSubtitle {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xxs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui-xxs);
+  color: var(--page-bar-color-subtitle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Compact — variante épinglée. Déclarations partagées par le défaut
    responsive (Page sous `BREAKPOINTS.tablet`) et le modificateur forcé .compact.
    Container query : réagit à la largeur de la Page, pas du viewport. */

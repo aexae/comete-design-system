@@ -1,5 +1,7 @@
 declare const styles: {
   readonly "bar": string;
+  readonly "barHeading": string;
+  readonly "barSubtitle": string;
   readonly "barTitle": string;
   readonly "body": string;
   readonly "bodySkeleton": string;

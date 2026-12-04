@@ -1370,3 +1370,26 @@ séparée du kit) devient sans objet, comme la branche distante `powerbi-kit-tok
 **Contexte / raison** : plus d'usage prévu. Le code reste dans l'historique git si un besoin
 réapparaît. Une suppression évite qu'il soit pris en compte par les migrations de tokens et les
 audits à venir, ce qu'un simple marquage « déprécié » n'aurait pas garanti.
+
+## 2026-12-04, Page.Bar : sous-titre et zone trailing alignés entre Figma et le code
+
+**Décision** : `Page.Bar` reçoit une prop `subtitle` (texte secondaire sous le titre, tronqué sur
+une ligne, token `page-bar.color.subtitle` → `text.default.subtle.default`). Dans Figma, ❖ PageBar
+reçoit les propriétés `subtitle` / `↳ subtitle` et une zone `trailing` (booléen `trailing`, bouton
+subtle exposé) placée avant `globalActions`, comme la prop `trailing` du code.
+
+**Contexte / raison** : demande d'Axel pour l'outil terrain MCE (appareil partagé : utilisateur en
+titre, site en sous-titre, « Quitter » seul en trailing, actions globales masquées). Le sous-titre
+avait d'abord été ajouté dans Figma seul ; Axel a demandé de réaligner le code. Sans sous-titre, la
+barre garde son DOM d'origine (pas de changement cassant). Avec sous-titre, la barre compacte
+passe de 56 à 60 px.
+
+## 2026-12-04 — Tokens en `latest`
+
+**Décision** : la devDependency `@aexae/comete-design-tokens` passe à `latest`, à la racine et
+dans `storybook/`. La peer dependency passe de `^0.68.0` à `>=0.74.0`.
+
+**Contexte / raison** : Axel veut que le DS suive chaque version des tokens. Storybook était
+resté épinglé en 0.73.0 et n'aurait pas eu `--page-bar-color-subtitle`. La peer `^0.68.0` laissait
+une appli en 0.68 sans couleur de sous-titre ; `>=` plutôt que `^`, car en 0.x `^` bloque sur la
+mineure (même règle que dans comete-icons).

@@ -151,6 +151,37 @@ export const Compact: Story = {
 };
 
 /**
+ * **Avec sous-titre** (compacte) : le titre nomme l'utilisateur connecté, le sous-titre donne le
+ * contexte (site actif). Cas de l'outil terrain sur un appareil partagé : pas d'actions
+ * globales, une seule action « Quitter » en `trailing`.
+ */
+export const WithSubtitle: Story = {
+  name: "With subtitle",
+  parameters: stickerDesign("18638:10858"),
+  render: () => (
+    <ComponentStage width="phone">
+      <Page globalActions={null}>
+        <Page.Bar
+          title="Karim D."
+          subtitle="Tour Horizon"
+          trailing={
+            <Button appearance="subtle" iconBefore="Logout">
+              Quitter
+            </Button>
+          }
+        />
+      </Page>
+    </ComponentStage>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Karim D.");
+    await expect(canvas.getByText("Tour Horizon")).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Quitter" })).toBeInTheDocument();
+  },
+};
+
+/**
  * **Avec logo** : écran sans navigation (kiosque, parcours agent) : le logo du produit
  * tient lieu de titre (son `aria-label` donne le nom du `<h1>`) et une seule action,
  * « Quitter », remplace les actions globales.
