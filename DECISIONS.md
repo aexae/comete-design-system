@@ -2,6 +2,24 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-04 — Nouveaux styles de texte Figma dans le code (alpha.234)
+
+- **Body/XL, XXL et XXXL** deviennent les tailles `xlarge`, `xxlarge` et `xxxlarge` de `Text`. Le
+  nom suit la correspondance déjà en place (Body/L = `large`). Les interlignages sont ceux de Figma
+  (24, 32 et 40 px), la règle « taille × 1,25 » du module typographique est abandonnée au profit
+  des styles Figma.
+- **Graisse de Hero et Heading** : prop `weight` optionnelle plutôt que des tailles dédoublées.
+  Sans elle, rien ne change à l'écran (pas de changement cassant). Les modificateurs
+  `.weight-semibold` et `.weight-bold` sont déclarés après les tailles dans
+  `typography.module.css` pour l'emporter à spécificité égale.
+- **Figma** : l'interlignage de Hero/S/Bold était lié à `font-size/hero/m` (même valeur, 64 px),
+  il est relié à `line-height/hero/s`. Les descriptions des styles Body/XL à XXXL et
+  « Underline Subtle » contenaient des entités HTML (`&#39;`, `&quot;`), remplacées par `’` et
+  des guillemets français.
+- **Hors périmètre, à arbitrer** : les écarts entre les styles Body existants et le code, et les
+  écarts entre variables Figma et tokens 0.68.0 (voir `TODO.md`). Rien n'est modifié tant que le
+  sens de la correction n'est pas choisi.
+
 ## 2026-12-04 — ❖ Button Figma : inverted rebranché, spinner déplacé (alpha.233)
 
 - **Décision** (Axel) : les variantes `inverted` reprennent les liaisons des autres couleurs

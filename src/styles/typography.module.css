@@ -2,12 +2,13 @@
  * Couche utilitaire consommée par les composants Text, Heading et Hero.
  * 100 % design tokens — zéro valeur hardcodée.
  *
- * Line-height rule (body): font-size × 1.25, arrondi au token LH supérieur.
- * Headings et Hero gardent les LH Figma (plus serrés par design).
+ * Interlignages : ceux des styles de texte Figma (Hero, Headings, Body).
+ * Graisse de Hero et Heading : celle par défaut de la taille, sinon les
+ * modificateurs .weight-semibold et .weight-bold déclarés en fin de fichier.
  */
 
 /* =======================================================================
- * HERO — 1 poids fixe par taille (xxl–l: bold, m–xxs: semibold)
+ * HERO — graisse par défaut : bold de xxl à l, semibold de m à xxs
  * ===================================================================== */
 
 .hero-xxlarge {
@@ -67,7 +68,7 @@
 }
 
 /* =======================================================================
- * HEADING — 1 poids fixe par taille (semibold pour toutes)
+ * HEADING — graisse par défaut : semibold
  * ===================================================================== */
 
 .heading-xxlarge {
@@ -124,8 +125,77 @@
 }
 
 /* =======================================================================
- * TEXT — size × weight combinatoire (4 sizes × 3 weights = 12 classes)
+ * TEXT — taille × graisse (7 tailles × 3 graisses = 21 classes)
  * ===================================================================== */
+
+/* --- XXXLarge (32px) — LH: 40px ------------------------------------- */
+
+.text-xxxlarge-regular {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xxl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui-xxl);
+}
+
+.text-xxxlarge-medium {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xxl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xxl);
+}
+
+.text-xxxlarge-bold {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xxl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-ui-xxl);
+}
+
+/* --- XXLarge (28px) — LH: 32px -------------------------------------- */
+
+.text-xxlarge-regular {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui-xl);
+}
+
+.text-xxlarge-medium {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xl);
+}
+
+.text-xxlarge-bold {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-ui-xl);
+}
+
+/* --- XLarge (20px) — LH: 24px --------------------------------------- */
+
+.text-xlarge-regular {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-ui-m);
+}
+
+.text-xlarge-medium {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-m);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-m);
+}
+
+.text-xlarge-bold {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-m);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-ui-m);
+}
 
 /* --- Large (16px) — LH: 20px ---------------------------------------- */
 
@@ -217,4 +287,17 @@
   font-size: var(--font-size-ui-xxxs);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-ui-xxxs);
+}
+
+/* =======================================================================
+ * GRAISSE — modificateurs de Hero et Heading (après les tailles : ils
+ * l'emportent à spécificité égale)
+ * ===================================================================== */
+
+.weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.weight-bold {
+  font-weight: var(--font-weight-bold);
 }

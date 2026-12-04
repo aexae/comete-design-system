@@ -226,6 +226,41 @@ const TYPE_GROUPS: TypeGroup[] = [
     ],
     styles: [
       {
+        name: "Body XXXL Medium",
+        tag: "p",
+        fontSizeToken: "--font-size-ui-xxl",
+        lineHeightToken: "--line-height-ui-xxl",
+        fontWeightToken: "--font-weight-medium",
+        fontSize: "32px",
+        lineHeight: "40px",
+        fontWeight: "500",
+        usage:
+          "Grand texte d’interface qui n’est pas un titre, comme les initiales du plus grand avatar.",
+      },
+      {
+        name: "Body XXL Medium",
+        tag: "p",
+        fontSizeToken: "--font-size-ui-xl",
+        lineHeightToken: "--line-height-ui-xl",
+        fontWeightToken: "--font-weight-medium",
+        fontSize: "28px",
+        lineHeight: "32px",
+        fontWeight: "500",
+        usage:
+          "Chiffre mis en avant ou initiales d’un grand avatar. Pour un titre, utiliser Heading.",
+      },
+      {
+        name: "Body XL Medium",
+        tag: "p",
+        fontSizeToken: "--font-size-ui-m",
+        lineHeightToken: "--line-height-ui-m",
+        fontWeightToken: "--font-weight-medium",
+        fontSize: "20px",
+        lineHeight: "24px",
+        fontWeight: "500",
+        usage: "Grand texte d’interface qui n’est pas un titre. Pour un titre, utiliser Heading.",
+      },
+      {
         name: "Body L",
         tag: "p",
         fontSizeToken: "--font-size-ui-s",

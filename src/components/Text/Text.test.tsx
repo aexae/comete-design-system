@@ -37,6 +37,14 @@ describe("Text", () => {
     expect(screen.getByText("XSmall").className).toContain("text-xsmall-regular");
   });
 
+  it.each(["xlarge", "xxlarge", "xxxlarge"] as const)(
+    "should apply the %s size when size is %s",
+    (size) => {
+      render(<Text size={size}>Big</Text>);
+      expect(screen.getByText("Big").className).toContain(`text-${size}-regular`);
+    }
+  );
+
   // -------------------------------------------------------------------
   // Weight
   // -------------------------------------------------------------------

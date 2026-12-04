@@ -68,6 +68,22 @@ describe("Heading", () => {
   // CSS class
   // -------------------------------------------------------------------
 
+  it("should not apply a weight modifier when weight is omitted", () => {
+    render(<Heading size="large">Title</Heading>);
+    expect(screen.getByText("Title").className).not.toContain("weight-");
+  });
+
+  it.each(["semibold", "bold"] as const)("should apply weight-%s when weight is %s", (weight) => {
+    render(
+      <Heading size="large" weight={weight}>
+        Title
+      </Heading>
+    );
+    const cls = screen.getByText("Title").className;
+    expect(cls).toContain(`weight-${weight}`);
+    expect(cls).toContain("heading-large");
+  });
+
   it("should apply the size class", () => {
     render(<Heading size="large">Title</Heading>);
     expect(screen.getByText("Title").className).toContain("heading-large");

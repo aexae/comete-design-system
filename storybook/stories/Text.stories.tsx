@@ -68,7 +68,7 @@ const meta = {
   argTypes: {
     size: {
       control: "select",
-      options: ["large", "medium", "small", "xsmall"],
+      options: ["xxxlarge", "xxlarge", "xlarge", "large", "medium", "small", "xsmall"],
     },
     weight: {
       control: "inline-radio",
@@ -124,7 +124,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-const SIZES = ["large", "medium", "small", "xsmall"] as const;
+const SIZES = ["xxxlarge", "xxlarge", "xlarge", "large", "medium", "small", "xsmall"] as const;
 const WEIGHTS = ["regular", "medium", "bold"] as const;
 
 export const AllSizes: Story = {

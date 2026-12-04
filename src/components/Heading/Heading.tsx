@@ -12,6 +12,8 @@ export type HeadingSize =
 
 export type HeadingColor = "default" | "inverted";
 
+export type HeadingWeight = "semibold" | "bold";
+
 export type HeadingAlign = "start" | "center" | "end";
 
 export type HeadingAs = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div" | "span";
@@ -19,6 +21,10 @@ export type HeadingAs = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div" | "span"
 export interface HeadingProps {
   /** Taille visuelle. Détermine aussi la balise HTML par défaut. */
   size: HeadingSize;
+  /**
+   * Graisse. @default "semibold" (styles Figma Headings/<taille>/Semibold et Bold)
+   */
+  weight?: HeadingWeight;
   /** Couleur du titre. @default "default" */
   color?: HeadingColor;
   /** Alignement du texte. */
@@ -75,6 +81,7 @@ const DEFAULT_AS: Record<HeadingSize, HeadingAs> = {
  */
 export function Heading({
   size,
+  weight,
   color = "default",
   align,
   italic,
@@ -93,6 +100,7 @@ export function Heading({
   const classNames = [
     styles.heading,
     typographyStyles[cssKey],
+    weight ? typographyStyles[`weight-${weight}`] : undefined,
     styles[`color-${color}` as keyof typeof styles],
     align ? styles[`align-${align}` as keyof typeof styles] : undefined,
     italic ? styles.italic : undefined,

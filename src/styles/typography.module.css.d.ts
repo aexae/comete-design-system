@@ -22,9 +22,20 @@ declare const styles: {
   readonly "text-small-bold": string;
   readonly "text-small-medium": string;
   readonly "text-small-regular": string;
+  readonly "text-xlarge-bold": string;
+  readonly "text-xlarge-medium": string;
+  readonly "text-xlarge-regular": string;
   readonly "text-xsmall-bold": string;
   readonly "text-xsmall-medium": string;
   readonly "text-xsmall-regular": string;
+  readonly "text-xxlarge-bold": string;
+  readonly "text-xxlarge-medium": string;
+  readonly "text-xxlarge-regular": string;
+  readonly "text-xxxlarge-bold": string;
+  readonly "text-xxxlarge-medium": string;
+  readonly "text-xxxlarge-regular": string;
+  readonly "weight-bold": string;
+  readonly "weight-semibold": string;
 };
 export = styles;
 

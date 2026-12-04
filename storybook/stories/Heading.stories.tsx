@@ -84,6 +84,10 @@ const meta = {
       options: SIZES,
       labels: SIZE_LABELS,
     },
+    weight: {
+      control: "inline-radio",
+      options: [undefined, "semibold", "bold"],
+    },
     color: {
       control: "inline-radio",
       options: ["default", "inverted"],
@@ -137,6 +141,22 @@ export const AsOverride: Story = {
       <Heading size="medium" as="div">
         medium rendu en &lt;div&gt;
       </Heading>
+    </Stack>
+  ),
+};
+
+export const AllWeights: Story = {
+  render: () => (
+    <Stack gap="300">
+      {SIZES.map((s) => (
+        <Stack key={s} gap="100">
+          {(["semibold", "bold"] as const).map((w) => (
+            <Heading key={w} size={s} weight={w} as="div">
+              {s}/{w}
+            </Heading>
+          ))}
+        </Stack>
+      ))}
     </Stack>
   ),
 };

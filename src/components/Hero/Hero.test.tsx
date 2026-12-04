@@ -44,6 +44,22 @@ describe("Hero", () => {
   // CSS class
   // -------------------------------------------------------------------
 
+  it("should not apply a weight modifier when weight is omitted", () => {
+    render(<Hero size="xlarge">Hero</Hero>);
+    expect(screen.getByText("Hero").className).not.toContain("weight-");
+  });
+
+  it.each(["semibold", "bold"] as const)("should apply weight-%s when weight is %s", (weight) => {
+    render(
+      <Hero size="xlarge" weight={weight}>
+        Hero
+      </Hero>
+    );
+    const cls = screen.getByText("Hero").className;
+    expect(cls).toContain(`weight-${weight}`);
+    expect(cls).toContain("hero-xlarge");
+  });
+
   it("should apply the size class", () => {
     render(<Hero size="xlarge">Hero</Hero>);
     expect(screen.getByText("Hero").className).toContain("hero-xlarge");
