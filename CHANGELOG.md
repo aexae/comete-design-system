@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.238)
+
+- **Illustrations 0.1.0-alpha.6** : nouveau point d'entrée `@aexae/comete-illustrations/animated`
+  avec `NfcBadgeScan` (consigne animée de lecture d'un badge NFC). Aucun composant du design
+  system ne l'utilise pour l'instant.
+
 ### Modifié (alpha.237)
 
 - **Tokens 0.71.0** : surfaces reprises de Figma. En thème sombre, `surface.default`,

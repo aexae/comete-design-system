@@ -25,8 +25,8 @@ importers:
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
       '@aexae/comete-illustrations':
-        specifier: 0.1.0-alpha.5
-        version: 0.1.0-alpha.5(react@19.3.1)
+        specifier: 0.1.0-alpha.6
+        version: 0.1.0-alpha.6(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
         version: 0.15.1(@aexae/comete-design-tokens@0.71.0)(react@19.3.1)
@@ -116,7 +116,7 @@ importers:
     dependencies:
       '@aexae/comete-design-system':
         specifier: file:..
-        version: file:(@aexae/comete-design-tokens@0.71.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.5(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: file:(@aexae/comete-design-tokens@0.71.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.6(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
         version: 0.15.1(@aexae/comete-design-tokens@0.71.0)(react@19.3.1)
@@ -237,8 +237,8 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@aexae/comete-illustrations@0.1.0-alpha.5':
-    resolution: {integrity: sha512-co4aeK5z6grGPFmPbdQlG77/EvASDuVonEkLgL2HpoXzpBRgWuIUKwySE0rmtzuedyOwlMxyN6U8pkRoKXDkxg==, tarball: https://npm.pkg.github.com/download/@aexae/comete-illustrations/0.1.0-alpha.5/2b316e7886c89e7556326052c475addc8bd0bf8f}
+  '@aexae/comete-illustrations@0.1.0-alpha.6':
+    resolution: {integrity: sha512-3bDQxoPb6X4XiqoQmcHsJoLNrPk/L1LOKnASrQvOKvPX5OWixZoxoPHTfXAAhhVaPYWuTIfZpxxDl3wDNT+LmA==, tarball: https://npm.pkg.github.com/download/@aexae/comete-illustrations/0.1.0-alpha.6/df7d939f21120d360516deb23ff64fa92b478924}
     engines: {node: '>=22'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -3685,11 +3685,11 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.71.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.5(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.71.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.6(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@aexae/comete-design-tokens': 0.71.0
       '@aexae/comete-icons': 0.15.0(react@19.3.1)
-      '@aexae/comete-illustrations': 0.1.0-alpha.5(react@19.3.1)
+      '@aexae/comete-illustrations': 0.1.0-alpha.6(react@19.3.1)
       react: 19.3.1
       react-aria: 3.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-aria-components: 1.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3701,7 +3701,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@aexae/comete-illustrations@0.1.0-alpha.5(react@19.3.1)':
+  '@aexae/comete-illustrations@0.1.0-alpha.6(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
