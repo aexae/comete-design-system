@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.241)
+
+- **Page.Bar** : prop `subtitle` optionnelle, affichée sous le titre en texte secondaire et
+  tronquée sur une ligne (token `--page-bar-color-subtitle`). Omise, la barre garde sa
+  structure. Story « With subtitle ». Aligné sur la propriété `subtitle` de ❖ PageBar.
+
+### Modifié (alpha.241)
+
+- **Tokens 0.74.0** : `page-bar.color.subtitle`.
+
 ### Ajouté (alpha.240)
 
 - **Storybook** : page « Foundation / Thème sur un bloc », avec deux tests joués en navigateur

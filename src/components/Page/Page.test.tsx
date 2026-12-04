@@ -90,6 +90,19 @@ describe("Page.Bar", () => {
     expect(container.querySelector("[class*='leading']")).toBeNull();
   });
 
+  it("should render the subtitle under the title when provided", () => {
+    const { getByRole, getByText } = render(<Page.Bar title="Karim D." subtitle="Tour Horizon" />);
+    const subtitle = getByText("Tour Horizon");
+    expect(subtitle.tagName).toBe("P");
+    expect(getByRole("heading", { level: 1 }).parentElement).toBe(subtitle.parentElement);
+  });
+
+  it("should NOT render a subtitle when omitted", () => {
+    const { container } = render(<Page.Bar title="T" />);
+    expect(container.querySelector("[class*='barSubtitle']")).toBeNull();
+    expect(container.querySelector("[class*='barHeading']")).toBeNull();
+  });
+
   it("should render trailing when provided", () => {
     const { getByText } = render(<Page.Bar title="T" trailing={<button>Avatar</button>} />);
     expect(getByText("Avatar")).toBeInTheDocument();

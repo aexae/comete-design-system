@@ -19,8 +19,8 @@ importers:
         version: 1.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@aexae/comete-design-tokens':
-        specifier: ^0.73.0
-        version: 0.73.0
+        specifier: ^0.74.0
+        version: 0.74.0
       '@aexae/comete-icons':
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
@@ -29,7 +29,7 @@ importers:
         version: 0.1.0-alpha.7(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.73.0)(react@19.3.1)
+        version: 0.15.1(@aexae/comete-design-tokens@0.74.0)(react@19.3.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.15.0)
@@ -229,6 +229,10 @@ packages:
 
   '@aexae/comete-design-tokens@0.73.0':
     resolution: {integrity: sha512-/2Je4qwjpuHHlTSHfkh1G8d6DVf8iSi7gCZDULxontY5qQ+cgZl90YBqtebln/fHfDXtZ+srgyGHeUwiWsfyyw==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.73.0/972331ee61180dcd6ccdb4d03286fbf69b73961d}
+    engines: {node: '>=22'}
+
+  '@aexae/comete-design-tokens@0.74.0':
+    resolution: {integrity: sha512-3CSIhnehXLNeu9GMYc3Xx+CYBQnOgWoSu5Ma2IUuUgnIh35ocP+kx2Y00fKb80tplYXQO4cssng0tnFQh2LLiA==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.74.0/936aeb0c20f624caa44f4783be58ea6c3fc3bcf0}
     engines: {node: '>=22'}
 
   '@aexae/comete-icons@0.15.0':
@@ -3697,6 +3701,8 @@ snapshots:
 
   '@aexae/comete-design-tokens@0.73.0': {}
 
+  '@aexae/comete-design-tokens@0.74.0': {}
+
   '@aexae/comete-icons@0.15.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
@@ -3708,6 +3714,11 @@ snapshots:
   '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.73.0)(react@19.3.1)':
     dependencies:
       '@aexae/comete-design-tokens': 0.73.0
+      react: 19.3.1
+
+  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.74.0)(react@19.3.1)':
+    dependencies:
+      '@aexae/comete-design-tokens': 0.74.0
       react: 19.3.1
 
   '@ast-grep/napi-darwin-arm64@0.36.3':

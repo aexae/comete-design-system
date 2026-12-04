@@ -236,7 +236,7 @@ détail) et overlay (modale), en instances du DS. Écarts des composants Figma r
   et `color`. `neutral` est liée à `DEPRECATED-card/color/background/neutral` → `surface/sunken`,
   donc invisible sur une page sunken. Aucune élévation sur la variante par défaut. Le slot de
   contenu est à hauteur fixe (72 px) : il faut le passer en hug à chaque instance.
-- **ModalDialog** : le booléen `isBlanketHidden` est inversé. À `true` (valeur par défaut), le
+- **ModalDialog** : ~~le booléen `isBlanketHidden` est inversé~~ (corrigé par Axel dans Figma le 2026-12-04). À `true` (valeur par défaut), le
   voile est affiché, à `false` il est masqué. Renommer la propriété (`showBlanket`) ou inverser
   sa liaison. Pas d'étirement de la boîte au redimensionnement (largeur fixe, vérifié le
   2026-11-24).
@@ -771,6 +771,7 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - **Reflow 320 px** : avec recherche, filtres et trois actions, la recherche descend à 112 px
   (plancher 160). À traiter avec la variante compacte.
 - **PageBar** : Figma a une propriété `logo`, le code non (le logo passe par `title`).
+- **PageBar, sous-titre** : le test `cssTokens` échoue tant que `@aexae/comete-design-tokens` n'est pas publié avec `--page-bar-color-subtitle` (branche `feat/page-bar-subtitle` du dépôt tokens). Publier les tokens, monter la dépendance, puis relancer `pnpm test`. Valider la hauteur compacte de 60 px avec sous-titre (test de la story Compact fixé à 56).
 - **SideNav** : `shortTitle` et le contenu `rail` des sections changent de texte sans morph ;
   l'indicateur de sélection peut avoir une image de retard (ResizeObserver).
 - **Drawer** : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
