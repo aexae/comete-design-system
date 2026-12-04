@@ -1390,6 +1390,6 @@ passe de 56 à 60 px.
 dans `storybook/`. La peer dependency passe de `^0.68.0` à `>=0.74.0`.
 
 **Contexte / raison** : Axel veut que le DS suive chaque version des tokens. Storybook était
-resté épinglé en 0.72.0 et n'aurait pas eu `--page-bar-color-subtitle`. La peer `^0.68.0` laissait
+resté épinglé en 0.73.0 et n'aurait pas eu `--page-bar-color-subtitle`. La peer `^0.68.0` laissait
 une appli en 0.68 sans couleur de sous-titre ; `>=` plutôt que `^`, car en 0.x `^` bloque sur la
 mineure (même règle que dans comete-icons).
