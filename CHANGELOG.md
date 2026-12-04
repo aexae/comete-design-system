@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.234)
+
+- **Text** : trois tailles de plus, `xlarge` (20 px, interligne 24), `xxlarge` (28 px, interligne 32) et `xxxlarge` (32 px, interligne 40), en `regular`, `medium` et `bold`. Ce sont les styles
+  Figma Body/XL, Body/XXL et Body/XXXL, pour un grand texte d'interface qui n'est pas un titre
+  (chiffre mis en avant, initiales d'un grand avatar).
+- **Hero** et **Heading** : prop `weight` (`semibold` ou `bold`), comme les styles Figma
+  Hero/…/Semibold et Bold, Headings/…/Semibold et Bold. Sans `weight`, la graisse reste celle de
+  la taille (Hero : `bold` de `xxlarge` à `large`, `semibold` en dessous. Heading : `semibold`).
+  Types `HeroWeight` et `HeadingWeight` exportés.
+
 ### Corrigé (alpha.233)
 
 - **Stories du Button** : les liens Figma pointaient vers l'ancien `❖ _Button (deprecated)`. Ils

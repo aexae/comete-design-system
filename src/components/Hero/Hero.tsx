@@ -11,6 +11,8 @@ export type HeroSize = "xxlarge" | "xlarge" | "large" | "medium" | "small" | "xs
 
 export type HeroColor = "default" | "inverted";
 
+export type HeroWeight = "semibold" | "bold";
+
 export type HeroAlign = "start" | "center" | "end";
 
 export type HeroAs = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div" | "span";
@@ -18,6 +20,11 @@ export type HeroAs = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div" | "span";
 export interface HeroProps {
   /** Taille visuelle. Détermine aussi la balise HTML par défaut. */
   size: HeroSize;
+  /**
+   * Graisse. Par défaut, celle de la taille : `bold` de `xxlarge` à `large`,
+   * `semibold` de `medium` à `xxsmall`. Styles Figma Hero/<taille>/Semibold et Bold.
+   */
+  weight?: HeroWeight;
   /** Couleur du texte. @default "default" */
   color?: HeroColor;
   /** Alignement du texte. */
@@ -73,6 +80,7 @@ const DEFAULT_AS: Record<HeroSize, HeroAs> = {
  */
 export function Hero({
   size,
+  weight,
   color = "default",
   align,
   italic,
@@ -91,6 +99,7 @@ export function Hero({
   const classNames = [
     styles.hero,
     typographyStyles[cssKey],
+    weight ? typographyStyles[`weight-${weight}`] : undefined,
     styles[`color-${color}` as keyof typeof styles],
     align ? styles[`align-${align}` as keyof typeof styles] : undefined,
     italic ? styles.italic : undefined,

@@ -7,7 +7,7 @@ import styles from "./Text.module.css";
 // -----------------------------------------------------------------------
 // Types publics
 
-export type TextSize = "large" | "medium" | "small" | "xsmall";
+export type TextSize = "xxxlarge" | "xxlarge" | "xlarge" | "large" | "medium" | "small" | "xsmall";
 export type TextWeight = "regular" | "medium" | "bold";
 export type TextColor =
   | "default"

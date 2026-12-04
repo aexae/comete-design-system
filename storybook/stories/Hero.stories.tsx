@@ -15,13 +15,13 @@ const SIZES = ["xxlarge", "xlarge", "large", "medium", "small", "xsmall", "xxsma
 type HeroSize = (typeof SIZES)[number];
 
 const SIZE_LABELS: Record<HeroSize, string> = {
-  xxlarge: "xxlarge (h1) — 96px bold",
-  xlarge: "xlarge (h1) — 80px bold",
-  large: "large (h1) — 72px bold",
-  medium: "medium (h1) — 64px semibold",
-  small: "small (h2) — 56px semibold",
-  xsmall: "xsmall (h2) — 48px semibold",
-  xxsmall: "xxsmall (h2) — 40px semibold",
+  xxlarge: "xxlarge (h1) — 96px, bold par défaut",
+  xlarge: "xlarge (h1) — 80px, bold par défaut",
+  large: "large (h1) — 72px, bold par défaut",
+  medium: "medium (h1) — 64px, semibold par défaut",
+  small: "small (h2) — 56px, semibold par défaut",
+  xsmall: "xsmall (h2) — 48px, semibold par défaut",
+  xxsmall: "xxsmall (h2) — 40px, semibold par défaut",
 };
 
 const meta = {
@@ -85,6 +85,10 @@ const meta = {
       options: SIZES,
       labels: SIZE_LABELS,
     },
+    weight: {
+      control: "inline-radio",
+      options: [undefined, "semibold", "bold"],
+    },
     color: {
       control: "inline-radio",
       options: ["default", "inverted"],
@@ -124,6 +128,22 @@ export const AllSizes: Story = {
         <Hero key={s} size={s}>
           {SIZE_LABELS[s]}
         </Hero>
+      ))}
+    </Stack>
+  ),
+};
+
+export const AllWeights: Story = {
+  render: () => (
+    <Stack gap="300">
+      {SIZES.map((s) => (
+        <Stack key={s} gap="100">
+          {(["semibold", "bold"] as const).map((w) => (
+            <Hero key={w} size={s} weight={w} as="div">
+              {s}/{w}
+            </Hero>
+          ))}
+        </Stack>
       ))}
     </Stack>
   ),

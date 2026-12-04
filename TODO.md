@@ -1,5 +1,42 @@
 # TODO
 
+## Styles de texte et variables Figma (2026-12-04, alpha.234)
+
+Audit du 4 décembre : styles de texte du fichier DS et variables Figma (hors
+`DEPRECATED-components`) comparés aux tokens 0.68.0, valeurs résolues en clair et en sombre.
+
+- **Body existants, Figma ≠ code** :
+  - Body/L : interligne 24 px (`line-height/ui/m`) dans Figma, 20 px (`ui/s`) dans `text-large-*`.
+  - Body/XS : interligne 16 px (`ui/xxs`) dans Figma, 14 px (`ui/xxxs`) dans `text-xsmall-*`.
+  - Body/M : approche `letter-spacing/negative/tight` (-0,5 px) dans Figma, aucune dans le code.
+    Figma est lui-même incohérent sur l'interligne : 18 px pour Regular, Bold et Medium Underline,
+    20 px pour Medium, Regular Underline et Regular Italic.
+- **Styles Code** : seul Code/Value (mono 14/18) existe en code (`Code`). Code/Operator (mono
+  semibold 14/18) et Code/Label (mono 16/20) n'ont pas d'équivalent.
+- **Variables Figma ≠ tokens 0.68.0** (sens de la correction à décider) :
+  - `surface/*` : Figma a `surface/overlay` et `surface/sunken` sans états, le code a
+    `surface.overlay.default` et `surface.sunken.{default,hovered,pressed}`. Valeurs différentes :
+    `surface/default` sombre (Figma #3d3f43, code #1d1d1f), `surface/inverted` clair (#3d3f43 contre
+    #252a2c), `surface/raise/*` sombre (#3b3d42, #505258, #6b6e76 contre #303134, #3d3f43,
+    #63666b), donc aussi `card/color/raised/surface/*`, `bottom-nav`, `side-nav` et `page-bar`
+    qui les aliasent.
+  - `background/brand/bold/*` sombre : comete-blue 700, 600, 500 dans Figma, 600, 500, 400 en
+    code.
+  - `text/brand/boldest/*` sombre : 200, 100, 50 dans Figma, 300, 200, 100 en code.
+  - `text/critical/boldest/*` sombre : red 200, 100, 50 dans Figma, 300, 200, 100 en code.
+  - `border/cycle/day/subtle` : orange 300 / 700 dans Figma, 100 / 900 en code.
+  - Absentes de Figma : `easing/emphasized`, `quick-actions-menu/item/elevation` (normal,
+    l'élévation est un style d'effet dans Figma).
+  - Absente du code 0.68.0 : `page-bar/color/subtitle` (travail en cours sur
+    `feat/page-bar-subtitle`).
+  - `elevation/*` : chaînes de noms dans Figma (« shadow-key-1, shadow-ambiant-1 »), ombres
+    composées en code. Format différent, pas une divergence.
+  - Arrondis d'alpha (`black/90`, `white/70`) : écart d'une unité sur 255, sans effet.
+- **Pas de garde automatique** : cet audit se fait à la main (export par le plugin, empreintes par
+  groupe). Un script versionné dans `comete-design-tokens` éviterait les dérives silencieuses.
+- **Typography.stories** reste une page écrite à la main (voir plus bas). Les trois nouvelles
+  tailles y sont ajoutées, le reste n'est pas recalé.
+
 ## Largeur maximale du contenu de page (2026-12-03, alpha.229)
 
 - ~~**Pas de notion de largeur max dans `Page`**~~ : FAIT, `Page contentWidth` (tokens 0.68.0).
