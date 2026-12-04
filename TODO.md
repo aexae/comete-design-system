@@ -148,7 +148,7 @@ Constats d'origine :
   - **Rayons** : 16 et 12 px dans Figma, contre 4 px (`radius050`) dans le code.
   - **Élévation** : le survol et le drag sont en elevation-3 dans Figma, alors que le code met l'ombre `small` au survol et une opacité de 0.6 en drag.
   - **Tokens de composant** : aucun token de composant `card` dans `comete-design-tokens`.
-- **InputContainer, mélange de familles** : le fond est `background.field.default` au repos et `surface.sunken.hovered` au survol. C'est le seul consommateur des états de `surface.sunken`, et `surface.sunken.pressed` n'a aucun consommateur. Il faut un `background.field.hovered`, ou garder le fond fixe et ne changer que la bordure (à arbitrer).
+- **InputContainer, mélange de familles** : le fond est `background.field.default` au repos et `surface.sunken.default` au survol (`surface.sunken.hovered` retiré en tokens 0.71.0). C'est le seul consommateur des états de `surface.sunken`, et `surface.sunken.pressed` n'a aucun consommateur. Il faut un `background.field.hovered`, ou garder le fond fixe et ne changer que la bordure (à arbitrer).
 - **Card bold `comete` / `brand` en `background.*.bold` (non navy)** : le texte blanc est à 4,03:1 au repos dans les deux thèmes, sous AA pour du texte courant. En sombre, `text.inverted` est à 3,60:1 et `icon.inverted` à 2,64:1. ASSUMÉ par Axel le 2026-12-02, comme pour le Button contained comete : rampe inchangée pour le moment.
 - **Doc fautive** : la JSDoc de `Bleed` donne l'exemple `<Card color="sunken">`, une couleur qui n'existe pas.
 

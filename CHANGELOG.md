@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.237)
+
+- **Tokens 0.71.0** : surfaces reprises de Figma. En thème sombre, `surface.default`,
+  `surface.sunken`, `surface.overlay` et `surface.raise` changent de valeur, changement visible
+  sur toutes les pages. En clair, `surface.inverted` passe sur `dark-grey.solid.400`.
+- **InputContainer** : le fond au survol lit `surface.sunken.default`, `surface.sunken.hovered`
+  étant retiré des tokens.
+
 ### Modifié (alpha.236)
 
 - **Tokens 0.70.0** : en thème sombre, le voile `surface.mask` (et donc `blanket`, sous Drawer,

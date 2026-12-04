@@ -2,7 +2,7 @@
   "name": "@aexae/comete-design-system",
   "description": "Comète Design System — React Aria + CSS Modules + Design Tokens",
   "author": "aexae",
-  "version": "1.0.0-alpha.236",
+  "version": "1.0.0-alpha.237",
   "license": "AGPL-3.0-only",
   "private": false,
   "type": "module",
@@ -57,7 +57,7 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@aexae/comete-design-tokens": "^0.70.0",
+    "@aexae/comete-design-tokens": "^0.71.0",
     "@aexae/comete-icons": "0.15.0",
     "@aexae/comete-illustrations": "0.1.0-alpha.5",
     "@aexae/comete-logos": "0.15.1",
