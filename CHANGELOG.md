@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.235)
+
+- **Text** : interlignes alignés sur les styles Figma. `large` passe de 20 à 24 px
+  (`--line-height-ui-m`), `medium` de 18 à 20 px (`--line-height-ui-s`), `xsmall` de 14 à 16 px
+  (`--line-height-ui-xxs`). Changement visible : un texte de ces tailles sur plusieurs lignes est
+  plus haut.
+- **Tokens 0.69.0** : en thème sombre, fond `brand` bold (Button contained brand, Card bold brand)
+  plus foncé d'un palier, textes `brand` et `critical` boldest plus clairs, bordure discrète du
+  cycle de jour plus marquée. Valeurs reprises de Figma.
+
 ### Ajouté (alpha.234)
 
 - **Text** : trois tailles de plus, `xlarge` (20 px, interligne 24), `xxlarge` (28 px, interligne 32) et `xxxlarge` (32 px, interligne 40), en `regular`, `medium` et `bold`. Ce sont les styles
