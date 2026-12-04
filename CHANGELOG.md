@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.233)
+
+- **Stories du Button** : les liens Figma pointaient vers l'ancien `❖ _Button (deprecated)`. Ils
+  renvoient maintenant au `❖ Button` actuel, sur la variante qui a la même apparence et la même
+  couleur que la story. La story Inverted a désormais son lien.
+
 ### Modifié (alpha.232)
 
 - **Welcome** : le logo de la comète n'est plus modifié. Lumière (chevelure et queue) et
