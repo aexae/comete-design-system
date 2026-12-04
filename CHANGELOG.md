@@ -18,6 +18,9 @@ entre versions alpha.
 ### Modifié (alpha.241)
 
 - **Tokens 0.74.0** : `page-bar.color.subtitle`.
+- **Dépendance aux tokens** : `latest` en devDependency (racine et Storybook, resté en 0.73.0
+  jusqu'ici), peer `>=0.74.0` au lieu de `^0.68.0`, première version qui porte
+  `--page-bar-color-subtitle`.
 
 ### Ajouté (alpha.240)
 
