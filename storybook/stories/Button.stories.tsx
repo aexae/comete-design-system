@@ -138,7 +138,7 @@ const meta: Meta<ButtonProps> = {
     },
     design: {
       type: "figma",
-      url: figmaUrl("213:725"),
+      url: figmaUrl("19940:889"),
     },
   },
 };
@@ -152,7 +152,7 @@ export const Default: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("12:508"),
+      url: figmaUrl("19940:193"),
     },
   },
 };
@@ -162,7 +162,7 @@ export const Comete: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("1981:18041"),
+      url: figmaUrl("19940:280"),
     },
   },
   play: async ({ canvasElement, args }) => {
@@ -177,7 +177,7 @@ export const Success: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("1973:8737"),
+      url: figmaUrl("19940:309"),
     },
   },
 };
@@ -187,7 +187,7 @@ export const Critical: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("2420:45925"),
+      url: figmaUrl("19940:338"),
     },
   },
 };
@@ -197,7 +197,7 @@ export const Warning: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("2420:43580"),
+      url: figmaUrl("19940:367"),
     },
   },
 };
@@ -207,7 +207,7 @@ export const Information: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("2420:46791"),
+      url: figmaUrl("19940:396"),
     },
   },
 };
@@ -264,6 +264,12 @@ export const AccentColors: Story = {
  * (`text.inverted.hovered` / `pressed`).
  */
 export const Inverted: Story = {
+  parameters: {
+    design: {
+      type: "figma",
+      url: figmaUrl("20975:427"),
+    },
+  },
   render: () => (
     <div
       style={{
@@ -304,7 +310,7 @@ export const Outlined: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("2105:5778"),
+      url: figmaUrl("19940:512"),
     },
   },
 };
@@ -314,7 +320,7 @@ export const Subtle: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("1973:8972"),
+      url: figmaUrl("19940:657"),
     },
   },
 };
@@ -324,7 +330,7 @@ export const Link: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("1973:8388"),
+      url: figmaUrl("19940:890"),
     },
   },
 };
@@ -355,7 +361,7 @@ export const LinkSubtle: Story = {
   parameters: {
     design: {
       type: "figma",
-      url: figmaUrl("1973:8451"),
+      url: figmaUrl("19940:1122"),
     },
   },
 };

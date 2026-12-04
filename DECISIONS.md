@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-04 — ❖ Button Figma : inverted rebranché, spinner déplacé (alpha.233)
+
+- **Décision** (Axel) : les variantes `inverted` reprennent les liaisons des autres couleurs
+  (visibilité et choix des icônes, texte du label), icônes masquées par défaut. Dans les variantes
+  `loading`, le spinner est placé entre le label et l'icône After, pour toutes les couleurs.
+- **Liens des stories** : les stories du Button pointent vers `❖ Button` (`19940:889`), plus vers
+  l'ancien jeu déprécié.
+
 ## 2026-12-04 — Logo de la comète intact dans la Welcome (alpha.232)
 
 - **Décision** (Axel) : le logo ne se modifie pas. Ni dégradé ni lumière posés sur la comète, ni
