@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.239)
+
+- **Storybook** : page « Illustration animée » pour `NfcBadgeScan` (états `prompt`, `success`,
+  `error`). Les illustrations animées ne figurent pas dans l'explorateur d'`Illustration`, qui
+  ne liste que le registre statique.
+
+### Modifié (alpha.239)
+
+- **Tokens 0.72.0** : `illustration.result.color.success.background` et
+  `illustration.result.color.critical.background` pour les pastilles de résultat.
+- **Illustrations 0.1.0-alpha.7** : `NfcBadgeScan` lit ces deux tokens.
+
 ### Modifié (alpha.238)
 
 - **Illustrations 0.1.0-alpha.6** : nouveau point d'entrée `@aexae/comete-illustrations/animated`
