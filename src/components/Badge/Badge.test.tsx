@@ -114,16 +114,59 @@ describe("Badge", () => {
 });
 
 describe("Badge — largeur minimale", () => {
-  it("should have a 16px min-width (= its height) for high and medium importance", () => {
+  it("should read its height and min-width from the badge size tokens for high and medium", () => {
     // Le `min-width` de 12px laissait un badge d'un caractère plus étroit que haut, et un parent
-    // flex pouvait l'écraser : la largeur mini est celle de la hauteur (`--size200`, 16px).
+    // flex pouvait l'écraser : la largeur mini est celle de la hauteur (`badge.size.*`, 16px).
     const css = readFileSync("src/components/Badge/Badge.module.css", "utf8").replace(
       /\/\*[\s\S]*?\*\//g,
       ""
     );
     const block = /\.high,\s*\.medium\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
-    expect(block).toMatch(/height:\s*var\(--size200\)/);
-    expect(block).toMatch(/min-width:\s*var\(--size200\)/);
+    expect(block).toMatch(/height:\s*var\(--badge-size-height\)/);
+    expect(block).toMatch(/min-width:\s*var\(--badge-size-min-width\)/);
+  });
+});
+
+describe("Badge — tokens de composant", () => {
+  const css = readFileSync("src/components/Badge/Badge.module.css", "utf8").replace(
+    /\/\*[\s\S]*?\*\//g,
+    ""
+  );
+
+  it("should only read badge component tokens, private variables and typography tokens", () => {
+    // Les couleurs et dimensions passent par `--badge-*` (tokens ≥ 0.78.0). Seule la typographie
+    // reste sur les tokens partagés.
+    const refs = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1] ?? "");
+    const others = refs.filter((name) => !/^--(badge-|_|font-)/.test(name));
+    expect(others).toEqual([]);
+  });
+
+  it("should give every appearance its five color variables", () => {
+    const appearances = [
+      "neutral",
+      "information",
+      "information-inverted",
+      "critical",
+      "success",
+      "warning",
+      "accentPurple",
+      "accentTeal",
+      "accentTurquoise",
+      "accentMagenta",
+      "accentBlueGrey",
+    ];
+    for (const appearance of appearances) {
+      const block = new RegExp(`\\.${appearance}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+      for (const variable of [
+        "--_high-background",
+        "--_high-text",
+        "--_medium-background",
+        "--_medium-text",
+        "--_low",
+      ]) {
+        expect(block, `${appearance} ${variable}`).toContain(`${variable}:`);
+      }
+    }
   });
 });
 

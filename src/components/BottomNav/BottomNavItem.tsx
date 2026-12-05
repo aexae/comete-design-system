@@ -87,13 +87,8 @@ export function BottomNavItem({
               </span>
               {badge !== undefined && (
                 <span className={styles.badge}>
-                  <Badge
-                    appearance="critical"
-                    importance="high"
-                    label={badge}
-                    cutoutBorder
-                    isDisabled={isDisabled}
-                  />
+                  {/* Pas d'isDisabled : l'item désactivé est déjà estompé en entier. */}
+                  <Badge appearance="critical" importance="high" label={badge} cutoutBorder />
                 </span>
               )}
             </span>

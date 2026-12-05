@@ -22,6 +22,18 @@ describe("ToggleButtonGroup", () => {
     expect(screen.getByText("C")).toBeInTheDocument();
   });
 
+  it("should not fade the badge again when the button is disabled", () => {
+    // Le bouton désactivé est estompé en entier : un badge `disabled` multiplierait l'opacité.
+    render(
+      <ToggleButtonGroup aria-label="Options">
+        <ToggleButton id="a" badge="4" isDisabled>
+          A
+        </ToggleButton>
+      </ToggleButtonGroup>
+    );
+    expect(screen.getByText("4").className).not.toContain("disabled");
+  });
+
   it("should apply group CSS class", () => {
     const { container } = render(
       <ToggleButtonGroup aria-label="Options">

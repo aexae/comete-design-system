@@ -160,8 +160,9 @@ export const WithCutoutBorder: Story = {
     design: { type: "figma", url: figmaUrl("2953-6891") },
     docs: {
       source: {
-        code: `// Le cutoutBorder ajoute un anneau blanc autour du badge
-// → utile quand le badge est superposé à un avatar ou un fond coloré.
+        code: `// Le cutoutBorder ajoute un anneau de la couleur de la surface autour du badge,
+// utile quand le badge chevauche un avatar ou une icône. Sur une autre surface,
+// le conteneur redéfinit --badge-cutout-color-surface.
 <Badge appearance="critical" importance="high" label="99" cutoutBorder />`,
       },
     },
@@ -183,7 +184,7 @@ export const WithCutoutBorder: Story = {
         ] as BadgeAppearance[]
       ).map((appearance) => (
         <Labeled key={appearance} label={appearance}>
-          {/* Fond sombre par tuile : l'anneau du cutout reste visible, le label lisible. */}
+          {/* Tuile sombre de démonstration : l'anneau (couleur de la surface) se voit autour du badge. */}
           <div
             style={{
               display: "flex",

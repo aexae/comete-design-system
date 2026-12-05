@@ -203,6 +203,12 @@ describe("BottomNavItem", () => {
     expect(screen.getByText("3")).toBeInTheDocument();
   });
 
+  it("should not fade the badge again when the item is disabled", () => {
+    // L'item désactivé est estompé en entier : un badge `disabled` multiplierait l'opacité.
+    render(<BottomNavItem label="Messages" icon="Person" badge="3" isDisabled />);
+    expect(screen.getByText("3").className).not.toContain("disabled");
+  });
+
   it("should not render badge when not provided", () => {
     render(<BottomNavItem label="Accueil" icon="Home" />);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();

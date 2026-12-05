@@ -9,6 +9,23 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.246)
+
+- **Badge sur les tokens de composant `--badge-*`** (tokens 0.78.0). Aucun changement d'API. Couleurs
+  selon les paires déclarées des fonds : texte blanc fixe sur les fonds high (information, success,
+  accents, en sombre le texte devenait foncé, 2,2 à 3,2:1), encre fixe sur warning et turquoise,
+  `text.neutral.boldest` sur warning medium (lisible en sombre). La pastille `low` prend la couleur
+  d'icône du rôle : 3:1 sur la surface dans les deux thèmes (2,3 à 2,8:1 en sombre avant).
+- **Découpe du Badge** : la surcharge des conteneurs devient `--badge-cutout-color-surface` (était
+  `--badge-cutout-color`, variable non publiée). Popover, Drawer, ModalDialog et BottomNavItem
+  suivent. Une application qui posait `--badge-cutout-color` doit la renommer.
+- **Badge dans un ToggleButton ou un BottomNavItem désactivé** : plus d'estompage en double (0,14
+  d'opacité au lieu de 0,38), le conteneur s'estompe seul.
+- **Tokens 0.78.0, effets visibles** : fonds subtlest sombres plus profonds (950), texte de famille
+  AA dessus. Fond turquoise plein avec texte foncé (Button contained et Card bold turquoise), teal
+  plein plus soutenu en sombre, texte turquoise plus foncé en clair. Peer `>=0.78.0`.
+- **Cluster** : l'exemple de la JSDoc utilisait `<Badge>` avec des enfants, remplacé par `<Tag label>`.
+
 ### Modifié (alpha.245)
 
 - **Descriptions de composants** : chaque composant a une description qui dit ce qu'il est,

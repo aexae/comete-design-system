@@ -2,6 +2,22 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 : Badge sur les tokens de composant (alpha.246, tokens 0.78.0)
+
+- **Arbitrages** (Axel, après l'audit du Badge) : la liste de couleurs du code fait foi (information,
+  information-inverted, 5 accents), le Badge suit les paires déclarées des fonds comme neutral.bold en
+  0.77.0, la découpe reste celle du code (2 px, couleur de la surface), et les contrastes sont
+  corrigés à la source dans les tokens (« on corrige tout bien propre »). Détail des tokens dans le
+  `DECISIONS.md` de `comete-design-tokens` (0.78.0).
+- **Pastille low en couleur d'icône** (`badge.color.low.*.icon`) : un fond bold ne tenait pas 3:1 sur
+  la surface sombre. Une pastille sans texte se lit comme une icône de statut.
+- **Variables privées par apparence** : chaque classe d'apparence pose `--_high-*`, `--_medium-*` et
+  `--_low`, les classes d'importance les lisent. Plus de sélecteurs composés `.appearance.importance`.
+- **Double opacité** : ToggleButton et BottomNavItem ne passent plus `isDisabled` au Badge, leur item
+  désactivé est déjà estompé. L'Avatar le garde (le badge est frère de l'avatar estompé).
+- **Figma** : variables `badge/*` créées (63) et thème aligné. Le `❖ Badge` lui-même (84 variantes,
+  `-DEPRECATED-badge/*`) n'est pas encore reconstruit (TODO).
+
 ## 2026-12-05 — Règle de description des composants (alpha.245)
 
 - **Décision** (Axel, « feu vert sur cette règle ») : chaque composant a une description de 240

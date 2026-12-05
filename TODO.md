@@ -1,5 +1,36 @@
 # TODO
 
+## Badge : audit et migration vers les tokens de composant (2026-12-05, alpha.246, tokens 0.78.0)
+
+Audit du `❖ Badge` (Figma `341:2448`, 84 variantes, 2 734 instances) contre `src/components/Badge`.
+Code et tokens réglés en alpha.244 et 0.78.0 (DECISIONS). Reste :
+
+- **Reconstruire le `❖ Badge` Figma** sur les variables `badge/*` (créées le 2026-12-05) : API du
+  code (`appearance` information, information-inverted, 5 accents, `importance=high` au lieu de
+  `hight`), `cutoutBorder` et `isDisabled` en booléens ou en variantes réduites, disabled en
+  opacité (`badge/opacity/disabled`) au lieu de `DEPRECATED-background/disabled` et
+  `DEPRECATED-text/disabled`, anneau de 2 px `badge/cutout/*` au lieu du contour 1 px
+  `border/invisible`, calque `test✏️ {label}` à renommer. Puis migrer les 2 734 instances
+  (1 388 `critical/high/cutout`, 1 290 `success/low/cutout`, surtout Avatar et Button) avec le
+  mapping primary → information, primary (inverted) → information-inverted, accent → accentPurple.
+- **Masters Figma orphelins** : 1 366 instances portées par des masters sans page (ancien Avatar
+  `2790:*`, copie `❖ Avatar` `21435:49113`, `Button/IconButton` `11:283` et `747:3845`,
+  `List/ListItem` `468:5812`, TopNavigation `4379:15794`, BottomNavItem `14:1031`, slot
+  ListItemTrailing `20911:1573`). À supprimer avant de retirer `-DEPRECATED-badge/*`.
+- **Tag bold** : même défaut que le Badge avant alpha.246. Texte en `--text-inverted-boldest-default`
+  sur les fonds bold (information, success, accents, en sombre 2,2 à 3,2:1) et sur turquoise bold
+  (2,5:1 en clair, la paire est désormais l'encre fixe). À régler avec la migration du Tag sur ses
+  tokens de composant.
+- **information-inverted** : fond `background.field`, identique à `surface.default` en clair. Hors
+  d'un fond coloré, la pilule ne se voit pas (le texte reste lisible). Usage limité au ToggleButton
+  sélectionné, à documenter dans la story.
+- **Fonds subtlest sombres en 950** : presque confondus avec la surface sombre (1,00 à 1,29). Une
+  pilule medium ne se détache que par son libellé, à vérifier dans Figma (Tag, SectionMessage).
+- **Interligne** : le Badge garde `line-height: 1` avec une hauteur fixe, Figma pose Body/S (16).
+  Rendu identique, écart de modèle seulement.
+- **Descriptions Figma** : `pnpm figma:descriptions check` (tokens) non rejoué après la création des
+  variables `badge/*` (descriptions posées depuis le JSON, en principe identiques).
+
 ## Figma : ❖ Logo et instances supprimées (2026-12-05)
 
 Les composants sont propres (aucune instance d'un composant supprimé, plus de mode de thème
