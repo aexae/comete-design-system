@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.248)
+
+- **Avatar, badges lisibles** : sur un avatar xsmall ou small, le badge de notification et la
+  pastille de présence gardent la taille du Badge (16 px de haut, pastille de 8 px). Ils étaient
+  réduits à 50 et 75 %, soit un libellé de 6 px et une pastille de 4 px en xsmall. Les grands
+  avatars agrandissent toujours leurs badges.
+
 ### Changements cassants (BREAKING) (alpha.247)
 
 - **Drawer, tailles en px** : `narrow` 320, `medium` 480, `wide` 640 (tokens `--drawer-size-*`) au
