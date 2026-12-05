@@ -22,8 +22,9 @@ export interface BreadcrumbsProps {
 /**
  * Breadcrumbs — Comète Design System
  *
- * Fil d'Ariane indiquant la hiérarchie de navigation jusqu'à la page courante.
- * Contient des éléments `<BreadcrumbItem>`.
+ * Fil d’Ariane : chemin de la page courante dans une hiérarchie profonde, pour remonter d’un ou
+ * plusieurs niveaux. Pas pour la navigation principale (SideNav) ni pour un parcours en étapes
+ * (Stepper).
  *
  * ```tsx
  * <Breadcrumbs>

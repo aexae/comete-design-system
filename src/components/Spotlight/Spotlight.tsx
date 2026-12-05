@@ -278,9 +278,8 @@ function DefaultTourActions({
 /**
  * Spotlight — Comète Design System
  *
- * Met en surbrillance un élément cible avec un blanket troué
- * et affiche un dialog flottant pour guider l'utilisateur.
- * Idéal pour l'onboarding et la découverte de fonctionnalités.
+ * Met en lumière un élément avec une bulle explicative, pour l’onboarding ou la découverte d’une
+ * fonctionnalité. Pas pour une aide permanente (Popover) ni un message global (Banner).
  *
  * ```tsx
  * import { Spotlight } from "@aexae/comete-design-system";

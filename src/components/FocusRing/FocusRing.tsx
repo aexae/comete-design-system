@@ -66,9 +66,8 @@ const OFFSET_MAP: Record<FocusRingOffset, string> = {
 /**
  * FocusRing — Comète Design System
  *
- * Overlay visuel indiquant le focus clavier sur un élément interactif.
- * Doit être rendu à l'intérieur d'un conteneur `position: relative`.
- * Le parent est responsable de n'afficher ce composant que lors d'un focus clavier.
+ * Anneau de focus clavier du DS, pour un élément interactif construit sur mesure. Pas pour les
+ * composants du DS, qui gèrent déjà leur focus, ni comme bordure décorative.
  *
  * ```tsx
  * // Anneau extérieur (par défaut) avec coins arrondis de 4px

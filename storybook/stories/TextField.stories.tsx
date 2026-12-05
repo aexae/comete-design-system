@@ -26,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le champ de texte permet à l'utilisateur de saisir et de modifier une valeur textuelle sur une ou plusieurs lignes. Il s'intègre au système de formulaires avec label, aide contextuelle et validation.",
+          "Champ de saisie d’un texte libre court : nom, e-mail, référence, avec libellé, aide et erreur. Pas pour une recherche (SearchField), un choix dans une liste (Select) ni un oui ou non (Switch, Checkbox).",
       },
       page: () => (
         <DocsTabsPage

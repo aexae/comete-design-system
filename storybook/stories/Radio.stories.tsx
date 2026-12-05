@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les boutons radio permettent de sélectionner une seule option dans un groupe de choix mutuellement exclusifs. Ils conviennent lorsque toutes les options doivent être visibles simultanément.",
+          "Option d’un choix unique, toujours dans un RadioGroup. Pour 2 à 5 options exclusives visibles en même temps. Pas pour une option indépendante (Checkbox) ni plus de 6 options (Select).",
       },
       page: () => (
         <DocsTabsPage

@@ -73,8 +73,9 @@ const ICON_COLORS: Record<SectionMessageAppearance, IconComponentProps["color"]>
 /**
  * SectionMessage — Comète Design System
  *
- * Displays an inline message to inform, warn, or guide the user.
- * Each appearance provides a distinct background color and default icon.
+ * Message dans le flux, à côté de ce qu’il concerne : aide, avertissement, erreur ou succès d’une
+ * section ou d’un formulaire. Pas pour toute l’application (Banner) ni un retour après action
+ * (Snackbar).
  *
  * ```tsx
  * <SectionMessage appearance="warning" title="Attention">

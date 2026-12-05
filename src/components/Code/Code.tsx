@@ -21,7 +21,8 @@ export interface CodeProps {
 /**
  * Code — Comète Design System
  *
- * Met en évidence des fragments de code inline dans le texte courant.
+ * Fragment technique dans une phrase : nom de variable, valeur, raccourci clavier, identifiant.
+ * Pas pour un bloc de code multiligne ni pour simplement mettre en gras : utiliser Text.
  *
  * ```tsx
  * import { Code } from "@aexae/comete-design-system";

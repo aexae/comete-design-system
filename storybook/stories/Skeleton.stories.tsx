@@ -35,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les squelettes sont des formes de substitution animées qui occupent l'espace du contenu pendant son chargement. Ils réduisent la perception d'attente en préfigurant la mise en page finale.",
+          "Silhouette animée du contenu à venir, affichée pendant son chargement quand sa structure est connue : liste, carte, texte. Pas pour une progression mesurable (ProgressBar) ni un contenu vide (InformativeState).",
       },
       page: () => (
         <DocsTabsPage

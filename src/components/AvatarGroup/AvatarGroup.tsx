@@ -71,8 +71,9 @@ export interface AvatarGroupItem {
 /**
  * AvatarGroup — Comète Design System
  *
- * Displays a horizontal stack of overlapping avatars with an optional "+N"
- * overflow indicator.
+ * Pile compacte d’avatars avec un compteur +N. Pour montrer un ensemble de personnes :
+ * participants, assignés, équipe. Pas pour une seule personne (Avatar) ni une liste détaillée avec
+ * noms et actions (List).
  *
  * ```tsx
  * // Display only

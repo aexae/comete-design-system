@@ -44,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "La modale est une fenêtre superposée qui interrompt le flux principal pour demander une confirmation, afficher un formulaire ou présenter un contenu critique. Elle bloque l'interaction avec la page sous-jacente jusqu'à sa fermeture.",
+          "Fenêtre modale qui interrompt la page pour une décision ou une tâche courte : confirmation, saisie brève. Pas pour un contenu long (Drawer) ni un message non bloquant (Snackbar, SectionMessage).",
       },
       page: () => (
         <DocsTabsPage

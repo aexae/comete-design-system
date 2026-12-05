@@ -69,8 +69,9 @@ const DEFAULT_ICONS: Record<SnackbarAppearance, IconName> = {
 /**
  * Snackbar — Comète Design System
  *
- * Notification transitoire à fond coloré. Icône contextuelle résolue selon
- * l'apparence, message, action optionnelle et fermeture optionnelle.
+ * Notification brève et temporaire après une action : enregistré, supprimé, échec d’envoi, avec «
+ * Annuler » ou « Réessayer » si utile. Pas pour un message durable (Banner) ni une décision
+ * (ModalDialog).
  *
  * ```tsx
  * <Snackbar appearance="success">Sauvegarde effectuée.</Snackbar>

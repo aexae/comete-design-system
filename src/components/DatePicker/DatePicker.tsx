@@ -108,7 +108,9 @@ function formatDateLong(date: CalendarDate, locale: string): string {
 /**
  * DatePicker — Comète Design System
  *
- * Sélecteur de date avec deux modes d'interaction et deux modes de sélection.
+ * Champ de date avec calendrier déroulant, pour saisir une date ou une période dans un formulaire.
+ * Pas pour un mois, une semaine ou une année entière (MonthPicker, WeekPicker, YearPicker) ni une
+ * heure (TimePicker).
  *
  * **Modes d'interaction** :
  * - **Saisie** (`isEditable={true}`, défaut) : champ segmenté éditable (`JJ/MM/AAAA`)

@@ -44,8 +44,9 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "className" | "styl
 /**
  * Popover — Comète Design System
  *
- * Overlay flottant positionné automatiquement par React Aria.
- * À utiliser avec un `DialogTrigger` ou `MenuTrigger` comme parent.
+ * Panneau flottant ancré à un déclencheur, qui peut contenir des éléments interactifs : détails,
+ * mini-formulaire, aide. Pas pour une liste d’actions (Menu) ni une décision bloquante
+ * (ModalDialog).
  *
  * ```tsx
  * import { Popover } from "@aexae/comete-design-system";

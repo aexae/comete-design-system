@@ -242,7 +242,8 @@ function weekToOrdinal(week: number, year: number): number {
 /**
  * WeekPicker — Comète Design System
  *
- * Sélecteur de semaine ISO avec deux modes d'interaction × deux modes de sélection.
+ * Choix d’une semaine ou d’une période de semaines, unité de travail du planning : feuilles de
+ * temps, rapports hebdomadaires. Pas pour un jour précis (DatePicker) ni un mois (MonthPicker).
  *
  * **Modes d'interaction** :
  * - **Saisie** (`isEditable={true}`, défaut) : champ texte + icône calendrier.

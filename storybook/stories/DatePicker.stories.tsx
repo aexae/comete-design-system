@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur de date permet de choisir une date via un champ de saisie couplé à un calendrier déroulant. Il garantit un format de date cohérent et réduit les erreurs de saisie.",
+          "Champ de date avec calendrier déroulant, pour saisir une date ou une période dans un formulaire. Pas pour un mois, une semaine ou une année entière (MonthPicker, WeekPicker, YearPicker) ni une heure (TimePicker).",
       },
       page: () => (
         <DocsTabsPage

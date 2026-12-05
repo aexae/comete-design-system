@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ScrollArea, Card, Divider, Text } from "@aexae/comete-design-system/components";
 import { Labeled, LabeledRow } from "./_labeled";
+import { GuidelinesFlat } from "./_guidelines";
+import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -11,9 +13,34 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
+      page: () => (
+        <DocsTabsPage
+          guidelines={
+            <GuidelinesFlat
+              when={[
+                "Un panneau, une liste ou un menu de hauteur fixe dont le contenu dépasse.",
+                "Quand l’ascenseur ne doit pas prendre de place ni décaler le contenu.",
+              ]}
+              avoid={[
+                "Le défilement de la page entière : laisser le navigateur.",
+                "Un contenu court qui tient dans son conteneur : pas de zone défilante inutile.",
+                "Deux zones défilantes imbriquées dans le même axe.",
+              ]}
+              best={[
+                "Donner une hauteur ou une hauteur maximale au conteneur, sinon rien ne défile.",
+                "Un seul axe de défilement quand c’est possible (`axis`).",
+              ]}
+              accessibility={[
+                "Le défilement reste natif : molette, doigt et clavier fonctionnent.",
+                "Une zone défilante qui reçoit le focus doit avoir un nom accessible (`aria-label`).",
+              ]}
+            />
+          }
+        />
+      ),
       description: {
         component:
-          "Zone défilante dont l'ascenseur est **rendu par le composant** plutôt que laissé au navigateur. Le défilement reste natif — molette, doigt, clavier — et le contenu n'est jamais déplacé par transformation. Trois choses que l'ascenseur natif ne sait pas faire : **flotter au-dessus du contenu** sans lui prendre de place (les navigateurs ont retiré `overflow: overlay`), **paraître pendant le défilement** puis s'estomper (CSS n'a pas de pseudo-classe « en train de défiler »), et **réagir au survol de façon fiable** (Chrome ne repeint pas `::-webkit-scrollbar-thumb` quand l'état change).",
+          "Zone défilante dont l’ascenseur, dessiné par le DS, flotte au-dessus du contenu. Pour un panneau, une liste ou un menu de hauteur fixe. Pas pour le défilement de la page entière, laissé au navigateur.\n\nL'ascenseur est **rendu par le composant** plutôt que laissé au navigateur. Le défilement reste natif — molette, doigt, clavier — et le contenu n'est jamais déplacé par transformation. Trois choses que l'ascenseur natif ne sait pas faire : **flotter au-dessus du contenu** sans lui prendre de place (les navigateurs ont retiré `overflow: overlay`), **paraître pendant le défilement** puis s'estomper (CSS n'a pas de pseudo-classe « en train de défiler »), et **réagir au survol de façon fiable** (Chrome ne repeint pas `::-webkit-scrollbar-thumb` quand l'état change).",
       },
     },
     design: { type: "figma", url: figmaUrl("4559:6522") },

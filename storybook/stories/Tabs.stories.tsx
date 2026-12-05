@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les onglets organisent le contenu en panneaux alternatifs accessibles depuis une barre de navigation horizontale. Ils permettent de basculer entre des vues liées sans quitter la page.",
+          "Onglets pour passer d’une vue à une autre de même niveau dans un même contexte : détails, activité, paramètres. Pas pour des sections lues ensemble (Accordion), un parcours (Stepper) ou la navigation (SideNav).",
       },
       page: () => (
         <DocsTabsPage

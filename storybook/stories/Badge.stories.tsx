@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les badges sont de petits indicateurs numériques ou visuels rattachés à un élément pour signaler une quantité, un statut ou une notification non lue. Ils attirent l'attention sans interrompre le flux de lecture.",
+          "Petit indicateur greffé sur un élément : compteur, statut ou pastille de présence. Pour signaler des notifications ou un nombre d’éléments. Pas pour étiqueter un contenu : utiliser Tag.",
       },
       page: () => (
         <DocsTabsPage

@@ -170,7 +170,9 @@ function monthToOrdinal(month: number, year: number): number {
 /**
  * MonthPicker — Comète Design System
  *
- * Sélecteur de mois avec deux modes d'interaction × deux modes de sélection.
+ * Choix d’un mois ou d’une période de mois, sans descendre au jour : facturation, rapports
+ * mensuels. Pas pour une date précise (DatePicker) ni une semaine ou une année (WeekPicker,
+ * YearPicker).
  *
  * **Modes d'interaction** :
  * - **Saisie** (`isEditable={true}`, défaut) : champs texte éditables + icône calendrier.

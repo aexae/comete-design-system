@@ -37,10 +37,10 @@ export interface ProgressIndicatorProps {
 // Composant
 
 /**
- * ProgressIndicator — Comete Design System
+ * ProgressIndicator — Comète Design System
  *
- * Affiche un indicateur de progression sous forme de points.
- * Montre a l'utilisateur ou il se trouve dans un parcours multi-etapes.
+ * Points qui indiquent la position dans une courte suite d’écrans : onboarding, carrousel. Pas
+ * pour un parcours aux étapes nommées (Stepper) ni un avancement chiffré (ProgressBar).
  *
  * Navigation clavier : Tab entre dans le composant, puis les fleches
  * gauche/droite deplacent le focus et selectionnent le dot.

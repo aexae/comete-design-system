@@ -60,7 +60,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le fil d'Ariane affiche le chemin de navigation hiérarchique menant à la page courante. Il permet à l'utilisateur de remonter facilement dans l'arborescence du site.",
+          "Fil d’Ariane : chemin de la page courante dans une hiérarchie profonde, pour remonter d’un ou plusieurs niveaux. Pas pour la navigation principale (SideNav) ni pour un parcours en étapes (Stepper).",
       },
       page: () => (
         <DocsTabsPage

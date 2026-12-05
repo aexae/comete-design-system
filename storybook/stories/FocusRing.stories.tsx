@@ -62,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le focus ring affiche un contour visible autour de l'élément qui détient le focus clavier. Il garantit l'accessibilité en rendant la navigation au clavier perceptible pour tous les utilisateurs.",
+          "Anneau de focus clavier du DS, pour un élément interactif construit sur mesure. Pas pour les composants du DS, qui gèrent déjà leur focus, ni comme bordure décorative.",
       },
       page: () => (
         <DocsTabsPage

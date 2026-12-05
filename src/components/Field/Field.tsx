@@ -31,8 +31,8 @@ export interface FieldProps {
 /**
  * Field — Comète Design System
  *
- * Wrapper de formulaire générique. Fournit un label, un emplacement
- * pour le contrôle et un message optionnel (neutre, succès, erreur).
+ * Structure d’un champ de formulaire : libellé, aide, message d’erreur et mention obligatoire
+ * autour d’un contrôle. Pas pour un message global au formulaire : utiliser SectionMessage.
  *
  * ```tsx
  * import { Field, TextField } from "@aexae/comete-design-system";

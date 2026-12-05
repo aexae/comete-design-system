@@ -40,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "L'indicateur de progression circulaire signale qu'une opération est en cours de traitement. Il convient aux chargements localisés ou aux états d'attente dans un espace restreint.",
+          "Points qui indiquent la position dans une courte suite d’écrans : onboarding, carrousel. Pas pour un parcours aux étapes nommées (Stepper) ni un avancement chiffré (ProgressBar).",
       },
       page: () => (
         <DocsTabsPage

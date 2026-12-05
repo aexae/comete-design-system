@@ -26,7 +26,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "La navigation latérale affiche la structure hiérarchique de l'application dans un panneau vertical permanent (déployé ou en rail). Elle permet de naviguer entre les sections et sous-sections tout en visualisant la position courante.\n\n" +
+          "Navigation principale latérale, déployée ou en rail, pour les sections de l’application. Dès le breakpoint laptop sur le web, dès tablet dans l’application. En dessous, utiliser BottomNav ou un Drawer." +
           "**Règles par contexte et largeur** — le DS ne pose aucune media query, l'app choisit le mode. Trois axes **indépendants** (voir plus bas) : ici, le composant de navigation.\n\n" +
           "| Largeur | Web | Application |\n| --- | --- | --- |\n" +
           `| < \`tablet\` (${BREAKPOINTS.tablet} px) | bouton LeftPanelOpen + \`Drawer\` à gauche | **BottomNav** |\n` +

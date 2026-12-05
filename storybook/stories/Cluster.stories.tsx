@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le cluster dispose ses éléments enfants sur un axe horizontal avec retour à la ligne automatique et espacement régulier. Il est idéal pour aligner des tags, badges ou boutons dont le nombre peut varier.",
+          "Aligne des éléments en ligne avec retour à la ligne automatique : tags, filtres, actions en nombre variable. Pas pour un empilement sur une seule ligne ou colonne (Stack) ni une grille en colonnes (Grid).",
       },
       page: () => (
         <DocsTabsPage

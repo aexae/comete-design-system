@@ -26,7 +26,7 @@ const meta: Meta<typeof Spotlight> = {
     docs: {
       description: {
         component:
-          "Le spotlight met en lumière un élément de l'interface en assombrissant le reste de la page, accompagné d'une bulle explicative. Il est utilisé dans les parcours guidés et les tutoriels d'onboarding.",
+          "Met en lumière un élément avec une bulle explicative, pour l’onboarding ou la découverte d’une fonctionnalité. Pas pour une aide permanente (Popover) ni un message global (Banner).",
       },
       page: () => (
         <DocsTabsPage

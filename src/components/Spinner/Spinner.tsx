@@ -204,8 +204,9 @@ export interface SpinnerProps {
 /**
  * Spinner — Comète Design System
  *
- * Indicateur de chargement indéterminé en forme de comète. Utilisé seul ou dans les composants
- * (`Button`, `TextField`, `Select`) pour signaler une attente.
+ * Indicateur de chargement en forme de comète, pour une attente courte de durée inconnue dans une
+ * zone précise : bouton, champ, panneau. Pas pour une durée mesurable (ProgressBar) ni une
+ * structure connue (Skeleton).
  *
  * ```tsx
  * import { Spinner } from "@aexae/comete-design-system";

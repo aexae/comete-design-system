@@ -41,7 +41,9 @@ export interface RadioGroupProps extends Omit<
 /**
  * RadioGroup — Comète Design System
  *
- * Groupe de boutons radio mutuellement exclusifs.
+ * Groupe de boutons radio pour un choix unique parmi quelques options visibles, validé avec le
+ * formulaire. Pas pour plusieurs choix (CheckboxGroup), plus de 6 options (Select) ni un on/off
+ * immédiat (Switch).
  *
  * ```tsx
  * <RadioGroup value={value} onChange={setValue} aria-label="Choix">
@@ -72,8 +74,8 @@ RadioGroup.displayName = "RadioGroup";
 /**
  * Radio — Comète Design System
  *
- * Bouton radio accessible avec label et description optionnels.
- * Doit être utilisé à l'intérieur d'un `RadioGroup`.
+ * Option d’un choix unique, toujours dans un RadioGroup. Pour 2 à 5 options exclusives visibles en
+ * même temps. Pas pour une option indépendante (Checkbox) ni plus de 6 options (Select).
  *
  * ```tsx
  * <Radio value="option-a" label="Option A" description="Description" />

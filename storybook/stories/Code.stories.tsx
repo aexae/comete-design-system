@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le composant code affiche des extraits de code source ou des valeurs techniques dans une police à chasse fixe. Il distingue visuellement le contenu technique du reste du texte.",
+          "Fragment technique dans une phrase : nom de variable, valeur, raccourci clavier, identifiant. Pas pour un bloc de code multiligne ni pour simplement mettre en gras : utiliser Text.",
       },
       page: () => (
         <DocsTabsPage

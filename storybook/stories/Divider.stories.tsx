@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le séparateur est une ligne horizontale ou verticale qui délimite visuellement des groupes de contenu ou des sections. Il apporte de la structure sans ajouter de poids visuel.",
+          "Trait qui sépare deux groupes de contenu, horizontal ou vertical, sans ajouter de poids. Pas pour encadrer un bloc : utiliser Card. Pas d’empilement de traits pour créer de l’espace : utiliser Stack.",
       },
       page: () => (
         <DocsTabsPage

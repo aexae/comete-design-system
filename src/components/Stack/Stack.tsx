@@ -63,9 +63,9 @@ export interface StackProps {
 /**
  * Stack — Comète Design System
  *
- * Primitive de layout flex 1D. S'utilise pour empiler des éléments
- * verticalement (par défaut) ou horizontalement avec un espacement
- * uniforme issu des tokens `--space*`.
+ * Empile des éléments dans une seule direction avec un espacement régulier : contenu d’une carte,
+ * champs d’un formulaire, sections. Pas pour des éléments qui passent à la ligne (Cluster) ni une
+ * grille (Grid).
  *
  * ```tsx
  * import { Stack } from "@aexae/comete-design-system";

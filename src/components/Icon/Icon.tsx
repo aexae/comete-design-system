@@ -42,8 +42,9 @@ export interface IconComponentProps {
 /**
  * Icon — Comète Design System
  *
- * Renders an icon from `@aexae/comete-icons` by name.
- * Wraps the SVG in a `<span>` for easy CSS positioning.
+ * Pictogramme de la bibliothèque Comète, qui renforce une action, un statut ou un libellé. Pas
+ * pour une icône mise en avant sur une tuile (IconTile), une image narrative (Illustration) ou une
+ * marque (Logo).
  *
  * ```tsx
  * import { Icon } from "@aexae/comete-design-system";

@@ -49,7 +49,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le popup affiche un contenu court dans une bulle attachée à un élément déclencheur, comme un tooltip enrichi. Il se ferme automatiquement lorsque l'utilisateur clique ailleurs ou déplace le focus.",
+          "Brique de positionnement d’un contenu flottant par rapport à un déclencheur, sans gestion de dialogue. Pour construire un calque sur mesure. Pas pour un panneau interactif (Popover) ni des actions (Menu).",
       },
       page: () => (
         <DocsTabsPage

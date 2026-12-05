@@ -35,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le bleed permet à un élément de déborder au-delà des marges de son conteneur parent. Il est utile pour étendre une image ou un fond de bord à bord sans rompre la grille de mise en page.",
+          "Fait déborder un contenu au-delà du padding de son conteneur. Pour un média, un fond ou un séparateur bord à bord. Pas pour un simple espacement : utiliser Stack, ni pour la mise en page générale (Page, Grid).",
       },
       page: () => (
         <DocsTabsPage

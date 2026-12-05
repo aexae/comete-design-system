@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le champ est le conteneur structurant d'un élément de formulaire : il associe un label, un message d'aide ou d'erreur et un indicateur obligatoire à un contrôle de saisie.",
+          "Structure d’un champ de formulaire : libellé, aide, message d’erreur et mention obligatoire autour d’un contrôle. Pas pour un message global au formulaire : utiliser SectionMessage.",
       },
       page: () => (
         <DocsTabsPage

@@ -262,7 +262,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le calendrier affiche une grille de dates permettant la consultation et la sélection de jours, semaines ou périodes. Il sert de base aux sélecteurs de dates et aux vues de planification.",
+          "Grille de dates affichée en permanence, pour choisir un jour, une semaine, un mois ou une période en voyant les dates voisines. Pas pour une date dans un formulaire : utiliser DatePicker.",
       },
       page: () => (
         <DocsTabsPage

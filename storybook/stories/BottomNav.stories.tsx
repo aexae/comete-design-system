@@ -38,7 +38,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "La barre de navigation inférieure offre un accès rapide aux sections principales d'une application mobile. Elle reste fixe en bas de l'écran et met en évidence la section active.",
+          "Navigation principale de l’application mobile, fixée en bas d’écran : 3 à 5 destinations et une action centrale. Sous le breakpoint tablet uniquement. Au-delà, utiliser SideNav.",
       },
       page: () => (
         <DocsTabsPage

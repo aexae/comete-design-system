@@ -80,10 +80,9 @@ export interface ScrollAreaProps {
 /**
  * ScrollArea — Comète Design System
  *
- * Zone défilante dont l'ascenseur est **rendu par le composant** plutôt que
- * laissé au navigateur. Le défilement, lui, reste natif : molette, doigt,
- * clavier et barre d'espace fonctionnent sans qu'on y touche, et le contenu
- * n'est jamais déplacé par transformation.
+ * Zone défilante dont l’ascenseur, dessiné par le DS, flotte au-dessus du contenu. Pour un
+ * panneau, une liste ou un menu de hauteur fixe. Pas pour le défilement de la page entière, laissé
+ * au navigateur.
  *
  * Trois choses que l'ascenseur natif ne sait pas faire :
  *

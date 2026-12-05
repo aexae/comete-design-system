@@ -97,7 +97,8 @@ function formatTime(time: TimeValue, showSeconds: boolean, hourCycle?: 12 | 24):
 /**
  * TimePicker — Comète Design System
  *
- * Champ de saisie d'heure avec deux modes :
+ * Champ d’heure segmenté, seul ou avec une date : rendez-vous, horaire de vacation. Suit le format
+ * 12 h ou 24 h de la langue. Pas pour une date (DatePicker) ni une durée.
  *
  * **Saisie** (`isEditable={true}`, défaut) :
  * ```

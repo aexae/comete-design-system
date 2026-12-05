@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "La grille organise le contenu en colonnes et rangées selon un système de mise en page structuré. Elle assure un alignement cohérent et s'adapte aux différentes tailles d'écran.",
+          "Grille de colonnes responsive : tableaux de bord, galeries de cartes, formulaires en colonnes. Pas pour un empilement dans une seule direction (Stack) ni des éléments de tailles variées qui passent à la ligne (Cluster).",
       },
       page: () => (
         <DocsTabsPage

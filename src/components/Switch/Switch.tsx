@@ -96,9 +96,9 @@ function renderGlyph(
 /**
  * Switch — Comète Design System
  *
- * Interrupteur binaire accessible (React Aria). Idéal pour une préférence
- * on/off à effet immédiat (contrairement à Checkbox qui nécessite typiquement
- * une soumission de formulaire).
+ * Interrupteur on/off dont l’effet est immédiat, sans validation : préférence, activation d’une
+ * option. Pas pour un choix validé avec un formulaire (Checkbox) ni un choix entre plusieurs
+ * options (RadioGroup).
  *
  * ```tsx
  * <Switch defaultChecked>Notifications</Switch>

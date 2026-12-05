@@ -252,8 +252,9 @@ MenuPopover.displayName = "MenuPopover";
 /**
  * Menu — Comète Design System
  *
- * Liste d'items de menu accessible. Gère la navigation clavier,
- * la sélection et le focus automatiquement via React Aria.
+ * Liste d’actions ouverte depuis un bouton ou un clic droit, avec sections et sous-menus : menu «
+ * … », actions de ligne. Pas pour choisir une valeur de formulaire (Select) ni naviguer entre des
+ * vues (Tabs).
  *
  * ```tsx
  * // Menu classique

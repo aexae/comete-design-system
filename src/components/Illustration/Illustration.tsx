@@ -31,8 +31,8 @@ export interface IllustrationComponentProps {
 /**
  * Illustration — Comète Design System
  *
- * Renders a multicolor illustration from `@aexae/comete-illustrations` by name.
- * Wraps the SVG in a `<span>` for easy CSS positioning.
+ * Image narrative en couleurs, pour un état vide, un succès, une erreur ou un onboarding, souvent
+ * dans un InformativeState. Pas pour un pictogramme fonctionnel (Icon) ni une marque (Logo).
  *
  * ```tsx
  * import { Illustration } from "@aexae/comete-design-system";

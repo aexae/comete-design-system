@@ -58,7 +58,7 @@ const meta: Meta<AvatarGroupProps> = {
     docs: {
       description: {
         component:
-          "Le groupe d'avatars affiche plusieurs avatars superposés pour représenter un ensemble d'utilisateurs. Il condense l'information en montrant les premiers membres et un compteur pour le reste.",
+          "Pile compacte d’avatars avec un compteur +N. Pour montrer un ensemble de personnes : participants, assignés, équipe. Pas pour une seule personne (Avatar) ni une liste détaillée avec noms et actions (List).",
       },
       page: () => (
         <DocsTabsPage

@@ -44,10 +44,9 @@ export interface InputContainerProps {
 /**
  * InputContainer — Comète Design System
  *
- * Conteneur visuel partagé par tous les champs de saisie (TextField,
- * DatePicker, TimePicker, TextArea, etc.). Gère l'apparence (bordure,
- * radius, padding), les états visuels (hover, focus-within, disabled,
- * invalid) et la taille compacte.
+ * Cadre visuel commun des champs : bordure, fond, états de focus, d’erreur et désactivé. Pour
+ * construire un champ sur mesure. Pas pour un champ standard : utiliser TextField, Select ou
+ * DatePicker.
  *
  * Ne contient aucune logique Aria — chaque composant de saisie
  * compose InputContainer avec ses propres primitives.

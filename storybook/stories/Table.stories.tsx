@@ -49,7 +49,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les tableaux organisent des données structurées en lignes et colonnes pour faciliter la comparaison et l'analyse. Ils supportent le tri, la pagination et la sélection pour manipuler de grands jeux de données.",
+          "Données en lignes et colonnes, à trier, comparer et sélectionner : listes d’entités, rapports. Avec pagination pour les grands volumes. Pas pour une seule information par ligne : utiliser List.",
       },
       page: () => (
         <DocsTabsPage

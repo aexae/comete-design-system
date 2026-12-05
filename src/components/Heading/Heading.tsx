@@ -68,8 +68,8 @@ const DEFAULT_AS: Record<HeadingSize, HeadingAs> = {
 /**
  * Heading — Comète Design System
  *
- * Titre sémantique. Chaque `size` mappe automatiquement vers une balise
- * HTML h1–h6. Utilisez `as` pour découpler le style de la hiérarchie HTML.
+ * Titre de page ou de section, du niveau h1 au h6, qui structure le document pour la lecture et
+ * l’accessibilité. Pas pour du texte courant (Text) ni une accroche très grande (Hero).
  *
  * ```tsx
  * import { Heading } from "@aexae/comete-design-system";

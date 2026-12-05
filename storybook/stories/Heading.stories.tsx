@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le heading affiche un titre hiérarchique (h1 à h6) avec les styles typographiques du design system. Il structure le contenu et facilite la navigation par les technologies d'assistance.",
+          "Titre de page ou de section, du niveau h1 au h6, qui structure le document pour la lecture et l’accessibilité. Pas pour du texte courant (Text) ni une accroche très grande (Hero).",
       },
       page: () => (
         <DocsTabsPage

@@ -25,8 +25,8 @@ export interface ButtonGroupProps {
 /**
  * ButtonGroup — Comète Design System
  *
- * Regroupe un ensemble de `Button` liés dans un layout horizontal.
- * Rend un `div[role="group"]` avec un gap de `var(--space100)`.
+ * Aligne 2 ou 3 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas
+ * pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).
  *
  * ```tsx
  * <ButtonGroup aria-label="Actions">

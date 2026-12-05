@@ -59,9 +59,9 @@ export interface TabPanelProps extends Omit<AriaTabPanelProps, "className" | "st
 /**
  * Tabs — Comète Design System
  *
- * Composant d'onglets accessible basé sur React Aria.
- * Composé de quatre sous-composants : `Tabs` (racine), `TabList` (liste des onglets),
- * `Tab` (onglet individuel) et `TabPanel` (contenu associé).
+ * Onglets pour passer d’une vue à une autre de même niveau dans un même contexte : détails,
+ * activité, paramètres. Pas pour des sections lues ensemble (Accordion), un parcours (Stepper) ou
+ * la navigation (SideNav).
  *
  * ```tsx
  * <Tabs defaultSelectedKey="details">

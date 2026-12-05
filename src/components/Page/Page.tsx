@@ -197,12 +197,19 @@ const PageContext = createContext<PageContextValue>({
 // -----------------------------------------------------------------------
 // Composant principal
 
+const CONTENT_WIDTH_CLASS: Record<PageContentWidth, string | undefined> = {
+  full: undefined,
+  wide: styles.contentWide,
+  medium: styles.contentMedium,
+  narrow: styles.contentNarrow,
+};
+
 /**
  * Page — Comète Design System
  *
- * Gabarit de page : container flex vertical qui compose une `Page.Bar`, un
- * `Page.Toolbar` optionnel et un `Page.Body` extensible. S'utilise typiquement
- * dans le slot principal d'une AppShell.
+ * Squelette d’un écran d’application : barre de page, barre d’outils facultative et corps. Pour
+ * toutes les pages, avec une largeur de contenu commune. Pas pour un bloc à l’intérieur d’une
+ * page : utiliser Stack ou Grid.
  *
  * Le layout **porte lui-même les actions globales** (notifications, réglages,
  * avatar) : définies une seule fois via `globalActions`, elles sont injectées
@@ -224,13 +231,6 @@ const PageContext = createContext<PageContextValue>({
  * </Page>
  * ```
  */
-const CONTENT_WIDTH_CLASS: Record<PageContentWidth, string | undefined> = {
-  full: undefined,
-  wide: styles.contentWide,
-  medium: styles.contentMedium,
-  narrow: styles.contentNarrow,
-};
-
 export function Page({
   children,
   contentWidth = "full",

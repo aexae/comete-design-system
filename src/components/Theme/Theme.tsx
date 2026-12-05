@@ -24,6 +24,11 @@ export interface ThemeProps extends HTMLAttributes<HTMLDivElement> {
 // Composant
 
 /**
+ * Theme — Comète Design System
+ *
+ * Pose le thème clair ou sombre sur un bloc, quel que soit celui de la page : aperçu côte à côte,
+ * encart inversé. Pas pour le thème de toute l’application : utiliser ThemeProvider.
+ *
  * Theme — thème un bloc en clair ou en sombre, quel que soit le thème de la page.
  *
  * ```tsx

@@ -62,7 +62,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le composant logo affiche l'identité visuelle de la marque dans les dimensions et les couleurs normalisées du design system. Il garantit un usage cohérent du logo sur tous les points de contact.",
+          "Logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence et le format adaptés au fond. Pas pour représenter une personne (Avatar) ni pour illustrer une action (Icon).",
       },
       page: () => (
         <DocsTabsPage

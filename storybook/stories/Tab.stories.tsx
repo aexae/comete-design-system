@@ -5,6 +5,7 @@ import { Tabs, TabList, Tab, TabPanel } from "@aexae/comete-design-system/compon
 import type { IconName } from "@aexae/comete-icons";
 import { iconRegistry } from "@aexae/comete-icons";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { GuidelinesFlat } from "./_guidelines";
 
 // -----------------------------------------------------------------------
 // Figma
@@ -45,7 +46,31 @@ const meta = {
   ],
   parameters: {
     docs: {
-      page: () => <DocsTabsPage />,
+      page: () => (
+        <DocsTabsPage
+          guidelines={
+            <GuidelinesFlat
+              when={[
+                "Un onglet d’une TabList : libellé court qui nomme la vue, icône facultative.",
+                "Un état sélectionné qui reflète la vue affichée dans le TabPanel associé.",
+              ]}
+              avoid={[
+                "Une action ponctuelle → Button.",
+                "Une destination de navigation principale → SideNavItem ou BottomNav.Item.",
+                "Un libellé long : il est tronqué, préférer un mot ou deux.",
+              ]}
+              best={[
+                "Toujours un TabPanel par Tab, avec le même `id`.",
+                "Des libellés parallèles (noms, pas de verbes) et dans un ordre stable.",
+              ]}
+              accessibility={[
+                "Flèches gauche et droite pour passer d’un onglet à l’autre, gérées par React Aria.",
+                "Un onglet désactivé reste visible : expliquer pourquoi à côté si besoin.",
+              ]}
+            />
+          }
+        />
+      ),
     },
     layout: "centered",
     design: {

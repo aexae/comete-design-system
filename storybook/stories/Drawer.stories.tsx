@@ -58,7 +58,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le drawer est un panneau latéral qui coulisse depuis le bord de l'écran pour afficher du contenu secondaire ou des actions contextuelles. Il préserve le contexte de la page principale tout en offrant un espace dédié.",
+          "Panneau qui glisse depuis un bord, pour une tâche secondaire sans quitter la page : détails, filtres, édition. Pas pour une décision courte et bloquante (ModalDialog) ni un complément ancré (Popover).",
       },
       page: () => (
         <DocsTabsPage

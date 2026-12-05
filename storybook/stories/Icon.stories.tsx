@@ -88,7 +88,7 @@ const meta: Meta<IconComponentProps> = {
     docs: {
       description: {
         component:
-          "Les icônes sont des symboles graphiques compacts qui renforcent la compréhension d'une action, d'un statut ou d'un concept. Elles accompagnent le texte pour améliorer la lisibilité et la rapidité de lecture.",
+          "Pictogramme de la bibliothèque Comète, qui renforce une action, un statut ou un libellé. Pas pour une icône mise en avant sur une tuile (IconTile), une image narrative (Illustration) ou une marque (Logo).",
       },
       page: () => (
         <DocsTabsPage

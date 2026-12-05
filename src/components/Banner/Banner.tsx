@@ -38,8 +38,9 @@ export interface BannerProps {
 /**
  * Banner — Comète Design System
  *
- * Barre de notification pleine largeur affichant un message d'avertissement
- * ou critique avec une icône contextuelle.
+ * Message pleine largeur en haut de l’écran, qui concerne toute l’application : maintenance,
+ * quota, alerte système. Pas pour une section précise (SectionMessage) ni un retour après action
+ * (Snackbar).
  *
  * ```tsx
  * <Banner appearance="warning">Mise à jour programmée ce soir à 22h.</Banner>

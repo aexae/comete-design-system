@@ -276,8 +276,8 @@ export interface ListItemTrailingProps {
 /**
  * List — Comète Design System
  *
- * Liste verticale composable. La sémantique HTML est un `<ul>` ;
- * chaque `ListItem`/`ListItemButton`/`ListHead` rend un `<li>`.
+ * Liste verticale d’éléments homogènes : entités, réglages, fichiers, navigation, avec une action
+ * par ligne si besoin. Pas pour comparer plusieurs colonnes de données : utiliser Table.
  *
  * ```tsx
  * <List aria-label="Notifications">

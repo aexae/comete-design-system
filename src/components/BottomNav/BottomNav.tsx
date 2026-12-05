@@ -40,8 +40,8 @@ export interface BottomNavProps {
 /**
  * BottomNav — Comète Design System
  *
- * Barre de navigation fixe affichée en bas d'écran sur mobile. Contient des
- * `<BottomNavItem>` représentant les sections principales.
+ * Navigation principale de l’application mobile, fixée en bas d’écran : 3 à 5 destinations et une
+ * action centrale. Sous le breakpoint tablet uniquement. Au-delà, utiliser SideNav.
  *
  * Peut aussi recevoir UNE `<BottomNav.Action>` (bouton d'action central / FAB).
  * Dans ce cas la barre **réserve automatiquement l'emplacement central** et la

@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur d'année permet de choisir une année sans descendre au niveau du mois ou du jour. Il convient aux rapports annuels, filtres historiques et vues agrégées longue période.",
+          "Choix d’une année ou d’une période d’années : exercice, archives, rapports annuels. Pas pour une date ou un mois précis (DatePicker, MonthPicker) ni une semaine (WeekPicker).",
       },
       page: () => (
         <DocsTabsPage

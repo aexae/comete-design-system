@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur d'heure permet de choisir une heure et des minutes via un champ de saisie ou un panneau déroulant. Il assure un format horaire cohérent et réduit les erreurs de saisie.",
+          "Champ d’heure segmenté, seul ou avec une date : rendez-vous, horaire de vacation. Suit le format 12 h ou 24 h de la langue. Pas pour une date (DatePicker) ni une durée.",
       },
       page: () => (
         <DocsTabsPage

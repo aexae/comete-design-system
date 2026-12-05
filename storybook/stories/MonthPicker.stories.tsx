@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur de mois permet de choisir un mois et une année sans descendre au niveau du jour. Il convient aux rapports, filtres et vues agrégées par période mensuelle.",
+          "Choix d’un mois ou d’une période de mois, sans descendre au jour : facturation, rapports mensuels. Pas pour une date précise (DatePicker) ni une semaine ou une année (WeekPicker, YearPicker).",
       },
       page: () => (
         <DocsTabsPage

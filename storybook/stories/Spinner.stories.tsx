@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le spinner, en forme de comète, signale un chargement dont la durée est inconnue. Il reprend la couleur du texte parent (`inherit`), s’affiche en clair sur fond foncé (`inverted`) ou reprend le dégradé jaune du logo (`comete`).",
+          "Indicateur de chargement en forme de comète, pour une attente courte de durée inconnue dans une zone précise : bouton, champ, panneau. Pas pour une durée mesurable (ProgressBar) ni une structure connue (Skeleton).",
       },
       page: () => (
         <DocsTabsPage

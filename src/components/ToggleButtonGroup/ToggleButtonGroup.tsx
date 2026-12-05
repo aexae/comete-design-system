@@ -82,10 +82,11 @@ export interface ToggleButtonProps extends Omit<
 // ToggleButtonGroup — root container
 
 /**
- * ToggleButtonGroup — Comete Design System
+ * ToggleButtonGroup — Comète Design System
  *
- * Regroupe un ensemble de `ToggleButton` lies dans un layout horizontal.
- * Gere la selection unique ou multiple via React Aria.
+ * Boutons à bascule pour choisir parmi quelques options toujours visibles, avec effet immédiat :
+ * vue liste ou grille, filtre rapide. Pas pour un formulaire validé (RadioGroup, CheckboxGroup) ni
+ * des actions (ButtonGroup).
  *
  * ```tsx
  * <ToggleButtonGroup selectionMode="single" defaultSelectedKeys={["bold"]}>

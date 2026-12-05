@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "La barre de page unifie le titre, la navigation et les actions globales dans un seul bandeau en haut de la page. Elle bascule automatiquement entre une variante large et une variante compacte épinglée selon la largeur de la Page qui la contient (container query, sous le breakpoint `tablet`), et non celle de l'écran ni de la fenêtre. Elle remplace l'ancien duo TopNav + Page.Header.",
+          "Barre en haut de chaque page : retour ou menu, titre, sous-titre, actions globales. Se compacte sous le breakpoint tablet. Pas pour la navigation latérale (SideNav) ni un fil d’Ariane, qu’elle ne porte pas.\n\nLa barre de page unifie le titre, la navigation et les actions globales dans un seul bandeau en haut de la page. Elle bascule automatiquement entre une variante large et une variante compacte épinglée selon la largeur de la Page qui la contient (container query, sous le breakpoint `tablet`), et non celle de l'écran ni de la fenêtre. Elle remplace l'ancien duo TopNav + Page.Header.",
       },
       page: () => (
         <DocsTabsPage

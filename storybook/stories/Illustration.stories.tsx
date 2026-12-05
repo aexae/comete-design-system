@@ -49,7 +49,7 @@ const meta: Meta<IllustrationComponentProps> = {
     docs: {
       description: {
         component:
-          "Les illustrations sont des images vectorielles décoratives qui communiquent un concept ou un état de manière visuelle. Elles humanisent l'interface dans les écrans vides, les onboardings ou les messages d'état. Les illustrations animées (`NfcBadgeScan`) ont leur propre page, « Illustration animée ».",
+          "Image narrative en couleurs, pour un état vide, un succès, une erreur ou un onboarding, souvent dans un InformativeState. Pas pour un pictogramme fonctionnel (Icon) ni une marque (Logo).",
       },
       page: () => (
         <DocsTabsPage

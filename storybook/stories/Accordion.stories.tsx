@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les accordéons sont des listes d'en-têtes qui se déploient et se replient pour révéler des blocs de contenu cachés. Ils permettent de réduire le défilement et de raccourcir les pages.",
+          "Sections repliables empilées. Pour un contenu long dont on ne lit qu’une partie à la fois : FAQ, détails, réglages. Pas pour des vues de même niveau consultées tour à tour : utiliser Tabs.",
       },
       page: () => (
         <DocsTabsPage
