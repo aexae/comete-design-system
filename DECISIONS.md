@@ -25,6 +25,16 @@
 - **`swipeable` réservé au drawer bottom**, poignée horizontale en haut. `top` déprécié, presque
   aucun DS ne l'utilise.
 
+## 2026-12-05 : Avatar, un badge n'est jamais réduit (alpha.248)
+
+- **Règle** (Axel) : « le Badge ne doit pas devenir illisible ». Les badges de l'Avatar ne
+  descendent plus sous l'échelle 1. En xsmall et small, ils gardent la taille du Badge (16 px,
+  pastille de 8 px) au lieu de 50 et 75 %.
+- **Agrandissement conservé** sur les avatars large à xxxlarge (échelle 1,25 à 2), qui ne nuit pas à
+  la lecture.
+- **Figma aligné** : les badges des variantes xsmall et small de l'`❖ Avatar` sont remis à
+  l'échelle 1, centrés sur le même point.
+
 ## 2026-12-05 : ❖ Badge Figma sur les variables `badge/*`
 
 - **Reprise sur place plutôt que reconstruction** : renommer les valeurs de variantes garde les

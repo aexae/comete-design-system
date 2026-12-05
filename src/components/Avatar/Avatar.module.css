@@ -320,21 +320,13 @@
 }
 
 /* ==========================================================================
-   Badge scaling — adapte la taille des badges à la taille de l'avatar.
+   Badge scaling : agrandit les badges sur les grands avatars.
    Base = medium (scale 1). Le combinateur ~ cible les slots frères de l'avatar.
+   NOTE: jamais d'échelle sous 1. Un badge réduit devient illisible (libellé de 6 px, pastille de
+   4 px en xsmall) : xsmall et small gardent la taille du Badge.
    ========================================================================== */
 
-.xsmall ~ .notificationSlot,
-.xsmall ~ .presenceSlot {
-  transform: translate(-50%, -50%) scale(0.5);
-}
-
-.small ~ .notificationSlot,
-.small ~ .presenceSlot {
-  transform: translate(-50%, -50%) scale(0.75);
-}
-
-/* medium = base (scale 1) — pas d'override nécessaire */
+/* xsmall, small et medium = base (scale 1), pas d'override */
 
 .large ~ .notificationSlot,
 .large ~ .presenceSlot {

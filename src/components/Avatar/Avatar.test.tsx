@@ -206,6 +206,17 @@ describe("Avatar", () => {
       const { container } = render(<Avatar initials="AB" />);
       expect(container.querySelector(".badgeWrapper")).not.toBeInTheDocument();
     });
+
+    it("should never scale a badge below its own size when the avatar is small", () => {
+      const css = readFileSync("src/components/Avatar/Avatar.module.css", "utf8").replace(
+        /\/\*[\s\S]*?\*\//g,
+        ""
+      );
+      const scales = [...css.matchAll(/scale\(([\d.]+)\)/g)].map((m) => Number(m[1]));
+      expect(scales.length).toBeGreaterThan(0);
+      for (const scale of scales) expect(scale).toBeGreaterThanOrEqual(1);
+      expect(css).not.toMatch(/\.(xsmall|small) ~ \.(notification|presence)Slot/);
+    });
   });
 
   describe("mode display-only (pas de onPress)", () => {

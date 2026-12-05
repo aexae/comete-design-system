@@ -31,13 +31,14 @@ Code et tokens réglés en alpha.244 et 0.78.0 (DECISIONS). Reste :
 - ~~**Reconstruire le `❖ Badge` Figma**~~ : FAIT le 2026-12-05. Variantes renommées sur place
   (instances conservées), 4 accents ajoutés (132 variantes), tout lié aux variables `badge/*`,
   disabled en opacité, anneau `badge/cutout/*`. Détail dans DECISIONS. Reste :
-  - **Ordre des options** : `appearance` et `importance` s'affichent dans l'ordre de création
-    (neutral, critical, success, warning, information… et medium, low, high). L'API ne permet pas de
-    les réordonner : glisser les valeurs dans le panneau des propriétés.
-  - **Pastille de présence de l'`❖ Avatar`** : 24 instances `success/low/cutout` redimensionnées à
-    6 px dans les variantes de l'Avatar, le code garde 8 px et met à l'échelle tout le slot
-    (`scale(0.5)` en xsmall à `scale(2)` en xxxlarge, anneau compris). À aligner avec la refonte de
-    l'Avatar Figma.
+  - ~~**Ordre des options**~~ : FAIT par Axel dans le panneau des propriétés.
+  - ~~**Badges de l'`❖ Avatar`**~~ : FAIT en alpha.248. Code et Figma réduisaient les badges des
+    avatars xsmall et small (libellé de 6 px, pastille de 4 px). Échelle minimale 1 désormais, dans
+    le CSS (garde dans `Avatar.test.tsx`) et dans les 180 variantes xsmall et small de l'Avatar
+    Figma. Les pastilles de 6 px venaient des anciens masters orphelins `2790:*`.
+  - **Proportion sur l'avatar xsmall** : le badge de notification (16 px de haut) est aussi haut que
+    l'avatar (16 px) et en déborde largement. Lisible, mais à valider visuellement. Alternative :
+    ne pas proposer `notification` en xsmall.
   - **`cutoutBorder` et `isDisabled`** restent des variantes (x4 sur le nombre de variantes). Les
     passer en booléens demanderait un anneau et une opacité pilotés par propriété, ce que Figma ne
     sait pas faire sans calque dédié.
