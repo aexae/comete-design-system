@@ -13,16 +13,11 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import {
-  Dialog as AriaDialog,
-  Heading as AriaHeading,
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-} from "react-aria-components";
+import { Dialog as AriaDialog, Heading as AriaHeading } from "react-aria-components";
 import { Button } from "../Button/Button.js";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup.js";
 import { ProgressIndicator } from "../ProgressIndicator/ProgressIndicator.js";
-import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
+import { ModalOverlay } from "../_overlay/ModalOverlay.js";
 import styles from "./Spotlight.module.css";
 
 // -----------------------------------------------------------------------
@@ -329,8 +324,6 @@ export function Spotlight({
   className,
   style,
 }: SpotlightProps): ReactElement {
-  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
-  const themeScope = useThemeScopeProps();
   const maskId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [dialogSize, setDialogSize] = useState({ width: 0, height: 0 });
@@ -414,77 +407,75 @@ export function Spotlight({
   const dialogClasses = [styles.dialog, className].filter(Boolean).join(" ");
 
   return (
-    <AriaModalOverlay
+    <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable
-      {...themeScope.attributes}
-      className={[styles.overlay, themeScope.className].filter(Boolean).join(" ")}
+      className={styles.overlay}
+      modalClassName={styles.modal}
     >
-      <AriaModal className={styles.modal}>
-        {/* SVG Blanket with cutout */}
-        <svg className={styles.blanket} aria-hidden="true">
-          <defs>
-            <mask id={maskId}>
-              <rect x="0" y="0" width="100%" height="100%" fill="white" />
-              {targetRect && (
-                <rect
-                  x={targetRect.x - targetPadding}
-                  y={targetRect.y - targetPadding}
-                  width={targetRect.width + targetPadding * 2}
-                  height={targetRect.height + targetPadding * 2}
-                  rx={targetBorderRadius}
-                  ry={targetBorderRadius}
-                  fill="black"
-                />
-              )}
-            </mask>
-          </defs>
+      {/* SVG Blanket with cutout */}
+      <svg className={styles.blanket} aria-hidden="true">
+        <defs>
+          <mask id={maskId}>
+            <rect x="0" y="0" width="100%" height="100%" fill="white" />
+            {targetRect && (
+              <rect
+                x={targetRect.x - targetPadding}
+                y={targetRect.y - targetPadding}
+                width={targetRect.width + targetPadding * 2}
+                height={targetRect.height + targetPadding * 2}
+                rx={targetBorderRadius}
+                ry={targetBorderRadius}
+                fill="black"
+              />
+            )}
+          </mask>
+        </defs>
+        <rect
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          className={styles.blanketFill}
+          mask={`url(#${maskId})`}
+        />
+        {/* Pulse animation */}
+        {pulse && targetRect && (
           <rect
-            x="0"
-            y="0"
-            width="100%"
-            height="100%"
-            className={styles.blanketFill}
-            mask={`url(#${maskId})`}
+            className={styles.pulse}
+            x={targetRect.x - targetPadding}
+            y={targetRect.y - targetPadding}
+            width={targetRect.width + targetPadding * 2}
+            height={targetRect.height + targetPadding * 2}
+            rx={targetBorderRadius}
+            ry={targetBorderRadius}
           />
-          {/* Pulse animation */}
-          {pulse && targetRect && (
-            <rect
-              className={styles.pulse}
-              x={targetRect.x - targetPadding}
-              y={targetRect.y - targetPadding}
-              width={targetRect.width + targetPadding * 2}
-              height={targetRect.height + targetPadding * 2}
-              rx={targetBorderRadius}
-              ry={targetBorderRadius}
-            />
-          )}
-        </svg>
+        )}
+      </svg>
 
-        {/* Dialog */}
-        <AriaDialog
-          ref={dialogRef}
-          className={dialogClasses}
-          style={{
-            top: position?.top ?? 0,
-            left: position?.left ?? 0,
-            width,
-            opacity: position ? 1 : 0,
-            ...style,
-          }}
-          aria-label={ariaLabel ?? title ?? "Spotlight"}
-        >
-          {title && (
-            <AriaHeading slot="title" className={styles.title}>
-              {title}
-            </AriaHeading>
-          )}
-          <div className={styles.body}>{children}</div>
-          <div className={styles.footer}>{footerContent}</div>
-        </AriaDialog>
-      </AriaModal>
-    </AriaModalOverlay>
+      {/* Dialog */}
+      <AriaDialog
+        ref={dialogRef}
+        className={dialogClasses}
+        style={{
+          top: position?.top ?? 0,
+          left: position?.left ?? 0,
+          width,
+          opacity: position ? 1 : 0,
+          ...style,
+        }}
+        aria-label={ariaLabel ?? title ?? "Spotlight"}
+      >
+        {title && (
+          <AriaHeading slot="title" className={styles.title}>
+            {title}
+          </AriaHeading>
+        )}
+        <div className={styles.body}>{children}</div>
+        <div className={styles.footer}>{footerContent}</div>
+      </AriaDialog>
+    </ModalOverlay>
   );
 }
 

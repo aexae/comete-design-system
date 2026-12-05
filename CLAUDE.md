@@ -80,7 +80,8 @@ Le thème fonctionne via l'attribut `data-theme`, posé sur `<html>` ou sur un b
 - `useTheme` retourne le mode actif et les fonctions de bascule
 - `Theme` (`<Theme mode="dark">`) thème un bloc, quel que soit le thème de la page. Ne jamais écrire `data-theme` à la main : seul `Theme` transmet le thème aux calques flottants
 - Les tokens redéclarent le sémantique, les tokens de composant et `color-scheme` sur tout élément `[data-theme]`
-- **Calque rendu en portail** (Popover, ModalOverlay…) : poser `useThemeScopeProps()` sur sa racine (`src/contexts/ThemeScopeContext.tsx`), sinon il prend le thème de la page
+- **Calque rendu en portail** : passer par une enveloppe, `components/Popover` ou `components/_overlay/ModalOverlay`, qui reprend le thème du bloc. Ce sont les deux seuls fichiers autorisés à importer `Popover`, `ModalOverlay`, `Modal`, `Tooltip` de React Aria ou `createPortal` (règle ESLint, `eslint/index.js`)
+- **Nouveau composant qui ouvre un calque** : ajouter son entrée dans `storybook/stories/_overlayRegistry.tsx`. Elle est alors jouée par la matrice (`ThemeOverlays.stories.tsx`) dans Chromium, WebKit et Firefox. Sans entrée, `src/tokens/overlayCoverage.test.ts` échoue
 - **Jamais de `[data-theme="dark"] .classe`, de `prefers-color-scheme` ni de `light-dark()` dans un CSS Module** : la différence de thème se porte par un token (garde `src/tokens/themeScope.test.ts`)
 
 ### Conventions composants

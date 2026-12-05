@@ -2,7 +2,7 @@
   "name": "@aexae/comete-design-system",
   "description": "Comète Design System — React Aria + CSS Modules + Design Tokens",
   "author": "aexae",
-  "version": "1.0.0-alpha.243",
+  "version": "1.0.0-alpha.244",
   "license": "AGPL-3.0-only",
   "private": false,
   "type": "module",
@@ -26,7 +26,8 @@
     "css-modules"
   ],
   "files": [
-    "dist"
+    "dist",
+    "eslint"
   ],
   "engines": {
     "node": ">=22",
@@ -110,6 +111,11 @@
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js",
       "default": "./dist/hooks/index.js"
+    },
+    "./eslint": {
+      "types": "./eslint/index.d.ts",
+      "import": "./eslint/index.js",
+      "default": "./eslint/index.js"
     }
   },
   "typesVersions": {

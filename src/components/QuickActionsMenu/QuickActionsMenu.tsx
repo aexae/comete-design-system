@@ -4,16 +4,11 @@
 // Drawer et Spotlight : portail, piège de focus, Échap et retour du focus sur le
 // déclencheur viennent de là.
 import type { CSSProperties, ReactElement } from "react";
-import {
-  Button as AriaButton,
-  Dialog as AriaDialog,
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-} from "react-aria-components";
+import { Button as AriaButton, Dialog as AriaDialog } from "react-aria-components";
 import type { IconName } from "@aexae/comete-icons";
 import { FocusRing } from "../FocusRing/index.js";
 import { IconTile, type IconTileAppearance } from "../IconTile/index.js";
-import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
+import { ModalOverlay } from "../_overlay/ModalOverlay.js";
 import styles from "./QuickActionsMenu.module.css";
 
 // `process` n'est pas typé ici (le DS build avec `types: []`, sans @types/node).
@@ -149,8 +144,6 @@ export function QuickActionsMenu({
   onOpenChange,
   "aria-label": ariaLabel = "Actions rapides",
 }: QuickActionsMenuProps): ReactElement {
-  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
-  const themeScope = useThemeScopeProps();
   if (process.env.NODE_ENV !== "production") {
     if (actions.length > MAX_ACTIONS) {
       // eslint-disable-next-line no-console
@@ -178,7 +171,7 @@ export function QuickActionsMenu({
   }
 
   return (
-    <AriaModalOverlay
+    <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable
@@ -186,46 +179,44 @@ export function QuickActionsMenu({
       // doit pas fermer le menu AVANT que son propre `onPress` ne le bascule — sinon il le
       // rouvrirait aussitôt.
       shouldCloseOnInteractOutside={(element) => !element.closest("[aria-expanded='true']")}
-      {...themeScope.attributes}
-      className={[styles.overlay, themeScope.className].filter(Boolean).join(" ")}
+      className={styles.overlay}
+      modalClassName={styles.modal}
     >
-      <AriaModal className={styles.modal}>
-        <AriaDialog aria-label={ariaLabel} className={styles.dialog}>
-          <ul className={styles.list}>
-            {actions.map((action, index) => (
-              <li
-                key={action.id}
-                className={styles.entry}
-                // Apparition décalée : la rangée la plus proche du FAB (la dernière) d'abord.
-                style={{ "--qa-index": actions.length - 1 - index } as CSSProperties}
+      <AriaDialog aria-label={ariaLabel} className={styles.dialog}>
+        <ul className={styles.list}>
+          {actions.map((action, index) => (
+            <li
+              key={action.id}
+              className={styles.entry}
+              // Apparition décalée : la rangée la plus proche du FAB (la dernière) d'abord.
+              style={{ "--qa-index": actions.length - 1 - index } as CSSProperties}
+            >
+              <AriaButton
+                className={styles.item}
+                onPress={() => {
+                  action.onPress();
+                  onOpenChange(false);
+                }}
               >
-                <AriaButton
-                  className={styles.item}
-                  onPress={() => {
-                    action.onPress();
-                    onOpenChange(false);
-                  }}
-                >
-                  {({ isFocusVisible }) => (
-                    <>
-                      {/* Sans `label`, `IconTile` est `aria-hidden` : c'est la rangée qui porte le nom. */}
-                      <IconTile
-                        icon={action.icon}
-                        appearance={action.tone ?? "comete"}
-                        size="medium"
-                        shape="circle"
-                      />
-                      <span className={styles.label}>{action.label}</span>
-                      {isFocusVisible && <FocusRing borderRadius="round" offset={0} />}
-                    </>
-                  )}
-                </AriaButton>
-              </li>
-            ))}
-          </ul>
-        </AriaDialog>
-      </AriaModal>
-    </AriaModalOverlay>
+                {({ isFocusVisible }) => (
+                  <>
+                    {/* Sans `label`, `IconTile` est `aria-hidden` : c'est la rangée qui porte le nom. */}
+                    <IconTile
+                      icon={action.icon}
+                      appearance={action.tone ?? "comete"}
+                      size="medium"
+                      shape="circle"
+                    />
+                    <span className={styles.label}>{action.label}</span>
+                    {isFocusVisible && <FocusRing borderRadius="round" offset={0} />}
+                  </>
+                )}
+              </AriaButton>
+            </li>
+          ))}
+        </ul>
+      </AriaDialog>
+    </ModalOverlay>
   );
 }
 

@@ -5,7 +5,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Button, Dialog, DialogTrigger } from "react-aria-components";
-import { useThemeScope, useThemeScopeProps } from "../../contexts/ThemeScopeContext";
+import {
+  findUnscopedTheme,
+  useThemeScope,
+  useThemeScopeProps,
+} from "../../contexts/ThemeScopeContext";
 import { BrandProvider } from "../../providers/BrandProvider";
 import { Drawer } from "../Drawer/Drawer";
 import { DrawerProvider } from "../Drawer/DrawerContext";
@@ -292,5 +296,77 @@ describe("Theme — calques flottants", () => {
     const root = screen.getByRole("dialog").closest<HTMLElement>("[class*='popover']");
     expect(root).toHaveAttribute("data-brand", "acme");
     expect(root).not.toHaveAttribute("data-theme");
+  });
+});
+
+// Un `data-theme` écrit à la main n'entre pas dans le contexte : le calque ouvert depuis
+// lui prendrait un autre thème. Le DS le signale en développement.
+describe("Theme — data-theme écrit à la main", () => {
+  const handWritten = { "data-theme": "dark" };
+
+  it("should find a hand-written theme that the context does not know", () => {
+    const { container } = render(
+      <div {...handWritten}>
+        <button>dedans</button>
+      </div>
+    );
+
+    expect(findUnscopedTheme(container.querySelector("button"), undefined)).toBe("dark");
+    expect(findUnscopedTheme(container.querySelector("button"), "light")).toBe("dark");
+  });
+
+  it("should ignore the theme of a Theme block and the theme of the page", () => {
+    document.documentElement.setAttribute("data-theme", "dark");
+    const { container } = render(
+      <>
+        <button>page</button>
+        <Theme mode="light">
+          <span>bloc</span>
+        </Theme>
+      </>
+    );
+
+    expect(findUnscopedTheme(container.querySelector("button"), undefined)).toBeUndefined();
+    expect(findUnscopedTheme(screen.getByText("bloc"), "light")).toBeUndefined();
+    expect(findUnscopedTheme(null, undefined)).toBeUndefined();
+    document.documentElement.removeAttribute("data-theme");
+  });
+
+  it("should warn once when a Popover opens from a hand-written theme", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    render(
+      <div {...handWritten}>
+        <DialogTrigger>
+          <Button>Ouvrir</Button>
+          <Popover>
+            <Dialog aria-label="Calque">contenu</Dialog>
+          </Popover>
+        </DialogTrigger>
+      </div>
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ouvrir" }));
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]?.[0]).toContain('data-theme="dark" écrit à la main');
+    expect(warn.mock.calls[0]?.[0]).toContain('<Theme mode="dark">');
+    warn.mockRestore();
+  });
+
+  it("should not warn when the Popover opens from a Theme block", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    render(
+      <Theme mode="dark">
+        <DialogTrigger>
+          <Button>Ouvrir</Button>
+          <Popover>
+            <Dialog aria-label="Calque">contenu</Dialog>
+          </Popover>
+        </DialogTrigger>
+      </Theme>
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ouvrir" }));
+
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

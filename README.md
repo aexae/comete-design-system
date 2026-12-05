@@ -83,6 +83,16 @@ import { Theme } from "@aexae/comete-design-system";
 
 `Theme` thème un bloc quel que soit le thème de la page : tokens, couleur du texte, surface et contrôles natifs. Les calques flottants ouverts depuis le bloc (Popup, Menu, Select, ModalDialog, Drawer…) reprennent son thème. Les blocs s'imbriquent, le plus proche gagne. Ne pas écrire `data-theme` à la main : seul le composant transmet le thème aux calques. `useThemeScope()` retourne le thème et la marque du bloc le plus proche.
 
+Pour interdire `data-theme` écrit à la main dans une application (ESLint 9 et plus, configuration plate) :
+
+```js
+import comete from "@aexae/comete-design-system/eslint";
+
+export default [...comete.configs.app];
+```
+
+`configs.strict` interdit en plus de créer un portail (`Popover`, `ModalOverlay`, `createPortal`…) hors du design system.
+
 ## Points d'entrée
 
 | Import                                   | Contenu                               |

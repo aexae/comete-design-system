@@ -3,9 +3,11 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import {
   Popover as AriaPopover,
+  PopoverContext as AriaPopoverContext,
+  useSlottedContext,
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
-import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
+import { useThemeScopeProps, useThemeScopeWarning } from "../../contexts/ThemeScopeContext.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import styles from "./Popover.module.css";
 
@@ -77,6 +79,9 @@ export function Popover({
   // Rendu dans <body>, hors du bloc qui l'ouvre : le popover reprend le thème et
   // la marque de ce bloc par contexte (voir ThemeScopeContext).
   const themeScope = useThemeScopeProps();
+  // Le déclencheur vient de la prop ou du contexte posé par DialogTrigger, MenuTrigger, Select.
+  const contextTriggerRef = useSlottedContext(AriaPopoverContext)?.triggerRef;
+  useThemeScopeWarning(ariaProps.triggerRef ?? contextTriggerRef, "Popover");
 
   return (
     <AriaPopover
