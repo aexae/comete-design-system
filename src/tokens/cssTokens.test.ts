@@ -2,9 +2,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  TOKENS_CSS_PATH,
   declaredProperties,
   listSourceFiles,
+  readTokenNames,
   referencedProperties,
 } from "./cssTokens.testUtils";
 
@@ -35,7 +35,7 @@ const sources = listSourceFiles(
 );
 const cssFiles = sources.filter((path) => path.endsWith(".css"));
 
-const tokens = declaredProperties(readFileSync(TOKENS_CSS_PATH, "utf8"));
+const tokens = readTokenNames();
 const localProperties = new Set(
   cssFiles.flatMap((path) => [...declaredProperties(readFileSync(path, "utf8"))])
 );

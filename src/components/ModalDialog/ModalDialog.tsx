@@ -12,6 +12,7 @@ import type { IconName } from "@aexae/comete-icons";
 import { Button } from "../Button/Button.js";
 import { Icon } from "../Icon/Icon.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
+import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
 import styles from "./ModalDialog.module.css";
 
 // -----------------------------------------------------------------------
@@ -136,6 +137,8 @@ export function ModalDialog({
   className,
   style,
 }: ModalDialogProps): ReactElement {
+  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
+  const themeScope = useThemeScopeProps();
   const icon = APPEARANCE_ICON[appearance];
 
   const dialogClasses = [
@@ -155,7 +158,8 @@ export function ModalDialog({
       onOpenChange={onOpenChange}
       isDismissable={isDismissable}
       UNSTABLE_portalContainer={container ?? undefined}
-      className={[styles.overlay, container ? styles.contained : undefined]
+      {...themeScope.attributes}
+      className={[styles.overlay, themeScope.className, container ? styles.contained : undefined]
         .filter(Boolean)
         .join(" ")}
     >

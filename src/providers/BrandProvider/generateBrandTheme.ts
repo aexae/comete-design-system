@@ -140,6 +140,13 @@ const block = (selector: string, vars: Record<string, string>): string => {
   return `${selector} {\n${body}\n}`;
 };
 
+/** Repli quand aucun thème n'est posé : la préférence du système décide. */
+const media = (rule: string): string =>
+  `@media (prefers-color-scheme: dark) {\n${rule
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n")}\n}`;
+
 export interface BrandThemeCssOptions {
   /** Sélecteur cible. Défaut `:root` (mono-tenant). Ex. `[data-brand="acme"]`. */
   scope?: string;
@@ -147,21 +154,39 @@ export interface BrandThemeCssOptions {
 
 /**
  * Produit le CSS d'override de la famille `brand-*`, pour les thèmes clair et sombre.
- * Le bloc sombre est scopé sous `[data-theme="dark"]` (mécanisme du ThemeProvider).
  *
- * Les tokens redéclarent tout le sémantique sur chaque bloc `[data-theme]` (tokens 0.73.0) :
- * l'override vise donc aussi ces blocs, sinon un bloc thémé retomberait sur la marque par défaut.
- * `:root` reste en dernier dans la liste, le sélecteur se lit toujours `:root {`.
+ * Les tokens redéclarent tout le sémantique sur chaque bloc `[data-theme]` : l'override vise
+ * donc les mêmes éléments, sinon un bloc thémé retomberait sur la marque par défaut.
+ *
+ * Règle suivie : **le thème d'un élément se lit sur son propre attribut**, jamais sur un
+ * ancêtre lointain. Un sélecteur `[data-theme="dark"] .x` suit l'ancêtre sombre le plus
+ * éloigné, et se trompe dans un bloc clair imbriqué dans une page sombre.
+ *
+ * - Mono-tenant (`:root`) : mêmes sélecteurs que les tokens, repli système compris.
+ * - Multi-tenant (`[data-brand]`) : l'élément de marque sans `data-theme` suit la page,
+ *   celui qui en porte un (posé par `BrandProvider` dans un `Theme`, ou par un calque
+ *   flottant) et ses descendants thémés suivent leur propre attribut.
  */
 export function brandThemeToCss(seedHex: string, options: BrandThemeCssOptions = {}): string {
   const scope = options.scope ?? ":root";
   const { light, dark } = generateBrandTheme(seedHex);
-  const isRoot = scope === ":root";
-  const lightSelector = isRoot
-    ? '[data-theme="light"], :root'
-    : `${scope} [data-theme="light"], ${scope}`;
-  const darkSelector = isRoot
-    ? '[data-theme="dark"]'
-    : `${scope}[data-theme="dark"], [data-theme="dark"] ${scope}, ${scope} [data-theme="dark"]`;
-  return `${block(lightSelector, light)}\n${block(darkSelector, dark)}`;
+
+  if (scope === ":root") {
+    return [
+      // `:root` reste en dernier dans la liste, comme dans le CSS des tokens.
+      block('[data-theme="light"], :root', light),
+      block('[data-theme="dark"]', dark),
+      media(block(':root:not([data-theme="light"])', dark)),
+    ].join("\n");
+  }
+
+  // L'élément de marque sans thème propre : il suit la page.
+  const unthemed = `${scope}:not([data-theme])`;
+  return [
+    // `scope` seul reste en dernier : le sélecteur se lit toujours `[data-brand="…"] {`.
+    block(`${scope}[data-theme="light"], ${scope} [data-theme="light"], ${scope}`, light),
+    block(`[data-theme="dark"] ${unthemed}`, dark),
+    block(`${scope}[data-theme="dark"], ${scope} [data-theme="dark"]`, dark),
+    media(block(`:root:not([data-theme]) ${unthemed}`, dark)),
+  ].join("\n");
 }

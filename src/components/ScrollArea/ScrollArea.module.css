@@ -114,29 +114,17 @@
   position: relative;
   flex: 1;
   border-radius: var(--radius-round);
-  /* Contraste mesuré contre `--surface-default` :
-
-       clair    repos  --grey-solid-500  #8c8f97  3,24:1
-                survol --icon-neutral-subtlest   #6f8488  3,94:1
-       sombre   repos  --icon-neutral-subtle     #8d9fa3  3,85:1   (voir plus bas)
-                survol --text-subtle     #b5c1c4  5,76:1
-
-     `--grey-solid-500` est un jeton PRIMITIF, contre la règle maison qui
-     veut qu'on prenne un sémantique. C'est assumé et c'est le seul écart :
-     aucun sémantique neutre ne se situe entre #6f8488 (3,94:1) et
-     #b5c1c4 (1,84:1, sous le seuil). Le trou est exactement celui que
-     l'ADR sur la rampe de remplissage doit combler — ce jeton disparaîtra
-     avec elle.
-
-     En thème sombre il n'y a AUCUNE marge : #8d9fa3 est déjà le gris le
-     plus clair qui tienne 3:1 sur #374043. */
-  background: var(--grey-solid-500);
+  /* `--background-scrollbar-*` porte la différence de thème : le pouce suit le
+     bloc thémé le plus proche, sans règle `[data-theme]` ici. Le contraste
+     du pouce contre `--surface-default` (3:1, WCAG 1.4.11) est gardé par les
+     paires de contraste des tokens. */
+  background: var(--background-scrollbar-default);
   transition: background-color var(--duration-normal) var(--easing-default);
 }
 
 .thumb:hover,
 .thumb:active {
-  background: var(--icon-neutral-subtlest);
+  background: var(--background-scrollbar-hovered);
 }
 
 /* Cible de préhension portée à `--control-height-touch` (WCAG 2.5.5) sans épaissir le trait :
@@ -152,30 +140,6 @@
   height: 100%;
   min-width: var(--control-height-touch);
   min-height: var(--control-height-touch);
-}
-
-/* ==========================================================================
-   Thème sombre — un cran plus haut pour garder 3:1 sur #374043
-   ========================================================================== */
-
-[data-theme="dark"] .thumb {
-  background: var(--icon-neutral-subtle);
-}
-
-[data-theme="dark"] .thumb:hover,
-[data-theme="dark"] .thumb:active {
-  background: var(--text-default-subtle-default);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .thumb {
-    background: var(--icon-neutral-subtle);
-  }
-
-  :root:not([data-theme="light"]) .thumb:hover,
-  :root:not([data-theme="light"]) .thumb:active {
-    background: var(--text-default-subtle-default);
-  }
 }
 
 /* ==========================================================================

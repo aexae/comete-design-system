@@ -12,6 +12,7 @@
     "format:check": "prettier --check . --ignore-path ../.prettierignore --ignore-path .gitignore",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:browsers": "vitest run --config vitest.browsers.config.ts stories/ThemeOnBlock.stories.tsx",
     "test:watch": "vitest"
   },
   "dependencies": {

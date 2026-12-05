@@ -1,7 +1,9 @@
 // Foundation/Tokens — explorateur des design tokens de @aexae/comete-design-tokens.
 //
-// Source unique : le CSS publié (`comete-tokens.css`), parsé au chargement du module.
-// Chaque déclaration porte sa description (`--x: valeur; /** description */`).
+// Source : l'export plat publié (`tokens.flat.json`) pour la liste des tokens, leur niveau,
+// leurs valeurs claire et sombre, leur description et leur dépréciation. Le CSS publié
+// (`comete-tokens.css`) ne sert qu'à retrouver l'ordre d'affichage et les alias `var()`, par
+// une lecture qui ignore les sélecteurs : leur liste et leur ordre ne sont pas un contrat.
 //
 // Ce que l'explorateur reprend des références du marché :
 // - Atlassian « All tokens » : recherche sur le nom ET la description, filtres par famille,
@@ -93,62 +95,54 @@ function parseDecls(block: string): RawDecl[] {
   return out;
 }
 
-/** Corps d'un bloc `{ … }` à partir de l'index de son accolade ouvrante. */
-function blockBody(source: string, openIdx: number): string {
-  let depth = 0;
-  for (let i = openIdx; i < source.length; i++) {
-    if (source[i] === "{") depth++;
-    else if (source[i] === "}") {
-      depth--;
-      if (depth === 0) return source.slice(openIdx + 1, i);
-    }
-  }
-  return source.slice(openIdx + 1);
-}
-
-/**
- * Niveau d'un bloc `:root`, lu dans le bandeau de commentaire qui le précède
- * (« Primitives », « Semantic », « Composants »). Repli sur l'ordre des blocs.
- */
-function levelOfBlock(source: string, rootIdx: number, index: number): Level {
-  const banner = source.lastIndexOf("/* ──", rootIdx);
-  const text = banner === -1 ? "" : source.slice(banner, source.indexOf("\n", banner));
-  if (/primitive/i.test(text)) return "primitive";
-  if (/semantic/i.test(text)) return "semantic";
-  if (/composant|component/i.test(text)) return "component";
-  return index === 0 ? "primitive" : index === 1 ? "semantic" : "component";
-}
-
 interface ParsedCss {
   decls: (RawDecl & { level: Level })[];
   light: Map<string, string>;
   dark: Map<string, string>;
 }
 
-function parseTokensCss(source: string): ParsedCss {
+/** Export plat : un enregistrement par variable CSS. */
+const FLAT_BY_CSS = new Map(flat.tokens.map((t) => [t.css, t]));
+
+const LEVEL_OF_TIER: Record<string, Level> = {
+  base: "primitive",
+  theme: "semantic",
+  component: "component",
+};
+
+/**
+ * Assemble les tokens à partir de l'export plat et du CSS.
+ *
+ * REASON: le CSS est lu d'un bout à l'autre, sans chercher `:root {` ni `[data-theme="dark"]`.
+ * Les tokens y sont déclarés sous plusieurs sélecteurs (bloc thémé, repli système) dont la
+ * liste change avec le build. Une variable écrite avec une seule valeur dans tout le fichier
+ * garde cette écriture, alias `var()` compris. Une variable écrite avec plusieurs valeurs
+ * dépend du thème : ses valeurs viennent alors de l'export plat, qui les donne par thème.
+ */
+function readTokens(source: string): ParsedCss {
+  const written = new Map<string, Set<string>>();
+  for (const d of parseDecls(source)) {
+    const values = written.get(d.name) ?? new Set<string>();
+    values.add(d.value);
+    written.set(d.name, values);
+  }
+
   const decls: (RawDecl & { level: Level })[] = [];
   const light = new Map<string, string>();
-  const seen = new Set<string>();
-  const rootRe = /:root\s*\{/g;
-  let m: RegExpExecArray | null;
-  let index = 0;
-  while ((m = rootRe.exec(source)) !== null) {
-    const level = levelOfBlock(source, m.index, index++);
-    const open = source.indexOf("{", m.index);
-    for (const d of parseDecls(blockBody(source, open))) {
-      light.set(d.name, d.value);
-      if (!seen.has(d.name)) {
-        seen.add(d.name);
-        decls.push({ ...d, level });
-      }
-    }
-  }
   const dark = new Map<string, string>();
-  const darkIdx = source.indexOf('[data-theme="dark"]');
-  if (darkIdx !== -1) {
-    for (const d of parseDecls(blockBody(source, source.indexOf("{", darkIdx)))) {
-      dark.set(d.name, d.value);
-    }
+  // L'ordre d'insertion de `written` est celui de la première apparition dans le CSS.
+  for (const [name, values] of written) {
+    const token = FLAT_BY_CSS.get(name);
+    if (!token) continue;
+    const single = values.size === 1 ? [...values][0] : undefined;
+    light.set(name, single ?? token.light);
+    dark.set(name, single ?? token.dark);
+    decls.push({
+      name,
+      value: single ?? token.light,
+      description: token.description ?? "",
+      level: LEVEL_OF_TIER[token.tier] ?? "primitive",
+    });
   }
   return { decls, light, dark };
 }
@@ -323,7 +317,7 @@ function kindOf(name: string, value: string): Kind {
   return "text";
 }
 
-const PARSED = parseTokensCss(tokensRaw);
+const PARSED = readTokens(tokensRaw);
 
 function lookup(name: string, theme: Theme): string | undefined {
   return theme === "dark"
@@ -359,8 +353,6 @@ function aliasChain(name: string, theme: Theme): string[] {
 
 const DEPRECATED_RE = /^DEPRECATED\s*:\s*/i;
 
-/** Export plat : chemin à points et version d'introduction de chaque variable CSS. */
-const FLAT_BY_CSS = new Map(flat.tokens.map((t) => [t.css, t]));
 const TIER_OF_LEVEL: Record<Level, string> = {
   primitive: "base",
   semantic: "theme",
@@ -388,15 +380,15 @@ function compareVersions(a: string, b: string): number {
 }
 
 const TOKENS: Token[] = PARSED.decls.map((d, order) => {
-  const rawLight = d.value;
+  const rawLight = PARSED.light.get(d.name) ?? d.value;
   const rawDark = PARSED.dark.get(d.name) ?? d.value;
   const light = resolve(rawLight, "light");
   const dark = resolve(rawDark, "dark");
-  const deprecated = DEPRECATED_RE.test(d.description);
+  const flatToken = FLAT_BY_CSS.get(d.name);
+  const deprecated = Boolean(flatToken?.deprecated) || DEPRECATED_RE.test(d.description);
   const description = d.description.replace(DEPRECATED_RE, "");
   const { family, group } = classify(d.name, d.level, light);
   const bare = d.name.slice(2);
-  const flatToken = FLAT_BY_CSS.get(d.name);
   return {
     name: d.name,
     path: flatToken?.path ?? bare.replace(/-/g, "."),

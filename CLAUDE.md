@@ -56,10 +56,10 @@ src/
 │   ├── Button/          # Button.tsx, Button.module.css(.d.ts), Button.test.tsx, index.ts
 │   ├── …
 │   └── _states/         # DataStateMessage (états de données partagés)
-├── contexts/            # DensityContext (compact/default/touch), InputContext (disabled → icônes)
-├── hooks/               # useTheme, useHoverIntent, useSlidingIndicator, useTableSelection
+├── contexts/            # DensityContext (compact/default/touch), InputContext (disabled → icônes), ThemeScopeContext (thème et marque du bloc)
+├── hooks/               # useTheme, useThemeScope, useHoverIntent, useSlidingIndicator, useTableSelection
 ├── providers/           # ThemeProvider (data-theme), BrandProvider (couleur client, OKLCH)
-├── styles/              # typography.module.css, scrollbar.module.css (partagés)
+├── styles/              # typography.module.css, scrollbar.module.css, themeScope.module.css (partagés)
 ├── tokens/              # BREAKPOINTS + gardes anti-drift (cssTokens, breakpoints, tokens dépréciés)
 ├── css-modules.d.ts     # Déclaration TS pour les imports .module.css
 └── index.ts             # Entry point principal
@@ -70,15 +70,18 @@ src/
 - `.` → `src/index.ts` — export principal (composants + providers + hooks)
 - `./components` → composants uniquement
 - `./providers` → ThemeProvider, BrandProvider
-- `./hooks` → useTheme, useHoverIntent, useSlidingIndicator, useTableSelection
+- `./hooks` → useTheme, useThemeScope, useHoverIntent, useSlidingIndicator, useTableSelection
 
 ### Thème
 
-Le thème fonctionne via l'attribut `data-theme` sur `<html>` :
+Le thème fonctionne via l'attribut `data-theme`, posé sur `<html>` ou sur un bloc :
 
-- `ThemeProvider` expose un contexte pour switcher light/dark
+- `ThemeProvider` pose le thème de la page sur `<html>` et expose un contexte pour switcher light/dark
 - `useTheme` retourne le mode actif et les fonctions de bascule
-- Les CSS custom properties de `@aexae/comete-design-tokens` gèrent les couleurs via `:root` (light) et `[data-theme="dark"]`
+- `Theme` (`<Theme mode="dark">`) thème un bloc, quel que soit le thème de la page. Ne jamais écrire `data-theme` à la main : seul `Theme` transmet le thème aux calques flottants
+- Les tokens redéclarent le sémantique, les tokens de composant et `color-scheme` sur tout élément `[data-theme]`
+- **Calque rendu en portail** (Popover, ModalOverlay…) : poser `useThemeScopeProps()` sur sa racine (`src/contexts/ThemeScopeContext.tsx`), sinon il prend le thème de la page
+- **Jamais de `[data-theme="dark"] .classe`, de `prefers-color-scheme` ni de `light-dark()` dans un CSS Module** : la différence de thème se porte par un token (garde `src/tokens/themeScope.test.ts`)
 
 ### Conventions composants
 
@@ -139,32 +142,20 @@ Extraire via des scripts Python inline (`python3 -c "..."`) :
 
 - **Props/variantes** : structure du COMPONENT_SET (`children[].name`)
 - **Dimensions** : `absoluteBoundingBox`, `cornerRadius`, `paddingTop/Right/Bottom/Left`, `itemSpacing`
-- **Couleurs** : `fills[].color` (RGB 0–1) → convertir en hex → matcher dans `comete-tokens.css`
+- **Couleurs** : `fills[].color` (RGB 0–1) → convertir en hex → matcher dans `tokens.flat.json`
 - **Typographie** : `style.fontSize`, `fontWeight`, `lineHeightPx`, `letterSpacing`
 - **Node IDs** des variantes représentatives pour les stories
 
-Matcher les couleurs RGB aux tokens sémantiques :
+Matcher les couleurs RGB aux tokens sémantiques, depuis l'export plat (jamais en cherchant
+un sélecteur dans le CSS : la liste et l'ordre des sélecteurs ne sont pas un contrat) :
 
 ```bash
-TOKEN_CSS=$(find node_modules -path "*comete-design-tokens*comete-tokens.css" | head -1)
-# Extraire uniquement les blocs :root (thème clair) pour avoir les bonnes valeurs
 python3 -c "
-import re
-css = open('$TOKEN_CSS').read()
-# Fusionner tous les blocs :root
-roots = []
-for m in re.finditer(r':root\s*\{', css):
-    s = css.index('{', m.start()); depth=0; e=s
-    for i in range(s, len(css)):
-        if css[i]=='{': depth+=1
-        elif css[i]=='}':
-            depth-=1
-            if depth==0: e=i; break
-    roots.append(css[s+1:e])
-root = '\n'.join(roots)
-# Chercher la valeur hex
-for t,v in re.findall(r'(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;', root):
-    if v.lower() == '#HEXVALUE': print(t, v)
+import json
+flat = json.load(open('node_modules/@aexae/comete-design-tokens/build/tokens.flat.json'))
+for t in flat['tokens']:
+    if t['deprecated'] is None and '#HEXVALUE' in (t['light'].lower(), t['dark'].lower()):
+        print(t['css'], t['tier'], 'clair', t['light'], 'sombre', t['dark'])
 "
 ```
 

@@ -13,6 +13,7 @@ import {
 import type { IconName } from "@aexae/comete-icons";
 import { FocusRing } from "../FocusRing/index.js";
 import { IconTile, type IconTileAppearance } from "../IconTile/index.js";
+import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
 import styles from "./QuickActionsMenu.module.css";
 
 // `process` n'est pas typé ici (le DS build avec `types: []`, sans @types/node).
@@ -148,6 +149,8 @@ export function QuickActionsMenu({
   onOpenChange,
   "aria-label": ariaLabel = "Actions rapides",
 }: QuickActionsMenuProps): ReactElement {
+  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
+  const themeScope = useThemeScopeProps();
   if (process.env.NODE_ENV !== "production") {
     if (actions.length > MAX_ACTIONS) {
       // eslint-disable-next-line no-console
@@ -183,7 +186,8 @@ export function QuickActionsMenu({
       // doit pas fermer le menu AVANT que son propre `onPress` ne le bascule — sinon il le
       // rouvrirait aussitôt.
       shouldCloseOnInteractOutside={(element) => !element.closest("[aria-expanded='true']")}
-      className={styles.overlay}
+      {...themeScope.attributes}
+      className={[styles.overlay, themeScope.className].filter(Boolean).join(" ")}
     >
       <AriaModal className={styles.modal}>
         <AriaDialog aria-label={ariaLabel} className={styles.dialog}>

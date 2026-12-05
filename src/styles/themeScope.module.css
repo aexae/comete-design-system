@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Bloc thémé — Comète Design System
+   Partagé par `Theme` et par les calques flottants qui reprennent le thème
+   du bloc qui les ouvre (Popover, ModalDialog, Drawer…).
+   ========================================================================== */
+
+/* `color` s'hérite en valeur calculée : sans cette règle, un bloc clair dans
+   une page sombre garderait le texte clair de la page. Le bloc repart donc
+   de la couleur de texte de SON thème. `color-scheme` (contrôles natifs,
+   ascenseurs non stylés) est posé par les tokens sur tout `[data-theme]`. */
+.scope {
+  color: var(--text-default-boldest-default);
+}
+
+/* Fond de surface du thème, pour un bloc qui se pose sur une page d'un autre
+   thème. Désactivable (`hasBackground={false}`) quand le bloc a déjà le sien. */
+.background {
+  background-color: var(--surface-default);
+}

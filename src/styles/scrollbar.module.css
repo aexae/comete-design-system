@@ -113,49 +113,20 @@
    3:1 contre le fond : l'exemption « rendu par défaut du navigateur » tombe
    dès qu'on le restyle, ce que fait précisément cette couche.
 
-   LE JETON CHANGE SELON LE THÈME, et ce n'est pas un confort : aucun jeton
-   neutre ne donne à la fois un gris assez clair sur blanc et assez contrasté
-   sur #374043. On prend donc le plus clair qui tienne 3:1 dans CHAQUE thème.
-   Mesuré contre `--surface-default` :
-
-                    THEME CLAIR (#ffffff)        THEME SOMBRE (#374043)
-     au repos --icon-neutral-subtlest #6f8488 3,94:1   --icon-neutral-subtle #8d9fa3 3,85:1
-     pouce    --icon-neutral-subtle   #596b70 5,58:1   --text-subtle #b5c1c4 5,76:1
-     survolé
-
-   Même procédé de bascule que `Skeleton` : attribut `data-theme`, plus un
-   repli sur `prefers-color-scheme` quand aucun thème n'est posé.
-
-   Reste une imperfection assumée : `--icon-*` désigne des marques d'interface,
-   `--text-*` de la prose. Ni l'une ni l'autre n'est une pièce de mécanique.
-   Sujet d'ADR, pas de correctif d'ascenseur. */
+   `--background-scrollbar-default` et `-hovered` portent la différence de
+   thème (le gris le plus clair qui tienne 3:1 dans chaque thème). Aucune
+   règle `[data-theme]` ici : le pouce suit le bloc thémé le plus proche. Le
+   contraste contre `--surface-default` est gardé par les paires de contraste
+   des tokens. */
 .themed::-webkit-scrollbar-thumb {
-  background-color: var(--icon-neutral-subtlest);
+  background-color: var(--background-scrollbar-default);
   border-radius: var(--radius-round);
   transition: background-color var(--duration-normal) var(--easing-default);
 }
 
 /* Survol de la zone ou du pouce : un cran plus marqué. */
 .themed::-webkit-scrollbar-thumb:hover {
-  background-color: var(--icon-neutral-subtle);
-}
-
-[data-theme="dark"] .themed::-webkit-scrollbar-thumb {
-  background-color: var(--icon-neutral-subtle);
-}
-
-[data-theme="dark"] .themed::-webkit-scrollbar-thumb:hover {
-  background-color: var(--text-default-subtle-default);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .themed::-webkit-scrollbar-thumb {
-    background-color: var(--icon-neutral-subtle);
-  }
-
-  :root:not([data-theme="light"]) .themed::-webkit-scrollbar-thumb:hover {
-    background-color: var(--text-default-subtle-default);
-  }
+  background-color: var(--background-scrollbar-hovered);
 }
 
 /* Coin bas-droit quand les deux axes défilent : transparent comme les
@@ -169,20 +140,12 @@
 @supports not selector(::-webkit-scrollbar) {
   .themed {
     scrollbar-width: thin;
-    scrollbar-color: var(--icon-neutral-subtlest) transparent;
+    scrollbar-color: var(--background-scrollbar-default) transparent;
     transition: scrollbar-color var(--duration-normal) var(--easing-default);
   }
 
   .themed:hover {
-    scrollbar-color: var(--icon-neutral-subtlest) var(--background-neutral-subtlest-default);
-  }
-
-  [data-theme="dark"] .themed {
-    scrollbar-color: var(--icon-neutral-subtle) transparent;
-  }
-
-  [data-theme="dark"] .themed:hover {
-    scrollbar-color: var(--icon-neutral-subtle) var(--background-neutral-subtlest-default);
+    scrollbar-color: var(--background-scrollbar-default) var(--background-neutral-subtlest-default);
   }
 }
 
@@ -241,8 +204,9 @@
  * En sombre la rampe de filets s'effondre : `subtle` EST la surface et
  * `default` vaut `bold`. Rien à en tirer. On prend donc, dans chaque thème,
  * le jeton qui reste plus SOMBRE que la surface — une ombre, pas un trait :
- * `--border-neutral-subtle` en clair, la surface creusée en sombre. Même procédé de
- * bascule que le pouce plus haut, et pour la même raison.
+ * la valeur de `--border-neutral-subtle` en clair, celle de la surface creusée
+ * en sombre. `--background-scroll-shadow-default` porte cette bascule, comme
+ * le pouce plus haut : aucune règle `[data-theme]` ici.
  *
  * `--border-neutral-subtlest` (−21) ne se voit pas ; `--border-neutral-bold` (−74) tombe d'un
  * coup et se lit comme une barre grise sous l'en-tête ; `--border-neutral-subtle`
@@ -269,7 +233,11 @@
  * ===================================================================== */
 
 .shadows {
-  --_scroll-shadow-ink: color-mix(in srgb, var(--border-neutral-subtle) 65%, transparent);
+  --_scroll-shadow-ink: color-mix(
+    in srgb,
+    var(--background-scroll-shadow-default) 65%,
+    transparent
+  );
 
   background:
     linear-gradient(var(--scroll-shadow-surface, var(--surface-default)) 30%, transparent) center
@@ -285,14 +253,4 @@
     100% var(--space250),
     100% var(--space250);
   background-attachment: local, local, scroll, scroll;
-}
-
-[data-theme="dark"] .shadows {
-  --_scroll-shadow-ink: color-mix(in srgb, var(--surface-sunken-default) 65%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .shadows {
-    --_scroll-shadow-ink: color-mix(in srgb, var(--surface-sunken-default) 65%, transparent);
-  }
 }
