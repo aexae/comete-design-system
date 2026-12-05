@@ -839,7 +839,7 @@ Rapport : « Thème posé sur un bloc : pratiques du marché et recommandations 
 - [ ] **`color` posée par `Theme` et par les calques thémés** : un calque qui comptait sur une couleur de texte héritée de la page la perd quand il est ouvert depuis un bloc thémé. Comportement voulu, à surveiller.
 - [ ] **DatePicker éditable** : son calendrier est rendu sur place (pas en portail), il hérite du bloc sans aide. Il peut en revanche être rogné par un bloc à débordement masqué.
 - [ ] **Explorateur de tokens** : il lit encore le CSS pour l'ordre d'affichage et les alias `var()`, mais plus aucun sélecteur. Le fichier plat ne décrit pas les valeurs composées (élévations).
-- [ ] **Variables Figma** des quatre nouveaux tokens à créer, et bibliothèque à publier.
+- [ ] **Variables Figma** : `background/skeleton/default`, `background/scrollbar/default`, `background/scrollbar/hovered` et `background/scroll-shadow/default` sont créées dans la collection `semantics` (05/12). Bibliothèque à publier par Axel. Le `TODO.md` des tokens les donne encore « à créer ».
 - [ ] **`comete_webapp`** : son thème MUI lit des valeurs résolues, il ne suit pas un thème de bloc (PUIX-92).
 
 ## Tokens en `latest` (04/12/2026)
