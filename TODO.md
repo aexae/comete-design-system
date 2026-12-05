@@ -36,9 +36,11 @@ Code et tokens réglés en alpha.244 et 0.78.0 (DECISIONS). Reste :
     avatars xsmall et small (libellé de 6 px, pastille de 4 px). Échelle minimale 1 désormais, dans
     le CSS (garde dans `Avatar.test.tsx`) et dans les 180 variantes xsmall et small de l'Avatar
     Figma. Les pastilles de 6 px venaient des anciens masters orphelins `2790:*`.
-  - **Proportion sur l'avatar xsmall** : le badge de notification (16 px de haut) est aussi haut que
-    l'avatar (16 px) et en déborde largement. Lisible, mais à valider visuellement. Alternative :
-    ne pas proposer `notification` en xsmall.
+  - ~~**Proportion sur l'avatar xsmall**~~ : FAIT en alpha.249, notification en pastille low en haut
+    à droite (code et Figma).
+  - **Nombre de notifications non restitué** : le compteur est un simple texte (« 3 ») sans contexte
+    pour un lecteur d'écran, et la pastille xsmall n'en dit rien. Ajouter un libellé accessible à
+    l'Avatar (« 3 notifications ») ou laisser l'application le poser.
   - **`cutoutBorder` et `isDisabled`** restent des variantes (x4 sur le nombre de variantes). Les
     passer en booléens demanderait un anneau et une opacité pilotés par propriété, ce que Figma ne
     sait pas faire sans calque dédié.

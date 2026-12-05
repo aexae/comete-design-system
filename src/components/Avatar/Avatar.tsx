@@ -57,7 +57,10 @@ export interface AvatarProps {
   isDisabled?: boolean;
   /** Selected/highlighted state. */
   isSelected?: boolean;
-  /** Notification count — shows a critical badge at the top-right when > 0. */
+  /**
+   * Notification count — shows a critical badge at the top-right when > 0.
+   * En `xsmall`, le compteur ne tient pas : une pastille critical (sans nombre) le remplace.
+   */
   notification?: number;
   /** Presence indicator — shows a success dot at the bottom-right. */
   presence?: boolean;
@@ -243,13 +246,18 @@ export function Avatar({
       {avatarElement}
       {notification != null && notification > 0 && (
         <span className={styles.notificationSlot}>
-          <Badge
-            appearance="critical"
-            importance="high"
-            label={String(notification)}
-            cutoutBorder
-            isDisabled={isDisabled}
-          />
+          {/* NOTE: en xsmall, un compteur serait aussi haut que l'avatar : pastille low à la place. */}
+          {size === "xsmall" ? (
+            <Badge appearance="critical" importance="low" cutoutBorder isDisabled={isDisabled} />
+          ) : (
+            <Badge
+              appearance="critical"
+              importance="high"
+              label={String(notification)}
+              cutoutBorder
+              isDisabled={isDisabled}
+            />
+          )}
         </span>
       )}
       {presence && (
