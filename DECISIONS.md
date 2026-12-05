@@ -2,6 +2,27 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 — Figma : ❖ Logo construit en parts, thème mono, dégradé sur les tokens de logo
+
+- **Thème mono dans les parts** (Axel) : `_LogoEntityIcon`, `_LogoEntityRootName` et
+  `_LogoEntitySuffix` reçoivent `theme=mono` et les apparences `black` et `white` (58 variantes,
+  primitives `black/100` et `white/100`). `black` et `white` n'existent qu'avec `theme=mono`.
+- **❖ Logo / Mono en instances** : les 102 frames détachées sont remplacées par des instances des
+  parts (126 au total, toutes en `theme=mono`). Une correction des parts s'y répercute désormais.
+- **❖ Logo / Dark et Mono calés sur Light** : mêmes positions et dimensions, calques internes
+  compris (hauteurs 32 et 48 px au lieu de 32,4 et 48,6). Contraintes SCALE / SCALE partout
+  (180 calques corrigés), pour que les logos se redimensionnent sans se déformer.
+- **Liaisons dépréciées retirées** : 6 vecteurs de l'icône comète gardaient sous leur remplissage
+  de région un remplissage de calque lié à `DEPRECATED-logo/brand/default`, invisible mais
+  compté parmi les variables utilisées. Il reprend le remplissage de la région.
+- **Dégradé brand** sur `logo/comete/gradient-light` et `logo/comete/gradient-dark` au lieu des
+  primitives `comete/yellow/300` et `/500` (même valeur). 14 calques sources, rendu identique.
+- **Changelog Figma** (page 📋 Changelog) : une ligne par jalon Figma, version du DS à la même
+  date (Figma n'a pas de version propre), texte en `Body/L/Regular`.
+
+**Contexte / raison** : demandes d'Axel pendant l'audit des instances supprimées. Bibliothèque
+republiée le 2026-12-05.
+
 ## 2026-12-05 — `text.neutral`, neutral.bold sur blanc fixe (alpha.243, tokens 0.77.0)
 
 - **Renommage** (Axel, fait dans Figma) : `--text-default-*` devient `--text-neutral-*` dans tout

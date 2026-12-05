@@ -1,5 +1,25 @@
 # TODO
 
+## Figma : ❖ Logo et instances supprimées (2026-12-05)
+
+Les composants sont propres (aucune instance d'un composant supprimé, plus de mode de thème
+forcé). Restes à trancher au cas par cas :
+
+- **Pages de doc** : ❖ Logo (7 `_Figma parts / Logo guides`, 6 logos `inverted`, apparence
+  disparue), ◆ Marque (6 logos `inverted` dans les planches v6, 1 ❖ Logo / Dark avec un mode
+  forcé), ❖ Menu, ❖ SideNav, ❖ Page, ❖ ModalDialog, ❖ DatePicker, ❖ Radio, ❖ ProgressIndicator
+  (stickers), 🖼️ Cover (vignette), ◆ Variables (73 `Color/Default`).
+- **`_Figma parts / Favicon`** : logos `club` et `mycomete` supprimés. `club` existe dans
+  ❖ Logo / Events, `mycomete` n'a pas d'équivalent.
+- **Ancienne page « Components »** (Charts, OnTime) : 42 `Tab/Default`, 3
+  `Button/ContainedPrimary`, `Charrts/Caption`, `Icon/Badge` supprimés. Archivage plutôt que
+  migration ?
+- **Tagline, orca et placeholder** restent des vecteurs dans les sets ❖ Logo, sans part (accepté
+  par Axel, à reprendre si une part est créée).
+- **Changelog Figma** : tenu à la main, rien ne le relie au `CHANGELOG.md` du code ni à la section
+  « Dernières versions » de la Welcome, qui lit l'historique git. Les changements faits seulement
+  dans Figma n'apparaissent pas dans Storybook.
+
 ## Combinaisons sans usage (2026-12-05)
 
 - **Button `contained` `subtle` et `subtlest`**, **`neutral` × `comete`** : nées du croisement des
