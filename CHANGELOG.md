@@ -9,6 +9,38 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.247)
+
+- **Drawer, tailles en px** : `narrow` 320, `medium` 480, `wide` 640 (tokens `--drawer-size-*`) au
+  lieu de 30, 50 et 75 % de l'écran. `extended` (90 %), `full` et `auto` ne changent pas.
+- **Drawer, côté par défaut** : `placement` vaut `right` (était `left`). Passer `placement="left"`
+  pour la navigation.
+- **Drawer, `mode`** remplace `isModal` : `mode="inline"` au lieu de `isModal={false}`.
+- **Drawer, empilement « push » supprimé** : la prop `stacking` et le type `DrawerStacking`
+  disparaissent. L'empilement par superposition reste (un drawer en ouvre un autre).
+- **Drawer, `swipeable`** ne s'applique plus qu'au placement `bottom` (avertissement sinon).
+
+### Ajouté (alpha.247)
+
+- **DrawerHeader** : `subtitle` (relié par `aria-describedby`), `onBack` et `backLabel` (bouton
+  retour pour une navigation interne), `actions`, `closeLabel` (libellé « Fermer » paramétrable).
+- **Drawer** : `isDismissable` et `isKeyboardDismissDisabled` pour protéger un formulaire en cours
+  (le clic sur le voile ou Échap ne ferment plus). Type `DrawerMode`.
+- **Drawer inline** : nommé par le titre de son `DrawerHeader` (`aria-labelledby`), il s'ouvre et
+  se replie en largeur au lieu d'apparaître d'un coup.
+- **Stories** : « Drill-in (retour) » et « Formulaire protégé ».
+
+### Modifié (alpha.247)
+
+- **Drawer sur les tokens de composant `--drawer-*`** (tokens 0.79.0) : rayon 16 px (4 avant),
+  comme Figma. Couleurs, ombre, marges, durées et empilement passent par la famille. Plus de
+  bordure en px ni de couleur brute.
+- **Drawer sous `tablet`** : un drawer latéral prend toute la largeur, sauf `size="auto"`, et
+  aucun drawer n'a de coins arrondis.
+- **`placement="top"`** est déprécié (avertissement en développement).
+- **Storybook** : la SideNav dans un Drawer passe en `size="auto"`.
+- **Tokens 0.79.0**, peer `>=0.79.0`.
+
 ### Modifié (alpha.246)
 
 - **Badge sur les tokens de composant `--badge-*`** (tokens 0.78.0). Aucun changement d'API. Couleurs

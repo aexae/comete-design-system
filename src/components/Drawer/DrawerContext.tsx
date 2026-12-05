@@ -1,19 +1,17 @@
 // DrawerContext — Comète Design System
-// Gère le stacking des drawers (blanket partagé, mode push).
+// Gère l'empilement des drawers modaux (voile partagé, retrait des drawers recouverts).
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 // -----------------------------------------------------------------------
 // Types
 
+/** Côté d'apparition. `top` est déprécié (utiliser `bottom` ou `right`). */
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
-export type DrawerStacking = "overlay" | "push";
 
 export interface DrawerStackEntry {
   id: string;
   placement: DrawerPlacement;
-  stacking: DrawerStacking;
-  size: string;
 }
 
 interface DrawerContextValue {

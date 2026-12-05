@@ -1,5 +1,20 @@
 # TODO
 
+## Drawer : suites de la refonte (2026-12-05, alpha.247)
+
+- **Figma** : reconstruire `Figma parts / Drawer` en en-tête (retour, titre, sous-titre, actions,
+  fermer), corps et pied, remplacer `device × width` de ❖ Drawer par `placement × size` (320, 480,
+  640, 90 %, full), lier le rayon à `drawer/radius`, écrire la Guidance. Voir DECISIONS.md.
+- **Revue visuelle** : glissement `right` et `bottom`, repli du mode inline, empilement à trois
+  niveaux et plein écran sous tablet à vérifier à l'œil dans Storybook. Les tests jouent la mise en
+  page mais pas le rendu.
+- **Confirmation de fermeture** : le DS fournit les interrupteurs (`isDismissable`,
+  `isKeyboardDismissDisabled`), pas le dialogue « Quitter sans enregistrer ? ». Un pattern partagé
+  avec ModalDialog serait utile.
+- **`placement="top"`** : à retirer à la prochaine version cassante si aucun usage n'apparaît.
+- **Footer collant à fort zoom** : Fluent le décolle à 400 %. Le pied du Drawer reste fixe, il peut
+  manger la zone défilante sur un petit écran zoomé.
+
 ## Badge : audit et migration vers les tokens de composant (2026-12-05, alpha.246, tokens 0.78.0)
 
 Audit du `❖ Badge` (Figma `341:2448`, 84 variantes, 2 734 instances) contre `src/components/Badge`.
@@ -173,7 +188,7 @@ Figma. Reste :
 
 ## Épaisseurs de bordure en dur (2026-12-03)
 
-- Tokens 0.67.0 : `--border-width-default`, `--border-width-selected`, `--border-width-focused`. 26 déclarations `1px solid` / `2px solid` (bordures, outlines de focus) restent en dur dans `src/**/*.css`, Popover, pickers, ModalDialog, Drawer et Spotlight compris. À migrer, puis durcir la garde de `cssTokens.test.ts` pour refuser une épaisseur en px.
+- Tokens 0.67.0 : `--border-width-default`, `--border-width-selected`, `--border-width-focused`. 26 déclarations `1px solid` / `2px solid` (bordures, outlines de focus) restent en dur dans `src/**/*.css`, Popover, pickers, ModalDialog et Spotlight compris (Drawer fait en alpha.247). À migrer, puis durcir la garde de `cssTokens.test.ts` pour refuser une épaisseur en px.
 
 ## Card : audit comparatif et refonte (2026-12-02)
 
@@ -279,7 +294,7 @@ dynamiques `--space${n}` et fixtures de test). Écarts restants :
 - **Primitives en direct** (remplacées composant par composant, pas de chantier global) : `Skeleton` (`--black-8` / `--white-8` avec bascule de thème
   manuelle, à remplacer par un token sémantique), `ScrollArea` (`--grey-solid-500`, écart
   documenté en attendant la rampe de remplissage).
-- **Couleurs brutes** (idem, composant par composant) : `Drawer` (`rgb(0 0 0 / var(--_depth-shade))`), `TimeDrumPicker`
+- **Couleurs brutes** (idem, composant par composant) : ~~`Drawer`~~ (fait, alpha.247, `--drawer-stack-*`), `TimeDrumPicker`
   (`rgba(0, 0, 0, …)` dans un masque, acceptable si c'est de l'alpha de masque seulement).
 - **Dimensions en dur** dans les composants (à traiter plus tard, décision d'Axel du 25/11) : `ModalDialog` (largeurs max 320 à 968 px,
   `min-height: 48px`), `Menu` (320, 56, 36 px), `Calendar` (280, 240 px), `Card` (200 px),
@@ -834,7 +849,7 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 - **PageBar, sous-titre** : le test `cssTokens` échoue tant que `@aexae/comete-design-tokens` n'est pas publié avec `--page-bar-color-subtitle` (branche `feat/page-bar-subtitle` du dépôt tokens). Publier les tokens, monter la dépendance, puis relancer `pnpm test`. Valider la hauteur compacte de 60 px avec sous-titre (test de la story Compact fixé à 56).
 - **SideNav** : `shortTitle` et le contenu `rail` des sections changent de texte sans morph ;
   l'indicateur de sélection peut avoir une image de retard (ResizeObserver).
-- **Drawer** : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
+- **Drawer** (repris dans « Drawer : suites de la refonte ») : glissement vérifié dans le navigateur pour `left` seulement ; `right`, `top`,
   `bottom` reposent sur la même règle. Revue visuelle humaine à faire.
 - **Grid** : pas de gouttière par breakpoint ni de préréglage « grille de mise en page »
   4 / 8 / 12 colonnes (gouttières 16 / 24 / 32, Figma) ; la story force `column-gap` en CSS.

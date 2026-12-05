@@ -197,7 +197,7 @@ function MobileWebDemo() {
         isOpen={isOpen}
         onOpenChange={setIsOpen}
         placement="left"
-        size="240px"
+        size="auto"
         aria-label="Navigation principale"
       >
         <SideNav.Provider>

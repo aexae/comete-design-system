@@ -1,44 +1,45 @@
 /* ==========================================================================
    Drawer — Comète Design System
-   Panneau latéral accessible avec slide-in/out depuis les 4 côtés.
-   Toutes les valeurs proviennent de @aexae/comete-design-tokens.
+   Panneau qui glisse depuis un bord : overlay (modal) ou inline (dans le flux).
+   Toutes les valeurs proviennent de @aexae/comete-design-tokens (`--drawer-*`).
    ========================================================================== */
 
 /* ==========================================================================
    Durées d'animation — entrée plus longue (décélération, le panneau parcourt
    tout son côté), sortie plus courte (accélération), comme les tiroirs MUI /
-   Material (225 / 195 ms) ramenés à l'échelle des tokens.
+   Material.
    ========================================================================== */
 
 .overlay,
 .overlayTransparent,
-.modal {
-  --_drawer-enter-duration: var(--duration-slow);
-  --_drawer-exit-duration: var(--duration-normal);
+.modal,
+.inline {
+  --_drawer-enter-duration: var(--drawer-duration-enter);
+  --_drawer-exit-duration: var(--drawer-duration-exit);
 }
 
 /* ==========================================================================
-   Overlay (blanket partagé)
+   Overlay (voile partagé)
    ========================================================================== */
 
 .overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-index-overlay);
-  background-color: var(--blanket-default);
+  background-color: var(--drawer-color-blanket);
 
   /* Le voile anime sa COULEUR, pas son opacité : une opacité sur l'overlay
      s'appliquerait aussi au panneau qu'il contient (effet de fondu). */
   &[data-entering] {
-    animation: overlay-fade-in var(--_drawer-enter-duration) var(--easing-entrance);
+    animation: overlay-fade-in var(--_drawer-enter-duration) var(--drawer-easing-enter);
   }
 
   &[data-exiting] {
-    animation: overlay-fade-out var(--_drawer-exit-duration) var(--easing-exit) forwards;
+    animation: overlay-fade-out var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
   }
 }
 
-/* Transparent overlay for stacked drawers (no blanket, but still captures events) */
+/* Drawers empilés : pas de second voile, mais l'overlay capte toujours les événements. */
 .overlayTransparent {
   position: fixed;
   inset: 0;
@@ -89,18 +90,22 @@
 }
 
 /* ==========================================================================
-   Drawer panel
+   Panneau
+   `--_size` (posé par le composant) porte la taille : largeur en left/right,
+   hauteur en top/bottom. `--_depth` compte les drawers empilés au-dessus.
    ========================================================================== */
 
 .drawer {
-  --badge-cutout-color-surface: var(--surface-overlay-default);
-  /* Depth inset & shade — set by the component for stacked drawers */
-  --_depth-inset: 0px;
-  --_depth-shade: 0;
+  --badge-cutout-color-surface: var(--drawer-color-surface);
+  --_size: var(--drawer-size-medium);
+  --_depth: 0;
+  --_depth-inset: calc(var(--_depth) * var(--drawer-stack-spacing-inset));
   position: fixed;
-  background-color: var(--surface-overlay-default);
-  border: 1px solid var(--border-surface-overlay);
-  box-shadow: var(--elevation-xlarge);
+  max-width: 100%;
+  max-height: 100%;
+  background-color: var(--drawer-color-surface);
+  border: var(--drawer-border-width) solid var(--drawer-color-border);
+  box-shadow: var(--drawer-elevation);
   outline: none;
   display: flex;
   flex-direction: column;
@@ -111,173 +116,181 @@
   transition-timing-function: var(--easing-default);
 }
 
-/* Depth shade overlay — darkens drawers that sit behind the topmost */
+/* Drawer recouvert par un autre : un voile plus dense à chaque niveau. */
 .drawer::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgb(0 0 0 / var(--_depth-shade));
+  background-color: var(--drawer-stack-color-blanket);
+  opacity: calc(var(--_depth) * var(--drawer-stack-opacity-shade));
   border-radius: inherit;
   pointer-events: none;
   z-index: 1;
-  transition: background-color var(--duration-normal) var(--easing-default);
+  transition: opacity var(--duration-normal) var(--easing-default);
 }
 
 /* ==========================================================================
-   Placement — position + border-radius (rounded on open side only)
+   Placement — position, taille et coins arrondis côté contenu seulement.
+   Les drawers recouverts se retirent sur leurs bords libres (`--_depth-inset`)
+   et dépassent d'autant sur l'axe libre, pour qu'une bande paraisse derrière.
    ========================================================================== */
 
-.left {
-  top: var(--_depth-inset);
-  bottom: var(--_depth-inset);
-  left: 0;
-  border-radius: 0 var(--radius050) var(--radius050) 0;
-}
-
+.left,
 .right {
   top: var(--_depth-inset);
   bottom: var(--_depth-inset);
-  right: 0;
-  border-radius: var(--radius050) 0 0 var(--radius050);
+  width: calc(var(--_size) + var(--_depth-inset));
 }
 
-.top {
-  top: 0;
+.top,
+.bottom {
   left: var(--_depth-inset);
   right: var(--_depth-inset);
-  border-radius: 0 0 var(--radius050) var(--radius050);
+  height: calc(var(--_size) + var(--_depth-inset));
+}
+
+.left {
+  left: 0;
+  border-radius: 0 var(--drawer-radius) var(--drawer-radius) 0;
+}
+
+.right {
+  right: 0;
+  border-radius: var(--drawer-radius) 0 0 var(--drawer-radius);
+}
+
+/* Déprécié : `placement="top"`. */
+.top {
+  top: 0;
+  border-radius: 0 0 var(--drawer-radius) var(--drawer-radius);
 }
 
 .bottom {
   bottom: 0;
-  left: var(--_depth-inset);
-  right: var(--_depth-inset);
-  border-radius: var(--radius050) var(--radius050) 0 0;
+  border-radius: var(--drawer-radius) var(--drawer-radius) 0 0;
 }
 
-/* Push chain: adjacent side-by-side drawers — radius removed so they look
-   like a single seamless multi-pane surface. */
-.drawer.inPushChain {
+/* Taille du contenu (ex. une SideNav) : pas de calc avec `auto`. */
+.left.auto,
+.right.auto {
+  width: auto;
+}
+
+.top.auto,
+.bottom.auto {
+  height: auto;
+}
+
+.drawer.full {
   border-radius: 0;
+}
+
+/* Sous `tablet` : un drawer latéral prend toute la largeur (sauf `auto`, ex. la
+   navigation), et aucun drawer n'a de coins arrondis. */
+@media (max-width: 599px) {
+  .left:not(.auto),
+  .right:not(.auto) {
+    width: 100%;
+  }
+
+  .drawer {
+    border-radius: 0;
+  }
 }
 
 /* ==========================================================================
-   Size presets — width for left/right, height for top/bottom.
-   The `--_depth-inset` is subtracted so stacked drawers are smaller than
-   those behind them (card-stack peek effect).
+   Mode inline — panneau DANS LE FLUX (pas d'overlay). Le consommateur le place
+   dans un conteneur flex/grid : le voisin se reflow à côté, il n'est pas
+   recouvert. Il s'ouvre et se replie en largeur.
    ========================================================================== */
 
-/* Horizontal (left/right) */
-.left.narrow,
-.right.narrow {
-  width: calc(30% + var(--_depth-inset));
-}
-.left.medium,
-.right.medium {
-  width: calc(50% + var(--_depth-inset));
-}
-.left.wide,
-.right.wide {
-  width: calc(75% + var(--_depth-inset));
-}
-.left.extended,
-.right.extended {
-  width: calc(90% + var(--_depth-inset));
-}
-.left.full,
-.right.full {
-  width: 100%;
-  border-radius: 0;
-}
-
-/* Vertical (top/bottom) */
-.top.narrow,
-.bottom.narrow {
-  height: calc(30% + var(--_depth-inset));
-}
-.top.medium,
-.bottom.medium {
-  height: calc(50% + var(--_depth-inset));
-}
-.top.wide,
-.bottom.wide {
-  height: calc(75% + var(--_depth-inset));
-}
-.top.extended,
-.bottom.extended {
-  height: calc(90% + var(--_depth-inset));
-}
-.top.full,
-.bottom.full {
-  height: 100%;
-  border-radius: 0;
-}
-
-/* ==========================================================================
-   Mode non modal — panneau persistant DANS LE FLUX (pas d'overlay).
-   Déclaré après .drawer / placements pour l'emporter (même spécificité).
-   Le consommateur place ce panneau dans un conteneur flex/grid : le voisin
-   (la liste) se reflow à côté, il n'est pas recouvert.
-   ========================================================================== */
-
-.drawer.nonModal {
+.drawer.inline {
   position: static;
   inset: auto;
   height: auto;
+  width: var(--_size);
   align-self: stretch;
   flex: none;
-  /* En flux, pas d'ombre d'élévation forte : une bordure suffit à séparer. */
+  /* En flux, pas d'ombre : une bordure suffit à séparer. */
   box-shadow: none;
-  border: 1px solid var(--border-neutral-subtle);
+  border: var(--border-width-default) solid var(--border-neutral-subtle);
+  animation: inline-open var(--_drawer-enter-duration) var(--drawer-easing-enter);
 }
 
-/* Pas d'animation d'entrée/sortie en non modal (montage/démontage direct). */
-.drawer.nonModal[data-entering],
-.drawer.nonModal[data-exiting] {
-  animation: none;
+.drawer.inline.auto {
+  width: auto;
+}
+
+.drawer.inline[data-state="closed"] {
+  animation: inline-close var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
+}
+
+@keyframes inline-open {
+  from {
+    width: 0;
+    min-width: 0;
+  }
+}
+
+@keyframes inline-close {
+  to {
+    width: 0;
+    min-width: 0;
+    border-width: 0;
+  }
 }
 
 /* ==========================================================================
-   Slide animations — le panneau entre et sort par SON côté (hors écran),
-   opaque, sans fondu. Décélération à l'entrée, accélération à la sortie.
+   Glissement — le panneau entre et sort par SON côté (hors écran), opaque,
+   sans fondu. Décélération à l'entrée, accélération à la sortie.
    ========================================================================== */
 
 .modal[data-entering] .drawer.left {
-  animation: slide-in-left var(--_drawer-enter-duration) var(--easing-entrance);
+  animation: slide-in-left var(--_drawer-enter-duration) var(--drawer-easing-enter);
 }
+
 .modal[data-exiting] .drawer.left {
-  animation: slide-out-left var(--_drawer-exit-duration) var(--easing-exit) forwards;
+  animation: slide-out-left var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
 }
 
 .modal[data-entering] .drawer.right {
-  animation: slide-in-right var(--_drawer-enter-duration) var(--easing-entrance);
+  animation: slide-in-right var(--_drawer-enter-duration) var(--drawer-easing-enter);
 }
+
 .modal[data-exiting] .drawer.right {
-  animation: slide-out-right var(--_drawer-exit-duration) var(--easing-exit) forwards;
+  animation: slide-out-right var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
 }
 
 .modal[data-entering] .drawer.top {
-  animation: slide-in-top var(--_drawer-enter-duration) var(--easing-entrance);
+  animation: slide-in-top var(--_drawer-enter-duration) var(--drawer-easing-enter);
 }
+
 .modal[data-exiting] .drawer.top {
-  animation: slide-out-top var(--_drawer-exit-duration) var(--easing-exit) forwards;
+  animation: slide-out-top var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
 }
 
 .modal[data-entering] .drawer.bottom {
-  animation: slide-in-bottom var(--_drawer-enter-duration) var(--easing-entrance);
-}
-.modal[data-exiting] .drawer.bottom {
-  animation: slide-out-bottom var(--_drawer-exit-duration) var(--easing-exit) forwards;
+  animation: slide-in-bottom var(--_drawer-enter-duration) var(--drawer-easing-enter);
 }
 
-/* Mouvement réduit : pas de glissement, le panneau apparaît en place ; seul le
-   voile garde un fondu court. Les durées de maintien tombent à `instant`. */
+.modal[data-exiting] .drawer.bottom {
+  animation: slide-out-bottom var(--_drawer-exit-duration) var(--drawer-easing-exit) forwards;
+}
+
+/* Mouvement réduit : pas de glissement ni de repli, le panneau apparaît en
+   place. Les durées tombent à `instant`. */
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .overlayTransparent,
-  .modal {
+  .modal,
+  .inline {
     --_drawer-enter-duration: var(--duration-instant);
     --_drawer-exit-duration: var(--duration-instant);
+  }
+
+  .drawer.inline,
+  .drawer.inline[data-state="closed"] {
+    animation: none;
   }
 }
 
@@ -354,57 +367,75 @@
 }
 
 /* ==========================================================================
-   Sub-components: Header, Body, Footer
+   Sous-composants : Header, Body, Footer
    ========================================================================== */
 
 .header {
   display: flex;
   align-items: center;
-  gap: var(--space100);
-  padding: var(--space200) var(--space300);
+  gap: var(--drawer-spacing-gap);
+  padding: var(--drawer-header-spacing-padding-y) var(--drawer-spacing-padding-x);
   flex-shrink: 0;
 }
 
-.title {
+.titles {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
   margin: 0;
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-m);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-ui-m);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-neutral-boldest-default);
+  color: var(--drawer-title-color-text);
 }
 
-.closeButton {
+.subtitle {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
+  color: var(--drawer-subtitle-color-text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--drawer-spacing-gap);
   flex-shrink: 0;
-  margin-left: auto;
+}
+
+.headerButton {
+  flex-shrink: 0;
 }
 
 /* La zone défilante n'est pas dessinée ici : `DrawerBody` rend un `ScrollArea`,
    qui porte le défilement, l'ascenseur et les ombres de débordement. Ne pas
    redéfinir d'ascenseur ici, et ne pas réintroduire la couche partagée
-   `src/styles/scrollbar.module.css` : sa marge négative de --size100 logeait
-   l'ascenseur natif dans le débord que l'`overflow: hidden` de `.drawer`
-   rogne, où il ne se voyait jamais. */
+   `src/styles/scrollbar.module.css` : sa marge négative logeait l'ascenseur
+   natif dans le débord que l'`overflow: hidden` de `.drawer` rogne. */
 .body {
   /* `ScrollArea` pose `min-height: 0` sur sa racine, mais pas la part qu'elle
      prend dans la colonne : sans elle, le corps garde la hauteur de son
      contenu et pousse le pied hors de la surface au lieu de défiler. */
   flex: 1 1 auto;
-
   /* Les masques des ombres de débordement reprennent la couleur de la surface
-     qui les porte. Sans ce jeton ils tireraient vers
-     `--surface-default`, qui n'est pas la couleur du panneau. */
-  --scroll-shadow-surface: var(--surface-overlay-default);
+     qui les porte. */
+  --scroll-shadow-surface: var(--drawer-color-surface);
 }
 
 /* Le retrait et la typographie vivent sur le CONTENU, pas sur la zone : posés
-   sur la racine du `ScrollArea`, ils seraient hors du défileur — le dernier
-   élément se collerait au bord bas dès qu'on défile. Le pouce, lui, flotte
-   au-dessus du retrait de droite au lieu de lui prendre un couloir. */
+   sur la racine du `ScrollArea`, ils seraient hors du défileur. */
 .bodyContent {
-  padding: 0 var(--space300) var(--space300);
+  padding: 0 var(--drawer-spacing-padding-x) var(--drawer-body-spacing-padding-bottom);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
@@ -415,13 +446,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space100);
-  padding: var(--space200) var(--space300) var(--space300);
+  gap: var(--drawer-spacing-gap);
+  padding: var(--drawer-footer-spacing-padding-top) var(--drawer-spacing-padding-x)
+    var(--drawer-footer-spacing-padding-bottom);
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Swipe handle (visual affordance for swipeable drawers)
+   Poignée de glissement (drawer bottom)
    ========================================================================== */
 
 .swipeHandle {
@@ -436,15 +468,8 @@
 
 .swipeHandle::after {
   content: "";
-  width: var(--size400);
-  height: var(--size050);
+  width: var(--drawer-handle-size-length);
+  height: var(--drawer-handle-size-thickness);
   border-radius: var(--radius-round);
-  background-color: var(--background-neutral-bold-default);
-}
-
-/* Horizontal drawers: vertical handle bar */
-.left .swipeHandle::after,
-.right .swipeHandle::after {
-  width: var(--size050);
-  height: var(--size400);
+  background-color: var(--drawer-handle-color-background);
 }
