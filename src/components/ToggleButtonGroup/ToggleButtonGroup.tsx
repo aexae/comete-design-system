@@ -157,12 +157,8 @@ export function ToggleButton({
             )}
             {children ? <span className={styles.label}>{children}</span> : null}
             {badge && (
-              <Badge
-                label={badge}
-                appearance="information-inverted"
-                importance="medium"
-                isDisabled={isDisabled}
-              />
+              // Pas d'isDisabled : l'item désactivé est déjà estompé en entier.
+              <Badge label={badge} appearance="information-inverted" importance="medium" />
             )}
             {iconAfter && (
               <Icon icon={iconAfter} size={iconSize} appearance="outlined" color={iconColor} />

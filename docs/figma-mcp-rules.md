@@ -57,9 +57,9 @@
   - `tokens/theme/light.json`, `dark.json` — sémantique : `background`, `surface`,
     `text`, `border`, `icon`, `logo`, `blanket`.
   - `tokens/component/<composant>/` — tokens de composant (`button`, `avatar`,
-    `avatar-group`, `banner`, `page`, `page-bar`, `page-toolbar`, `side-nav`,
-    `bottom-nav`, `quick-actions-menu`, `spinner`, `autosave-indicator`). Ils aliasent le
-    sémantique, donc héritent du thème.
+    `avatar-group`, `badge`, `banner`, `blanket`, `card`, `illustration`, `page`, `page-bar`,
+    `page-toolbar`, `side-nav`, `bottom-nav`, `quick-actions-menu`, `spinner`,
+    `autosave-indicator`). Ils aliasent le sémantique, donc héritent du thème.
 - **Transformation** : Style Dictionary 5 (`build.ts`) produit
   - `build/css/comete-tokens.css` — fichier unique : primitives `:root`, sémantique clair
     `[data-theme="light"], :root`, sombre `[data-theme="dark"]` + `prefers-color-scheme: dark`

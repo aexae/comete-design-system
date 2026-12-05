@@ -93,7 +93,7 @@
    ========================================================================== */
 
 .drawer {
-  --badge-cutout-color: var(--surface-overlay-default);
+  --badge-cutout-color-surface: var(--surface-overlay-default);
   /* Depth inset & shade — set by the component for stacked drawers */
   --_depth-inset: 0px;
   --_depth-shade: 0;

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Badge — Comète Design System
-   Toutes les valeurs proviennent de @aexae/comete-design-tokens.
-   Aucune valeur hardcodée.
+   Toutes les valeurs proviennent des tokens de composant `--badge-*`
+   (@aexae/comete-design-tokens ≥ 0.78.0). Aucune valeur hardcodée.
    ========================================================================== */
 
 /* Base ------------------------------------------------------------------ */
@@ -10,7 +10,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-round);
+  box-sizing: border-box;
+  border-radius: var(--badge-radius);
 
   /* Typography */
   font-family: var(--font-family-primary);
@@ -24,194 +25,145 @@
 }
 
 /* ==========================================================================
-   Importance — dimensions
+   Couleurs : chaque apparence pose ses trois niveaux en variables privées,
+   les niveaux d'importance les lisent. Texte et fond suivent les paires
+   déclarées par les tokens.
    ========================================================================== */
 
-/* high et medium : pill avec texte */
-.high,
-.medium {
-  min-height: var(--size150); /* 12px — Figma min-height */
-  height: var(--size200); /* 16px */
-  /* Largeur mini = hauteur : un badge d'un caractère ne devient jamais plus étroit que haut
-     (un cercle de 16px au minimum). */
-  min-width: var(--size200); /* 16px */
-  padding: 0 var(--space075); /* 0 6px */
-  box-sizing: border-box;
+.neutral {
+  --_high-background: var(--badge-color-high-neutral-background);
+  --_high-text: var(--badge-color-high-neutral-text);
+  --_medium-background: var(--badge-color-medium-neutral-background);
+  --_medium-text: var(--badge-color-medium-neutral-text);
+  --_low: var(--badge-color-low-neutral-icon);
 }
 
-/* low : point coloré sans texte */
-.low {
-  width: var(--size100); /* 8px */
-  height: var(--size100); /* 8px */
+.information {
+  --_high-background: var(--badge-color-high-information-background);
+  --_high-text: var(--badge-color-high-information-text);
+  --_medium-background: var(--badge-color-medium-information-background);
+  --_medium-text: var(--badge-color-medium-information-text);
+  --_low: var(--badge-color-low-information-icon);
+}
+
+/* NOTE: CSS Modules expose le nom de classe tel quel via styles["information-inverted"] */
+.information-inverted {
+  --_high-background: var(--badge-color-high-information-inverted-background);
+  --_high-text: var(--badge-color-high-information-inverted-text);
+  --_medium-background: var(--badge-color-medium-information-inverted-background);
+  --_medium-text: var(--badge-color-medium-information-inverted-text);
+  --_low: var(--badge-color-low-information-inverted-background);
+}
+
+.critical {
+  --_high-background: var(--badge-color-high-critical-background);
+  --_high-text: var(--badge-color-high-critical-text);
+  --_medium-background: var(--badge-color-medium-critical-background);
+  --_medium-text: var(--badge-color-medium-critical-text);
+  --_low: var(--badge-color-low-critical-icon);
+}
+
+.success {
+  --_high-background: var(--badge-color-high-success-background);
+  --_high-text: var(--badge-color-high-success-text);
+  --_medium-background: var(--badge-color-medium-success-background);
+  --_medium-text: var(--badge-color-medium-success-text);
+  --_low: var(--badge-color-low-success-icon);
+}
+
+.warning {
+  --_high-background: var(--badge-color-high-warning-background);
+  --_high-text: var(--badge-color-high-warning-text);
+  --_medium-background: var(--badge-color-medium-warning-background);
+  --_medium-text: var(--badge-color-medium-warning-text);
+  --_low: var(--badge-color-low-warning-icon);
+}
+
+.accentPurple {
+  --_high-background: var(--badge-color-high-accent-purple-background);
+  --_high-text: var(--badge-color-high-accent-purple-text);
+  --_medium-background: var(--badge-color-medium-accent-purple-background);
+  --_medium-text: var(--badge-color-medium-accent-purple-text);
+  --_low: var(--badge-color-low-accent-purple-icon);
+}
+
+.accentTeal {
+  --_high-background: var(--badge-color-high-accent-teal-background);
+  --_high-text: var(--badge-color-high-accent-teal-text);
+  --_medium-background: var(--badge-color-medium-accent-teal-background);
+  --_medium-text: var(--badge-color-medium-accent-teal-text);
+  --_low: var(--badge-color-low-accent-teal-icon);
+}
+
+.accentTurquoise {
+  --_high-background: var(--badge-color-high-accent-turquoise-background);
+  --_high-text: var(--badge-color-high-accent-turquoise-text);
+  --_medium-background: var(--badge-color-medium-accent-turquoise-background);
+  --_medium-text: var(--badge-color-medium-accent-turquoise-text);
+  --_low: var(--badge-color-low-accent-turquoise-icon);
+}
+
+.accentMagenta {
+  --_high-background: var(--badge-color-high-accent-magenta-background);
+  --_high-text: var(--badge-color-high-accent-magenta-text);
+  --_medium-background: var(--badge-color-medium-accent-magenta-background);
+  --_medium-text: var(--badge-color-medium-accent-magenta-text);
+  --_low: var(--badge-color-low-accent-magenta-icon);
+}
+
+.accentBlueGrey {
+  --_high-background: var(--badge-color-high-accent-blue-grey-background);
+  --_high-text: var(--badge-color-high-accent-blue-grey-text);
+  --_medium-background: var(--badge-color-medium-accent-blue-grey-background);
+  --_medium-text: var(--badge-color-medium-accent-blue-grey-text);
+  --_low: var(--badge-color-low-accent-blue-grey-icon);
 }
 
 /* ==========================================================================
-   Cutout border — anneau blanc de séparation
+   Importance : dimensions et couleurs
+   ========================================================================== */
+
+/* high et medium : pilule avec texte. Largeur mini = hauteur : un badge d'un caractère ne devient
+   jamais plus étroit que haut (un cercle au minimum). */
+.high,
+.medium {
+  height: var(--badge-size-height);
+  min-width: var(--badge-size-min-width);
+  padding: 0 var(--badge-spacing-padding-x);
+}
+
+.high {
+  background-color: var(--_high-background);
+  color: var(--_high-text);
+}
+
+.medium {
+  background-color: var(--_medium-background);
+  color: var(--_medium-text);
+}
+
+/* low : pastille sans texte, en couleur d'icône (3:1 sur la surface dans les deux thèmes) */
+.low {
+  width: var(--badge-size-dot);
+  height: var(--badge-size-dot);
+  background-color: var(--_low);
+}
+
+/* ==========================================================================
+   Cutout border : anneau de séparation
    ========================================================================== */
 
 .cutoutBorder {
-  /* NOTE: --badge-cutout-color est hérité du parent le plus proche qui le
-     définit. Chaque surface (Card, Popup, etc.) le positionne sur son propre
-     background pour que l'anneau se fonde visuellement dans le fond.
-     Fallback = fond de page courant (adaptatif light/dark). */
-  box-shadow: 0 0 0 var(--size025) var(--badge-cutout-color, var(--surface-default));
+  /* NOTE: l'anneau prend la couleur de la surface sous le badge. Un conteneur posé sur une autre
+     surface (Popover, Drawer, ModalDialog, BottomNavItem) redéfinit --badge-cutout-color-surface. */
+  box-shadow: 0 0 0 var(--badge-cutout-border-width) var(--badge-cutout-color-surface);
 }
 
 /* ==========================================================================
-   Apparences × importance
-   Sélecteurs composés : .appearance.importance
-   ========================================================================== */
-
-/* — neutral — */
-.neutral.high {
-  background-color: var(--background-neutral-bold-default);
-  color: var(--text-on-dark-surface-neutral-boldest-default);
-}
-.neutral.medium {
-  background-color: var(--background-neutral-subtle-default);
-  color: var(--text-neutral-boldest-default);
-}
-.neutral.low {
-  background-color: var(--background-neutral-bold-default);
-}
-
-/* — information — */
-.information.high {
-  background-color: var(--background-information-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.information.medium {
-  background-color: var(--background-information-subtlest-default);
-  color: var(--text-information-bold-default);
-}
-.information.low {
-  background-color: var(--background-information-bold-default);
-}
-
-/* — information-inverted (fond blanc, texte information) — */
-/* NOTE: CSS Modules expose le nom de classe tel quel via styles["information-inverted"] */
-.information-inverted.high {
-  background-color: var(--background-field-default);
-  color: var(--text-information-bold-default);
-}
-.information-inverted.medium {
-  background-color: var(--background-field-default);
-  color: var(--text-selected-default);
-}
-.information-inverted.low {
-  background-color: var(--background-field-default);
-}
-
-/* — critical — */
-.critical.high {
-  background-color: var(--background-critical-bold-default);
-  color: var(--text-on-dark-surface-neutral-boldest-default);
-}
-.critical.medium {
-  background-color: var(--background-critical-subtlest-default);
-  color: var(--text-critical-bold-default);
-}
-.critical.low {
-  background-color: var(--background-critical-bold-default);
-}
-
-/* — success — */
-.success.high {
-  background-color: var(--background-success-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.success.medium {
-  background-color: var(--background-success-subtlest-default);
-  color: var(--text-success-bold-default);
-}
-.success.low {
-  background-color: var(--background-success-bold-default);
-}
-
-/* — warning (fond clair orange : texte toujours sombre pour le contraste) — */
-.warning.high {
-  background-color: var(--background-warning-bold-default);
-  color: var(--text-on-light-surface-neutral-boldest-default);
-}
-.warning.medium {
-  background-color: var(--background-warning-subtlest-default);
-  color: var(--text-on-light-surface-neutral-boldest-default);
-}
-.warning.low {
-  background-color: var(--background-warning-bold-default);
-}
-
-/* — accentPurple — */
-.accentPurple.high {
-  background-color: var(--background-accent-purple-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.accentPurple.medium {
-  background-color: var(--background-accent-purple-subtlest-default);
-  color: var(--text-accent-purple-bold-default);
-}
-.accentPurple.low {
-  background-color: var(--background-accent-purple-bold-default);
-}
-
-/* — accentTeal — */
-.accentTeal.high {
-  background-color: var(--background-accent-teal-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.accentTeal.medium {
-  background-color: var(--background-accent-teal-subtlest-default);
-  color: var(--text-accent-teal-bold-default);
-}
-.accentTeal.low {
-  background-color: var(--background-accent-teal-bold-default);
-}
-
-/* — accentTurquoise — */
-.accentTurquoise.high {
-  background-color: var(--background-accent-turquoise-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.accentTurquoise.medium {
-  background-color: var(--background-accent-turquoise-subtlest-default);
-  color: var(--text-accent-turquoise-bold-default);
-}
-.accentTurquoise.low {
-  background-color: var(--background-accent-turquoise-bold-default);
-}
-
-/* — accentMagenta — */
-.accentMagenta.high {
-  background-color: var(--background-accent-magenta-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.accentMagenta.medium {
-  background-color: var(--background-accent-magenta-subtlest-default);
-  color: var(--text-accent-magenta-bold-default);
-}
-.accentMagenta.low {
-  background-color: var(--background-accent-magenta-bold-default);
-}
-
-/* — accentBlueGrey — */
-.accentBlueGrey.high {
-  background-color: var(--background-accent-blue-grey-bold-default);
-  color: var(--text-inverted-boldest-default);
-}
-.accentBlueGrey.medium {
-  background-color: var(--background-accent-blue-grey-subtlest-default);
-  color: var(--text-accent-blue-grey-bold-default);
-}
-.accentBlueGrey.low {
-  background-color: var(--background-accent-blue-grey-bold-default);
-}
-
-/* ==========================================================================
-   Disabled — placé en dernier pour surcharger tous les sélecteurs composés
-   .badge.disabled = spécificité (0,2,0), même rang que .appearance.importance,
-   mais déclaré après → victoire par ordre de source.
+   Disabled : placé en dernier. Ne pas le poser quand le conteneur est déjà
+   estompé (ToggleButton, BottomNavItem) : l'opacité se multiplierait.
    ========================================================================== */
 
 .badge.disabled {
-  opacity: var(--opacity-disabled);
+  opacity: var(--badge-opacity-disabled);
 }

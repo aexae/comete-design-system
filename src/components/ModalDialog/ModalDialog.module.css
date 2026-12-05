@@ -76,7 +76,7 @@
    ========================================================================== */
 
 .dialog {
-  --badge-cutout-color: var(--surface-overlay-default);
+  --badge-cutout-color-surface: var(--surface-overlay-default);
   background-color: var(--surface-overlay-default);
   border: 1px solid var(--border-surface-overlay);
   border-radius: var(--radius050);

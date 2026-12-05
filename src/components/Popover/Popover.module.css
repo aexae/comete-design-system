@@ -9,7 +9,7 @@
    redéfinir d'ascenseur ni d'`overflow` ici — un `overflow` posé sur cette
    boîte créerait un second défileur imbriqué dans le premier. */
 .popover {
-  --badge-cutout-color: var(--surface-overlay-default);
+  --badge-cutout-color-surface: var(--surface-overlay-default);
   background-color: var(--surface-overlay-default);
   border: 1px solid var(--border-surface-overlay);
   border-radius: var(--radius0375);

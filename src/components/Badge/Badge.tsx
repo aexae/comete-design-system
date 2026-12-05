@@ -21,9 +21,9 @@ export type BadgeAppearance =
 
 /**
  * Niveau d'importance du badge.
- * - `high`   : fond saturé, texte inversé (blanc)
+ * - `high`   : fond saturé, texte de la paire du fond (blanc, ou encre sur warning et turquoise)
  * - `medium` : fond subtil, texte coloré sémantique
- * - `low`    : point coloré sans texte
+ * - `low`    : pastille sans texte, en couleur d'icône (lisible sur la surface)
  */
 export type BadgeImportance = "high" | "medium" | "low";
 
@@ -35,12 +35,17 @@ export interface BadgeProps {
   /** Texte affiché. Ignoré pour `importance="low"`. */
   label?: string;
   /**
-   * Ajoute un anneau blanc autour du badge.
-   * Utile quand le badge est superposé à un avatar ou un fond coloré.
+   * Ajoute un anneau de la couleur de la surface autour du badge.
+   * Utile quand le badge chevauche un avatar ou une icône. Sur une autre surface,
+   * le conteneur redéfinit `--badge-cutout-color-surface`.
    * @default false
    */
   cutoutBorder?: boolean;
-  /** @default false */
+  /**
+   * Estompe le badge. Ne pas le poser quand le conteneur est déjà estompé
+   * (l'opacité se multiplierait).
+   * @default false
+   */
   isDisabled?: boolean;
 }
 
@@ -61,14 +66,14 @@ export interface BadgeProps {
  * // Low — point coloré sans texte
  * <Badge appearance="success" importance="low" />
  *
- * // Cutout border — anneau blanc pour superposition sur fond coloré (avatar, etc.)
+ * // Cutout border : anneau de la couleur de la surface, pour chevaucher un avatar ou une icône
  * <Badge appearance="warning" importance="high" label="99" cutoutBorder />
  * ```
  *
  * @param appearance   - Schéma coloré
  * @param importance   - Niveau de contraste (high / medium / low)
  * @param label        - Texte affiché (ignoré pour importance="low")
- * @param cutoutBorder - Anneau blanc pour séparation visuelle sur fond coloré
+ * @param cutoutBorder - Anneau de séparation de la couleur de la surface
  * @param isDisabled   - État désactivé
  */
 export function Badge({

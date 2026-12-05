@@ -91,7 +91,7 @@
   position: absolute;
   top: calc(-1 * var(--bottom-nav-spacing-item-badge-offset-top));
   left: var(--bottom-nav-spacing-item-badge-offset-start);
-  --badge-cutout-color: var(--bottom-nav-color-background);
+  --badge-cutout-color-surface: var(--bottom-nav-color-background);
 }
 
 /* ==========================================================================

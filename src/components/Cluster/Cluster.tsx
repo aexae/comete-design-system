@@ -48,9 +48,9 @@ export interface ClusterProps {
  * import { Cluster } from "@aexae/comete-design-system";
  *
  * <Cluster gap="100" align="center">
- *   <Badge>React</Badge>
- *   <Badge>TypeScript</Badge>
- *   <Badge>CSS Modules</Badge>
+ *   <Tag label="React" />
+ *   <Tag label="TypeScript" />
+ *   <Tag label="CSS Modules" />
  * </Cluster>
  *
  * // Gaps indépendants
