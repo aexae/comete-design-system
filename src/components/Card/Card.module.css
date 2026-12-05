@@ -63,9 +63,9 @@
   --_elevation: var(--card-elevation-bold);
   --_drag-icon: var(--_icon);
   color: var(--_text);
-  --text-default-boldest-default: var(--_text);
-  --text-default-subtle-default: var(--_text);
-  --text-default-subtlest-default: var(--_text);
+  --text-neutral-boldest-default: var(--_text);
+  --text-neutral-subtle-default: var(--_text);
+  --text-neutral-subtlest-default: var(--_text);
   --icon-neutral-bold: var(--_icon);
   --icon-neutral-subtle: var(--_icon);
   --icon-neutral-subtlest: var(--_icon);

@@ -178,7 +178,7 @@
   justify-content: center;
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* ---- Table row ---- */
@@ -189,13 +189,13 @@
   border-bottom: 1px solid var(--border-neutral-subtle);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   min-width: 0;
 }
 
 .tableRow[data-header] {
   font-weight: 600;
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 .tableRow:not([data-header]) {

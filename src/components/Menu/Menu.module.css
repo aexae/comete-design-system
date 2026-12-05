@@ -100,7 +100,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -116,7 +116,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -160,7 +160,7 @@
   flex-shrink: 0;
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 /* ------------------------------------------------------------------ */
@@ -187,7 +187,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

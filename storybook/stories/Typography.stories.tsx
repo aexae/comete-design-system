@@ -398,7 +398,7 @@ const css = {
   page: {
     padding: 32,
     fontFamily: "var(--font-family-primary, system-ui, sans-serif)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     background: "var(--background-field-default)",
     minHeight: "100vh",
     maxWidth: 900,
@@ -417,19 +417,19 @@ const css = {
     fontWeight: 700,
     letterSpacing: "0.08em",
     textTransform: "uppercase" as const,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     marginBottom: 8,
   },
   groupTitle: {
     fontSize: 22,
     fontWeight: 600,
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     margin: "0 0 8px",
   },
   groupDesc: {
     fontSize: 14,
     lineHeight: "20px",
-    color: "var(--text-default-subtle-default)",
+    color: "var(--text-neutral-subtle-default)",
     margin: "0 0 16px",
     maxWidth: 620,
   },
@@ -443,7 +443,7 @@ const css = {
   guidanceItem: {
     fontSize: 13,
     lineHeight: "18px",
-    color: "var(--text-default-subtle-default)",
+    color: "var(--text-neutral-subtle-default)",
   },
   styleRow: {
     display: "grid",
@@ -461,12 +461,12 @@ const css = {
   styleName: {
     fontSize: 13,
     fontWeight: 600,
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
   },
   styleTag: {
     fontSize: 11,
     fontFamily: "var(--font-family-code), monospace",
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     background: "var(--background-neutral-subtle-default)",
     borderRadius: 4,
     padding: "1px 5px",
@@ -476,12 +476,12 @@ const css = {
   tokenPill: {
     fontSize: 10,
     fontFamily: "var(--font-family-code), monospace",
-    color: "var(--text-default-subtle-default)",
+    color: "var(--text-neutral-subtle-default)",
     lineHeight: 1.4,
   },
   usageText: {
     fontSize: 11,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     fontStyle: "italic",
     marginTop: 4,
   },
@@ -525,7 +525,7 @@ function StyleRow({
     fontFamily: style.fontFamilyToken
       ? `var(${style.fontFamilyToken}), monospace`
       : "var(--font-family-primary), sans-serif",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     margin: 0,
     wordBreak: "break-word" as const,
   };
@@ -567,7 +567,7 @@ function StyleRow({
           style={{
             margin: "8px 0 0",
             fontSize: 11,
-            color: "var(--text-default-subtlest-default)",
+            color: "var(--text-neutral-subtlest-default)",
             fontFamily: "var(--font-family-code), monospace",
           }}
         >
@@ -649,7 +649,7 @@ function FontFamilySection(): ReactElement {
                 margin: "0 0 4px",
                 fontSize: 11,
                 fontWeight: 600,
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
                 textTransform: "uppercase",
                 letterSpacing: "0.07em",
               }}
@@ -665,7 +665,7 @@ function FontFamilySection(): ReactElement {
                     ? "var(--font-family-code), monospace"
                     : "var(--font-family-primary, system-ui)",
                 fontWeight: 500,
-                color: "var(--text-default-boldest-default)",
+                color: "var(--text-neutral-boldest-default)",
                 lineHeight: 1.3,
               }}
             >
@@ -675,7 +675,7 @@ function FontFamilySection(): ReactElement {
               style={{
                 fontSize: 11,
                 fontFamily: "var(--font-family-code), monospace",
-                color: "var(--text-default-subtle-default)",
+                color: "var(--text-neutral-subtle-default)",
                 background: "var(--background-neutral-subtle-default)",
                 padding: "2px 6px",
                 borderRadius: 4,
@@ -687,7 +687,7 @@ function FontFamilySection(): ReactElement {
               style={{
                 margin: "8px 0 0",
                 fontSize: 12,
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
               }}
             >
               {f.usage}
@@ -709,7 +709,7 @@ function FontFamilySection(): ReactElement {
             margin: "0 0 16px",
             fontSize: 12,
             fontWeight: 600,
-            color: "var(--text-default-subtlest-default)",
+            color: "var(--text-neutral-subtlest-default)",
             textTransform: "uppercase",
             letterSpacing: "0.07em",
           }}
@@ -725,7 +725,7 @@ function FontFamilySection(): ReactElement {
                   fontSize: 22,
                   fontWeight: Number(w.value),
                   fontFamily: "var(--font-family-primary, system-ui)",
-                  color: "var(--text-default-boldest-default)",
+                  color: "var(--text-neutral-boldest-default)",
                   lineHeight: 1.2,
                 }}
               >
@@ -735,12 +735,12 @@ function FontFamilySection(): ReactElement {
                 style={{
                   fontSize: 10,
                   fontFamily: "var(--font-family-code), monospace",
-                  color: "var(--text-default-subtlest-default)",
+                  color: "var(--text-neutral-subtlest-default)",
                 }}
               >
                 var({w.token})
               </code>
-              <span style={{ fontSize: 11, color: "var(--text-default-subtle-default)" }}>
+              <span style={{ fontSize: 11, color: "var(--text-neutral-subtle-default)" }}>
                 font-weight: {w.value}
               </span>
             </div>
@@ -782,7 +782,7 @@ function TypeTabButton({
         border: "none",
         borderBottom: active ? "2px solid var(--border-focused-default)" : "2px solid transparent",
         background: "transparent",
-        color: active ? "var(--text-selected-default)" : "var(--text-default-subtle-default)",
+        color: active ? "var(--text-selected-default)" : "var(--text-neutral-subtle-default)",
         fontWeight: active ? 600 : 400,
         fontSize: 13,
         cursor: "pointer",
@@ -846,7 +846,7 @@ function TypographyPage(): ReactElement {
             fontSize: 36,
             fontWeight: 700,
             letterSpacing: "-0.5px",
-            color: "var(--text-default-boldest-default)",
+            color: "var(--text-neutral-boldest-default)",
           }}
         >
           Typographie
@@ -856,7 +856,7 @@ function TypographyPage(): ReactElement {
             margin: "0 0 24px",
             fontSize: 16,
             lineHeight: "24px",
-            color: "var(--text-default-subtle-default)",
+            color: "var(--text-neutral-subtle-default)",
             maxWidth: 600,
           }}
         >

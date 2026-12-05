@@ -91,7 +91,7 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-ui-m);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* ==========================================================================
@@ -105,7 +105,7 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-s);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 /* ==========================================================================

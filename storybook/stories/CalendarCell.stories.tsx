@@ -26,7 +26,7 @@ const BASE_TEXT: CSSProperties = {
   fontSize: "var(--font-size-ui-xs)",
   fontWeight: "var(--font-weight-regular)",
   lineHeight: "var(--line-height-ui-xs)",
-  color: "var(--text-default-subtle-default)",
+  color: "var(--text-neutral-subtle-default)",
   pointerEvents: "none",
   userSelect: "none",
 };
@@ -63,7 +63,7 @@ function CellPreview({
   day = 15,
   background = "transparent",
   borderRadius = "var(--radius0375)",
-  color = "var(--text-default-subtle-default)",
+  color = "var(--text-neutral-subtle-default)",
   fontWeight = "var(--font-weight-regular)",
   opacity,
   cursor = "pointer",
@@ -184,7 +184,7 @@ export const AllStates: StoryObj = {
         label="Plage — milieu"
         background="var(--background-comete-primary-subtlest-hovered)"
         borderRadius="0"
-        color="var(--text-default-boldest-default)"
+        color="var(--text-neutral-boldest-default)"
       />
 
       <CellPreview
@@ -202,14 +202,14 @@ export const AllStates: StoryObj = {
 
       <CellPreview
         label="Désactivé"
-        color="var(--text-default-boldest-default)"
+        color="var(--text-neutral-boldest-default)"
         opacity="var(--opacity-disabled)"
         cursor="not-allowed"
       />
 
       <CellPreview
         label="Indisponible"
-        color="var(--text-default-subtlest-default)"
+        color="var(--text-neutral-subtlest-default)"
         textDecoration="line-through"
         cursor="default"
       />

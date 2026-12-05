@@ -20,7 +20,7 @@ importers:
     devDependencies:
       '@aexae/comete-design-tokens':
         specifier: latest
-        version: 0.76.0
+        version: 0.77.0
       '@aexae/comete-icons':
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
@@ -29,7 +29,7 @@ importers:
         version: 0.1.0-alpha.7(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.76.0)(react@19.3.1)
+        version: 0.15.1(@aexae/comete-design-tokens@0.77.0)(react@19.3.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.15.0)
@@ -116,10 +116,10 @@ importers:
     dependencies:
       '@aexae/comete-design-system':
         specifier: file:..
-        version: file:(@aexae/comete-design-tokens@0.76.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: file:(@aexae/comete-design-tokens@0.77.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.76.0)(react@19.3.1)
+        version: 0.15.1(@aexae/comete-design-tokens@0.77.0)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -132,7 +132,7 @@ importers:
     devDependencies:
       '@aexae/comete-design-tokens':
         specifier: latest
-        version: 0.76.0
+        version: 0.77.0
       '@aexae/comete-icons':
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
@@ -144,25 +144,25 @@ importers:
         version: 10.0.1(eslint@10.15.0)
       '@mdx-js/react':
         specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@storybook/addon-a11y':
         specifier: ^10.6.8
-        version: 10.6.8(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 10.6.8(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@storybook/addon-designs':
         specifier: ^12.0.0
-        version: 12.0.0(@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 12.0.0(@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@storybook/addon-docs':
         specifier: ^10.6.8
-        version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@storybook/addon-mcp':
         specifier: ^10.6.8
-        version: 10.6.8(@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1))(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+        version: 10.6.8(@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1))(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       '@storybook/addon-vitest':
         specifier: ^10.6.8
-        version: 10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)
+        version: 10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)
       '@storybook/react-vite':
         specifier: ^10.6.8
-        version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.6)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
+        version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.6)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
@@ -201,7 +201,7 @@ importers:
         version: 14.2.8
       storybook:
         specifier: ^10.6.8
-        version: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript-eslint:
         specifier: ^8.74.0
         version: 8.74.0(eslint@10.15.0)(typescript@6.0.3)
@@ -221,14 +221,14 @@ packages:
     resolution: {directory: '', type: directory}
     engines: {node: '>=22', pnpm: '>=10'}
     peerDependencies:
-      '@aexae/comete-design-tokens': '>=0.76.0'
+      '@aexae/comete-design-tokens': '>=0.77.0'
       '@aexae/comete-icons': ^0.15.0
       '@aexae/comete-illustrations': ^0.1.0-alpha.3
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@aexae/comete-design-tokens@0.76.0':
-    resolution: {integrity: sha512-6rUl4kfjlLyFlTiO/m5jfGmZpqmWZvaaJcUjaMiaR57IDqy/DyDfKisKBt2dEGLjL5kPF/WYdq4Ou/NjTJ3+8g==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.76.0/901beae50316dee4039f77c3c882ee4f932395bb}
+  '@aexae/comete-design-tokens@0.77.0':
+    resolution: {integrity: sha512-4ZXkf/PwJT59dEJaetz+tSXtBjNKSrrH0mFxou4x+8HzNOzSFyzYz8O0Lm5j2aDOFlQ0FOKwRRxjn+kg4S46Zw==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.77.0/5a3aee744891cd58359c913148c83b6236a925ff}
     engines: {node: '>=22'}
 
   '@aexae/comete-icons@0.15.0':
@@ -1460,6 +1460,9 @@ packages:
   '@types/react@19.3.0':
     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
 
+  '@types/react@19.3.3':
+    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+
   '@types/resolve@1.20.6':
     resolution: {integrity: sha512-A4STmOXPhMUtHH+S6ymgE2GiBSMqf4oTvcQZMcHzokuTLVYzXTB8ttjcgxOVaAp2lGwEdzZ0J+cRbbeevQj1UQ==}
 
@@ -1903,6 +1906,9 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  csstype@3.2.4:
+    resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
   damerau-levenshtein@1.0.8:
     resolution: {integrity: sha512-sdQSFB7+llfUcQHUQO3+B8ERRj0Oa4w9POWMI/puGtuf7gFywGmkaLCElnudfTiKZV+NvHqL0ifzdrI8Ro7ESA==}
@@ -3685,9 +3691,9 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.76.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.77.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@aexae/comete-design-tokens': 0.76.0
+      '@aexae/comete-design-tokens': 0.77.0
       '@aexae/comete-icons': 0.15.0(react@19.3.1)
       '@aexae/comete-illustrations': 0.1.0-alpha.7(react@19.3.1)
       react: 19.3.1
@@ -3695,7 +3701,7 @@ snapshots:
       react-aria-components: 1.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
 
-  '@aexae/comete-design-tokens@0.76.0': {}
+  '@aexae/comete-design-tokens@0.77.0': {}
 
   '@aexae/comete-icons@0.15.0(react@19.3.1)':
     dependencies:
@@ -3705,9 +3711,9 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.76.0)(react@19.3.1)':
+  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.77.0)(react@19.3.1)':
     dependencies:
-      '@aexae/comete-design-tokens': 0.76.0
+      '@aexae/comete-design-tokens': 0.77.0
       react: 19.3.1
 
   '@ast-grep/napi-darwin-arm64@0.36.3':
@@ -4035,10 +4041,10 @@ snapshots:
 
   '@figspec/components@2.1.0': {}
 
-  '@figspec/react@2.0.1(@types/react@19.3.0)(react@19.3.1)':
+  '@figspec/react@2.0.1(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@figspec/components': 2.1.0
-      '@lit-labs/react': 2.1.3(@types/react@19.3.0)
+      '@lit-labs/react': 2.1.3(@types/react@19.3.3)
       react: 19.3.1
     transitivePeerDependencies:
       - '@types/react'
@@ -4108,20 +4114,20 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lit-labs/react@2.1.3(@types/react@19.3.0)':
+  '@lit-labs/react@2.1.3(@types/react@19.3.3)':
     dependencies:
-      '@lit/react': 1.0.8(@types/react@19.3.0)
+      '@lit/react': 1.0.8(@types/react@19.3.3)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@lit/react@1.0.8(@types/react@19.3.0)':
+  '@lit/react@1.0.8(@types/react@19.3.3)':
     dependencies:
-      '@types/react': 19.3.0
+      '@types/react': 19.3.3
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.0)(react@19.3.1)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.13
-      '@types/react': 19.3.0
+      '@types/react': 19.3.3
       react: 19.3.1
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
@@ -4422,56 +4428,56 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@10.6.8(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@storybook/addon-a11y@10.6.8(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@storybook/global': 5.0.0
       axe-core: 4.11.4
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@storybook/addon-designs@12.0.0(@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@storybook/addon-designs@12.0.0(@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@figspec/react': 2.0.1(@types/react@19.3.0)(react@19.3.1)
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@figspec/react': 2.0.1(@types/react@19.3.3)(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
-      '@storybook/addon-docs': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@storybook/addon-docs': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@storybook/addon-docs@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@19.3.0)(react@19.3.1)
+      '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@storybook/icons': 2.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@storybook/react-dom-shim': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@storybook/react-dom-shim': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ts-dedent: 2.2.0
       unplugin: 2.3.11
     optionalDependencies:
-      '@types/react': 19.3.0
+      '@types/react': 19.3.3
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/addon-mcp@10.6.8(@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1))(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
+  '@storybook/addon-mcp@10.6.8(@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1))(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
     dependencies:
       '@tmcp/adapter-valibot': 0.1.6(tmcp@1.20.0(typescript@6.0.3))(valibot@1.5.0(typescript@6.0.3))
       '@tmcp/transport-http': 0.8.6(tmcp@1.20.0(typescript@6.0.3))
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tmcp: 1.20.0(typescript@6.0.3)
       valibot: 1.5.0(typescript@6.0.3)
     optionalDependencies:
-      '@storybook/addon-vitest': 10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)
+      '@storybook/addon-vitest': 10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)
     transitivePeerDependencies:
       - '@tmcp/auth'
       - typescript
 
-  '@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)':
+  '@storybook/addon-vitest@10.6.8(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.1)':
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
       '@vitest/browser': 5.1.1(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1)
       '@vitest/browser-playwright': 5.1.1(playwright@1.65.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))(vitest@5.1.1)
@@ -4480,9 +4486,9 @@ snapshots:
       - react
       - react-dom
 
-  '@storybook/builder-vite@10.6.8(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))':
+  '@storybook/builder-vite@10.6.8(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))':
     dependencies:
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ts-dedent: 2.2.0
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)
 
@@ -4493,28 +4499,28 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@storybook/react-dom-shim@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@storybook/react-dom-shim@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.0
-      '@types/react-dom': 19.3.0(@types/react@19.3.0)
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@storybook/react-vite@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.6)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))':
+  '@storybook/react-vite@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.68.6)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))':
     dependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
       '@rollup/pluginutils': 5.3.0(rollup@4.68.6)
-      '@storybook/builder-vite': 10.6.8(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
-      '@storybook/react': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
+      '@storybook/builder-vite': 10.6.8(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2))
+      '@storybook/react': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       empathic: 2.0.1
       magic-string: 1.4.5
       react: 19.3.1
       react-docgen: 8.0.3
       react-dom: 19.3.1(react@19.3.1)
       resolve: 1.22.12
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tsconfig-paths: 4.2.0
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)
     optionalDependencies:
@@ -4525,18 +4531,18 @@ snapshots:
       - rollup
       - supports-color
 
-  '@storybook/react@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
+  '@storybook/react@10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)':
     dependencies:
       '@storybook/global': 5.0.0
-      '@storybook/react-dom-shim': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@storybook/react-dom-shim': 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       react: 19.3.1
       react-docgen: 8.0.3
       react-docgen-typescript: 2.4.0(typescript@6.0.3)
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      storybook: 10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.0
-      '@types/react-dom': 19.3.0(@types/react@19.3.0)
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
@@ -4661,9 +4667,18 @@ snapshots:
     dependencies:
       '@types/react': 19.3.0
 
+  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
+    optional: true
+
   '@types/react@19.3.0':
     dependencies:
       csstype: 3.2.3
+
+  '@types/react@19.3.3':
+    dependencies:
+      csstype: 3.2.4
 
   '@types/resolve@1.20.6': {}
 
@@ -5180,6 +5195,8 @@ snapshots:
   cssesc@3.0.0: {}
 
   csstype@3.2.3: {}
+
+  csstype@3.2.4: {}
 
   damerau-levenshtein@1.0.8: {}
 
@@ -6682,7 +6699,7 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  storybook@10.6.8(@types/react@19.3.3)(prettier@3.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6702,7 +6719,7 @@ snapshots:
       use-sync-external-store: 1.6.0(react@19.3.1)
       ws: 8.23.0
     optionalDependencies:
-      '@types/react': 19.3.0
+      '@types/react': 19.3.3
       prettier: 3.10.1
     transitivePeerDependencies:
       - bufferutil

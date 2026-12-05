@@ -22,11 +22,11 @@
   background: transparent;
   font: inherit;
   letter-spacing: inherit;
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .input::placeholder {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* `type="search"` : Chromium / Safari ajoutent leur propre croix d'effacement

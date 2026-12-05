@@ -21,7 +21,7 @@
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   white-space: nowrap;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .neutral {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .critical {

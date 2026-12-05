@@ -929,7 +929,7 @@ function OptionControls({
               style={{
                 marginLeft: "auto",
                 fontSize: 12,
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
                 fontVariantNumeric: "tabular-nums",
               }}
             >
@@ -1290,7 +1290,7 @@ export function FiltresPanel({
                         background: active ? "var(--background-brand-subtlest-default)" : "none",
                         color: active
                           ? "var(--text-brand-bold-default)"
-                          : "var(--text-default-boldest-default)",
+                          : "var(--text-neutral-boldest-default)",
                         fontSize: 13.5,
                         fontWeight: active ? 600 : 500,
                         textAlign: "left",
@@ -1318,7 +1318,7 @@ export function FiltresPanel({
                     style={{
                       margin: "0 0 var(--space100)",
                       fontSize: 12,
-                      color: "var(--text-default-subtlest-default)",
+                      color: "var(--text-neutral-subtlest-default)",
                     }}
                   >
                     {searchHits.length} résultat{searchHits.length > 1 ? "s" : ""} pour «{" "}
@@ -1348,7 +1348,7 @@ export function FiltresPanel({
                           label={value}
                         />
                         <span
-                          style={{ fontSize: 11.5, color: "var(--text-default-subtlest-default)" }}
+                          style={{ fontSize: 11.5, color: "var(--text-neutral-subtlest-default)" }}
                         >
                           {facetLabel}
                         </span>
@@ -1356,7 +1356,7 @@ export function FiltresPanel({
                           style={{
                             marginLeft: "auto",
                             fontSize: 12,
-                            color: "var(--text-default-subtlest-default)",
+                            color: "var(--text-neutral-subtlest-default)",
                             fontVariantNumeric: "tabular-nums",
                           }}
                         >
@@ -1399,7 +1399,7 @@ export function FiltresPanel({
                       padding: "0 var(--space075)",
                       fontSize: 13.5,
                       fontWeight: 600,
-                      color: "var(--text-default-boldest-default)",
+                      color: "var(--text-neutral-boldest-default)",
                     }}
                   >
                     <Icon icon="Bookmark" appearance="filled" size={18} />
@@ -1677,7 +1677,7 @@ export function FiltresSheet({
                   style={{
                     flex: "none",
                     fontSize: "var(--font-size-ui-xs)",
-                    color: "var(--text-default-subtlest-default)",
+                    color: "var(--text-neutral-subtlest-default)",
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
@@ -1691,7 +1691,7 @@ export function FiltresSheet({
               style={{
                 padding: "var(--space200) 0",
                 textAlign: "center",
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
                 fontSize: 13,
               }}
             >
@@ -1726,7 +1726,7 @@ export function FiltresSheet({
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-s)",
     lineHeight: "var(--line-height-ui-s)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     whiteSpace: "nowrap",
   } as const;
   const facetTrailingStyle = {
@@ -1736,7 +1736,7 @@ export function FiltresSheet({
     alignItems: "center",
     gap: "var(--space100)",
     minWidth: 0,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
   } as const;
   const facetValueStyle = {
     minWidth: 0,
@@ -1744,7 +1744,7 @@ export function FiltresSheet({
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
     fontSize: "var(--font-size-ui-s)",
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
   } as const;
   // `textTransform: none` en inline bat le `.head` du DS (capitales) sans classe.
   const sectionTitleStyle = { textTransform: "none" } as const;
@@ -1824,7 +1824,7 @@ export function FiltresSheet({
               style={{
                 padding: "var(--space300) 0",
                 textAlign: "center",
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
                 fontSize: 13,
               }}
             >
@@ -1886,7 +1886,7 @@ export function FiltresSheet({
                 margin: 0,
                 fontSize: "var(--font-size-ui-xxs)",
                 lineHeight: "var(--line-height-ui-xxs)",
-                color: "var(--text-default-subtlest-default)",
+                color: "var(--text-neutral-subtlest-default)",
               }}
             >
               Vous les retrouverez ensuite dans vos filtres enregistrés, et vous les réappliquerez
@@ -2330,7 +2330,7 @@ export function AgentsList({ results }: { results: Agent[] }): ReactElement {
         style={{
           padding: "var(--space400) var(--space200)",
           textAlign: "center",
-          color: "var(--text-default-subtlest-default)",
+          color: "var(--text-neutral-subtlest-default)",
           fontSize: 13,
         }}
       >

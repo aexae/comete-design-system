@@ -61,16 +61,16 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   text-align: center;
   white-space: nowrap;
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 
   /* Hovered — unselected */
   [data-hovered]:not([data-selected]) & {
-    color: var(--text-default-subtle-default);
+    color: var(--text-neutral-subtle-default);
   }
 
   /* Pressed — unselected */
   [data-pressed]:not([data-selected]) & {
-    color: var(--text-default-boldest-default);
+    color: var(--text-neutral-boldest-default);
   }
 
   /* Selected */

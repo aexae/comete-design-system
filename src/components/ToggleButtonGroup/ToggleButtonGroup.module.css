@@ -134,7 +134,7 @@
   letter-spacing: var(--letter-spacing-negative-tight);
   text-align: center;
   white-space: nowrap;
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* Selected label */

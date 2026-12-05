@@ -45,14 +45,14 @@
   align-items: center;
   flex: 1 1 0%;
   min-width: 0;
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* Séparateur entre start et end en mode plage (isRange) */
 .rangeSeparator {
   flex-shrink: 0;
   padding: 0 var(--space050);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   user-select: none;
 }
 
@@ -68,7 +68,7 @@
 }
 
 .segment[data-placeholder] {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   text-transform: uppercase;
 }
 
@@ -78,7 +78,7 @@
 }
 
 .segment[data-type="literal"] {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   padding-inline: 0;
 }
 

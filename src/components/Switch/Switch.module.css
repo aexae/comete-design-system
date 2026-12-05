@@ -16,7 +16,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   cursor: pointer;
   user-select: none;
 }

@@ -142,7 +142,7 @@ button.stepContent:not(:disabled):active {
    status — il encode l'état, pas l'interaction.
    Exclut les labels en erreur (--text-critical-bold-default) pour préserver le signal. */
 button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* --------------------------------------------------------------------------
@@ -178,7 +178,7 @@ button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
 
 .indicator[data-status="upcoming"] {
   background-color: var(--background-neutral-subtle-default);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 .indicator[data-status="active"] {
@@ -213,7 +213,7 @@ button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   word-break: break-word;
   min-width: 0;
 }
@@ -230,11 +230,11 @@ button.stepContent:not(:disabled):hover .label:not([data-status="error"]) {
 
 /* Couleur par status — la graisse est gérée séparément via `data-active` */
 .label[data-status="active"] {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .label[data-status="completed"] {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .label[data-status="error"] {

@@ -51,11 +51,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .value[data-placeholder] {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* ==========================================================================
@@ -190,7 +190,7 @@
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -217,7 +217,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -240,5 +240,5 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }

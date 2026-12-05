@@ -9,7 +9,7 @@
    de la couleur de texte de SON thème. `color-scheme` (contrôles natifs,
    ascenseurs non stylés) est posé par les tokens sur tout `[data-theme]`. */
 .scope {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* Fond de surface du thème, pour un bloc qui se pose sur une page d'un autre

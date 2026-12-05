@@ -1477,7 +1477,7 @@ function ResponsiveDocSection(): ReactNode {
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-xs)",
     lineHeight: "var(--line-height-ui-m)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     textAlign: "start" as const,
     verticalAlign: "top" as const,
   };
@@ -1492,7 +1492,7 @@ function ResponsiveDocSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-s)",
           fontWeight: "var(--font-weight-semibold)",
-          color: "var(--text-default-boldest-default)",
+          color: "var(--text-neutral-boldest-default)",
         }}
       >
         <span
@@ -1512,7 +1512,7 @@ function ResponsiveDocSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-default-subtle-default)",
+          color: "var(--text-neutral-subtle-default)",
         }}
       >
         La dégradation est pilotée par <strong>container queries</strong> (la largeur du conteneur
@@ -1612,7 +1612,7 @@ function RowClickDoctrineSection(): ReactNode {
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-xs)",
     lineHeight: "var(--line-height-ui-m)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     textAlign: "start" as const,
     verticalAlign: "top" as const,
   };
@@ -1632,7 +1632,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-s)",
           fontWeight: "var(--font-weight-semibold)",
-          color: "var(--text-default-boldest-default)",
+          color: "var(--text-neutral-boldest-default)",
         }}
       >
         <span
@@ -1652,7 +1652,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-default-subtle-default)",
+          color: "var(--text-neutral-subtle-default)",
         }}
       >
         Critère :{" "}
@@ -1699,7 +1699,7 @@ function RowClickDoctrineSection(): ReactNode {
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-default-subtle-default)",
+          color: "var(--text-neutral-subtle-default)",
         }}
       >
         <li>La modale n&apos;est pas un mode de consultation — réservée aux actions courtes.</li>

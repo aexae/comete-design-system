@@ -35,7 +35,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--easing-default),
@@ -78,6 +78,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   user-select: none;
 }

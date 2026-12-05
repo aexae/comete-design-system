@@ -44,7 +44,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   text-align: center;
   padding: 0;
 }
@@ -54,12 +54,12 @@
 }
 
 .monthInput::placeholder {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* Séparateur "/" entre mois et année (mode saisie) */
 .separator {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
@@ -82,7 +82,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   text-align: center;
   padding: 0;
 }
@@ -92,7 +92,7 @@
 }
 
 .yearInput::placeholder {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* Bouton calendrier (mode saisie) */
@@ -161,7 +161,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   padding: 0;
 }
 
@@ -170,12 +170,12 @@
 }
 
 .rangeInput::placeholder {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 /* Séparateur "→" entre début et fin (mode range) */
 .rangeSeparator {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);

@@ -1,5 +1,14 @@
 # TODO
 
+## Combinaisons sans usage (2026-12-05)
+
+- **Button `contained` `subtle` et `subtlest`**, **`neutral` × `comete`** : nées du croisement des
+  propriétés, sans cas d’usage connu (Axel). `contained subtlest` reste sous le seuil en sombre
+  (2,32:1). Sort à décider : voir la réponse du 2026-12-05 (retrait, restriction de l’API ou
+  documentation d’un usage).
+- **`icon.comete.secondary`** sur ses fonds subtle (1,61:1) : jaune de marque décoratif, non
+  foncé en 0.77.0, à arbitrer.
+
 ## Styles de texte et variables Figma (2026-12-04, alpha.234 et alpha.235)
 
 Audit du 4 décembre : styles de texte du fichier DS et variables Figma (hors

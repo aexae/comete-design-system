@@ -9,7 +9,7 @@
  * --------------------------------------------------------------------- */
 
 .color-default {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 .color-inverted {
   color: var(--text-inverted-boldest-default);

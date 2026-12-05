@@ -256,7 +256,7 @@ function IconWithDownload(props: IconComponentProps): ReactElement {
     border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 5,
     background: "var(--background-neutral-subtle-default)",
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -453,7 +453,7 @@ function IconCard({
             ? "var(--text-success-bold-default)"
             : isSelected
               ? "var(--text-selected-default)"
-              : "var(--text-default-subtlest-default)",
+              : "var(--text-neutral-subtlest-default)",
           textAlign: "center",
           lineHeight: 1.2,
           width: "100%",
@@ -624,7 +624,7 @@ function IconDetailPanel({
   const sectionLabel: CSSProperties = {
     fontSize: 11,
     fontWeight: 600,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
     marginBottom: 8,
@@ -779,7 +779,7 @@ function IconDetailPanel({
                         fontSize: 10,
                         color: isActive
                           ? "var(--text-selected-default)"
-                          : "var(--text-default-subtlest-default)",
+                          : "var(--text-neutral-subtlest-default)",
                         textTransform: "capitalize",
                         fontWeight: isActive ? 600 : 400,
                       }}
@@ -835,7 +835,7 @@ function IconDetailPanel({
                 cursor: "pointer",
                 fontFamily: "var(--font-family-code), monospace",
                 fontSize: 12,
-                color: "var(--text-default-boldest-default)",
+                color: "var(--text-neutral-boldest-default)",
                 textAlign: "left",
                 transition: "background 0.15s",
               }}
@@ -846,7 +846,7 @@ function IconDetailPanel({
                   fontSize: 11,
                   color: codeCopied
                     ? "var(--text-success-bold-default)"
-                    : "var(--text-default-subtlest-default)",
+                    : "var(--text-neutral-subtlest-default)",
                   fontWeight: 600,
                   fontFamily: "inherit",
                   flexShrink: 0,
@@ -937,7 +937,7 @@ function IconExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
@@ -1014,10 +1014,10 @@ function IconExplorer(): ReactElement {
           style={{
             margin: "0 0 16px",
             fontSize: 13,
-            color: "var(--text-default-subtlest-default)",
+            color: "var(--text-neutral-subtlest-default)",
           }}
         >
-          <strong style={{ color: "var(--text-default-boldest-default)" }}>
+          <strong style={{ color: "var(--text-neutral-boldest-default)" }}>
             {filtered.length}
           </strong>
           {" / "}
@@ -1032,7 +1032,7 @@ function IconExplorer(): ReactElement {
             style={{
               textAlign: "center",
               padding: 48,
-              color: "var(--text-default-subtlest-default)",
+              color: "var(--text-neutral-subtlest-default)",
             }}
           >
             Aucune icône pour &ldquo;{search}&rdquo;

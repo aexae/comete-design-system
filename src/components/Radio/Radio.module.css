@@ -24,7 +24,7 @@
   /* Halo strictement contenu dans l'indicateur 24×24 → pas de débordement,
      `column-gap` garde un écart visuel propre avec le label. */
   column-gap: var(--space050);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   cursor: pointer;
   user-select: none;
 }
@@ -214,12 +214,12 @@
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .description {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }

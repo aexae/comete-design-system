@@ -112,7 +112,7 @@ function isBoundary(ch: string): boolean {
 // `appearance="link"`, couleur neutre) : texte par défaut, souligné, même
 // épaisseur et même décalage de soulignement.
 const LINK_STYLE = {
-  color: "var(--text-default-boldest-default)",
+  color: "var(--text-neutral-boldest-default)",
   textDecoration: "underline",
   textDecorationThickness: "12%",
   textUnderlineOffset: "16%",
@@ -182,7 +182,7 @@ function CodeChip({ children }: { children: ReactNode }): ReactElement {
         fontFamily: "var(--font-family-code), monospace",
         fontSize: "0.85em",
         background: "var(--background-neutral-subtle-default)",
-        color: "var(--text-default-boldest-default)",
+        color: "var(--text-neutral-boldest-default)",
         border: "1px solid var(--border-neutral-subtlest)",
         borderRadius: "var(--radius150)",
         padding: "0.05em 0.4em",
@@ -258,7 +258,7 @@ function GuidelineList({
               fontFamily: "var(--font-family-primary)",
               fontSize: "var(--font-size-ui-xs)",
               lineHeight: "var(--line-height-ui-m)",
-              color: "var(--text-default-boldest-default)",
+              color: "var(--text-neutral-boldest-default)",
             }}
           >
             {renderInline(text)}
@@ -340,7 +340,7 @@ export function SectionHeading({
         fontSize: "var(--font-size-ui-s)",
         fontWeight: "var(--font-weight-semibold)",
         letterSpacing: "var(--letter-spacing-negative-tight)",
-        color: "var(--text-default-boldest-default)",
+        color: "var(--text-neutral-boldest-default)",
       }}
     >
       <Dot color={dot} />
@@ -372,7 +372,7 @@ function BulletList({ items }: { items: string[] }): ReactElement {
             fontSize: "var(--font-size-ui-xs)",
             lineHeight: "var(--line-height-ui-m)",
             letterSpacing: "var(--letter-spacing-negative-tight)",
-            color: "var(--text-default-boldest-default)",
+            color: "var(--text-neutral-boldest-default)",
           }}
         >
           {renderInline(text)}
@@ -408,7 +408,7 @@ function AltRow({ item }: { item: string }): ReactElement {
     fontFamily: "var(--font-family-primary)",
     fontSize: "var(--font-size-ui-xs)",
     lineHeight: "var(--line-height-ui-m)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
   } as const;
 
   const idx = item.indexOf("→");
@@ -436,7 +436,7 @@ function AltRow({ item }: { item: string }): ReactElement {
           minWidth: 0,
         }}
       >
-        <span style={{ color: "var(--text-default-subtlest-default)", flex: "none" }}>→</span>
+        <span style={{ color: "var(--text-neutral-subtlest-default)", flex: "none" }}>→</span>
         <span style={textStyle}>{linkify(target, true)}</span>
       </span>
     </Card>
@@ -509,7 +509,7 @@ function DoDontCard({
           fontFamily: "var(--font-family-primary)",
           fontSize: "var(--font-size-ui-xs)",
           lineHeight: "var(--line-height-ui-m)",
-          color: "var(--text-default-subtle-default)",
+          color: "var(--text-neutral-subtle-default)",
         }}
       >
         {renderInline(caption)}
@@ -581,7 +581,7 @@ export function GuidelinesFlat({
             margin: "var(--space150) 0 var(--space100)",
             fontFamily: "var(--font-family-primary)",
             fontSize: "var(--font-size-ui-xs)",
-            color: "var(--text-default-subtle-default)",
+            color: "var(--text-neutral-subtle-default)",
           }}
         >
           Dans ces cas, un autre composant est plus adapté :

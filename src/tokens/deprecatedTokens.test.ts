@@ -1,6 +1,6 @@
 // Garde : aucun `var()` du DS ne lit un token déprécié de comete-design-tokens
 // (alias gardés le temps de la migration, ex. `--text-default-default` devenu
-// `--text-default-boldest-default` en tokens 0.52.0). Les tokens disabled
+// `--text-neutral-boldest-default` en tokens 0.52.0). Les tokens disabled
 // (`--text-disabled`…) en font partie : le disabled passe par l'opacité.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

@@ -140,7 +140,7 @@ function LogoWithDownload({
     border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 5,
     background: "var(--background-field-default)",
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -550,7 +550,7 @@ function LogoCard({
       ? "var(--text-selected-default)"
       : isInverted
         ? "var(--text-inverted-boldest-default)"
-        : "var(--text-default-subtlest-default)",
+        : "var(--text-neutral-subtlest-default)",
     textAlign: "center",
     lineHeight: 1.2,
   };
@@ -568,7 +568,7 @@ function LogoCard({
     border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 4,
     background: "var(--background-field-default)",
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     cursor: "pointer",
     letterSpacing: "0.03em",
   };
@@ -665,7 +665,7 @@ function LogoExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
@@ -675,7 +675,7 @@ function LogoExplorer(): ReactElement {
     border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 6,
     background: "var(--background-field-default)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     fontSize: 13,
   };
 
@@ -685,7 +685,7 @@ function LogoExplorer(): ReactElement {
       ? "var(--background-selected-subtle-default)"
       : "var(--background-field-default)",
     borderColor: active ? "var(--border-focused-default)" : "var(--border-neutral-subtle)",
-    color: active ? "var(--text-selected-default)" : "var(--text-default-boldest-default)",
+    color: active ? "var(--text-selected-default)" : "var(--text-neutral-boldest-default)",
     fontWeight: active ? 600 : 400,
     cursor: "pointer",
   });
@@ -802,9 +802,9 @@ function LogoExplorer(): ReactElement {
 
       {/* ── Compteur + hint ────────────────────────────────────────── */}
       <p
-        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-default-subtlest-default)" }}
+        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-neutral-subtlest-default)" }}
       >
-        <strong style={{ color: "var(--text-default-boldest-default)" }}>{filtered.length}</strong>
+        <strong style={{ color: "var(--text-neutral-boldest-default)" }}>{filtered.length}</strong>
         {" / "}
         {ALL_ENTITIES.length} logos
         {search !== "" && ` — "${search}"`}
@@ -817,7 +817,7 @@ function LogoExplorer(): ReactElement {
           style={{
             textAlign: "center",
             padding: 48,
-            color: "var(--text-default-subtlest-default)",
+            color: "var(--text-neutral-subtlest-default)",
           }}
         >
           Aucun logo pour &ldquo;{search}&rdquo;

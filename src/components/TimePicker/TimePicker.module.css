@@ -25,7 +25,7 @@
   /* Typo alignée sur le `.timeDisplay` (mode non-éditable) pour que les deux
      modes affichent l'heure avec la même graisse et le même spacing. */
   font-weight: var(--font-weight-medium);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* ==========================================================================
@@ -44,7 +44,7 @@
 }
 
 .segment[data-placeholder] {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }
 
 .segment[data-focused] {
@@ -53,7 +53,7 @@
 }
 
 .segment[data-type="literal"] {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   padding-inline: 0;
 }
 
@@ -92,7 +92,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   letter-spacing: var(--letter-spacing-negative-tight);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* Invalid (mode non-éditable) — texte en critical pour signaler l'erreur.
