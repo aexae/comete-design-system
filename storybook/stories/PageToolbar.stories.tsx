@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "La barre d'outils regroupe, sous l'en-tête, les commandes agissant sur le contenu de la page : recherche et filtres d'un côté, actions groupées de l'autre. Elle est particulièrement adaptée aux pages de listing (tableaux, collections).",
+          "Barre sous l’en-tête d’une page de liste : recherche, bouton Filtres, vues et actions groupées, sur une seule ligne. Pas pour les actions d’une ligne (Table, List) ni la navigation entre sections (Tabs).\n\nLa barre d'outils regroupe, sous l'en-tête, les commandes agissant sur le contenu de la page : recherche et filtres d'un côté, actions groupées de l'autre. Elle est particulièrement adaptée aux pages de listing (tableaux, collections).",
       },
       page: () => (
         <DocsTabsPage
