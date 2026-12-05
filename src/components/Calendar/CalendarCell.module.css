@@ -54,7 +54,7 @@ span.cell {
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   pointer-events: none;
   user-select: none;
 }
@@ -165,7 +165,7 @@ button.cell:active:not([data-disabled]) {
 }
 
 .cell[data-range-part] .cellText {
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 /* ==========================================================================
@@ -183,7 +183,7 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-unavailable] .cellText {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   text-decoration: line-through;
 }
 
@@ -194,5 +194,5 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-outside-month] .cellText {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
 }

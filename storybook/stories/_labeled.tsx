@@ -60,7 +60,7 @@ export interface LegendProps {
  *  être enveloppée. */
 export function Legend({ children, style }: LegendProps): ReactElement {
   return (
-    <span style={{ fontSize: 12, color: "var(--text-default-subtle-default)", ...style }}>
+    <span style={{ fontSize: 12, color: "var(--text-neutral-subtle-default)", ...style }}>
       {children}
     </span>
   );

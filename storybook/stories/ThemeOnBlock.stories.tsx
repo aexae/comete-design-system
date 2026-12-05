@@ -152,7 +152,7 @@ const token = (element: Element, name: string): string =>
 /** Tokens comparés entre le bloc et le calque : deux sémantiques, un composant, un de mécanique. */
 const COMPARED_TOKENS = [
   "--surface-overlay-default",
-  "--text-default-boldest-default",
+  "--text-neutral-boldest-default",
   "--illustration-backdrop-color-surface",
   "--background-scrollbar-default",
 ];

@@ -169,7 +169,7 @@ function IllustrationCard({
       <span
         style={{
           fontSize: 11,
-          color: isCopied ? "var(--text-selected-default)" : "var(--text-default-subtlest-default)",
+          color: isCopied ? "var(--text-selected-default)" : "var(--text-neutral-subtlest-default)",
           textAlign: "center",
           lineHeight: 1.3,
           width: "100%",
@@ -214,7 +214,7 @@ function IllustrationExplorer(): ReactElement {
     fontSize: 11,
     fontWeight: 600,
     marginBottom: 4,
-    color: "var(--text-default-subtlest-default)",
+    color: "var(--text-neutral-subtlest-default)",
     textTransform: "uppercase",
     letterSpacing: "0.05em",
   };
@@ -224,7 +224,7 @@ function IllustrationExplorer(): ReactElement {
     border: "1px solid var(--border-neutral-subtle)",
     borderRadius: 6,
     background: "var(--background-field-default)",
-    color: "var(--text-default-boldest-default)",
+    color: "var(--text-neutral-boldest-default)",
     fontSize: 13,
   };
 
@@ -283,9 +283,9 @@ function IllustrationExplorer(): ReactElement {
 
       {/* Compteur */}
       <p
-        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-default-subtlest-default)" }}
+        style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-neutral-subtlest-default)" }}
       >
-        <strong style={{ color: "var(--text-default-boldest-default)" }}>{filtered.length}</strong>
+        <strong style={{ color: "var(--text-neutral-boldest-default)" }}>{filtered.length}</strong>
         {" / "}
         {ILLUSTRATION_ENTRIES.length} illustrations
         {search !== "" && ` — "${search}"`}
@@ -298,7 +298,7 @@ function IllustrationExplorer(): ReactElement {
           style={{
             textAlign: "center",
             padding: 48,
-            color: "var(--text-default-subtlest-default)",
+            color: "var(--text-neutral-subtlest-default)",
           }}
         >
           Aucune illustration pour &ldquo;{search}&rdquo;

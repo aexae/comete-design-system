@@ -256,12 +256,12 @@ const SWATCHES: { token: string; label: string; text: string; outlined?: boolean
   {
     token: "--background-brand-subtlest-default",
     label: "subtlest",
-    text: "--text-default-boldest-default",
+    text: "--text-neutral-boldest-default",
   },
   {
     token: "--background-brand-subtle-default",
     label: "subtle",
-    text: "--text-default-boldest-default",
+    text: "--text-neutral-boldest-default",
   },
   {
     token: "--background-brand-bold-default",

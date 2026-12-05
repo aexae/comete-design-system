@@ -19,7 +19,7 @@
    sont à migrer (TODO.md), pas à reproduire.
 4. **Priorité : token de composant > token sémantique > primitive.** Si le composant a sa
    famille (`--button-*`, `--side-nav-*`…), l'utiliser ; sinon un sémantique
-   (`--text-default-boldest-default`, `--border-focused-default`…) ; une primitive (`--cool-grey-950`,
+   (`--text-neutral-boldest-default`, `--border-focused-default`…) ; une primitive (`--cool-grey-950`,
    `--space200`) seulement quand aucun des deux ne couvre le besoin.
 5. **Si aucun token ne correspond, demander.** Ne jamais deviner ni créer de token sans
    accord explicite (la création se fait dans `comete-design-tokens`).
@@ -41,7 +41,7 @@
   variables liées. Charger le skill `/figma-design-to-code` avant `get_design_context`.
 - Les **variables Figma** portent les mêmes chemins que les tokens :
   `button/color/selected/background/default` ↔ `--button-color-selected-background-default`,
-  `text/default/boldest/default` ↔ `--text-default-boldest-default`. Conversion : `/` et `.` → `-`,
+  `text/neutral/boldest/default` ↔ `--text-neutral-boldest-default`. Conversion : `/` et `.` → `-`,
   préfixe `--`.
 - Le REST API Figma (`curl` + `FIGMA_TOKEN` du `.env`) reste possible pour les
   extractions massives (audit de variantes), mais le MCP est la voie par défaut.
@@ -85,7 +85,7 @@
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fond d'élément      | `--background-<rôle>-<intensité>-<état>`                                                                                        | `--background-neutral-subtle-default`, `--background-comete-primary-bold-hovered`                                                                   |
 | Surface (conteneur) | `--surface[-…]`                                                                                                                 | `--surface-default`, `--surface-raise`, `--surface-sunken`, `--surface-overlay`, `--surface-inverted`                                               |
-| Texte               | `--text-<rôle>-<niveau>-<état>`                                                                                                 | `--text-default-boldest-default`, `--text-default-subtle-default`, `--text-critical-bold-default`, `--text-on-dark-surface-neutral-boldest-default` |
+| Texte               | `--text-<rôle>-<niveau>-<état>`                                                                                                 | `--text-neutral-boldest-default`, `--text-neutral-subtle-default`, `--text-critical-bold-default`, `--text-on-dark-surface-neutral-boldest-default` |
 | Bordure             | `--border-<rôle>-<niveau>`, `--border-<rôle>-<default\|inverted>`                                                               | `--border-neutral-subtle`, `--border-focused-default`, `--border-critical-bold`                                                                     |
 | Icône               | `--icon-<rôle>`, `--icon-neutral-<niveau>` (pas de niveau `default`)                                                            | `--icon-neutral-bold`, `--icon-neutral-subtle`, `--icon-success`, `--icon-on-dark-surface-critical`                                                 |
 | Taille              | `--size<échelle>`                                                                                                               | `--size200` = 16 px (échelle ×8 px / 100)                                                                                                           |

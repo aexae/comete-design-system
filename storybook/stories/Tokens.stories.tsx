@@ -532,7 +532,7 @@ function highlight(text: string, terms: string[]): ReactNode {
   return out;
 }
 
-/** Références de tokens dans une description : `text.default.boldest.default` ou `--x`. */
+/** Références de tokens dans une description : `text.neutral.boldest.default` ou `--x`. */
 const REF_RE = /--[a-z0-9][a-z0-9-]*|\b[a-z][a-z0-9-]*(?:\.[a-z0-9-]+)+/g;
 
 function refToToken(ref: string): string | null {
@@ -1262,7 +1262,7 @@ function ValueCard({
       style={{
         backgroundColor: frame,
         borderColor: border,
-        color: resolve("var(--text-default-boldest-default)", ink),
+        color: resolve("var(--text-neutral-boldest-default)", ink),
       }}
       title={`${themeLabel} : ${formatValue(color, colorFormat)}`}
     >
@@ -2698,7 +2698,7 @@ function UsagePage(): ReactElement {
   background-color: var(--surface-raise-default);
   border: 1px solid var(--border-neutral-subtle);
   border-radius: var(--radius100);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   padding: var(--space200);
   box-shadow: var(--elevation-small);
 }`}</Snippet>
@@ -2728,7 +2728,7 @@ function UsagePage(): ReactElement {
           <Snippet>{`--{famille}-{rôle}-{intensité}-{état}
 
 --background-neutral-subtle-default
---text-default-boldest-default
+--text-neutral-boldest-default
 --border-focused
 --space200         (primitive : 16 px)
 --radius050        (primitive : 4 px)`}</Snippet>
@@ -2747,7 +2747,7 @@ token?.css; // "--background-neutral-subtle-default"`}</Snippet>
             que recopier la valeur : elle suit le thème.
           </Text>
           <Snippet>{`getComputedStyle(document.documentElement)
-  .getPropertyValue("--text-default-boldest-default");`}</Snippet>
+  .getPropertyValue("--text-neutral-boldest-default");`}</Snippet>
         </UsageSection>
       </Stack>
     </div>
@@ -2776,7 +2776,7 @@ ${base}/comete-tokens.dark.omnis.json`}</Snippet>
             Chaque clé est le chemin du token en camelCase, utilisable comme nom de colonne Omnis.
           </Text>
           <Snippet>{`cool-grey.100                    → coolGrey100
-text.default.boldest.default     → textDefaultBoldestDefault
+text.neutral.boldest.default     → textNeutralBoldestDefault
 Control.Height.Compact           → controlHeightCompact`}</Snippet>
         </UsageSection>
         <UsageSection title="Couleurs">

@@ -64,7 +64,7 @@
 
 .bold.neutral {
   background: var(--background-neutral-bold-default);
-  color: var(--text-inverted-boldest-default);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 .bold.neutral.interactive:hover {
   background: var(--background-neutral-bold-hovered);
@@ -189,7 +189,7 @@
 
 .subtle.neutral {
   background: var(--background-neutral-subtle-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 .subtle.neutral.interactive:hover {
   background: var(--background-neutral-subtle-hovered);
@@ -315,7 +315,7 @@
 .outlined.neutral {
   background: transparent;
   border-color: var(--border-neutral-subtle);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 .outlined.neutral.interactive:hover {
   background: var(--background-neutral-subtlest-hovered);

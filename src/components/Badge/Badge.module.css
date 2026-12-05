@@ -65,11 +65,11 @@
 /* — neutral — */
 .neutral.high {
   background-color: var(--background-neutral-bold-default);
-  color: var(--text-inverted-boldest-default);
+  color: var(--text-on-dark-surface-neutral-boldest-default);
 }
 .neutral.medium {
   background-color: var(--background-neutral-subtle-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 .neutral.low {
   background-color: var(--background-neutral-bold-default);

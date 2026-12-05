@@ -8,7 +8,7 @@
   min-height: 100vh;
   /* Page gris très clair ; seule l'intro (.hero) porte le bleu de marque, les cartes sont blanches. */
   background: var(--background-neutral-subtlest-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   font-family: var(--font-family-primary);
 }
 

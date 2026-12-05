@@ -111,6 +111,6 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   font-weight: var(--font-weight-regular);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   white-space: nowrap;
 }

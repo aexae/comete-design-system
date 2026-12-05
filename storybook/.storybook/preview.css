@@ -4,6 +4,6 @@
 
 body {
   background-color: var(--surface-default) !important;
-  color: var(--text-default-boldest-default) !important;
+  color: var(--text-neutral-boldest-default) !important;
   font-family: var(--font-family-primary, "Noto Sans"), sans-serif;
 }

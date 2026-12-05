@@ -7,7 +7,7 @@
   box-sizing: border-box;
   min-height: 100vh;
   background-color: var(--surface-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   font-family: var(--font-family-primary);
 }
 
@@ -131,14 +131,14 @@
   padding: var(--space025);
   border-radius: var(--radius025);
   background-color: var(--background-neutral-subtle-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
   overflow-wrap: anywhere;
 }
 
 .deprecated .nameTag {
-  color: var(--text-default-subtlest-default);
+  color: var(--text-neutral-subtlest-default);
   text-decoration: line-through;
 }
 
@@ -150,7 +150,7 @@
   max-height: calc(2 * var(--line-height-ui-s));
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 /* Cartes de valeur, une par thème, côte à côte (colonnes Clair et Sombre). */
@@ -174,7 +174,7 @@
 .sectionDescription {
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 /* Intitulés alignés sur les cartes de valeur (même largeur, même écart, réserve du bouton copier). */
@@ -185,7 +185,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 .columnMain {
@@ -208,7 +208,7 @@
   border: 1px solid var(--border-neutral-subtlest);
   border-radius: var(--radius050);
   background-color: var(--surface-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .valueBar {
@@ -249,13 +249,13 @@
 .groupDescription {
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .groupSince {
   font-size: var(--font-size-ui-xxxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 .mark {
@@ -333,7 +333,7 @@
   height: 100%;
   border-radius: var(--radius075);
   background-color: var(--background-neutral-subtlest-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   overflow: hidden;
 }
 
@@ -370,7 +370,7 @@
   font-family: var(--font-family-code), monospace;
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
 }
 
 .curve {
@@ -397,7 +397,7 @@
 .typeDescription {
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .typePreview {
@@ -406,7 +406,7 @@
   flex-direction: column;
   gap: var(--space050);
   min-width: 0;
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
 }
 
 .typeSample {
@@ -493,7 +493,7 @@
   font-family: var(--font-family-code), monospace;
   font-size: var(--font-size-ui-xxs);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-subtle-default);
+  color: var(--text-neutral-subtle-default);
   overflow-wrap: anywhere;
 }
 
@@ -536,7 +536,7 @@
   border: 1px solid var(--border-neutral-subtle);
   border-radius: var(--radius100);
   background-color: var(--surface-sunken-default);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   font-family: var(--font-family-code), monospace;
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-s);
@@ -582,7 +582,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-ui-xxs);
-  color: var(--text-default-boldest-default);
+  color: var(--text-neutral-boldest-default);
   text-align: center;
 }
 

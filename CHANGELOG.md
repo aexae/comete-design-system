@@ -9,6 +9,22 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.243)
+
+- **Tokens 0.77.0, `--text-default-*` renommés en `--text-neutral-*`** dans tout le DS
+  (composants, styles partagés dont `themeScope`, stories dont ThemeOnBlock), comme les autres
+  familles neutres. Les anciens noms restent des alias dépréciés côté tokens : une application qui
+  les lit fonctionne encore, mais doit migrer. Peer `>=0.77.0`.
+
+### Modifié (alpha.243)
+
+- **Tag bold neutral et Badge neutral high** : texte blanc fixe
+  (`--text-on-dark-surface-neutral-boldest-default`). En sombre, le texte inversé devenait foncé
+  sur un gris moyen (2,6:1), il passe à 5,6:1.
+- **Tokens 0.77.0, effets visibles** : anneau de focus plus soutenu en clair (`blue.600`, 3:1 sur
+  toutes les surfaces), texte tertiaire plus lisible en sombre, icônes d’accent et de succès plus
+  foncées en clair, icône du bouton d’action de la BottomNav blanche dans les deux thèmes.
+
 ### Ajouté (alpha.242)
 
 - **Theme** : nouveau composant qui thème un bloc en clair ou en sombre, quel que soit le

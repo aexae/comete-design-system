@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 — `text.neutral`, neutral.bold sur blanc fixe (alpha.243, tokens 0.77.0)
+
+- **Renommage** (Axel, fait dans Figma) : `--text-default-*` devient `--text-neutral-*` dans tout
+  le DS, overrides locaux compris (Card). Raison : même nom que `background`, `border` et
+  `icon.neutral`.
+- **Tag bold neutral, Badge neutral high** (Axel, « ok pour text.on-dark-surface ») : texte blanc
+  fixe sur `background.neutral.bold`, comme les autres fonds bold.
+
 ## 2026-12-04 — Interlignes Body uniformisés, variables Figma alignées (alpha.235, tokens 0.69.0)
 
 - **Variables** (Axel) : Figma fait foi sur les écarts relevés. `background.brand.bold`,
