@@ -2,8 +2,6 @@
 // Modale accessible avec overlay, header, body et footer.
 import type { ReactElement, ReactNode } from "react";
 import {
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
   Dialog as AriaDialog,
   Heading as AriaHeading,
   VisuallyHidden,
@@ -12,7 +10,7 @@ import type { IconName } from "@aexae/comete-icons";
 import { Button } from "../Button/Button.js";
 import { Icon } from "../Icon/Icon.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
-import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
+import { ModalOverlay } from "../_overlay/ModalOverlay.js";
 import styles from "./ModalDialog.module.css";
 
 // -----------------------------------------------------------------------
@@ -137,8 +135,6 @@ export function ModalDialog({
   className,
   style,
 }: ModalDialogProps): ReactElement {
-  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
-  const themeScope = useThemeScopeProps();
   const icon = APPEARANCE_ICON[appearance];
 
   const dialogClasses = [
@@ -153,69 +149,67 @@ export function ModalDialog({
     .join(" ");
 
   return (
-    <AriaModalOverlay
+    <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable={isDismissable}
       UNSTABLE_portalContainer={container ?? undefined}
-      {...themeScope.attributes}
-      className={[styles.overlay, themeScope.className, container ? styles.contained : undefined]
+      className={[styles.overlay, container ? styles.contained : undefined]
         .filter(Boolean)
         .join(" ")}
+      modalClassName={styles.modal}
     >
-      <AriaModal className={styles.modal}>
-        <AriaDialog className={dialogClasses} style={style}>
-          {/* Header */}
-          {showHeader ? (
-            <div className={styles.header}>
-              {icon && (
-                <Icon
-                  icon={icon}
-                  size={24}
-                  color={appearance === "warning" ? "warning" : "critical"}
-                  appearance="filled"
-                  className={styles.headerIcon}
-                />
-              )}
-              <AriaHeading slot="title" className={styles.title}>
-                {title}
-              </AriaHeading>
-              {onClose && (
-                <Button
-                  appearance="subtle"
-                  iconBefore="CloseSmall"
-                  aria-label="Fermer"
-                  onPress={onClose}
-                  className={styles.closeButton}
-                />
-              )}
-            </div>
-          ) : (
-            /* Header masqué : le titre RESTE rendu, hors écran. C'est lui que
+      <AriaDialog className={dialogClasses} style={style}>
+        {/* Header */}
+        {showHeader ? (
+          <div className={styles.header}>
+            {icon && (
+              <Icon
+                icon={icon}
+                size={24}
+                color={appearance === "warning" ? "warning" : "critical"}
+                appearance="filled"
+                className={styles.headerIcon}
+              />
+            )}
+            <AriaHeading slot="title" className={styles.title}>
+              {title}
+            </AriaHeading>
+            {onClose && (
+              <Button
+                appearance="subtle"
+                iconBefore="CloseSmall"
+                aria-label="Fermer"
+                onPress={onClose}
+                className={styles.closeButton}
+              />
+            )}
+          </div>
+        ) : (
+          /* Header masqué : le titre RESTE rendu, hors écran. C'est lui que
                React Aria lit via `slot="title"` pour nommer le dialog — le
                retirer laisserait la modale sans libellé accessible. */
-            <VisuallyHidden>
-              <AriaHeading slot="title">{title}</AriaHeading>
-            </VisuallyHidden>
-          )}
+          <VisuallyHidden>
+            <AriaHeading slot="title">{title}</AriaHeading>
+          </VisuallyHidden>
+        )}
 
-          {/* Bloc épinglé : hors de la zone qui défile */}
-          {pinned && <div className={styles.pinned}>{pinned}</div>}
+        {/* Bloc épinglé : hors de la zone qui défile */}
+        {pinned && <div className={styles.pinned}>{pinned}</div>}
 
-          {/* Body — la zone défilante est un `ScrollArea` : son ascenseur
+        {/* Body — la zone défilante est un `ScrollArea` : son ascenseur
               flotte au-dessus du contenu, là où l'ascenseur natif de la couche
               partagée se logeait dans une marge négative que l'`overflow:
               hidden` du dialog rognait. Le retrait vit sur le contenu : posé
               sur la racine, il serait hors du défileur. */}
-          <ScrollArea visibility="auto" hasOverflowShadows className={styles.body}>
-            <div className={styles.bodyContent}>{children}</div>
-          </ScrollArea>
+        <ScrollArea visibility="auto" hasOverflowShadows className={styles.body}>
+          <div className={styles.bodyContent}>{children}</div>
+        </ScrollArea>
 
-          {/* Footer */}
-          {footer && <div className={styles.footer}>{footer}</div>}
-        </AriaDialog>
-      </AriaModal>
-    </AriaModalOverlay>
+        {/* Footer */}
+        {footer && <div className={styles.footer}>{footer}</div>}
+      </AriaDialog>
+    </ModalOverlay>
   );
 }
 

@@ -2,17 +2,12 @@
 // Panneau latéral accessible avec slide-in/out, stacking et swipe.
 import { createContext, useCallback, useContext, useId, useLayoutEffect, useRef } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
-import {
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-  Dialog as AriaDialog,
-  Heading as AriaHeading,
-} from "react-aria-components";
+import { Dialog as AriaDialog, Heading as AriaHeading } from "react-aria-components";
 import { Button } from "../Button/Button.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import { useDrawerStack } from "./DrawerContext.js";
 import type { DrawerPlacement, DrawerStacking } from "./DrawerContext.js";
-import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
+import { ModalOverlay } from "../_overlay/ModalOverlay.js";
 import styles from "./Drawer.module.css";
 
 // `process` n'est pas typé ici (le DS build avec `types: []`, sans @types/node).
@@ -146,8 +141,6 @@ export function Drawer({
   className,
   style,
 }: DrawerProps): ReactElement | null {
-  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
-  const themeScope = useThemeScopeProps();
   const uid = useId();
   const { stack, register, unregister } = useDrawerStack();
 
@@ -345,48 +338,42 @@ export function Drawer({
 
   return (
     <DrawerModeContext.Provider value={true}>
-      <AriaModalOverlay
+      <ModalOverlay
         isOpen={isOpen}
         onOpenChange={onOpenChange}
         isDismissable
-        {...themeScope.attributes}
-        className={[showBlanket ? styles.overlay : styles.overlayTransparent, themeScope.className]
-          .filter(Boolean)
-          .join(" ")}
+        className={showBlanket ? styles.overlay : styles.overlayTransparent}
         style={{ zIndex: `calc(var(--z-index-overlay) + ${stackZIndex * 2})` }}
+        modalClassName={styles.modal}
+        modalStyle={{ zIndex: `calc(var(--z-index-modal) + ${stackZIndex * 2})` }}
       >
-        <AriaModal
-          className={styles.modal}
-          style={{ zIndex: `calc(var(--z-index-modal) + ${stackZIndex * 2})` }}
+        <AriaDialog
+          ref={drawerRef}
+          id={id}
+          className={drawerClasses}
+          style={
+            {
+              ...customSizeStyle,
+              ...pushStyle,
+              "--_depth-inset": depthInset > 0 ? `${depthInset}px` : undefined,
+              "--_depth-shade": depthShade > 0 ? depthShade : undefined,
+              ...style,
+            } as CSSProperties
+          }
+          aria-label={ariaLabel}
         >
-          <AriaDialog
-            ref={drawerRef}
-            id={id}
-            className={drawerClasses}
-            style={
-              {
-                ...customSizeStyle,
-                ...pushStyle,
-                "--_depth-inset": depthInset > 0 ? `${depthInset}px` : undefined,
-                "--_depth-shade": depthShade > 0 ? depthShade : undefined,
-                ...style,
-              } as CSSProperties
-            }
-            aria-label={ariaLabel}
-          >
-            {swipeable && (
-              <div
-                className={styles.swipeHandle}
-                onPointerDown={handleDragStart}
-                onPointerMove={handleDragMove}
-                onPointerUp={handleDragEnd}
-                onPointerCancel={handleDragEnd}
-              />
-            )}
-            {children}
-          </AriaDialog>
-        </AriaModal>
-      </AriaModalOverlay>
+          {swipeable && (
+            <div
+              className={styles.swipeHandle}
+              onPointerDown={handleDragStart}
+              onPointerMove={handleDragMove}
+              onPointerUp={handleDragEnd}
+              onPointerCancel={handleDragEnd}
+            />
+          )}
+          {children}
+        </AriaDialog>
+      </ModalOverlay>
     </DrawerModeContext.Provider>
   );
 }

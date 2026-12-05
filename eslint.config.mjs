@@ -6,6 +6,7 @@ import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
 import prettierConfig from "eslint-config-prettier";
+import { overlayRules, themeRules } from "./eslint/index.js";
 
 export default tseslint.config(
   // Fichiers ignorés
@@ -86,6 +87,24 @@ export default tseslint.config(
       "no-console": "warn",
       curly: ["error", "all"],
     },
+  },
+
+  // Thème de bloc — règles partagées avec les applications (eslint/index.js).
+  // Pas de `data-theme` écrit à la main, pas de portail hors des enveloppes.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}"],
+    rules: { ...themeRules, ...overlayRules },
+  },
+  // Les seuls fichiers qui posent `data-theme` : le composant et le provider de marque.
+  {
+    files: ["src/components/Theme/Theme.tsx", "src/providers/BrandProvider/BrandProvider.tsx"],
+    rules: { "no-restricted-syntax": "off" },
+  },
+  // Les seuls fichiers qui créent un portail : les deux enveloppes.
+  {
+    files: ["src/components/Popover/Popover.tsx", "src/components/_overlay/**/*.tsx"],
+    rules: { "no-restricted-imports": "off" },
   },
 
   // Fichiers de configuration (TypeScript sans type-checking)

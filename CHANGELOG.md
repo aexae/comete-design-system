@@ -9,6 +9,28 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.244)
+
+- **Règles ESLint partagées** : nouvel export `@aexae/comete-design-system/eslint`
+  (`configs.app`, `configs.strict`). Refuse l'attribut `data-theme` écrit à la main, et en
+  mode strict tout portail créé hors du design system.
+- **Avertissement en développement** : un Popover (donc Popup, Menu, Select, sélecteurs)
+  ouvert depuis un élément thémé par un `data-theme` écrit à la main le signale en console.
+- **Registre des calques** (`storybook/stories/_overlayRegistry.tsx`) et matrice du thème
+  de bloc générée à partir de lui : 14 calques, 4 situations (bloc sombre dans une page
+  claire, l'inverse, bloc imbriqué, marque), 3 cas croisés (calque ouvert depuis un calque,
+  modale dans un conteneur, thème changé pendant l'ouverture), 3 moteurs.
+- **Gardes** : `src/tokens/overlayCoverage.test.ts` fait échouer la CI si un composant ouvre
+  un calque sans figurer au registre, ou crée un portail hors des enveloppes.
+
+### Modifié (alpha.244)
+
+- **Point de passage unique des calques** : ModalDialog, Drawer, QuickActionsMenu et
+  Spotlight passent par une enveloppe interne (`components/_overlay`) qui reprend le thème
+  du bloc. Avec `Popover`, ce sont les deux seuls fichiers autorisés à créer un portail.
+  Aucun changement d'API ni de rendu.
+- **CI** : moteurs Playwright mis en cache.
+
 ### Changements cassants (BREAKING) (alpha.243)
 
 - **Tokens 0.77.0, `--text-default-*` renommés en `--text-neutral-*`** dans tout le DS

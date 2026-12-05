@@ -7,10 +7,14 @@
 // page. Le contexte React, lui, traverse les portails. Chaque calque relit donc ici
 // le thème de son bloc et le repose en attribut sur sa racine. C'est le mécanisme
 // de Radix Themes, Spectrum, Atlassian et Fluent.
-import { createContext, useContext, useMemo } from "react";
-import type { ReactElement, ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo } from "react";
+import type { ReactElement, ReactNode, RefObject } from "react";
 import type { ThemeMode } from "../providers/ThemeProvider/ThemeProvider.js";
 import styles from "../styles/themeScope.module.css";
+
+// `process` n'est pas typé ici (le DS build avec `types: []`, sans @types/node).
+// Le bundler du consommateur remplace `process.env.NODE_ENV` à la compilation.
+declare const process: { env: { NODE_ENV?: string } };
 
 // -----------------------------------------------------------------------
 // Types publics
@@ -111,4 +115,56 @@ export function useThemeScopeProps(): ThemeScopeProps {
     }),
     [mode, brand]
   );
+}
+
+// -----------------------------------------------------------------------
+// Avertissement de développement
+
+/** Déclencheurs déjà signalés : un seul message par élément. */
+const warnedTriggers = new WeakSet<Element>();
+
+/**
+ * Thème posé à la main qui échappe au contexte : valeur du `data-theme` le plus proche
+ * du déclencheur quand elle diffère du thème transmis par `Theme`. `undefined` sinon.
+ *
+ * `<html>` est ignoré : c'est le thème de la page, que le calque hérite par le CSS.
+ */
+export function findUnscopedTheme(
+  trigger: Element | null | undefined,
+  mode: ThemeMode | undefined
+): string | undefined {
+  const themed = trigger?.closest("[data-theme]");
+  if (!themed || themed === themed.ownerDocument.documentElement) return undefined;
+  const written = themed.getAttribute("data-theme") ?? "";
+  return written === mode ? undefined : written;
+}
+
+/**
+ * En développement, signale un calque ouvert depuis un élément thémé par un attribut
+ * `data-theme` écrit à la main. Le calque est rendu hors de cet élément et ne lit que le
+ * contexte de `Theme` : il prendrait un autre thème que son déclencheur, sans erreur.
+ *
+ * Sans effet en production.
+ */
+export function useThemeScopeWarning(
+  triggerRef: RefObject<Element | null> | undefined,
+  component: string
+): void {
+  const { mode } = useContext(ThemeScopeContext);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const trigger = triggerRef?.current;
+    if (!trigger || warnedTriggers.has(trigger)) return;
+    const written = findUnscopedTheme(trigger, mode);
+    if (written === undefined) return;
+    warnedTriggers.add(trigger);
+    // eslint-disable-next-line no-console -- avertissement de développement, retiré en production
+    console.warn(
+      `[Comète] ${component} est ouvert depuis un élément thémé par data-theme="${written}" écrit à la main. ` +
+        `Rendu hors de cet élément, le calque ne voit pas ce thème et prend ${
+          mode ? `"${mode}"` : "celui de la page"
+        }. Remplacer l'attribut par <Theme mode="${written}">.`
+    );
+  });
 }

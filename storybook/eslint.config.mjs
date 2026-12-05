@@ -7,6 +7,7 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
 import storybookPlugin from "eslint-plugin-storybook";
 import prettierConfig from "eslint-config-prettier";
+import { themeRules } from "../eslint/index.js";
 
 export default tseslint.config(
   { ignores: ["node_modules", "storybook-static"] },
@@ -64,6 +65,10 @@ export default tseslint.config(
       curly: ["error", "all"],
     },
   },
+
+  // Thème de bloc — même règle que le design system et les applications : pas de
+  // `data-theme` écrit à la main dans une story, utiliser <Theme>.
+  { files: ["stories/**/*.tsx", ".storybook/**/*.tsx"], rules: themeRules },
 
   // Règles spécifiques Storybook
   ...storybookPlugin.configs["flat/recommended"],

@@ -858,18 +858,32 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 
 Rapport : « Thème posé sur un bloc : pratiques du marché et recommandations ». Les sept actions sont livrées. Restes et limites :
 
-- [ ] **`data-theme` écrit à la main** : toujours pris en charge pour ce qui est rendu dans le bloc, mais les calques flottants et un `BrandProvider` nommé placés dedans ne le voient pas (ils lisent le contexte de `Theme`). Aucun garde n'empêche l'usage dans une application. Piste : règle ESLint partagée.
-- [ ] **Pouce de ScrollArea** : il fonce d'un cran en thème clair (choix de Claude, à confirmer par Axel). Pour revenir en arrière, changer la valeur claire de `background.scrollbar.default` dans les tokens.
-- [ ] **Matrice en navigateur partielle** : 5 calques joués (Popup, Select, DatePicker en navigation, ModalDialog, Drawer) dans 3 moteurs. QuickActionsMenu et Spotlight ne sont couverts que par les tests unitaires (jsdom). TimePicker, MonthPicker, WeekPicker, YearPicker et Menu passent par le même `Popover`, sans story dédiée.
-- [ ] **WebKit de Playwright n'est pas la WebView iOS** : même moteur, version différente de celle des appareils. Un contrôle sur appareil réel reste à faire avant d'utiliser le thème de bloc dans l'application mobile.
+- [x] **`data-theme` écrit à la main** : règle ESLint (design system, Storybook, configuration partagée `@aexae/comete-design-system/eslint`) et avertissement en développement à l'ouverture d'un Popover (alpha.244).
+- [x] **Pouce de ScrollArea** : un cran plus foncé en thème clair, confirmé par Axel le 05/12.
+- [x] **Matrice en navigateur** : les 14 calques du registre sont joués dans 4 situations et 3 moteurs (alpha.244).
+- [x] **Contrôle iOS** : thème de bloc contrôlé dans Safari par Axel le 05/12, fonctionne.
 - [ ] **Autres stories en Chromium seulement** : seules les stories de `Theme` sont rejouées dans WebKit et Firefox.
-- [ ] **Durée de CI** : l'installation de WebKit et Firefox ajoute un téléchargement à chaque exécution. À mettre en cache si elle pèse.
-- [ ] **Nouveau calque en portail** : rien n'oblige un futur composant à appeler `useThemeScopeProps()`. Piste : test qui liste les usages de `ModalOverlay` et `Popover` de React Aria et exige le hook.
+- [x] **Durée de CI** : moteurs Playwright mis en cache (alpha.244).
+- [x] **Nouveau calque en portail** : enveloppes uniques (`components/Popover`, `components/_overlay`), règle ESLint et test de complétude du registre (alpha.244).
 - [ ] **`color` posée par `Theme` et par les calques thémés** : un calque qui comptait sur une couleur de texte héritée de la page la perd quand il est ouvert depuis un bloc thémé. Comportement voulu, à surveiller.
 - [ ] **DatePicker éditable** : son calendrier est rendu sur place (pas en portail), il hérite du bloc sans aide. Il peut en revanche être rogné par un bloc à débordement masqué.
 - [ ] **Explorateur de tokens** : il lit encore le CSS pour l'ordre d'affichage et les alias `var()`, mais plus aucun sélecteur. Le fichier plat ne décrit pas les valeurs composées (élévations).
 - [ ] **Variables Figma** : `background/skeleton/default`, `background/scrollbar/default`, `background/scrollbar/hovered` et `background/scroll-shadow/default` sont créées dans la collection `semantics` (05/12). Bibliothèque à publier par Axel. Le `TODO.md` des tokens les donne encore « à créer ».
 - [ ] **`comete_webapp`** : son thème MUI lit des valeurs résolues, il ne suit pas un thème de bloc (PUIX-92).
+
+## 2026-12-05 : couverture complète des calques (alpha.244)
+
+Demande d'Axel : couverture complète, et protection contre une modification ou un ajout sans couverture.
+
+- [ ] **Vérification de CI non obligatoire** : rien n'empêche de fusionner sur `main` avec une CI rouge. Réglage GitHub (protection de branche, vérification « Lint, Test & Build » requise), à faire par Axel ou avec son accord.
+- [ ] **Avertissement limité aux Popover** : les calques modaux (ModalDialog, Drawer, QuickActionsMenu, Spotlight) n'ont pas de déclencheur connu, ils ne signalent pas un `data-theme` écrit à la main. Le lint reste la barrière.
+- [ ] **Test de complétude par analyse du texte** : il repère les imports des enveloppes par motif. Un import détourné (alias, réexport) lui échapperait, le lint le rattrape. Le champ `component` du registre doit rester un littéral.
+- [ ] **Usages indirects** : un composant qui compose `Menu`, `Select` ou `Popup` sans importer d'enveloppe n'est pas exigé au registre (seul `AvatarGroup` y est inscrit à la main). Le calque qu'il ouvre est celui du composant composé, déjà couvert.
+- [ ] **Sélecteurs en mode éditable** : DatePicker, TimePicker, MonthPicker, WeekPicker et YearPicker rendent leur calque sur place dans ce mode. La matrice joue le mode navigation, qui passe par `Popover`. Le mode éditable hérite du bloc par le CSS, sans test dédié.
+- [ ] **WebView Android** : absente de la matrice. Chromium en est proche, sans être identique.
+- [ ] **Règles ESLint côté applications** : `comete_webapp` doit importer `@aexae/comete-design-system/eslint` pour en bénéficier. `no-restricted-syntax` et `no-restricted-imports` écrasent une configuration du même nom déjà présente dans l'application : à fusionner à la main dans ce cas.
+- [ ] **Calque d'une bibliothèque tierce** dans une application : hors de portée du design system.
+- [ ] **Clé du cache Playwright** : empreinte du lockfile entier, donc invalidée par toute mise à jour de dépendance.
 
 ## Tokens en `latest` (04/12/2026)
 

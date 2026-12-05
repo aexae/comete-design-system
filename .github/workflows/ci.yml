@@ -72,6 +72,15 @@ jobs:
       # Tests d'interaction : les stories (play functions + a11y) sont exécutées
       # en navigateur headless via @storybook/addon-vitest (@vitest/browser +
       # Playwright/Chromium). Nécessite le binaire Chromium.
+      # Les moteurs pèsent plusieurs centaines de Mo : on les garde d'une exécution à
+      # l'autre tant que le lockfile (donc la version de Playwright) ne change pas.
+      # `--with-deps` réinstalle quand même les paquets système, hors cache.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
       - name: Install Playwright Chromium
         working-directory: storybook
         run: pnpm exec playwright install --with-deps chromium
@@ -80,9 +89,10 @@ jobs:
         working-directory: storybook
         run: pnpm test
 
-      # Matrice multi-navigateurs du thème de bloc : les stories de `Theme` (bloc
-      # thémé, calques flottants, marque) sont rejouées dans WebKit (Safari, WebView
-      # iOS de Capacitor) et Firefox. Voir storybook/vitest.browsers.config.ts.
+      # Matrice multi-navigateurs du thème de bloc : les stories de `Theme` et la
+      # matrice des calques (tout le registre _overlayRegistry.tsx) sont rejouées dans
+      # WebKit (Safari, WebView iOS de Capacitor) et Firefox.
+      # Voir storybook/vitest.browsers.config.ts.
       - name: Install Playwright WebKit and Firefox
         working-directory: storybook
         run: pnpm exec playwright install --with-deps webkit firefox
