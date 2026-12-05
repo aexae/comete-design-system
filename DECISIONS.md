@@ -19,6 +19,26 @@
 - **`swipeable` réservé au drawer bottom**, poignée horizontale en haut. `top` déprécié, presque
   aucun DS ne l'utilise.
 
+## 2026-12-05 : ❖ Badge Figma sur les variables `badge/*`
+
+- **Reprise sur place plutôt que reconstruction** : renommer les valeurs de variantes garde les
+  2 776 instances liées, sans migration. `primary` devient `information`, `primary (inverted)`
+  devient `information-inverted`, `accent` devient `accentPurple` (c'était le violet), `hight`
+  devient `high`. Les accents teal, turquoise, magenta et blue-grey sont dupliqués du violet
+  (132 variantes).
+- **Liaisons** : fond et texte sur `badge/color/<importance>/<couleur>/*`, pastille low sur
+  `badge/color/low/*/icon`, hauteur fixe `badge/size/height` et largeur minimale
+  `badge/size/min-width` (plus de hauteur minimale, comme dans le code), padding `badge/spacing/padding-x`,
+  rayon `badge/radius`, pastille `badge/size/dot`.
+- **Disabled en opacité** : les variantes `isDisabled=true` gardent les couleurs et lient l'opacité à
+  `badge/opacity/disabled`, comme le code. Fini `DEPRECATED-background/disabled` et
+  `DEPRECATED-text/disabled`.
+- **Découpe** : contour extérieur lié à `badge/cutout/border-width` (2 px) et
+  `badge/cutout/color/surface`, équivalent du `box-shadow` du code. Les conteneurs surchargent la
+  couleur (BottomNavItem sur `bottom-nav/color/background` dans tous ses états, comme dans le code).
+- **Surcharges nettoyées** : 3 anneaux (couleur brute, `border/invisible`,
+  `elevation/surface/default`) et 2 textes figés dans les stickers du Button.
+
 ## 2026-12-05 : Badge sur les tokens de composant (alpha.246, tokens 0.78.0)
 
 - **Arbitrages** (Axel, après l'audit du Badge) : la liste de couleurs du code fait foi (information,
@@ -32,8 +52,8 @@
   `--_low`, les classes d'importance les lisent. Plus de sélecteurs composés `.appearance.importance`.
 - **Double opacité** : ToggleButton et BottomNavItem ne passent plus `isDisabled` au Badge, leur item
   désactivé est déjà estompé. L'Avatar le garde (le badge est frère de l'avatar estompé).
-- **Figma** : variables `badge/*` créées (63) et thème aligné. Le `❖ Badge` lui-même (84 variantes,
-  `-DEPRECATED-badge/*`) n'est pas encore reconstruit (TODO).
+- **Figma** : variables `badge/*` créées (63) et thème aligné. Le `❖ Badge` est repris le même jour
+  (entrée suivante).
 
 ## 2026-12-05 — Règle de description des composants (alpha.245)
 
