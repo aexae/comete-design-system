@@ -12,6 +12,7 @@ import { Button } from "../Button/Button.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import { useDrawerStack } from "./DrawerContext.js";
 import type { DrawerPlacement, DrawerStacking } from "./DrawerContext.js";
+import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
 import styles from "./Drawer.module.css";
 
 // `process` n'est pas typé ici (le DS build avec `types: []`, sans @types/node).
@@ -145,6 +146,8 @@ export function Drawer({
   className,
   style,
 }: DrawerProps): ReactElement | null {
+  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
+  const themeScope = useThemeScopeProps();
   const uid = useId();
   const { stack, register, unregister } = useDrawerStack();
 
@@ -346,7 +349,10 @@ export function Drawer({
         isOpen={isOpen}
         onOpenChange={onOpenChange}
         isDismissable
-        className={showBlanket ? styles.overlay : styles.overlayTransparent}
+        {...themeScope.attributes}
+        className={[showBlanket ? styles.overlay : styles.overlayTransparent, themeScope.className]
+          .filter(Boolean)
+          .join(" ")}
         style={{ zIndex: `calc(var(--z-index-overlay) + ${stackZIndex * 2})` }}
       >
         <AriaModal

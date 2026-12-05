@@ -24,6 +24,12 @@ declare module "@aexae/comete-design-tokens/flat" {
       path: string;
       css: string;
       tier: string;
+      /** Valeur résolue en thème clair. */
+      light: string;
+      /** Valeur résolue en thème sombre. */
+      dark: string;
+      description: string | null;
+      deprecated: string | null;
       alias: string | null;
       since?: string;
       pairs?: Record<string, string[]>;

@@ -79,3 +79,14 @@ jobs:
       - name: Test Storybook stories
         working-directory: storybook
         run: pnpm test
+
+      # Matrice multi-navigateurs du thème de bloc : les stories de `Theme` (bloc
+      # thémé, calques flottants, marque) sont rejouées dans WebKit (Safari, WebView
+      # iOS de Capacitor) et Firefox. Voir storybook/vitest.browsers.config.ts.
+      - name: Install Playwright WebKit and Firefox
+        working-directory: storybook
+        run: pnpm exec playwright install --with-deps webkit firefox
+
+      - name: Test theme stories in WebKit and Firefox
+        working-directory: storybook
+        run: pnpm test:browsers

@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { Theme } from "../../components/Theme";
 import { BrandProvider } from "./BrandProvider";
 
 describe("BrandProvider", () => {
@@ -33,6 +34,28 @@ describe("BrandProvider", () => {
     expect(wrapper).not.toBeNull();
     const style = container.querySelector("style");
     expect(style?.textContent).toContain('[data-brand="acme"] {');
+  });
+
+  it("should not set data-theme on the brand element outside any Theme", () => {
+    const { container } = render(
+      <BrandProvider seed="#ff6a00" name="acme">
+        <span />
+      </BrandProvider>
+    );
+    expect(container.querySelector('[data-brand="acme"]')).not.toHaveAttribute("data-theme");
+  });
+
+  // Le CSS de marque lit le thème sur l'élément de marque lui-même : dans un Theme,
+  // le provider le repose donc sur son wrapper.
+  it("should take the theme of the enclosing Theme when a name is given", () => {
+    const { container } = render(
+      <Theme mode="light">
+        <BrandProvider seed="#ff6a00" name="acme">
+          <span />
+        </BrandProvider>
+      </Theme>
+    );
+    expect(container.querySelector('[data-brand="acme"]')).toHaveAttribute("data-theme", "light");
   });
 
   it("should not inject any style for an invalid seed", () => {

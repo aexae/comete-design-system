@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { ReactElement, ReactNode } from "react";
+import { ThemeScopeProvider, useThemeScope } from "../../contexts/ThemeScopeContext.js";
 import { brandThemeToCss } from "./generateBrandTheme.js";
 
 export interface BrandProviderProps {
@@ -33,9 +34,16 @@ export interface BrandProviderProps {
  * Le `<style>` est rendu dans l'arbre (SSR-safe). La génération est pure et
  * mémoïsée par `seed`/`name`. Une couleur HEX invalide est ignorée (aucun override).
  *
+ * Avec `name`, la marque suit le thème du bloc le plus proche : placé dans un
+ * `<Theme>`, le provider reprend ce thème, et les calques flottants ouverts sous
+ * lui (Popover, ModalDialog…) gardent la marque bien qu'ils soient rendus ailleurs.
+ *
  * @see docs/adr/0001-theming-couleur-multi-tenant.md
  */
 export function BrandProvider({ children, seed, name }: BrandProviderProps): ReactElement {
+  // Thème du `Theme` englobant, s'il y en a un. Reposé sur le wrapper : le CSS lit
+  // alors le thème sur l'élément de marque lui-même, sans deviner par ancêtre.
+  const { mode } = useThemeScope();
   const css = useMemo(() => {
     const scope = name ? `[data-brand="${name}"]` : ":root";
     try {
@@ -51,10 +59,12 @@ export function BrandProvider({ children, seed, name }: BrandProviderProps): Rea
   if (name) {
     // `display: contents` : le wrapper porte data-brand sans impacter la mise en page.
     return (
-      <div data-brand={name} style={{ display: "contents" }}>
-        {style}
-        {children}
-      </div>
+      <ThemeScopeProvider brand={name}>
+        <div data-brand={name} data-theme={mode} style={{ display: "contents" }}>
+          {style}
+          {children}
+        </div>
+      </ThemeScopeProvider>
     );
   }
 

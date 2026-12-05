@@ -22,6 +22,7 @@ import {
 import { Button } from "../Button/Button.js";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup.js";
 import { ProgressIndicator } from "../ProgressIndicator/ProgressIndicator.js";
+import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
 import styles from "./Spotlight.module.css";
 
 // -----------------------------------------------------------------------
@@ -328,6 +329,8 @@ export function Spotlight({
   className,
   style,
 }: SpotlightProps): ReactElement {
+  // Rendu hors du bloc qui l'ouvre : reprend son thème et sa marque par contexte.
+  const themeScope = useThemeScopeProps();
   const maskId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [dialogSize, setDialogSize] = useState({ width: 0, height: 0 });
@@ -415,7 +418,8 @@ export function Spotlight({
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable
-      className={styles.overlay}
+      {...themeScope.attributes}
+      className={[styles.overlay, themeScope.className].filter(Boolean).join(" ")}
     >
       <AriaModal className={styles.modal}>
         {/* SVG Blanket with cutout */}

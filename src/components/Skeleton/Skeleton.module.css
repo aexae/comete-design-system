@@ -4,23 +4,14 @@
    @aexae/comete-design-tokens.
    ========================================================================== */
 
-/* Base — fond adaptatif light/dark (8% noir / 8% blanc) */
+/* Base — le token porte la différence de thème : aucune règle `[data-theme]` ici,
+   le squelette suit donc le bloc thémé le plus proche. */
 .skeleton {
   display: block;
   overflow: hidden;
-  background-color: var(--black-8);
+  background-color: var(--background-skeleton-default);
   /* NOTE: pulse animation reproduit le subtle shimmer Atlassian */
   animation: skeleton-pulse 1.6s ease-in-out infinite;
-}
-
-[data-theme="dark"] .skeleton {
-  background-color: var(--white-8);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .skeleton {
-    background-color: var(--white-8);
-  }
 }
 
 /* ==========================================================================

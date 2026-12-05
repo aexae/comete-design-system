@@ -62,8 +62,10 @@
     sémantique, donc héritent du thème.
 - **Transformation** : Style Dictionary 5 (`build.ts`) produit
   - `build/css/comete-tokens.css` — fichier unique : primitives `:root`, sémantique clair
-    `:root`, sombre `[data-theme="dark"]` + `prefers-color-scheme: dark` (hors
-    `[data-theme="light"]`), composants `:root` (en `var(--…)`) ;
+    `[data-theme="light"], :root`, sombre `[data-theme="dark"]` + `prefers-color-scheme: dark`
+    (hors `[data-theme="light"]`), composants `[data-theme], :root` (en `var(--…)`), et
+    `color-scheme` sur chaque thème. Ne pas lire ce fichier par sélecteur : passer par
+    `build/tokens.flat.json` ;
   - `build/omnis/*.omnis.json` — sortie pour Comète SQL (Omnis), couleurs en entier.
 - **Consommation** : `import "@aexae/comete-design-tokens/css";` une fois à la racine de
   l'app (fait dans `storybook/.storybook/preview.tsx`). Le DS l'a en `peerDependency`.
@@ -254,8 +256,10 @@ import { Icon } from "@aexae/comete-design-system";
 - **Global** : seulement `@aexae/comete-design-tokens/css` et les utilitaires partagés
   `src/styles/typography.module.css`, `src/styles/scrollbar.module.css`.
 - **Thème** : `ThemeProvider` pose `data-theme="light|dark"` sur `<html>` ; `useTheme()`.
-  Ne jamais écrire de couleur différente par thème dans un module : les tokens
-  sémantiques basculent seuls. `BrandProvider seed="#hex"` surcharge `brand-*` au runtime
+  `<Theme mode="…">` thème un bloc et transmet son thème aux calques flottants (jamais de
+  `data-theme` écrit à la main). Ne jamais écrire de couleur différente par thème dans un
+  module, ni de sélecteur `[data-theme]` ou de `prefers-color-scheme` : les tokens
+  sémantiques basculent seuls, sur la page comme sur un bloc. `BrandProvider seed="#hex"` surcharge `brand-*` au runtime
   (OKLCH, `src/providers/BrandProvider/`).
 
 ### Responsive

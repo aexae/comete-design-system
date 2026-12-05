@@ -5,6 +5,7 @@ import {
   Popover as AriaPopover,
   type PopoverProps as AriaPopoverProps,
 } from "react-aria-components";
+import { useThemeScopeProps } from "../../contexts/ThemeScopeContext.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import styles from "./Popover.module.css";
 
@@ -73,11 +74,17 @@ export function Popover({
   containerPadding = 8,
   ...ariaProps
 }: PopoverProps): ReactElement {
+  // Rendu dans <body>, hors du bloc qui l'ouvre : le popover reprend le thème et
+  // la marque de ce bloc par contexte (voir ThemeScopeContext).
+  const themeScope = useThemeScopeProps();
+
   return (
     <AriaPopover
       {...ariaProps}
+      {...themeScope.attributes}
       className={[
         styles.popover,
+        themeScope.className,
         isScrollable && styles.hasScroll,
         matchTriggerWidth && styles.matchTriggerWidth,
         className,

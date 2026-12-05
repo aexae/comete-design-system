@@ -91,6 +91,8 @@ describe("generateBrandTheme", () => {
 });
 
 describe("brandThemeToCss", () => {
+  const ACME = '[data-brand="acme"]';
+
   it("should target :root and [data-theme=dark] by default", () => {
     const css = brandThemeToCss("#1e3661");
     expect(css).toContain(":root {");
@@ -98,16 +100,47 @@ describe("brandThemeToCss", () => {
     expect(css).toContain("--background-brand-bold-default:");
   });
 
-  it("should scope both themes when a scope is given", () => {
-    const css = brandThemeToCss("#1e3661", { scope: '[data-brand="acme"]' });
-    expect(css).toContain('[data-brand="acme"] [data-theme="light"], [data-brand="acme"] {');
-    expect(css).toContain(
-      '[data-brand="acme"][data-theme="dark"], [data-theme="dark"] [data-brand="acme"], [data-brand="acme"] [data-theme="dark"] {'
-    );
-  });
-
   it("should also target themed blocks so a nested theme keeps the brand", () => {
     const css = brandThemeToCss("#1e3661");
     expect(css).toContain('[data-theme="light"], :root {');
+  });
+
+  it("should follow the system preference when no theme is set, like the tokens", () => {
+    const css = brandThemeToCss("#1e3661");
+    expect(css).toContain(
+      '@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {'
+    );
+  });
+
+  it("should scope the light theme to the brand element and its light blocks", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    expect(css).toContain(`${ACME}[data-theme="light"], ${ACME} [data-theme="light"], ${ACME} {`);
+  });
+
+  it("should read the dark theme on the brand element itself or on its own blocks", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    expect(css).toContain(`${ACME}[data-theme="dark"], ${ACME} [data-theme="dark"] {`);
+  });
+
+  // REASON: `[data-theme="dark"] [data-brand]` suit l'ancêtre sombre le plus lointain. Un
+  // élément de marque qui porte son propre thème clair (BrandProvider dans un Theme, calque
+  // flottant) serait peint en sombre dans une page sombre.
+  it("should let a dark ancestor decide only for a brand element without its own theme", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    expect(css).toContain(`[data-theme="dark"] ${ACME}:not([data-theme]) {`);
+    expect(css).not.toMatch(/\[data-theme="dark"\] \[data-brand="acme"\](?!:not)/);
+  });
+
+  it("should follow the system preference for a brand element when no theme is set", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    expect(css).toContain(
+      `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) ${ACME}:not([data-theme]) {`
+    );
+  });
+
+  it("should emit the same brand tokens in every block", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    const counts = [...css.matchAll(/--background-brand-bold-default:/g)].length;
+    expect(counts).toBe(4);
   });
 });

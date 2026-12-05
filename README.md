@@ -71,6 +71,18 @@ const { mode, toggleTheme, setMode } = useTheme();
 
 Gère le light/dark mode via l'attribut `data-theme` sur `<html>`, synchronisé avec les CSS custom properties de `@aexae/comete-design-tokens`.
 
+### Theme : thémer un bloc
+
+```tsx
+import { Theme } from "@aexae/comete-design-system";
+
+<Theme mode="dark">
+  <Card>Aperçu sombre dans une page claire</Card>
+</Theme>;
+```
+
+`Theme` thème un bloc quel que soit le thème de la page : tokens, couleur du texte, surface et contrôles natifs. Les calques flottants ouverts depuis le bloc (Popup, Menu, Select, ModalDialog, Drawer…) reprennent son thème. Les blocs s'imbriquent, le plus proche gagne. Ne pas écrire `data-theme` à la main : seul le composant transmet le thème aux calques. `useThemeScope()` retourne le thème et la marque du bloc le plus proche.
+
 ## Points d'entrée
 
 | Import                                   | Contenu                               |
@@ -78,7 +90,7 @@ Gère le light/dark mode via l'attribut `data-theme` sur `<html>`, synchronisé 
 | `@aexae/comete-design-system`            | Tout (composants + providers + hooks) |
 | `@aexae/comete-design-system/components` | Composants uniquement                 |
 | `@aexae/comete-design-system/providers`  | ThemeProvider, DensityProvider        |
-| `@aexae/comete-design-system/hooks`      | useTheme, useDensity                  |
+| `@aexae/comete-design-system/hooks`      | useTheme, useThemeScope, useDensity   |
 
 ## Développement
 

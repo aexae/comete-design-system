@@ -9,6 +9,40 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.242)
+
+- **Theme** : nouveau composant qui thème un bloc en clair ou en sombre, quel que soit le
+  thème de la page (`<Theme mode="dark">`). Pose `data-theme`, rétablit la couleur du texte
+  et la surface (`hasBackground`), et transmet le thème par contexte. Remplace le
+  `data-theme` écrit à la main. Hook `useThemeScope()` (thème et marque du bloc le plus proche).
+- **Calques flottants** : Popover (donc Popup, Menu, Select, DatePicker, TimePicker,
+  MonthPicker, WeekPicker, YearPicker), ModalDialog, Drawer, QuickActionsMenu et Spotlight
+  reprennent le thème et la marque du bloc qui les ouvre. Rendus hors du bloc, ils
+  prenaient le thème de la page.
+- **Tests en navigateur** : matrice du thème de bloc (calques d'un bloc sombre dans une page
+  claire et l'inverse, bloc imbriqué, marque) jouée dans Chromium, WebKit et Firefox
+  (`pnpm test:browsers` dans `storybook/`, nouvelle étape de CI).
+- **Garde** : `src/tokens/themeScope.test.ts` interdit `[data-theme]`,
+  `prefers-color-scheme` et `light-dark()` dans les CSS Modules.
+
+### Modifié (alpha.242)
+
+- **Tokens 0.76.0** : `color-scheme` posé par chaque thème (contrôles natifs et ascenseurs
+  non stylés suivent le thème), et quatre tokens `background.skeleton.default`,
+  `background.scrollbar.default`, `background.scrollbar.hovered`,
+  `background.scroll-shadow.default`. Peer `>=0.76.0`.
+- **Skeleton, ScrollArea, zones défilantes** : les 17 règles écrites sous
+  `[data-theme="dark"]` ou `prefers-color-scheme` sont remplacées par ces tokens. Elles
+  restaient sombres dans un bloc clair imbriqué dans une page sombre.
+- **ScrollArea** : en thème clair, le pouce fonce d'un cran (au repos et au survol). Il
+  partage désormais la couleur des zones défilantes natives. Le sombre ne change pas.
+- **BrandProvider** : avec `name`, la marque lit le thème sur l'élément de marque lui-même
+  et non sur un ancêtre. Corrige la marque sombre appliquée à un bloc clair dans une page
+  sombre. Le provider reprend le thème du `Theme` englobant, et la marque suit la
+  préférence du système quand aucun thème n'est posé.
+- **Lecture des tokens** : les gardes du DS et l'explorateur de tokens lisent
+  `tokens.flat.json` au lieu de chercher `:root {` dans le CSS.
+
 ### Ajouté (alpha.241)
 
 - **Page.Bar** : prop `subtitle` optionnelle, affichée sous le titre en texte secondaire et

@@ -1,11 +1,42 @@
-// Outils de test : lecture des tokens de @aexae/comete-design-tokens et
+// Outils de test : lecture des tokens de @aexae/comete-design-tokens (fichier plat) et
 // résolution des `var()` d'un CSS Module en valeur finale. Utilisé uniquement
 // par les gardes anti-drift (jamais importé par le code livré).
 import { readdirSync, readFileSync } from "node:fs";
 
 // Lu depuis la racine du repo (cwd de vitest = racine de la config).
-export const TOKENS_CSS_PATH =
-  "node_modules/@aexae/comete-design-tokens/build/css/comete-tokens.css";
+// REASON: `tokens.flat.json` est le contrat de lecture publié par les tokens (un
+// enregistrement par token, valeurs claire et sombre résolues). Le CSS n'est pas
+// lu par motif : l'ordre et la liste de ses sélecteurs ne sont pas un contrat.
+export const TOKENS_FLAT_PATH = "node_modules/@aexae/comete-design-tokens/build/tokens.flat.json";
+
+/** Un token publié, tel que décrit par `tokens.flat.json`. */
+export interface FlatToken {
+  /** Chemin à points, ex. `background.neutral.subtle.default`. */
+  path: string;
+  /** Custom property, ex. `--background-neutral-subtle-default`. */
+  css: string;
+  tier: "base" | "theme" | "component";
+  type: string;
+  /** Valeur résolue en thème clair. */
+  light: string;
+  /** Valeur résolue en thème sombre. */
+  dark: string;
+  deprecated: string | null;
+}
+
+let flatCache: FlatToken[] | undefined;
+
+/** Tous les tokens publiés par @aexae/comete-design-tokens. */
+export function readTokens(): FlatToken[] {
+  flatCache ??= (JSON.parse(readFileSync(TOKENS_FLAT_PATH, "utf8")) as { tokens: FlatToken[] })
+    .tokens;
+  return flatCache;
+}
+
+/** Noms des custom properties publiées par les tokens. */
+export function readTokenNames(): Set<string> {
+  return new Set(readTokens().map((token) => token.css));
+}
 
 /** Fichiers sources (chemins relatifs à la racine) dont le nom passe le filtre. */
 export function listSourceFiles(filter: (path: string) => boolean): string[] {
@@ -31,27 +62,19 @@ export function referencedProperties(source: string): Set<string> {
 }
 
 /**
- * Valeurs des tokens. La première déclaration gagne : c'est le bloc `:root`
- * (thème clair), suffisant pour les dimensions qui ne varient pas par thème.
+ * Valeurs résolues des tokens dans un thème (clair par défaut), suffisant pour les
+ * dimensions qui ne varient pas par thème.
  */
-export function readTokenValues(): Map<string, string> {
-  const values = new Map<string, string>();
-  const css = readFileSync(TOKENS_CSS_PATH, "utf8");
-  for (const [, name = "", value = ""] of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
-    if (!values.has(name)) values.set(name, value.trim());
-  }
-  return values;
+export function readTokenValues(theme: "light" | "dark" = "light"): Map<string, string> {
+  return new Map(readTokens().map((token) => [token.css, token[theme]]));
 }
 
-/**
- * Tokens dépréciés : leur déclaration est suivie d'un commentaire de doc qui commence par
- * `DEPRECATED`
- * (alias gardés par comete-design-tokens le temps de la migration).
- */
+/** Tokens dépréciés (alias gardés par comete-design-tokens le temps de la migration). */
 export function readDeprecatedTokens(): Set<string> {
-  const css = readFileSync(TOKENS_CSS_PATH, "utf8");
   return new Set(
-    Array.from(css.matchAll(/(--[\w-]+)\s*:[^;]+;\s*\/\*\*\s*DEPRECATED/g), (m) => m[1] ?? "")
+    readTokens()
+      .filter((token) => token.deprecated !== null)
+      .map((token) => token.css)
   );
 }
 

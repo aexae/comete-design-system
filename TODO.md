@@ -820,10 +820,27 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 
 ## 2026-12-04 : thème posé sur un bloc (alpha.240)
 
-- [ ] `BrandProvider` avec `name` : un élément qui porte à la fois `data-brand` et `data-theme="light"` dans un ancêtre sombre garde la marque sombre (le sélecteur `[data-theme="dark"] [data-brand]` l'emporte). Cas non couvert.
-- [ ] Marque dans un bloc thémé : couverte par les tests unitaires des sélecteurs, pas par un test joué en navigateur.
-- [ ] `ThemeProvider` ne pose le thème que sur `<html>` : pas d'API pour thémer un bloc, il faut écrire `data-theme` à la main.
-- [ ] Les calques flottants (Popover, ModalDialog, Tooltip) sont rendus hors du bloc, dans `<body>` : ouverts depuis un bloc thémé, ils prennent le thème de la page.
+- [x] `BrandProvider` avec `name` : élément portant `data-brand` et `data-theme="light"` dans un ancêtre sombre. Corrigé en alpha.242 (le thème se lit sur l'élément de marque).
+- [x] Marque dans un bloc thémé : jouée en navigateur depuis alpha.242 (story « Marque et thème de bloc »).
+- [x] Pas d'API pour thémer un bloc : composant `Theme` (alpha.242).
+- [x] Calques flottants rendus hors du bloc : ils reprennent le thème du bloc par contexte (alpha.242).
+
+## 2026-12-05 : thème de bloc robuste, suites du rapport (alpha.242)
+
+Rapport : « Thème posé sur un bloc : pratiques du marché et recommandations ». Les sept actions sont livrées. Restes et limites :
+
+- [ ] **`data-theme` écrit à la main** : toujours pris en charge pour ce qui est rendu dans le bloc, mais les calques flottants et un `BrandProvider` nommé placés dedans ne le voient pas (ils lisent le contexte de `Theme`). Aucun garde n'empêche l'usage dans une application. Piste : règle ESLint partagée.
+- [ ] **Pouce de ScrollArea** : il fonce d'un cran en thème clair (choix de Claude, à confirmer par Axel). Pour revenir en arrière, changer la valeur claire de `background.scrollbar.default` dans les tokens.
+- [ ] **Matrice en navigateur partielle** : 5 calques joués (Popup, Select, DatePicker en navigation, ModalDialog, Drawer) dans 3 moteurs. QuickActionsMenu et Spotlight ne sont couverts que par les tests unitaires (jsdom). TimePicker, MonthPicker, WeekPicker, YearPicker et Menu passent par le même `Popover`, sans story dédiée.
+- [ ] **WebKit de Playwright n'est pas la WebView iOS** : même moteur, version différente de celle des appareils. Un contrôle sur appareil réel reste à faire avant d'utiliser le thème de bloc dans l'application mobile.
+- [ ] **Autres stories en Chromium seulement** : seules les stories de `Theme` sont rejouées dans WebKit et Firefox.
+- [ ] **Durée de CI** : l'installation de WebKit et Firefox ajoute un téléchargement à chaque exécution. À mettre en cache si elle pèse.
+- [ ] **Nouveau calque en portail** : rien n'oblige un futur composant à appeler `useThemeScopeProps()`. Piste : test qui liste les usages de `ModalOverlay` et `Popover` de React Aria et exige le hook.
+- [ ] **`color` posée par `Theme` et par les calques thémés** : un calque qui comptait sur une couleur de texte héritée de la page la perd quand il est ouvert depuis un bloc thémé. Comportement voulu, à surveiller.
+- [ ] **DatePicker éditable** : son calendrier est rendu sur place (pas en portail), il hérite du bloc sans aide. Il peut en revanche être rogné par un bloc à débordement masqué.
+- [ ] **Explorateur de tokens** : il lit encore le CSS pour l'ordre d'affichage et les alias `var()`, mais plus aucun sélecteur. Le fichier plat ne décrit pas les valeurs composées (élévations).
+- [ ] **Variables Figma** : `background/skeleton/default`, `background/scrollbar/default`, `background/scrollbar/hovered` et `background/scroll-shadow/default` sont créées dans la collection `semantics` (05/12). Bibliothèque à publier par Axel. Le `TODO.md` des tokens les donne encore « à créer ».
+- [ ] **`comete_webapp`** : son thème MUI lit des valeurs résolues, il ne suit pas un thème de bloc (PUIX-92).
 
 ## Tokens en `latest` (04/12/2026)
 
