@@ -207,6 +207,29 @@ describe("Avatar", () => {
       expect(container.querySelector(".badgeWrapper")).not.toBeInTheDocument();
     });
 
+    it("should render the notification as a low critical dot when size is xsmall", () => {
+      const { container } = render(<Avatar initials="AB" size="xsmall" notification={3} />);
+      const badge = container.querySelector(".notificationSlot > span");
+      expect(badge).toHaveClass("low");
+      expect(badge).toHaveClass("critical");
+      expect(badge).not.toHaveTextContent("3");
+    });
+
+    it("should render the notification count as a high badge when size is small", () => {
+      const { container } = render(<Avatar initials="AB" size="small" notification={3} />);
+      const badge = container.querySelector(".notificationSlot > span");
+      expect(badge).toHaveClass("high");
+      expect(badge).toHaveTextContent("3");
+    });
+
+    it("should place the xsmall notification dot top-right, mirroring the presence dot", () => {
+      const css = readFileSync("src/components/Avatar/Avatar.module.css", "utf8");
+      expect(declarationValue(ruleBody(css, ".xsmall ~ .notificationSlot"), "top")).toBe("15%");
+      expect(declarationValue(ruleBody(css, ".xsmall ~ .notificationSlot"), "left")).toBe(
+        declarationValue(ruleBody(css, ".presenceSlot"), "left")
+      );
+    });
+
     it("should never scale a badge below its own size when the avatar is small", () => {
       const css = readFileSync("src/components/Avatar/Avatar.module.css", "utf8").replace(
         /\/\*[\s\S]*?\*\//g,
@@ -215,7 +238,9 @@ describe("Avatar", () => {
       const scales = [...css.matchAll(/scale\(([\d.]+)\)/g)].map((m) => Number(m[1]));
       expect(scales.length).toBeGreaterThan(0);
       for (const scale of scales) expect(scale).toBeGreaterThanOrEqual(1);
-      expect(css).not.toMatch(/\.(xsmall|small) ~ \.(notification|presence)Slot/);
+      expect(css).not.toMatch(
+        /\.(xsmall|small) ~ \.(notification|presence)Slot\s*\{[^}]*transform/
+      );
     });
   });
 

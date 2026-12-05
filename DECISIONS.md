@@ -25,6 +25,13 @@
 - **`swipeable` réservé au drawer bottom**, poignée horizontale en haut. `top` déprécié, presque
   aucun DS ne l'utilise.
 
+## 2026-12-05 : Avatar xsmall, notification en pastille (alpha.249)
+
+- **Règle** (Axel) : en xsmall, le badge de notification passe en importance low, en haut à droite,
+  comme la présence est en bas à droite. Un compteur de 16 px de haut couvrait l'avatar de 16 px.
+- **Position** : point à 45° sur la courbe du cercle (`top: 15%`, `left: 85%`), symétrique de la
+  présence (315°, 85 % et 85 %). Les autres tailles gardent le compteur high en débord.
+
 ## 2026-12-05 : Avatar, un badge n'est jamais réduit (alpha.248)
 
 - **Règle** (Axel) : « le Badge ne doit pas devenir illisible ». Les badges de l'Avatar ne

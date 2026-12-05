@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.249)
+
+- **Avatar xsmall, notification en pastille** : sur un avatar xsmall, `notification` affiche une
+  pastille critical (Badge `importance="low"`, sans nombre) en haut à droite, symétrique de la
+  présence. Le compteur reste à partir de small.
+
 ### Modifié (alpha.248)
 
 - **Avatar, badges lisibles** : sur un avatar xsmall ou small, le badge de notification et la

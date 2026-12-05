@@ -328,6 +328,13 @@
 
 /* xsmall, small et medium = base (scale 1), pas d'override */
 
+/* xsmall : le compteur devient une pastille (importance low, voir Avatar.tsx), posée en haut à
+   droite sur la courbe du cercle (point à 45°), symétrique de la présence. */
+.xsmall ~ .notificationSlot {
+  top: 15%;
+  left: 85%;
+}
+
 .large ~ .notificationSlot,
 .large ~ .presenceSlot {
   transform: translate(-50%, -50%) scale(1.25);
