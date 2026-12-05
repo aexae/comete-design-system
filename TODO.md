@@ -2,9 +2,11 @@
 
 ## Drawer : suites de la refonte (2026-12-05, alpha.247)
 
-- **Figma** : reconstruire `Figma parts / Drawer` en en-tête (retour, titre, sous-titre, actions,
-  fermer), corps et pied, remplacer `device × width` de ❖ Drawer par `placement × size` (320, 480,
-  640, 90 %, full), lier le rayon à `drawer/radius`, écrire la Guidance. Voir DECISIONS.md.
+- ~~**Figma**~~ : fait le 2026-12-05. 27 variables `drawer/*`, `Figma parts / Drawer` en en-tête
+  (retour, titre, sous-titre, actions, fermer, propriété `header`), corps et pied, ❖ Drawer en
+  `placement × size` (18 variantes), Guidance remplie, `top` retiré. Les Drawer de navigation de
+  ❖ Page et ❖ PageLayout passent en `placement=left, size=auto`. Reste : republier la
+  bibliothèque.
 - **Revue visuelle** : glissement `right` et `bottom`, repli du mode inline, empilement à trois
   niveaux et plein écran sous tablet à vérifier à l'œil dans Storybook. Les tests jouent la mise en
   page mais pas le rendu.
