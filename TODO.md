@@ -20,14 +20,20 @@
 Audit du `❖ Badge` (Figma `341:2448`, 84 variantes, 2 734 instances) contre `src/components/Badge`.
 Code et tokens réglés en alpha.244 et 0.78.0 (DECISIONS). Reste :
 
-- **Reconstruire le `❖ Badge` Figma** sur les variables `badge/*` (créées le 2026-12-05) : API du
-  code (`appearance` information, information-inverted, 5 accents, `importance=high` au lieu de
-  `hight`), `cutoutBorder` et `isDisabled` en booléens ou en variantes réduites, disabled en
-  opacité (`badge/opacity/disabled`) au lieu de `DEPRECATED-background/disabled` et
-  `DEPRECATED-text/disabled`, anneau de 2 px `badge/cutout/*` au lieu du contour 1 px
-  `border/invisible`, calque `test✏️ {label}` à renommer. Puis migrer les 2 734 instances
-  (1 388 `critical/high/cutout`, 1 290 `success/low/cutout`, surtout Avatar et Button) avec le
-  mapping primary → information, primary (inverted) → information-inverted, accent → accentPurple.
+- ~~**Reconstruire le `❖ Badge` Figma**~~ : FAIT le 2026-12-05. Variantes renommées sur place
+  (instances conservées), 4 accents ajoutés (132 variantes), tout lié aux variables `badge/*`,
+  disabled en opacité, anneau `badge/cutout/*`. Détail dans DECISIONS. Reste :
+  - **Ordre des options** : `appearance` et `importance` s'affichent dans l'ordre de création
+    (neutral, critical, success, warning, information… et medium, low, high). L'API ne permet pas de
+    les réordonner : glisser les valeurs dans le panneau des propriétés.
+  - **Pastille de présence de l'`❖ Avatar`** : 24 instances `success/low/cutout` redimensionnées à
+    6 px dans les variantes de l'Avatar, le code garde 8 px et met à l'échelle tout le slot
+    (`scale(0.5)` en xsmall à `scale(2)` en xxxlarge, anneau compris). À aligner avec la refonte de
+    l'Avatar Figma.
+  - **`cutoutBorder` et `isDisabled`** restent des variantes (x4 sur le nombre de variantes). Les
+    passer en booléens demanderait un anneau et une opacité pilotés par propriété, ce que Figma ne
+    sait pas faire sans calque dédié.
+  - ~~**Calque `test✏️ {label}`**~~ : FAIT, renommé `✏️ {label}`.
 - **Masters Figma orphelins** : 1 366 instances portées par des masters sans page (ancien Avatar
   `2790:*`, copie `❖ Avatar` `21435:49113`, `Button/IconButton` `11:283` et `747:3845`,
   `List/ListItem` `468:5812`, TopNavigation `4379:15794`, BottomNavItem `14:1031`, slot
@@ -238,7 +244,7 @@ Constats d'origine :
 ## BottomNavItem sans pastille (2026-11-30)
 
 - **Tokens orphelins** : `--bottom-nav-color-item-background-selected` et `--bottom-nav-radius-item-selected` ne sont plus consommés par le DS. À retirer de `comete-design-tokens` (cassant) ou à garder si la pastille peut revenir. Dans Figma le fond est seulement masqué, pas supprimé, et le rayon reste lié.
-- **Figma, découpe du badge** : dans les variantes `isSelected` et `isOpen`, le contour du `<Badge>` est encore lié à `bottom-nav/color/item/background/selected`. Sans pastille il devrait être lié à `bottom-nav/color/background`, comme dans le code.
+- ~~**Figma, découpe du badge**~~ : FAIT le 2026-12-05, anneaux liés à `bottom-nav/color/background`. Dans les variantes `isSelected` et `isOpen`, le contour du `<Badge>` est encore lié à `bottom-nav/color/item/background/selected`. Sans pastille il devrait être lié à `bottom-nav/color/background`, comme dans le code.
 - **Figma, description du composant** : elle décrit encore la pastille, cite l'ancien nom `background/selected/subtlest/default` et un disabled en `text/disabled` (le code est en opacité seule).
 - **Lisibilité de l'état sélectionné** : sans fond, l'état ne tient plus qu'à la couleur, à la graisse (regular contre medium, écart faible en 10 px) et à l'icône pleine. À vérifier sur appareil, en plein soleil et pour les daltoniens. `aria-current="page"` couvre les lecteurs d'écran.
 - **Largeur du libellé** : le medium est un peu plus large que le regular, un libellé à la limite peut se tronquer seulement quand il est sélectionné.
@@ -269,7 +275,7 @@ Constats d'origine :
 
 - **Épaisseur des anneaux de focus en dur** : `FocusRing` (`2px` dans `box-shadow`) et `Button` (`outline: 2px`) n'ont pas de token d'épaisseur. Créer un `border-width.focus` (accord d'Axel requis) et le lier aussi dans Figma, où les variantes `focused` sont sur `size025`.
 - **Figma, pastille de `<QuickActionsItem>`** : cadre local `tile` lié aux fonds `*/subtlest`, pas une instance d'`IconTile` comme dans le code. Instancier le composant quand il sera publié dans Figma (la page `❖ IconTile` est marquée « storybook »).
-- **Badge** : le `<Badge>` de la BottomNav (Figma) reste sur `-DEPRECATED-badge/*` (padding, rayon, largeur minimale). Le Badge n'a pas encore de tokens de composant.
+- ~~**Badge**~~ : FAIT le 2026-12-05 (`❖ Badge` sur `badge/*`). Le `<Badge>` de la BottomNav (Figma) restait sur `-DEPRECATED-badge/*` (padding, rayon, largeur minimale). Le Badge n'a pas encore de tokens de composant.
 - **Texte sur `bold` sombre** (tokens 0.45.0) : sous AA pour plusieurs familles, Button contained compris. Arbitrage d'Axel en attente côté tokens. Le DS embarque ces valeurs depuis alpha.203.
 - **Card bold comete et brand en sombre** : passées en texte inversé (encre 950 sur palier 200). Rendu à vérifier dans Storybook en thème sombre.
 - **Apparition des items de QuickActionsMenu** : `translateY(var(--space200))` utilise un espacement pour une distance d'animation. Acceptable, mais pas de token de mouvement dédié.
