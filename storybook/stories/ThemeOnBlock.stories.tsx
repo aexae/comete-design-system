@@ -177,9 +177,23 @@ async function openOverlay(scope: HTMLElement, trigger: HTMLElement): Promise<HT
   });
 }
 
+/**
+ * Ferme un calque au clavier et attend sa sortie du document.
+ *
+ * WebKit ne donne pas le focus à un bouton cliqué : selon le moteur, le focus peut donc être
+ * resté hors du calque, et Échap ne l'atteindrait pas. On l'y place avant d'appuyer. Le délai
+ * couvre l'animation de sortie des tiroirs et des modales.
+ */
 async function closeOverlay(overlay: HTMLElement): Promise<void> {
+  if (!overlay.contains(document.activeElement)) {
+    const target =
+      overlay.querySelector<HTMLElement>('[role="dialog"], [role="listbox"], [tabindex]') ??
+      overlay;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus();
+  }
   await userEvent.keyboard("{Escape}");
-  await waitFor(() => expect(overlay.isConnected).toBe(false));
+  await waitFor(() => expect(overlay.isConnected).toBe(false), { timeout: 5000 });
 }
 
 /**
