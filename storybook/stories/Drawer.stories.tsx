@@ -449,7 +449,8 @@ export const Swipeable: Story = {
  * vit **dans le flux**, la liste se reflow à côté (elle n'est jamais recouverte),
  * sans voile ni piège à focus ; Échap ne le ferme pas. À comparer au Drawer
  * **modal** (dessous) : la même action recouvre la liste (voile + piège à focus).
- * C'est au consommateur de placer le panneau dans un conteneur flex.
+ * C'est au consommateur de placer le panneau dans un conteneur flex, collé à son bord : ni
+ * écart ni marge autour du panneau, qui prend la hauteur du conteneur.
  */
 export const InlineRight: Story = {
   name: "Inline (right)",
@@ -463,7 +464,7 @@ export const InlineRight: Story = {
           flex: 1,
           minWidth: 0,
           margin: 0,
-          paddingLeft: "var(--space300)",
+          padding: "var(--space150) var(--space150) var(--space150) var(--space400)",
           display: "flex",
           flexDirection: "column",
           gap: "var(--space100)",
@@ -476,13 +477,14 @@ export const InlineRight: Story = {
         )}
       </ul>
     );
+    // Le panneau inline est collé au bord du conteneur : ni écart ni marge autour, sinon
+    // l'espace apparaît et disparaît d'un coup avec lui.
     const frame = {
       display: "flex",
-      gap: "var(--space200)",
       marginTop: "var(--space150)",
       alignItems: "stretch",
       border: "1px dashed var(--border-neutral-subtlest)",
-      padding: "var(--space150)",
+      overflow: "hidden",
       minHeight: 160,
     } as const;
     return (
