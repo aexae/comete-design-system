@@ -2,6 +2,12 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 : descriptions Figma des six composants restants, ButtonSquare déprécié
+
+- **Décision (Axel)** : `❖ ButtonSquare` est déprécié, il ne survivra pas à la refonte de l’interface. Description Figma préfixée « DEPRECATED : », page renommée « ❖ ButtonSquare (deprecated) ». Le composant garde son nom (un préfixe `_` le retirerait de la publication et casserait les instances de Link).
+- Usages confirmés par Axel : Feedback recueille l’avis d’un utilisateur sur une fonctionnalité, Form est un modèle de mise en page, LogoField sert au client à charger son logo, MediaPicker choisit un fichier, une photo de la galerie ou une prise de vue, Typography renvoie vers Text, Heading, Hero, Code et le Storybook.
+- Descriptions écrites dans Figma selon la règle du 2026-12-05 (240 caractères, usage et contre-usage). Ces composants n’existent pas dans le code.
+
 ## 2026-12-05 — Refonte du Drawer (alpha.247, tokens 0.79.0)
 
 - **Arbitrages** (Axel, après la comparaison avec Figma et 11 DS du marché) : lots 1 et 2
