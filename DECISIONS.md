@@ -2,6 +2,23 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 — Refonte du Drawer (alpha.247, tokens 0.79.0)
+
+- **Arbitrages** (Axel, après la comparaison avec Figma et 11 DS du marché) : lots 1 et 2
+  acceptés. Rayon 16 px comme Figma et Material 3. Largeurs en px (320, 480, 640) au lieu de
+  pourcentages, qui donnaient 120 px sur mobile et 960 px sur un écran large. Côté droit par
+  défaut, gauche réservée à la navigation (consensus Primer, Fluent, Ant).
+- **Empilement par superposition gardé**, utile à la MCE (fiche ouverte depuis une liste). Le mode
+  « push » est supprimé. Pour un second niveau dans le même contexte, le bouton retour de
+  l'en-tête (`onBack`) est préféré à un nouveau drawer.
+- **`mode="overlay" | "inline"`** remplace `isModal`, vocabulaire de Fluent. L'inline est nommé par
+  son titre et se replie en largeur.
+- **Fermeture accidentelle** : `isDismissable` et `isKeyboardDismissDisabled` (Primer, Apple,
+  Fluent : un formulaire ne se ferme pas au clic sur le voile).
+- **Plein écran sous `tablet`** pour un drawer latéral, sauf `size="auto"` (navigation).
+- **`swipeable` réservé au drawer bottom**, poignée horizontale en haut. `top` déprécié, presque
+  aucun DS ne l'utilise.
+
 ## 2026-12-05 : Badge sur les tokens de composant (alpha.246, tokens 0.78.0)
 
 - **Arbitrages** (Axel, après l'audit du Badge) : la liste de couleurs du code fait foi (information,

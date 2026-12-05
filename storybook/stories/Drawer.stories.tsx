@@ -10,7 +10,7 @@ import {
   Button,
   type DrawerPlacement,
   type DrawerSize,
-  type DrawerStacking,
+  type DrawerMode,
 } from "@aexae/comete-design-system/components";
 import { within, userEvent, expect } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
@@ -36,22 +36,25 @@ const meta = {
   argTypes: {
     placement: {
       control: "select",
-      options: ["left", "right", "top", "bottom"] satisfies DrawerPlacement[],
+      options: ["right", "left", "bottom"] satisfies DrawerPlacement[],
     },
     size: {
       control: "select",
-      options: ["narrow", "medium", "wide", "extended", "full"] satisfies DrawerSize[],
+      options: ["narrow", "medium", "wide", "extended", "full", "auto"] satisfies DrawerSize[],
     },
-    stacking: {
+    mode: {
       control: "select",
-      options: ["overlay", "push"] satisfies DrawerStacking[],
+      options: ["overlay", "inline"] satisfies DrawerMode[],
     },
+    isDismissable: { control: "boolean" },
+    isKeyboardDismissDisabled: { control: "boolean" },
     swipeable: { control: "boolean" },
   },
   args: {
-    placement: "left",
+    placement: "right",
     size: "medium",
-    stacking: "overlay",
+    isDismissable: true,
+    isKeyboardDismissDisabled: false,
     swipeable: false,
   },
   parameters: {
@@ -82,20 +85,23 @@ const meta = {
               }}
               when={[
                 "Afficher un panneau latéral pour une tâche secondaire sans quitter le contexte (détails, filtres, édition).",
-                "Contenu moyen à long, éventuellement empilé (stacking) ou poussant le contenu (push).",
+                "Contenu moyen, éventuellement empilé : un drawer peut en ouvrir un autre (fiche depuis une liste).",
+                'Panneau de détail ou de filtres à côté d\'une liste (`mode="inline"`).',
               ]}
               avoid={[
                 "Une décision courte et bloquante → ModalDialog.",
                 "Un petit complément ancré à un déclencheur → Popover.",
-                "Le contenu principal de la page → une vue/route dédiée.",
+                "Le contenu principal de la page, une tâche longue ou une création → une page dédiée.",
               ]}
               best={[
-                "Structurer avec DrawerHeader/Body/Footer ; placement à droite par défaut pour les détails.",
-                "Une action de fermeture toujours visible ; largeur (`size`) adaptée à la densité du contenu.",
+                "Structurer avec DrawerHeader, DrawerBody et DrawerFooter. À droite pour une tâche ou un détail, à gauche pour la navigation, en bas pour une feuille sur mobile.",
+                "Une action de fermeture toujours visible. Largeur `medium` par défaut, `narrow` pour un détail court, `wide` pour deux colonnes. Sous tablet, le drawer latéral passe en pleine largeur.",
+                "Formulaire en cours : `isDismissable={false}`, et la fermeture demande confirmation si la saisie n'est pas enregistrée.",
+                "Second niveau dans le même panneau : bouton retour (`onBack`) plutôt qu'un nouveau drawer, sauf contexte distinct.",
               ]}
               accessibility={[
                 "Focus déplacé dans le Drawer à l'ouverture, rendu au déclencheur à la fermeture ; Échap ferme.",
-                "Fournir un titre (`aria-label`/`aria-labelledby`) décrivant le panneau.",
+                "Un titre texte dans DrawerHeader nomme le panneau, le sous-titre le décrit. Sans titre texte, fournir `aria-label`.",
               ]}
             />
           }
@@ -103,7 +109,7 @@ const meta = {
       ),
     },
     layout: "fullscreen",
-    design: { type: "figma", url: figmaUrl("5088:14152") },
+    design: { type: "figma", url: figmaUrl("5088:14538") },
   },
 } satisfies Meta<typeof Drawer>;
 
@@ -114,14 +120,18 @@ type Story = StoryObj<typeof Drawer>;
 // Story helper
 
 function DrawerStory({
-  placement = "left",
+  placement = "right",
   size = "medium",
-  stacking = "overlay",
+  mode = "overlay",
+  isDismissable = true,
+  isKeyboardDismissDisabled = false,
   swipeable = false,
 }: {
   placement?: DrawerPlacement;
   size?: DrawerSize | (string & {});
-  stacking?: DrawerStacking;
+  mode?: DrawerMode;
+  isDismissable?: boolean;
+  isKeyboardDismissDisabled?: boolean;
   swipeable?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -136,11 +146,14 @@ function DrawerStory({
         onOpenChange={setIsOpen}
         placement={placement}
         size={size}
-        stacking={stacking}
+        mode={mode}
+        isDismissable={isDismissable}
+        isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         swipeable={swipeable}
-        aria-label="Drawer exemple"
       >
-        <DrawerHeader onClose={() => setIsOpen(false)}>Drawer {placement}</DrawerHeader>
+        <DrawerHeader subtitle={`${placement}, ${size}`} onClose={() => setIsOpen(false)}>
+          Drawer exemple
+        </DrawerHeader>
         <DrawerBody>
           <p style={{ marginBottom: 16 }}>
             Placement : <strong>{placement}</strong> — Size : <strong>{size}</strong>
@@ -170,24 +183,26 @@ function DrawerStory({
 // -----------------------------------------------------------------------
 // Stories
 
-/** Drawer par défaut (left, medium). */
+/** Drawer par défaut (right, medium). */
 export const Default: Story = {
   render: (args) => (
     <DrawerStory
       placement={args.placement}
       size={args.size}
-      stacking={args.stacking}
+      mode={args.mode}
+      isDismissable={args.isDismissable}
+      isKeyboardDismissDisabled={args.isKeyboardDismissDisabled}
       swipeable={args.swipeable}
     />
   ),
 };
 
-/** Les 4 placements. */
+/** Les placements : droite (tâche, détail), gauche (navigation), bas (feuille). `top` est déprécié. */
 export const Placements: Story = {
   name: "All placements",
   render: () => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, padding: 24 }}>
-      {(["left", "right", "top", "bottom"] satisfies DrawerPlacement[]).map((p) => (
+      {(["right", "left", "bottom"] satisfies DrawerPlacement[]).map((p) => (
         <PlacementDemo key={p} placement={p} />
       ))}
     </div>
@@ -220,9 +235,11 @@ export const Sizes: Story = {
   name: "Size presets",
   render: () => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, padding: 24 }}>
-      {(["narrow", "medium", "wide", "extended", "full"] satisfies DrawerSize[]).map((s) => (
-        <SizeDemo key={s} size={s} />
-      ))}
+      {(["narrow", "medium", "wide", "extended", "full", "auto"] satisfies DrawerSize[]).map(
+        (s) => (
+          <SizeDemo key={s} size={s} />
+        )
+      )}
     </div>
   ),
 };
@@ -278,17 +295,13 @@ export const Fullscreen: Story = {
 export const WithStructure: Story = {
   name: "With structure",
   args: { placement: "right", size: "wide" },
-  render: (args) => (
-    <DrawerStory
-      placement={args.placement}
-      size={args.size}
-      stacking={args.stacking}
-      swipeable={args.swipeable}
-    />
-  ),
+  render: (args) => <DrawerStory placement={args.placement} size={args.size} />,
 };
 
-/** Drawers stackés en mode overlay — chaque drawer peut en ouvrir un autre. */
+/**
+ * **Empilement.** Chaque drawer peut en ouvrir un autre (fiche d'agent depuis une liste, MCE).
+ * Le drawer recouvert se retire et s'assombrit, un seul voile pour toute la pile.
+ */
 export const StackedOverlay: Story = {
   name: "Stacked (overlay)",
   render: (args) => {
@@ -296,7 +309,7 @@ export const StackedOverlay: Story = {
       <div style={{ padding: 24 }}>
         <StackableDrawer
           depth={1}
-          placement={args.placement ?? "left"}
+          placement={args.placement ?? "right"}
           size={args.size ?? "medium"}
         />
       </div>
@@ -339,63 +352,71 @@ function StackableDrawer({
   );
 }
 
-/** Drawers stackés en mode push — chaque drawer peut en empiler un autre qui pousse tous les précédents. */
-export const StackedPush: Story = {
-  name: "Stacked (push)",
-  render: (args) => {
+/**
+ * **Navigation interne.** Un second niveau s'ouvre dans le même panneau, avec un bouton retour
+ * dans l'en-tête, plutôt qu'un nouveau drawer. Sous-titre et actions secondaires dans l'en-tête.
+ */
+export const DrillIn: Story = {
+  name: "Drill-in (retour)",
+  parameters: { controls: { disable: true } },
+  render: function DrillInStory() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [agent, setAgent] = useState<string | null>(null);
+    const agents = ["Camille Martin", "Yanis Bernard", "Léa Petit"];
     return (
       <div style={{ padding: 24 }}>
-        <PushableDrawer
-          depth={1}
-          placement={args.placement ?? "left"}
-          size={args.size ?? "medium"}
-        />
+        <Button onPress={() => setIsOpen(true)}>Ouvrir les agents</Button>
+        <Drawer
+          isOpen={isOpen}
+          onOpenChange={(open) => {
+            setIsOpen(open);
+            if (!open) setAgent(null);
+          }}
+        >
+          <DrawerHeader
+            subtitle={agent ? "Site de Lyon" : `${agents.length} agents`}
+            onBack={agent ? () => setAgent(null) : undefined}
+            actions={
+              <Button appearance="subtle" iconBefore="MoreVert" aria-label="Plus d'actions" />
+            }
+            onClose={() => setIsOpen(false)}
+          >
+            {agent ?? "Agents"}
+          </DrawerHeader>
+          <DrawerBody>
+            {agent ? (
+              <p>Fiche de {agent}.</p>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {agents.map((a) => (
+                  <Button key={a} appearance="subtle" onPress={() => setAgent(a)}>
+                    {a}
+                  </Button>
+                ))}
+              </div>
+            )}
+          </DrawerBody>
+        </Drawer>
       </div>
     );
   },
 };
 
-function PushableDrawer({
-  depth,
-  placement,
-  size,
-}: {
-  depth: number;
-  placement: DrawerPlacement;
-  size: DrawerSize | (string & {});
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  // First drawer uses its own size; subsequent pushers use "narrow" to make room
-  const thisSize = depth === 1 ? size : "narrow";
-  const stacking = depth === 1 ? "overlay" : "push";
-
-  return (
-    <>
-      <Button onPress={() => setIsOpen(true)}>
-        {depth === 1 ? "Ouvrir le drawer" : `Empiler drawer ${depth} (push)`}
-      </Button>
-      <Drawer
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        placement={placement}
-        size={thisSize}
-        stacking={stacking}
-        aria-label={`Drawer ${depth}`}
-      >
-        <DrawerHeader onClose={() => setIsOpen(false)}>
-          Drawer {depth}
-          {depth > 1 ? " (push)" : ""}
-        </DrawerHeader>
-        <DrawerBody>
-          <p>Drawer de niveau {depth}.</p>
-          <div style={{ marginTop: 16 }}>
-            <PushableDrawer depth={depth + 1} placement={placement} size={size} />
-          </div>
-        </DrawerBody>
-      </Drawer>
-    </>
-  );
-}
+/**
+ * **Formulaire protégé.** `isDismissable={false}` et `isKeyboardDismissDisabled` : ni le clic
+ * sur le voile ni Échap ne ferment. La fermeture passe par les boutons, qui peuvent demander
+ * confirmation si la saisie n'est pas enregistrée.
+ */
+export const ProtectedForm: Story = {
+  name: "Formulaire protégé",
+  args: { isDismissable: false, isKeyboardDismissDisabled: true },
+  render: (args) => (
+    <DrawerStory
+      isDismissable={args.isDismissable}
+      isKeyboardDismissDisabled={args.isKeyboardDismissDisabled}
+    />
+  ),
+};
 
 /** Swipeable (mobile). */
 export const Swipeable: Story = {
@@ -415,7 +436,7 @@ export const Swipeable: Story = {
         >
           <DrawerHeader onClose={() => setIsOpen(false)}>Swipeable drawer</DrawerHeader>
           <DrawerBody>
-            <p>Glissez vers le bas pour fermer.</p>
+            <p>Tirez la poignée vers le bas pour fermer. Réservé au drawer bottom.</p>
           </DrawerBody>
         </Drawer>
       </div>
@@ -424,14 +445,14 @@ export const Swipeable: Story = {
 };
 
 /**
- * **Panneau persistant (non modal).** `isModal={false}` (left/right) : le panneau
+ * **Panneau inline.** `mode="inline"` (left/right) : le panneau
  * vit **dans le flux**, la liste se reflow à côté (elle n'est jamais recouverte),
  * sans voile ni piège à focus ; Échap ne le ferme pas. À comparer au Drawer
  * **modal** (dessous) : la même action recouvre la liste (voile + piège à focus).
  * C'est au consommateur de placer le panneau dans un conteneur flex.
  */
-export const PersistentRight: Story = {
-  name: "Persistent (non modal, right)",
+export const InlineRight: Story = {
+  name: "Inline (right)",
   parameters: { controls: { disable: true } },
   render: function PersistentStory() {
     const [nonModalOpen, setNonModalOpen] = useState(true);
@@ -468,7 +489,7 @@ export const PersistentRight: Story = {
       <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 32 }}>
         <div>
           <p style={{ marginBottom: "var(--space100)", fontWeight: 600 }}>
-            Non modal — la liste se reflow à côté
+            Inline : la liste se reflow à côté
           </p>
           <Button
             onPress={() => setNonModalOpen((o) => !o)}
@@ -482,13 +503,14 @@ export const PersistentRight: Story = {
             <Drawer
               isOpen={nonModalOpen}
               onOpenChange={setNonModalOpen}
-              isModal={false}
+              mode="inline"
               placement="right"
-              size="280px"
+              size="narrow"
               id="persistent-panel"
-              aria-label="Panneau persistant"
             >
-              <DrawerHeader onClose={() => setNonModalOpen(false)}>Détails</DrawerHeader>
+              <DrawerHeader subtitle="Tour Nord" onClose={() => setNonModalOpen(false)}>
+                Détails
+              </DrawerHeader>
               <DrawerBody>
                 <p>
                   Ce panneau occupe sa place : la liste se réduit à côté, elle n&apos;est jamais
@@ -501,7 +523,7 @@ export const PersistentRight: Story = {
 
         <div>
           <p style={{ marginBottom: "var(--space100)", fontWeight: 600 }}>
-            Modal — recouvre la liste (voile + piège à focus)
+            Overlay : recouvre la liste (voile et piège à focus)
           </p>
           <Button onPress={() => setModalOpen(true)}>Ouvrir en modal</Button>
           <div style={frame}>
@@ -526,10 +548,11 @@ export const PersistentRight: Story = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
 
-    await step("le panneau non modal est une region, sans voile", async () => {
+    await step("le panneau inline est une region nommée par son titre, sans voile", async () => {
       const panel = canvasElement.querySelector("#persistent-panel");
       await expect(panel).not.toBeNull();
       await expect((panel as HTMLElement).tagName).toBe("SECTION");
+      await expect(canvas.getByRole("region", { name: "Détails" })).toBe(panel);
       // aucun voile (overlay) dans le document pour le panneau non modal
       await expect(
         document.body.querySelector('[class*="overlay"]:not([class*="overlayTransparent"])')

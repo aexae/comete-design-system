@@ -1,12 +1,21 @@
 // Drawer — Comète Design System
-// Panneau latéral accessible avec slide-in/out, stacking et swipe.
-import { createContext, useCallback, useContext, useId, useLayoutEffect, useRef } from "react";
-import type { CSSProperties, ReactElement, ReactNode } from "react";
+// Panneau qui glisse depuis un bord : modal (overlay) ou dans la mise en page (inline).
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import type { AnimationEvent, CSSProperties, ReactElement, ReactNode } from "react";
 import { Dialog as AriaDialog, Heading as AriaHeading } from "react-aria-components";
 import { Button } from "../Button/Button.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import { useDrawerStack } from "./DrawerContext.js";
-import type { DrawerPlacement, DrawerStacking } from "./DrawerContext.js";
+import type { DrawerPlacement } from "./DrawerContext.js";
 import { ModalOverlay } from "../_overlay/ModalOverlay.js";
 import styles from "./Drawer.module.css";
 
@@ -14,99 +23,106 @@ import styles from "./Drawer.module.css";
 // Le bundler du consommateur remplace `process.env.NODE_ENV` à la compilation.
 declare const process: { env: { NODE_ENV?: string } };
 
-/**
- * Contexte interne : indique aux sous-composants (DrawerHeader) si le Drawer
- * parent est modal. En mode non modal il n'y a pas de `AriaDialog`, donc pas de
- * slot `title` — le header rend alors un `<h2>` simple.
- */
-const DrawerModeContext = createContext<boolean>(true);
-
 // -----------------------------------------------------------------------
 // Types publics
 
 export type DrawerSize = "narrow" | "medium" | "wide" | "extended" | "full" | "auto";
 
-export type { DrawerPlacement, DrawerStacking };
+/** `overlay` : dialog modal sur un voile. `inline` : panneau dans la mise en page. */
+export type DrawerMode = "overlay" | "inline";
+
+export type { DrawerPlacement };
 
 export interface DrawerProps {
   /** État ouvert/fermé (contrôlé). */
   isOpen: boolean;
   /** Callback au changement d'état. */
   onOpenChange: (isOpen: boolean) => void;
-  /** Côté d'apparition du drawer. @default "left" */
-  placement?: DrawerPlacement;
-  /** Taille (preset ou valeur CSS). @default "medium" */
-  size?: DrawerSize | (string & {});
-  /** Comportement de stacking entre drawers multiples. @default "overlay" */
-  stacking?: DrawerStacking;
   /**
-   * Affiche un handle en haut du drawer ; le glisser dans le sens de fermeture
-   * (≥ 40px, souris ou tactile) ferme le drawer. @default false
+   * Côté d'apparition. `right` pour une tâche ou un détail, `left` pour la navigation,
+   * `bottom` pour une feuille du bas. `top` est déprécié.
+   * @default "right"
    */
-  swipeable?: boolean;
+  placement?: DrawerPlacement;
   /**
-   * Rendu **modal** (défaut) ou **non modal**.
-   *
-   * - `true` (défaut) : overlay React Aria — voile, piège à focus, fermeture au
-   *   clic extérieur / Échap. Comportement historique, inchangé.
-   * - `false` : panneau **persistant en flux** (une `region` étiquetée, pas un
-   *   dialog) — pas de voile, pas de piège à focus, pas de fermeture au clic
-   *   extérieur / Échap, focus non volé à l'ouverture. Le panneau occupe sa
-   *   place dans la mise en page (le contenu voisin se reflow) : c'est au
-   *   **consommateur** de le placer dans un conteneur flex/grid. Ne s'applique
-   *   qu'à `placement: "left" | "right"` (warn + repli modal sinon). `swipeable`
-   *   et `stacking` n'ont pas de sens en non modal (warn en dev).
+   * Largeur (hauteur en `bottom` / `top`) : `narrow`, `medium`, `wide` (tokens `--drawer-size-*`),
+   * `extended` (90 %), `full`, `auto` (taille du contenu, ex. une SideNav) ou une valeur CSS.
+   * Sous `BREAKPOINTS.tablet`, un drawer latéral passe en pleine largeur, sauf `auto`.
+   * @default "medium"
+   */
+  size?: DrawerSize | (string & {});
+  /**
+   * - `overlay` (défaut) : dialog modal React Aria. Voile, piège à focus, Échap et clic
+   *   extérieur, retour du focus au déclencheur. Plusieurs drawers ouverts s'empilent.
+   * - `inline` : panneau dans le flux (une `region` étiquetée par son titre), sans voile ni piège
+   *   à focus. Le consommateur le place dans un conteneur flex ou grid. Il s'ouvre et se replie
+   *   en largeur. Seulement en `left` / `right` (repli en overlay sinon).
+   * @default "overlay"
+   */
+  mode?: DrawerMode;
+  /**
+   * Ferme au clic sur le voile (overlay). À désactiver quand le drawer contient un formulaire
+   * non enregistré : la fermeture passe alors par un bouton qui peut demander confirmation.
    * @default true
    */
-  isModal?: boolean;
+  isDismissable?: boolean;
+  /** Désactive la fermeture par Échap (overlay). @default false */
+  isKeyboardDismissDisabled?: boolean;
+  /**
+   * Poignée en haut d'un drawer `bottom` : la tirer vers le bas (≥ 40 px, souris ou tactile)
+   * le ferme. Sans effet sur les autres placements. @default false
+   */
+  swipeable?: boolean;
   /** Contenu du drawer. */
   children: ReactNode;
-  /** Label accessible (requis si pas de DrawerHeader). */
+  /** Label accessible, requis sans `DrawerHeader` à titre texte. */
   "aria-label"?: string;
-  /**
-   * `id` du panneau — notamment pour le lier à son déclencheur via
-   * `aria-controls` (recommandé en mode non modal, où le bouton d'ouverture et
-   * le panneau doivent être liés).
-   */
+  /** `id` du panneau, à relier au déclencheur par `aria-controls` en mode inline. */
   id?: string;
   /** Classe CSS additionnelle. */
   className?: string;
   /** Styles inline additionnels. */
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
 // -----------------------------------------------------------------------
-// Size presets & stacking constants
+// Contexte interne : nom et description accessibles, mode du panneau
 
-const SIZE_PRESETS = new Set<string>(["narrow", "medium", "wide", "extended", "full"]);
+interface DrawerLabelContextValue {
+  isModal: boolean;
+  titleId: string;
+  subtitleId: string;
+  setHasTitle: (has: boolean) => void;
+  setHasSubtitle: (has: boolean) => void;
+}
 
-/** Inset (px) applied to the free edges of stacked drawers behind the topmost. */
-const STACK_INSET = 10;
-
-/** Brightness reduction per stack depth (0.06 = 6% darker per level behind). */
-const STACK_SHADE = 0.06;
+const DrawerLabelContext = createContext<DrawerLabelContextValue>({
+  isModal: true,
+  titleId: "",
+  subtitleId: "",
+  setHasTitle: () => {},
+  setHasSubtitle: () => {},
+});
 
 // -----------------------------------------------------------------------
-// Swipe helpers — fermeture par drag du handle (pointer : souris + tactile)
+// Tailles
 
-/** Drag (px) au-delà duquel relâcher le handle ferme le drawer. */
+const SIZE_PRESETS = new Set<string>(["narrow", "medium", "wide", "extended", "full", "auto"]);
+
+/** Valeur CSS de `--_size` pour une taille prédéfinie (`auto` à part, sans calc). */
+const PRESET_SIZE: Record<Exclude<DrawerSize, "auto">, string> = {
+  narrow: "var(--drawer-size-narrow)",
+  medium: "var(--drawer-size-medium)",
+  wide: "var(--drawer-size-wide)",
+  extended: "90%",
+  full: "100%",
+};
+
+// -----------------------------------------------------------------------
+// Swipe : fermeture par glissé de la poignée d'un drawer bottom
+
+/** Glissé (px) au-delà duquel relâcher la poignée ferme le drawer. */
 const SWIPE_CLOSE_THRESHOLD = 40;
-
-/** Distance de drag dans le sens de FERMETURE (positif = vers la fermeture). */
-function closeDistance(placement: DrawerPlacement, dx: number, dy: number): number {
-  if (placement === "bottom") return dy;
-  if (placement === "top") return -dy;
-  if (placement === "right") return dx;
-  return -dx; // left
-}
-
-/** Transform de suivi pendant le drag, dans le sens de fermeture. */
-function closeTransform(placement: DrawerPlacement, dist: number): string {
-  if (placement === "top") return `translateY(${-dist}px)`;
-  if (placement === "left") return `translateX(${-dist}px)`;
-  if (placement === "right") return `translateX(${dist}px)`;
-  return `translateY(${dist}px)`; // bottom
-}
 
 // -----------------------------------------------------------------------
 // Composant
@@ -121,9 +137,9 @@ function closeTransform(placement: DrawerPlacement, dist: number): string {
  * ```tsx
  * import { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from "@aexae/comete-design-system";
  *
- * <Drawer isOpen={isOpen} onOpenChange={setIsOpen} placement="right" size="wide">
- *   <DrawerHeader onClose={() => setIsOpen(false)}>Filtres</DrawerHeader>
- *   <DrawerBody>Contenu scrollable</DrawerBody>
+ * <Drawer isOpen={isOpen} onOpenChange={setIsOpen}>
+ *   <DrawerHeader subtitle="12 résultats" onClose={() => setIsOpen(false)}>Filtres</DrawerHeader>
+ *   <DrawerBody>Contenu défilant</DrawerBody>
  *   <DrawerFooter><Button>Appliquer</Button></DrawerFooter>
  * </Drawer>
  * ```
@@ -131,11 +147,12 @@ function closeTransform(placement: DrawerPlacement, dist: number): string {
 export function Drawer({
   isOpen,
   onOpenChange,
-  placement = "left",
+  placement = "right",
   size = "medium",
-  stacking = "overlay",
+  mode = "overlay",
+  isDismissable = true,
+  isKeyboardDismissDisabled = false,
   swipeable = false,
-  isModal = true,
   children,
   "aria-label": ariaLabel,
   id,
@@ -143,57 +160,59 @@ export function Drawer({
   style,
 }: DrawerProps): ReactElement | null {
   const uid = useId();
+  const titleId = `${uid}-title`;
+  const subtitleId = `${uid}-subtitle`;
+  const [hasTitle, setHasTitle] = useState(false);
+  const [hasSubtitle, setHasSubtitle] = useState(false);
   const { stack, register, unregister } = useDrawerStack();
 
-  // Le mode non modal ne concerne que les panneaux latéraux (left/right) : en
-  // top/bottom un panneau persistant n'a pas de sens → repli modal.
-  const nonModal = !isModal && (placement === "left" || placement === "right");
+  // Le mode inline ne concerne que les panneaux latéraux : en top/bottom un panneau
+  // persistant n'a pas de sens, repli en overlay.
+  const inline = mode === "inline" && (placement === "left" || placement === "right");
+  const canSwipe = swipeable && placement === "bottom" && !inline;
 
-  if (process.env.NODE_ENV !== "production" && !isModal) {
-    if (placement === "top" || placement === "bottom") {
+  if (process.env.NODE_ENV !== "production") {
+    if (placement === "top") {
       // eslint-disable-next-line no-console
       console.warn(
-        `Drawer : \`isModal={false}\` n'a de sens qu'en placement "left"/"right" ` +
-          `(reçu "${placement}") — repli en mode modal.`
+        'Drawer : `placement="top"` est déprécié. Utiliser "bottom" pour une feuille, ' +
+          'ou "right" pour un panneau.'
       );
     }
-    if (nonModal && swipeable) {
+    if (mode === "inline" && !inline) {
       // eslint-disable-next-line no-console
       console.warn(
-        "Drawer : `swipeable` est sans effet en mode non modal (le panneau " +
-          "persistant se replie via son bouton, pas au glissé)."
+        `Drawer : \`mode="inline"\` n'a de sens qu'en placement "left"/"right" ` +
+          `(reçu "${placement}"), repli en overlay.`
       );
     }
-    if (nonModal && stacking !== "overlay") {
+    if (swipeable && !canSwipe) {
       // eslint-disable-next-line no-console
       console.warn(
-        "Drawer : `stacking` est sans effet en mode non modal (le panneau vit " +
-          "dans le flux, il ne s'empile pas au-dessus d'autres drawers)."
+        "Drawer : `swipeable` ne s'applique qu'au drawer `placement=\"bottom\"` en overlay."
       );
     }
   }
 
-  // Register/unregister in the drawer stack (layout effect for synchronous
-  // updates). Le mode non modal ne participe PAS au stack modal (voile partagé,
-  // offsets d'empilement) : il vit dans le flux.
+  // Inscription dans la pile (effet synchrone). Le mode inline vit dans le flux et ne
+  // participe pas à la pile modale (voile partagé, retrait des drawers recouverts).
   useLayoutEffect(() => {
-    if (!nonModal && isOpen) {
-      register({ id: uid, placement, stacking, size });
+    if (!inline && isOpen) {
+      register({ id: uid, placement });
     } else {
       unregister(uid);
     }
     return () => unregister(uid);
-  }, [nonModal, isOpen, uid, placement, stacking, size, register, unregister]);
+  }, [inline, isOpen, uid, placement, register, unregister]);
 
   // React Aria verrouille le défilement de la page en posant, sur <html>,
   // `overflow: hidden` ET `scrollbar-gutter: stable` : le couloir de la barre de
   // défilement reste réservé, mais le voile (`position: fixed; inset: 0`) s'arrête
-  // avant lui → une bande blanche non voilée, à droite, qui contraste avec le reste de
-  // la page. On libère ce couloir tant qu'un drawer modal est ouvert (la page est de
-  // toute façon masquée par le voile). L'effet du parent s'exécute après ceux des
-  // enfants (donc après React Aria) ; au nettoyage on ne retire que notre valeur.
+  // avant lui, d'où une bande non voilée à droite. On libère ce couloir tant qu'un
+  // drawer modal est ouvert. L'effet du parent s'exécute après ceux des enfants
+  // (donc après React Aria). Au nettoyage on ne retire que notre valeur.
   useLayoutEffect(() => {
-    if (nonModal || !isOpen || typeof document === "undefined") return undefined;
+    if (inline || !isOpen || typeof document === "undefined") return undefined;
     const root = document.documentElement;
     root.style.setProperty("scrollbar-gutter", "auto");
     return () => {
@@ -201,169 +220,135 @@ export function Drawer({
         root.style.removeProperty("scrollbar-gutter");
       }
     };
-  }, [nonModal, isOpen]);
+  }, [inline, isOpen]);
 
-  // Only the first drawer in the stack renders the blanket
+  // Seul le premier drawer de la pile pose le voile.
   const isFirstInStack = stack.length === 0 || stack[0]?.id === uid;
-  const showBlanket = isFirstInStack;
 
-  // Stacking: compute visual offset for this drawer
+  // Empilement : un drawer recouvert se retire sur ses bords libres et s'assombrit, d'un
+  // niveau par drawer posé au-dessus (tokens `--drawer-stack-*`).
   const myIndex = stack.findIndex((e) => e.id === uid);
+  const depth = myIndex >= 0 ? stack.length - 1 - myIndex : 0;
 
-  // Push mode: every push-stacked drawer above me contributes its size to my offset.
-  // We sum them so a chain of pushes stacks side-by-side correctly.
-  const pushersAboveMe =
-    myIndex >= 0 ? stack.slice(myIndex + 1).filter((e) => e.stacking === "push") : [];
-  const hasPusher = pushersAboveMe.length > 0;
-
-  const pushStyle: CSSProperties | undefined = hasPusher
-    ? buildPushStyle(
-        placement,
-        pushersAboveMe.map((p) => p.size)
-      )
-    : undefined;
-
-  // Overlay mode: card-stack effect — drawers behind the topmost are shorter
-  // (inset on perpendicular edges) and extend past it on the free axis so a
-  // strip peeks out from behind.
-  const drawersAboveMe = myIndex >= 0 ? stack.length - 1 - myIndex : 0;
-  const depthInset = !hasPusher && drawersAboveMe > 0 ? drawersAboveMe * STACK_INSET : 0;
-  const depthShade = !hasPusher && drawersAboveMe > 0 ? drawersAboveMe * STACK_SHADE : 0;
-
-  // Push chain: drawer is either being pushed or is itself pushing others.
-  // We remove the border-radius so adjacent push drawers look like a single
-  // seamless multi-pane surface.
-  const isPushingSomething = stacking === "push" && myIndex > 0;
-  const isInPushChain = hasPusher || isPushingSomething;
-
-  // Size: preset class or custom CSS value
   const isPreset = SIZE_PRESETS.has(size);
-  const sizeClass = isPreset ? styles[size as Exclude<DrawerSize, "auto">] : undefined;
-  const customSizeStyle: CSSProperties | undefined = !isPreset
-    ? buildCustomSizeStyle(placement, size)
-    : undefined;
+  const sizeValue =
+    size === "auto" ? undefined : isPreset ? PRESET_SIZE[size as keyof typeof PRESET_SIZE] : size;
 
   const drawerClasses = [
     styles.drawer,
     styles[placement],
-    sizeClass,
-    isInPushChain ? styles.inPushChain : undefined,
+    size === "auto" ? styles.auto : undefined,
+    size === "full" ? styles.full : undefined,
+    inline ? styles.inline : undefined,
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
-  // Drag du handle pour fermer (pointer events → souris + tactile).
-  const dragRef = useRef<{ x: number; y: number; dragging: boolean }>({
-    x: 0,
-    y: 0,
-    dragging: false,
-  });
-  const drawerRef = useRef<HTMLDivElement>(null);
+  const drawerStyle = {
+    ...(sizeValue ? { "--_size": sizeValue } : {}),
+    ...(depth > 0 ? { "--_depth": depth } : {}),
+    ...style,
+  } as CSSProperties;
 
-  const handleDragStart = useCallback(
-    (e: React.PointerEvent) => {
-      if (!swipeable) return;
-      dragRef.current = { x: e.clientX, y: e.clientY, dragging: true };
-      e.currentTarget.setPointerCapture(e.pointerId);
-    },
-    [swipeable]
-  );
+  // Glissé de la poignée (pointer events : souris et tactile), vers le bas seulement.
+  const dragRef = useRef<{ y: number; dragging: boolean }>({ y: 0, dragging: false });
+  const drawerRef = useRef<HTMLElement>(null);
 
-  const handleDragMove = useCallback(
-    (e: React.PointerEvent) => {
-      if (!dragRef.current.dragging || !drawerRef.current) return;
-      const dist = closeDistance(
-        placement,
-        e.clientX - dragRef.current.x,
-        e.clientY - dragRef.current.y
-      );
-      drawerRef.current.style.transition = "none";
-      // ne suit que dans le sens de fermeture
-      drawerRef.current.style.transform = dist > 0 ? closeTransform(placement, dist) : "";
-    },
-    [placement]
-  );
+  const handleDragStart = useCallback((e: React.PointerEvent) => {
+    dragRef.current = { y: e.clientY, dragging: true };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }, []);
+
+  const handleDragMove = useCallback((e: React.PointerEvent) => {
+    if (!dragRef.current.dragging || !drawerRef.current) return;
+    const dist = e.clientY - dragRef.current.y;
+    drawerRef.current.style.transition = "none";
+    drawerRef.current.style.transform = dist > 0 ? `translateY(${dist}px)` : "";
+  }, []);
 
   const handleDragEnd = useCallback(
     (e: React.PointerEvent) => {
       if (!dragRef.current.dragging || !drawerRef.current) return;
       dragRef.current.dragging = false;
-      const dist = closeDistance(
-        placement,
-        e.clientX - dragRef.current.x,
-        e.clientY - dragRef.current.y
-      );
+      const dist = e.clientY - dragRef.current.y;
       drawerRef.current.style.transition = "";
       drawerRef.current.style.transform = "";
-      if (dist >= SWIPE_CLOSE_THRESHOLD) {
-        onOpenChange(false);
-      }
+      if (dist >= SWIPE_CLOSE_THRESHOLD) onOpenChange(false);
     },
-    [placement, onOpenChange]
+    [onOpenChange]
   );
 
-  // z-index increases per stack position so newer drawers appear on top
-  const stackZIndex = myIndex >= 0 ? myIndex : 0;
+  // Mode inline : le panneau reste monté le temps de se replier.
+  const [inlineMounted, setInlineMounted] = useState(isOpen);
+  useEffect(() => {
+    if (isOpen) setInlineMounted(true);
+  }, [isOpen]);
+  useLayoutEffect(() => {
+    if (!inline || isOpen || !inlineMounted || !drawerRef.current) return;
+    // Sans animation (mouvement réduit, environnement de test), démontage immédiat.
+    const animation = getComputedStyle(drawerRef.current).animationName;
+    if (!animation || animation === "none") setInlineMounted(false);
+  }, [inline, isOpen, inlineMounted]);
+  const handleInlineAnimationEnd = useCallback(
+    (e: AnimationEvent<HTMLElement>) => {
+      if (e.target === e.currentTarget && !isOpen) setInlineMounted(false);
+    },
+    [isOpen]
+  );
 
-  // ------------------------------------------------------------------------
-  // Mode non modal : panneau persistant en flux. Pas d'overlay React Aria
-  // (donc pas de voile, pas de piège à focus, pas de fermeture Échap / clic
-  // extérieur, focus non volé). C'est une `region` étiquetée que le
-  // consommateur place dans un conteneur flex/grid pour que le voisin reflow.
-  if (nonModal) {
-    if (!isOpen) return null;
-    const nonModalClasses = [
-      styles.drawer,
-      styles[placement],
-      sizeClass,
-      styles.nonModal,
-      className,
-    ]
-      .filter(Boolean)
-      .join(" ");
+  const labelContext: DrawerLabelContextValue = {
+    isModal: !inline,
+    titleId,
+    subtitleId,
+    setHasTitle,
+    setHasSubtitle,
+  };
+  const labelledBy = !ariaLabel && hasTitle ? titleId : undefined;
+  const describedBy = hasSubtitle ? subtitleId : undefined;
+
+  if (inline) {
+    if (!isOpen && !inlineMounted) return null;
     return (
-      <DrawerModeContext.Provider value={false}>
+      <DrawerLabelContext.Provider value={labelContext}>
         <section
           ref={drawerRef}
           id={id}
-          className={nonModalClasses}
-          style={{ ...customSizeStyle, ...style }}
+          className={drawerClasses}
+          style={drawerStyle}
+          data-state={isOpen ? "open" : "closed"}
           aria-label={ariaLabel}
+          aria-labelledby={labelledBy}
+          aria-describedby={describedBy}
+          onAnimationEnd={handleInlineAnimationEnd}
         >
           {children}
         </section>
-      </DrawerModeContext.Provider>
+      </DrawerLabelContext.Provider>
     );
   }
 
   return (
-    <DrawerModeContext.Provider value={true}>
+    <DrawerLabelContext.Provider value={labelContext}>
       <ModalOverlay
         isOpen={isOpen}
         onOpenChange={onOpenChange}
-        isDismissable
-        className={showBlanket ? styles.overlay : styles.overlayTransparent}
-        style={{ zIndex: `calc(var(--z-index-overlay) + ${stackZIndex * 2})` }}
+        isDismissable={isDismissable}
+        isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+        className={isFirstInStack ? styles.overlay : styles.overlayTransparent}
+        style={{ zIndex: `calc(var(--z-index-overlay) + ${Math.max(myIndex, 0) * 2})` }}
         modalClassName={styles.modal}
-        modalStyle={{ zIndex: `calc(var(--z-index-modal) + ${stackZIndex * 2})` }}
+        modalStyle={{ zIndex: `calc(var(--z-index-modal) + ${Math.max(myIndex, 0) * 2})` }}
       >
         <AriaDialog
           ref={drawerRef}
           id={id}
           className={drawerClasses}
-          style={
-            {
-              ...customSizeStyle,
-              ...pushStyle,
-              "--_depth-inset": depthInset > 0 ? `${depthInset}px` : undefined,
-              "--_depth-shade": depthShade > 0 ? depthShade : undefined,
-              ...style,
-            } as CSSProperties
-          }
+          style={drawerStyle}
           aria-label={ariaLabel}
+          aria-describedby={describedBy}
         >
-          {swipeable && (
+          {canSwipe && (
             <div
               className={styles.swipeHandle}
               onPointerDown={handleDragStart}
@@ -375,59 +360,106 @@ export function Drawer({
           {children}
         </AriaDialog>
       </ModalOverlay>
-    </DrawerModeContext.Provider>
+    </DrawerLabelContext.Provider>
   );
 }
 
 Drawer.displayName = "Drawer";
 
 // -----------------------------------------------------------------------
-// Sub-components
+// Sous-composants
 
 export interface DrawerHeaderProps {
-  /** Contenu du header (titre texte ou élément custom). */
+  /** Titre (texte : il donne son nom au drawer) ou contenu libre (ex. un champ de recherche). */
   children: ReactNode;
+  /** Sous-titre sous le titre, relié au drawer par `aria-describedby`. */
+  subtitle?: ReactNode;
+  /** Affiche un bouton retour avant le titre (navigation interne au drawer). */
+  onBack?: () => void;
+  /** Libellé accessible du bouton retour. @default "Retour" */
+  backLabel?: string;
+  /** Actions secondaires, entre le titre et le bouton fermer (boutons `subtle` icône seule). */
+  actions?: ReactNode;
   /** Affiche un bouton fermer. */
   onClose?: () => void;
+  /** Libellé accessible du bouton fermer. @default "Fermer" */
+  closeLabel?: string;
   /** Classe CSS additionnelle. */
   className?: string;
   /** Styles inline additionnels. */
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
 /**
- * DrawerHeader — En-tête du drawer avec titre et bouton fermer optionnel.
+ * DrawerHeader — En-tête du drawer : retour, titre et sous-titre, actions, fermer.
  */
 export function DrawerHeader({
   children,
+  subtitle,
+  onBack,
+  backLabel = "Retour",
+  actions,
   onClose,
+  closeLabel = "Fermer",
   className,
   style,
 }: DrawerHeaderProps): ReactElement {
-  // En mode non modal il n'y a pas d'`AriaDialog` parent, donc pas de slot
-  // `title` : on rend un `<h2>` simple. En modal, `AriaHeading slot="title"`
-  // étiquette automatiquement le dialog.
-  const isModal = useContext(DrawerModeContext);
+  const { isModal, titleId, subtitleId, setHasTitle, setHasSubtitle } =
+    useContext(DrawerLabelContext);
+  const isTextTitle = typeof children === "string";
+  const hasSubtitle = subtitle != null && subtitle !== false;
+
+  useLayoutEffect(() => {
+    // En overlay, `AriaHeading slot="title"` étiquette déjà le dialog.
+    setHasTitle(isTextTitle && !isModal);
+    return () => setHasTitle(false);
+  }, [isTextTitle, isModal, setHasTitle]);
+  useLayoutEffect(() => {
+    setHasSubtitle(hasSubtitle);
+    return () => setHasSubtitle(false);
+  }, [hasSubtitle, setHasSubtitle]);
+
+  const title = isTextTitle ? (
+    isModal ? (
+      <AriaHeading slot="title" className={styles.title}>
+        {children}
+      </AriaHeading>
+    ) : (
+      <h2 id={titleId} className={styles.title}>
+        {children}
+      </h2>
+    )
+  ) : (
+    children
+  );
+
   return (
     <div className={[styles.header, className].filter(Boolean).join(" ")} style={style}>
-      {typeof children === "string" ? (
-        isModal ? (
-          <AriaHeading slot="title" className={styles.title}>
-            {children}
-          </AriaHeading>
-        ) : (
-          <h2 className={styles.title}>{children}</h2>
-        )
-      ) : (
-        children
+      {onBack && (
+        <Button
+          appearance="subtle"
+          iconBefore="ArrowBack"
+          aria-label={backLabel}
+          onPress={onBack}
+          className={styles.headerButton}
+        />
       )}
+      <div className={styles.titles}>
+        {title}
+        {hasSubtitle && (
+          <p id={subtitleId} className={styles.subtitle}>
+            {subtitle}
+          </p>
+        )}
+      </div>
+      {actions != null && <div className={styles.actions}>{actions}</div>}
       {onClose && (
         <Button
           appearance="subtle"
           iconBefore="CloseSmall"
-          aria-label="Fermer"
+          aria-label={closeLabel}
           onPress={onClose}
-          className={styles.closeButton}
+          className={styles.headerButton}
         />
       )}
     </div>
@@ -438,7 +470,7 @@ DrawerHeader.displayName = "DrawerHeader";
 
 export interface DrawerBodyProps {
   children: ReactNode;
-  /** Classe CSS additionnelle, posée sur la zone défilante — pas sur le contenu. */
+  /** Classe CSS additionnelle, posée sur la zone défilante, pas sur le contenu. */
   className?: string;
 }
 
@@ -446,14 +478,10 @@ export interface DrawerBodyProps {
  * DrawerBody — Contenu défilant du drawer.
  *
  * La zone défilante est un `ScrollArea` : c'est le composant du DS pour « du
- * contenu qui déborde », on ne le redessine pas ici. Son ascenseur FLOTTE
- * au-dessus du contenu, là où l'ascenseur natif de la couche partagée se
- * logeait dans une marge négative de 8px que l'`overflow: hidden` du panneau
- * rognait : il ne se voyait jamais.
- *
- * `visibility="auto"` : le pouce paraît au survol ET pendant le défilement,
- * puis s'estompe. Au repos ce sont les ombres de débordement qui disent qu'il
- * reste du contenu — y compris au doigt, où il n'y a pas de survol.
+ * contenu qui déborde », on ne le redessine pas ici. Son ascenseur flotte
+ * au-dessus du contenu. `visibility="auto"` : le pouce paraît au survol et
+ * pendant le défilement, puis s'estompe. Au repos ce sont les ombres de
+ * débordement qui disent qu'il reste du contenu, y compris au doigt.
  */
 export function DrawerBody({ children, className }: DrawerBodyProps): ReactElement {
   return (
@@ -477,47 +505,10 @@ export interface DrawerFooterProps {
 }
 
 /**
- * DrawerFooter — Pied du drawer (boutons d'action).
+ * DrawerFooter — Pied du drawer (boutons d'action), toujours visible sous le contenu défilant.
  */
 export function DrawerFooter({ children, className }: DrawerFooterProps): ReactElement {
   return <div className={[styles.footer, className].filter(Boolean).join(" ")}>{children}</div>;
 }
 
 DrawerFooter.displayName = "DrawerFooter";
-
-// -----------------------------------------------------------------------
-// Helpers
-
-function buildCustomSizeStyle(placement: DrawerPlacement, size: string): CSSProperties {
-  const isHorizontal = placement === "left" || placement === "right";
-  // "auto" : hauteur/largeur ajustée au contenu — pas de calc (calc(auto + …) invalide).
-  const value = size === "auto" ? "auto" : `calc(${size} + var(--_depth-inset))`;
-  return isHorizontal ? { width: value } : { height: value };
-}
-
-/** Preset name → CSS length. % values resolve against the viewport for fixed-positioned drawers. */
-const PRESET_TO_CSS: Record<DrawerSize, string> = {
-  narrow: "30%",
-  medium: "50%",
-  wide: "75%",
-  extended: "90%",
-  full: "100%",
-  auto: "auto",
-};
-
-function resolveSizeValue(size: string): string {
-  return (PRESET_TO_CSS as Record<string, string>)[size] ?? size;
-}
-
-/**
- * Push mode: the previous drawer is pushed aside by overriding its anchor
- * edge (left/right/top/bottom) with the pusher's resolved size. Using
- * position (not transform) because translateX(%) is relative to the element's
- * own size, whereas position % is relative to the viewport (what we want).
- */
-function buildPushStyle(placement: DrawerPlacement, pusherSizes: string[]): CSSProperties {
-  const values = pusherSizes.map(resolveSizeValue);
-  const offset = values.length === 1 ? values[0] : `calc(${values.join(" + ")})`;
-  // Shift the anchored edge inward by the cumulative pusher size(s)
-  return { [placement]: offset };
-}

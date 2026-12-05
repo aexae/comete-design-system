@@ -6,6 +6,6 @@ export type {
   DrawerFooterProps,
   DrawerSize,
   DrawerPlacement,
-  DrawerStacking,
+  DrawerMode,
 } from "./Drawer";
 export { DrawerProvider, useDrawerStack } from "./DrawerContext";

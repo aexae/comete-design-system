@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from "./Drawer";
-import type { DrawerPlacement, DrawerStacking } from "./Drawer";
+import type { DrawerPlacement } from "./Drawer";
 import { DrawerProvider } from "./DrawerContext";
 
 /** Read an inline CSS custom property from an element's style attribute. */
@@ -52,34 +52,46 @@ describe("Drawer", () => {
   });
 
   it("should apply placement class", () => {
-    renderDrawer({ placement: "right" });
-    const dialog = screen.getByRole("dialog");
-    expect(dialog.className).toContain("right");
-  });
-
-  it("should apply size preset class", () => {
-    renderDrawer({ size: "wide" });
-    const dialog = screen.getByRole("dialog");
-    expect(dialog.className).toContain("wide");
-  });
-
-  it("should apply custom size as inline width (wrapped in calc for stack depth compat)", () => {
-    renderDrawer({ placement: "right", size: "400px" });
-    const dialog = screen.getByRole("dialog");
-    // Size is wrapped with var(--_depth-inset) so stacked drawers can grow past the topmost
-    expect(dialog.style.width).toBe("calc(400px + var(--_depth-inset))");
-  });
-
-  it("should apply custom size as inline height for top/bottom placement", () => {
-    renderDrawer({ placement: "bottom", size: "60vh" });
-    const dialog = screen.getByRole("dialog");
-    expect(dialog.style.height).toBe("calc(60vh + var(--_depth-inset))");
-  });
-
-  it("should default to left placement", () => {
-    renderDrawer();
+    renderDrawer({ placement: "left" });
     const dialog = screen.getByRole("dialog");
     expect(dialog.className).toContain("left");
+  });
+
+  it("should default to right placement and medium size", () => {
+    renderDrawer();
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.className).toContain("right");
+    expect(getCssVar(dialog, "--_size")).toBe("var(--drawer-size-medium)");
+  });
+
+  it("should map size presets to drawer tokens", () => {
+    (["narrow", "medium", "wide"] as const).forEach((size) => {
+      const { unmount } = renderDrawer({ size });
+      expect(getCssVar(screen.getByRole("dialog"), "--_size")).toBe(`var(--drawer-size-${size})`);
+      unmount();
+    });
+  });
+
+  it("should keep extended and full as viewport shares, full without radius", () => {
+    const { unmount } = renderDrawer({ size: "extended" });
+    expect(getCssVar(screen.getByRole("dialog"), "--_size")).toBe("90%");
+    unmount();
+    renderDrawer({ size: "full" });
+    const dialog = screen.getByRole("dialog");
+    expect(getCssVar(dialog, "--_size")).toBe("100%");
+    expect(dialog.className).toContain("full");
+  });
+
+  it("should pass a custom size through --_size", () => {
+    renderDrawer({ placement: "bottom", size: "60vh" });
+    expect(getCssVar(screen.getByRole("dialog"), "--_size")).toBe("60vh");
+  });
+
+  it("should size to the content with auto, without --_size", () => {
+    renderDrawer({ placement: "left", size: "auto" });
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.className).toContain("auto");
+    expect(getCssVar(dialog, "--_size")).toBe("");
   });
 
   it("should apply custom className", () => {
@@ -100,11 +112,50 @@ describe("Drawer", () => {
     expect(screen.getByRole("dialog")).toHaveAttribute("aria-label", "Navigation drawer");
   });
 
-  it("should render swipe handle when swipeable", () => {
-    renderDrawer({ swipeable: true });
+  it("should not close on Escape when keyboard dismiss is disabled", async () => {
+    const onOpenChange = vi.fn();
+    renderDrawer({ onOpenChange, isKeyboardDismissDisabled: true });
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("should close on a click outside by default", async () => {
+    const onOpenChange = vi.fn();
+    renderDrawer({ onOpenChange });
+    await userEvent.click(document.body.querySelector('[class*="overlay"]') as HTMLElement);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("should not close on a click outside when not dismissable", async () => {
+    const onOpenChange = vi.fn();
+    renderDrawer({ onOpenChange, isDismissable: false });
+    await userEvent.click(document.body.querySelector('[class*="overlay"]') as HTMLElement);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("should render swipe handle on a swipeable bottom drawer", () => {
+    renderDrawer({ swipeable: true, placement: "bottom" });
     const dialog = screen.getByRole("dialog");
     // The swipe handle is the first child of the dialog
     expect(dialog.firstElementChild?.className).toContain("swipeHandle");
+  });
+
+  it("should ignore swipeable on a side drawer and warn", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    renderDrawer({ swipeable: true, placement: "right" });
+    expect(screen.getByRole("dialog").firstElementChild?.className ?? "").not.toContain(
+      "swipeHandle"
+    );
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("swipeable"));
+    warn.mockRestore();
+  });
+
+  it("should warn that placement top is deprecated", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    renderDrawer({ placement: "top" });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("déprécié"));
+    warn.mockRestore();
   });
 
   it("should not render swipe handle when not swipeable", () => {
@@ -138,6 +189,55 @@ describe("DrawerHeader", () => {
     const closeBtn = screen.getByLabelText("Fermer");
     expect(closeBtn).toBeInTheDocument();
   });
+
+  it("should name the dialog after a text title", () => {
+    render(
+      <DrawerProvider>
+        <Drawer isOpen onOpenChange={vi.fn()}>
+          <DrawerHeader>Filtres</DrawerHeader>
+        </Drawer>
+      </DrawerProvider>
+    );
+    expect(screen.getByRole("dialog", { name: "Filtres" })).toBeInTheDocument();
+  });
+
+  it("should describe the dialog with the subtitle", () => {
+    render(
+      <DrawerProvider>
+        <Drawer isOpen onOpenChange={vi.fn()}>
+          <DrawerHeader subtitle="12 résultats">Filtres</DrawerHeader>
+        </Drawer>
+      </DrawerProvider>
+    );
+    expect(screen.getByRole("dialog", { name: "Filtres" })).toHaveAccessibleDescription(
+      "12 résultats"
+    );
+  });
+
+  it("should render back, actions and close, with custom labels", async () => {
+    const onBack = vi.fn();
+    const onClose = vi.fn();
+    render(
+      <DrawerProvider>
+        <Drawer isOpen onOpenChange={vi.fn()}>
+          <DrawerHeader
+            onBack={onBack}
+            backLabel="Back"
+            onClose={onClose}
+            closeLabel="Close"
+            actions={<button type="button">Plus</button>}
+          >
+            Détail
+          </DrawerHeader>
+        </Drawer>
+      </DrawerProvider>
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Back" }));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onBack).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button", { name: "Plus" })).toBeInTheDocument();
+  });
 });
 
 describe("DrawerBody", () => {
@@ -167,29 +267,12 @@ describe("DrawerFooter", () => {
 });
 
 /**
- * Stacking depth tests — guard against regressions on the card-stack effect.
- *
- * Rules enforced:
- * - Single drawer → no depth-inset, no depth-shade.
- * - Multiple overlay drawers → back drawers get progressively larger inset/shade.
- * - Topmost drawer (front) → always inset 0, shade 0 (it's the visible one).
- * - Push mode disables the depth effect (drawers slide side by side instead).
- * - Drawers share a single blanket (only the first-in-stack renders it).
- *
- * Inset/shade per depth (see Drawer.tsx STACK_INSET / STACK_SHADE):
- * - drawersAboveMe=0 (top): 0px / 0
- * - drawersAboveMe=1:       10px / 0.06
- * - drawersAboveMe=2:       20px / 0.12
+ * Empilement : un drawer recouvert reçoit `--_depth` (nombre de drawers au-dessus de lui),
+ * le CSS en tire le retrait des bords et le voile (tokens `--drawer-stack-*`).
+ * Un seul voile pour toute la pile.
  */
-describe("Drawer — overlay stacking", () => {
-  function renderStack(
-    entries: Array<{
-      label: string;
-      placement?: DrawerPlacement;
-      stacking?: DrawerStacking;
-      size?: string;
-    }>
-  ) {
+describe("Drawer — empilement", () => {
+  function renderStack(entries: Array<{ label: string; placement?: DrawerPlacement }>) {
     return render(
       <DrawerProvider>
         {entries.map((e) => (
@@ -198,9 +281,7 @@ describe("Drawer — overlay stacking", () => {
             isOpen
             onOpenChange={vi.fn()}
             aria-label={e.label}
-            placement={e.placement ?? "left"}
-            size={e.size ?? "medium"}
-            stacking={e.stacking ?? "overlay"}
+            placement={e.placement ?? "right"}
           >
             <p>{e.label} content</p>
           </Drawer>
@@ -209,133 +290,25 @@ describe("Drawer — overlay stacking", () => {
     );
   }
 
-  it("single drawer has no depth-inset and no depth-shade", () => {
+  it("single drawer has no depth", () => {
     renderStack([{ label: "solo" }]);
-    const dialog = screen.getByRole("dialog");
-    expect(getCssVar(dialog, "--_depth-inset")).toBe("");
-    expect(getCssVar(dialog, "--_depth-shade")).toBe("");
+    expect(getCssVar(screen.getByRole("dialog"), "--_depth")).toBe("");
   });
 
-  it("two overlay drawers: back has inset 10px + shade 0.06, front has none", () => {
-    renderStack([{ label: "back" }, { label: "front" }]);
-    const back = getDialogByLabel("back");
-    const front = getDialogByLabel("front");
-
-    expect(getCssVar(back, "--_depth-inset")).toBe("10px");
-    expect(Number(getCssVar(back, "--_depth-shade"))).toBeCloseTo(0.06, 5);
-
-    expect(getCssVar(front, "--_depth-inset")).toBe("");
-    expect(getCssVar(front, "--_depth-shade")).toBe("");
-  });
-
-  it("three overlay drawers: insets and shades scale with depth from top", () => {
+  it("depth counts the drawers above, the topmost has none", () => {
     renderStack([{ label: "deepest" }, { label: "middle" }, { label: "top" }]);
-    const deepest = getDialogByLabel("deepest");
-    const middle = getDialogByLabel("middle");
-    const top = getDialogByLabel("top");
-
-    // 2 drawers above → 20px / 0.12
-    expect(getCssVar(deepest, "--_depth-inset")).toBe("20px");
-    expect(Number(getCssVar(deepest, "--_depth-shade"))).toBeCloseTo(0.12, 5);
-
-    // 1 drawer above → 10px / 0.06
-    expect(getCssVar(middle, "--_depth-inset")).toBe("10px");
-    expect(Number(getCssVar(middle, "--_depth-shade"))).toBeCloseTo(0.06, 5);
-
-    // topmost → 0 / 0 (empty inline vars)
-    expect(getCssVar(top, "--_depth-inset")).toBe("");
-    expect(getCssVar(top, "--_depth-shade")).toBe("");
+    expect(getCssVar(getDialogByLabel("deepest"), "--_depth")).toBe("2");
+    expect(getCssVar(getDialogByLabel("middle"), "--_depth")).toBe("1");
+    expect(getCssVar(getDialogByLabel("top"), "--_depth")).toBe("");
   });
 
-  it("applies stacking depth equally for all placements", () => {
-    (["left", "right", "top", "bottom"] satisfies DrawerPlacement[]).forEach((placement) => {
+  it("applies depth equally for all placements", () => {
+    (["left", "right", "bottom"] satisfies DrawerPlacement[]).forEach((placement) => {
       const { unmount } = renderStack([
         { label: `back-${placement}`, placement },
         { label: `front-${placement}`, placement },
       ]);
-      const back = getDialogByLabel(`back-${placement}`);
-      expect(getCssVar(back, "--_depth-inset")).toBe("10px");
-      unmount();
-    });
-  });
-
-  it("push-stacked drawer disables depth-inset/shade and shifts the pushed drawer via its anchor edge", () => {
-    renderStack([
-      { label: "pushed", placement: "left" },
-      { label: "pusher", placement: "left", stacking: "push", size: "300px" },
-    ]);
-    const pushed = getDialogByLabel("pushed");
-
-    // Pushed drawer must NOT get the card-stack inset/shade (it slides aside instead)
-    expect(getCssVar(pushed, "--_depth-inset")).toBe("");
-    expect(getCssVar(pushed, "--_depth-shade")).toBe("");
-    // Its anchor edge (left, since placement=left) is shifted by the pusher's size
-    expect(pushed.style.left).toBe("300px");
-    // No transform hack — push uses position, not translate (% semantics differ)
-    expect(pushed.style.transform).toBe("");
-  });
-
-  it("push-stacked resolves preset sizes (e.g. 'narrow' → 30%) instead of emitting invalid CSS", () => {
-    renderStack([
-      { label: "pushed", placement: "left" },
-      { label: "pusher", placement: "left", stacking: "push", size: "narrow" },
-    ]);
-    const pushed = getDialogByLabel("pushed");
-    expect(pushed.style.left).toBe("30%");
-  });
-
-  it("push-stacked chain: cumulative offset when multiple push drawers are above", () => {
-    renderStack([
-      { label: "first", placement: "left", size: "medium" },
-      { label: "second", placement: "left", stacking: "push", size: "narrow" },
-      { label: "third", placement: "left", stacking: "push", size: "narrow" },
-    ]);
-    const first = getDialogByLabel("first");
-    const second = getDialogByLabel("second");
-    const third = getDialogByLabel("third");
-
-    // first is pushed by second AND third (30% + 30% = 60%; jsdom normalizes calc)
-    expect(first.style.left).toMatch(/^calc\((30% \+ 30%|60%)\)$/);
-    // second is pushed by third only (30%)
-    expect(second.style.left).toBe("30%");
-    // third pushes nothing, no offset
-    expect(third.style.left).toBe("");
-  });
-
-  it("drawers in a push chain get `inPushChain` class (radius removed via CSS)", () => {
-    renderStack([
-      { label: "first", placement: "left", size: "medium" },
-      { label: "second", placement: "left", stacking: "push", size: "narrow" },
-    ]);
-    const first = getDialogByLabel("first");
-    const second = getDialogByLabel("second");
-
-    // both are in the push chain (first is pushed, second is pushing)
-    expect(first.className).toContain("inPushChain");
-    expect(second.className).toContain("inPushChain");
-  });
-
-  it("pure overlay stack does NOT get `inPushChain` class", () => {
-    renderStack([{ label: "back" }, { label: "front" }]);
-    expect(getDialogByLabel("back").className).not.toContain("inPushChain");
-    expect(getDialogByLabel("front").className).not.toContain("inPushChain");
-  });
-
-  it("push-stacked shifts the correct anchor edge for each placement", () => {
-    const cases: Array<{ placement: DrawerPlacement; edge: "left" | "right" | "top" | "bottom" }> =
-      [
-        { placement: "left", edge: "left" },
-        { placement: "right", edge: "right" },
-        { placement: "top", edge: "top" },
-        { placement: "bottom", edge: "bottom" },
-      ];
-    cases.forEach(({ placement, edge }) => {
-      const { unmount } = renderStack([
-        { label: `pushed-${placement}`, placement },
-        { label: `pusher-${placement}`, placement, stacking: "push", size: "medium" },
-      ]);
-      const pushed = getDialogByLabel(`pushed-${placement}`);
-      expect(pushed.style[edge]).toBe("50%");
+      expect(getCssVar(getDialogByLabel(`back-${placement}`), "--_depth")).toBe("1");
       unmount();
     });
   });
@@ -353,56 +326,76 @@ describe("Drawer — overlay stacking", () => {
 
   it("stacked drawers get incrementing z-index so newer ones appear on top", () => {
     renderStack([{ label: "back" }, { label: "front" }]);
-    // z-index is set on the Modal (parent of Dialog) and Overlay — check Dialog's ancestor style
-    const back = getDialogByLabel("back");
-    const front = getDialogByLabel("front");
-    const backModal = back.parentElement as HTMLElement;
-    const frontModal = front.parentElement as HTMLElement;
-
+    const backModal = getDialogByLabel("back").parentElement as HTMLElement;
+    const frontModal = getDialogByLabel("front").parentElement as HTMLElement;
     expect(backModal.style.zIndex).toContain("--z-index-modal");
-    expect(frontModal.style.zIndex).toContain("--z-index-modal");
-    // Front drawer has a larger offset than back (0 vs 2)
     expect(backModal.style.zIndex).toContain("+ 0");
     expect(frontModal.style.zIndex).toContain("+ 2");
   });
 });
 
-describe("Drawer — mode non modal", () => {
+describe("Drawer — mode inline", () => {
   it("rend une region étiquetée, pas un dialog, et aucun voile", () => {
-    renderDrawer({ isModal: false, placement: "right" });
+    renderDrawer({ mode: "inline", placement: "right" });
     expect(screen.getByRole("region", { name: "Test drawer" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.body.querySelector('[class*="overlay"]')).toBeNull();
   });
 
   it("ne rend rien quand isOpen est false (la place est rendue au voisin)", () => {
-    renderDrawer({ isModal: false, placement: "right", isOpen: false });
+    renderDrawer({ mode: "inline", placement: "right", isOpen: false });
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
   });
 
-  it("est une <section> en flux (classe nonModal)", () => {
-    renderDrawer({ isModal: false, placement: "left" });
+  it("se démonte à la fermeture quand aucune animation ne tourne", () => {
+    const { rerender } = render(
+      <Drawer isOpen onOpenChange={vi.fn()} mode="inline" aria-label="Panneau">
+        <p>contenu</p>
+      </Drawer>
+    );
+    expect(screen.getByRole("region", { name: "Panneau" })).toBeInTheDocument();
+    rerender(
+      <Drawer isOpen={false} onOpenChange={vi.fn()} mode="inline" aria-label="Panneau">
+        <p>contenu</p>
+      </Drawer>
+    );
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+  });
+
+  it("prend son nom du titre et sa description du sous-titre", () => {
+    render(
+      <Drawer isOpen onOpenChange={vi.fn()} mode="inline">
+        <DrawerHeader subtitle="Site de Lyon">Agent</DrawerHeader>
+      </Drawer>
+    );
+    expect(screen.getByRole("region", { name: "Agent" })).toHaveAccessibleDescription(
+      "Site de Lyon"
+    );
+  });
+
+  it("est une <section> en flux (classe inline)", () => {
+    renderDrawer({ mode: "inline", placement: "left" });
     const region = screen.getByRole("region", { name: "Test drawer" });
     expect(region.tagName).toBe("SECTION");
-    expect(region.className).toContain("nonModal");
+    expect(region.className).toContain("inline");
   });
 
   it("ne se ferme pas sur Échap", async () => {
     const onOpenChange = vi.fn();
-    renderDrawer({ isModal: false, placement: "right", onOpenChange });
+    renderDrawer({ mode: "inline", placement: "right", onOpenChange });
     await userEvent.keyboard("{Escape}");
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it("ne vole pas le focus à l'ouverture", () => {
-    renderDrawer({ isModal: false, placement: "right" });
+    renderDrawer({ mode: "inline", placement: "right" });
     const region = screen.getByRole("region", { name: "Test drawer" });
     expect(region.contains(document.activeElement)).toBe(false);
   });
 
   it("DrawerHeader rend un <h2> en non modal", () => {
     render(
-      <Drawer isOpen onOpenChange={vi.fn()} isModal={false} placement="right" aria-label="Filtres">
+      <Drawer isOpen onOpenChange={vi.fn()} mode="inline" placement="right" aria-label="Filtres">
         <DrawerHeader>Filtres</DrawerHeader>
         <DrawerBody>contenu</DrawerBody>
       </Drawer>
@@ -413,15 +406,15 @@ describe("Drawer — mode non modal", () => {
 
   it("avertit et retombe en modal pour placement top/bottom", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    renderDrawer({ isModal: false, placement: "bottom" });
+    renderDrawer({ mode: "inline", placement: "bottom" });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('"left"'));
     warn.mockRestore();
   });
 
-  it("avertit que swipeable est sans effet en non modal", () => {
+  it("avertit que swipeable est sans effet en inline", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    renderDrawer({ isModal: false, placement: "right", swipeable: true });
+    renderDrawer({ mode: "inline", placement: "right", swipeable: true });
     expect(screen.getByRole("region", { name: "Test drawer" })).toBeInTheDocument();
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("swipeable"));
     warn.mockRestore();
@@ -443,7 +436,7 @@ describe("Drawer — couloir de scrollbar de la page", () => {
   it("should not touch the page scrollbar gutter when closed or non modal", () => {
     renderDrawer({ isOpen: false });
     expect(gutter()).toBe("");
-    const { unmount } = renderDrawer({ isOpen: true, isModal: false, placement: "right" });
+    const { unmount } = renderDrawer({ isOpen: true, mode: "inline", placement: "right" });
     expect(gutter()).toBe("");
     unmount();
   });
@@ -495,9 +488,7 @@ describe("Drawer — zone défilante", () => {
   it("should repaint the overflow masks in the panel colour", () => {
     // Sans ce jeton les masques tirent vers `--surface-default`,
     // qui n'est pas la couleur du panneau — ils jureraient sur le tiroir.
-    expect(css).toMatch(
-      /\.body\s*\{[^}]*--scroll-shadow-surface:\s*var\(--surface-overlay-default\)/
-    );
+    expect(css).toMatch(/\.body\s*\{[^}]*--scroll-shadow-surface:\s*var\(--drawer-color-surface\)/);
   });
 
   it("should draw no scrollbar of its own", () => {

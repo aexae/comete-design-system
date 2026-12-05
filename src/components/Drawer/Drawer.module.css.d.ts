@@ -1,20 +1,20 @@
 declare const styles: {
+  readonly "actions": string;
+  readonly "auto": string;
   readonly "body": string;
   readonly "bodyContent": string;
   readonly "bottom": string;
-  readonly "closeButton": string;
   readonly "drawer": string;
   readonly "drawer-hold": string;
-  readonly "extended": string;
   readonly "footer": string;
   readonly "full": string;
   readonly "header": string;
-  readonly "inPushChain": string;
+  readonly "headerButton": string;
+  readonly "inline": string;
+  readonly "inline-close": string;
+  readonly "inline-open": string;
   readonly "left": string;
-  readonly "medium": string;
   readonly "modal": string;
-  readonly "narrow": string;
-  readonly "nonModal": string;
   readonly "overlay": string;
   readonly "overlay-fade-in": string;
   readonly "overlay-fade-out": string;
@@ -28,10 +28,11 @@ declare const styles: {
   readonly "slide-out-left": string;
   readonly "slide-out-right": string;
   readonly "slide-out-top": string;
+  readonly "subtitle": string;
   readonly "swipeHandle": string;
   readonly "title": string;
+  readonly "titles": string;
   readonly "top": string;
-  readonly "wide": string;
 };
 export = styles;
 
