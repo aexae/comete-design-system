@@ -1,5 +1,11 @@
 # TODO
 
+## Figma : composants propres à Link (2026-12-05)
+
+- [ ] Vérifier dans le fichier Figma de Link les usages de `❖ ButtonSquare` (fiche agent, avec une seconde version locale du composant) et de `❖ Feedback`. Impossible depuis ici : le fichier n’est référencé dans aucun dépôt et le `FIGMA_TOKEN` du `.env` a expiré (401), ce qui bloque aussi les extractions REST.
+- [ ] `❖ ButtonSquare` déprécié : prévoir son remplacement (Button, IconTile) dans les écrans de Link lors de la refonte.
+- [ ] Publier la bibliothèque Figma pour diffuser les descriptions.
+
 ## Drawer : suites de la refonte (2026-12-05, alpha.247)
 
 - ~~**Figma**~~ : fait le 2026-12-05. 27 variables `drawer/*`, `Figma parts / Drawer` en en-tête
