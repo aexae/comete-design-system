@@ -75,9 +75,9 @@ const ICON_COLOR_MAP: Record<IconTileAppearance, string> = {
 /**
  * IconTile — Comète Design System
  *
- * Affiche une icône sur un fond coloré arrondi ou circulaire.
- * Utilisé pour donner un contexte visuel à une icône (catégories,
- * KPIs, listes, etc.).
+ * Icône sur une tuile colorée, pour donner de la présence à une catégorie, une fonctionnalité ou
+ * un en-tête de carte. Pas pour une icône dans un texte ou un bouton (Icon) ni pour une personne
+ * (Avatar).
  *
  * ```tsx
  * import { IconTile } from "@aexae/comete-design-system";

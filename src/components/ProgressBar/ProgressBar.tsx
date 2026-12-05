@@ -34,20 +34,6 @@ export interface ProgressBarProps {
 // -----------------------------------------------------------------------
 // Composant
 
-/**
- * ProgressBar — Comète Design System
- *
- * Affiche une barre de progression linéaire. La valeur est clampée
- * entre 0 et 100. Un label textuel (« 42 % ») est affiché par défaut
- * à droite de la barre.
- *
- * ```tsx
- * import { ProgressBar } from "@aexae/comete-design-system";
- *
- * <ProgressBar value={60} />
- * <ProgressBar value={100} showLabel={false} />
- * ```
- */
 function resolveAppearance(
   appearance: ProgressBarAppearance | "auto",
   value: number
@@ -56,6 +42,20 @@ function resolveAppearance(
   return value >= 100 ? "success" : "information";
 }
 
+/**
+ * ProgressBar — Comète Design System
+ *
+ * Barre de progression d’une tâche dont l’avancement est mesurable : import, envoi, quota. Pas
+ * pour une attente de durée inconnue (Spinner) ni une position dans un parcours en étapes
+ * (Stepper).
+ *
+ * ```tsx
+ * import { ProgressBar } from "@aexae/comete-design-system";
+ *
+ * <ProgressBar value={60} />
+ * <ProgressBar value={100} showLabel={false} />
+ * ```
+ */
 export function ProgressBar({
   value = 0,
   appearance = "auto",

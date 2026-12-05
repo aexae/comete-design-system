@@ -97,8 +97,9 @@ const APPEARANCE_ICON: Record<string, IconName | undefined> = {
 /**
  * ModalDialog — Comète Design System
  *
- * Affiche un contenu dans une couche modale au-dessus de la page.
- * Focus trap, fermeture Escape et clic overlay via React Aria.
+ * Fenêtre modale qui interrompt la page pour une décision ou une tâche courte : confirmation,
+ * saisie brève. Pas pour un contenu long (Drawer) ni un message non bloquant (Snackbar,
+ * SectionMessage).
  *
  * ```tsx
  * import { ModalDialog, Button, ButtonGroup } from "@aexae/comete-design-system";

@@ -149,9 +149,9 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
 /**
  * Button — Comète Design System
  *
- * Built on React Aria for accessibility (keyboard, focus, ARIA).
- * Styled with CSS Modules consuming @aexae/comete-design-tokens.
- * Icon color is automatically resolved from the button appearance + color.
+ * Déclenche une action : enregistrer, valider, ouvrir, supprimer. L’apparence hiérarchise l’action
+ * principale (contained) et les secondaires (outlined, subtle, link). Pas pour aller vers une
+ * page : utiliser un lien.
  *
  * ```tsx
  * import { Button } from "@aexae/comete-design-system";

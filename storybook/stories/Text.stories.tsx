@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le composant text affiche du contenu textuel avec les styles typographiques normalisés du design system. Il garantit la cohérence des tailles, graisses et interlignes à travers l'interface.",
+          "Texte courant : paragraphes, descriptions, libellés, avec l’échelle de tailles et de graisses du DS. Pas pour un titre (Heading), une accroche (Hero) ni du code (Code).",
       },
       page: () => (
         <DocsTabsPage

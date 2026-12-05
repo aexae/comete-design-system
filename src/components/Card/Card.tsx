@@ -182,6 +182,10 @@ function DragHandle({
 /**
  * Card — Comète Design System
  *
+ * Conteneur d’un contenu lié : résumé, aperçu, tuile. Statique, actionnable en entier,
+ * sélectionnable ou réordonnable. Pas pour une liste d’éléments homogènes (List) ni un message de
+ * statut (SectionMessage).
+ *
  * Conteneur qui regroupe un contenu lié. Quatre usages :
  * - **statique** (par défaut) : peut contenir des boutons et des liens ;
  * - **lien** (`href`) ou **bouton** (`onPress`) : la carte entière est la cible, sans

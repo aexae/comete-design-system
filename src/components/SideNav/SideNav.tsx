@@ -647,7 +647,11 @@ SideNavProvider.displayName = "SideNav.Provider";
 // SideNav (main)
 
 /**
- * SideNav — Comete Design System
+ * SideNav — Comète Design System
+ *
+ * Navigation principale latérale, déployée ou en rail, pour les sections de l’application. Dès le
+ * breakpoint laptop sur le web, dès tablet dans l’application. En dessous, utiliser BottomNav ou
+ * un Drawer.
  *
  * Navigation latérale composable, **permanente sur desktop** (dès `BREAKPOINTS.laptop`) :
  * `expanded` (240px) ou `rail` (80px), jamais masquée et jamais agrandie au

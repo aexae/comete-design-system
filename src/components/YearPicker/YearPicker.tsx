@@ -92,7 +92,8 @@ export type YearPickerProps = SingleYearPickerProps | RangeYearPickerProps;
 /**
  * YearPicker — Comète Design System
  *
- * Sélecteur d'année avec deux modes d'interaction × deux modes de sélection.
+ * Choix d’une année ou d’une période d’années : exercice, archives, rapports annuels. Pas pour une
+ * date ou un mois précis (DatePicker, MonthPicker) ni une semaine (WeekPicker).
  *
  * **Modes d'interaction** :
  * - **Saisie** (`isEditable={true}`, défaut) : champ texte + icône calendrier.

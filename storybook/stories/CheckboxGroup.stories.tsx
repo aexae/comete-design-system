@@ -17,6 +17,10 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
+      description: {
+        component:
+          "Groupe de cases à cocher pour choisir plusieurs options non exclusives, validées avec le formulaire. Pas pour un choix unique (RadioGroup) ni un filtre instantané toujours visible (ToggleButtonGroup).",
+      },
       page: () => (
         <DocsTabsPage
           guidelines={

@@ -50,9 +50,8 @@ export interface BadgeProps {
 /**
  * Badge — Comète Design System
  *
- * Indicateur compact pour afficher un statut, un compteur ou un point indicateur.
- * Trois niveaux d'importance : `high` (fond saturé), `medium` (fond subtil),
- * `low` (simple point coloré sans texte).
+ * Petit indicateur greffé sur un élément : compteur, statut ou pastille de présence. Pour signaler
+ * des notifications ou un nombre d’éléments. Pas pour étiqueter un contenu : utiliser Tag.
  *
  * ```tsx
  * // High / Medium — étiquettes avec texte

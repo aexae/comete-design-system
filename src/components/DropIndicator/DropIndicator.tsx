@@ -29,9 +29,8 @@ export interface DropIndicatorProps {
 /**
  * DropIndicator — Comète Design System
  *
- * Indicateur visuel affiché lors d'une opération de drag & drop pour
- * signaler la zone de dépôt. Composé d'une ligne avec des marqueurs
- * aux extrémités (cercles ou triangles rentrants).
+ * Ligne qui montre où l’élément sera déposé pendant un glisser-déposer : liste, colonnes, cartes.
+ * Pas pour séparer du contenu au repos : utiliser Divider.
  *
  * ```tsx
  * import { DropIndicator } from "@aexae/comete-design-system";

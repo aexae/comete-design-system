@@ -114,8 +114,9 @@ function closeTransform(placement: DrawerPlacement, dist: number): string {
 /**
  * Drawer — Comète Design System
  *
- * Panneau qui glisse depuis un bord de l'écran. Supporte le stacking
- * (overlay ou push), le swipe-to-close et 4 directions.
+ * Panneau qui glisse depuis un bord, pour une tâche secondaire sans quitter la page : détails,
+ * filtres, édition. Pas pour une décision courte et bloquante (ModalDialog) ni un complément ancré
+ * (Popover).
  *
  * ```tsx
  * import { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from "@aexae/comete-design-system";

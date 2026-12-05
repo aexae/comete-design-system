@@ -47,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les snackbars affichent un message bref et temporaire en bas de l'écran pour confirmer une action ou signaler un événement. Ils disparaissent automatiquement et peuvent proposer une action corrective comme « Annuler ».",
+          "Notification brève et temporaire après une action : enregistré, supprimé, échec d’envoi, avec « Annuler » ou « Réessayer » si utile. Pas pour un message durable (Banner) ni une décision (ModalDialog).",
       },
       page: () => (
         <DocsTabsPage

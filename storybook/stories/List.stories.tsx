@@ -100,7 +100,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les listes affichent un ensemble d'éléments verticaux liés, chacun pouvant contenir du texte, des icônes ou des avatars. Elles structurent le contenu en groupes ordonnés ou non ordonnés, avec la possibilité de rendre chaque élément interactif.",
+          "Liste verticale d’éléments homogènes : entités, réglages, fichiers, navigation, avec une action par ligne si besoin. Pas pour comparer plusieurs colonnes de données : utiliser Table.",
       },
       page: () => (
         <DocsTabsPage

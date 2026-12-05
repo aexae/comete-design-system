@@ -155,6 +155,21 @@ Puis `export * from "./<Nom>";` dans `src/components/index.ts`. Story dans
 - **Médias** : `Icon`, `IconTile`, `Illustration`, `Logo`
 - **Utilitaires** : `FocusRing`, `DropIndicator`, `_states/DataStateMessage`
 
+### Description d'un composant (règle)
+
+Règle validée par Axel le 2026-12-05. Chaque composant a une description en français de 240
+caractères au plus, qui dit **ce qu'il est**, **quand l'utiliser** et **quand ne pas l'utiliser,
+avec quoi prendre à la place**. Apostrophe typographique (’), sans tiret cadratin ni point-virgule.
+Exemple : « Interrupteur on/off dont l’effet est immédiat, sans validation. Pas pour un choix
+validé avec un formulaire (Checkbox) ni un choix entre plusieurs options (RadioGroup). »
+
+- **Même texte à trois endroits** : premier paragraphe du JSDoc du composant (après la ligne
+  « Nom — Comète Design System »), début de `parameters.docs.description.component` de sa story,
+  description du composant `❖` dans Figma.
+- **Onglet Guidelines** : chaque page de composant passe `guidelines` à `DocsTabsPage`
+  (`GuidelinesFlat` : quand l'utiliser, à éviter, bonnes pratiques, accessibilité).
+- `src/components/descriptions.test.ts` vérifie le JSDoc et la story (Figma n'est pas vérifiable).
+
 ### Conventions d'API (calquées sur les propriétés Figma)
 
 - Propriété Figma de variante → prop typée en union de littéraux exportée :

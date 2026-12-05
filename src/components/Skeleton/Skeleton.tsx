@@ -44,9 +44,9 @@ export interface SkeletonProps {
 /**
  * Skeleton — Comète Design System
  *
- * Placeholder de chargement affichant la silhouette d'un contenu à venir.
- * Compose plusieurs Skeleton pour reproduire la structure d'une carte,
- * d'un avatar, d'un paragraphe, etc.
+ * Silhouette animée du contenu à venir, affichée pendant son chargement quand sa structure est
+ * connue : liste, carte, texte. Pas pour une progression mesurable (ProgressBar) ni un contenu
+ * vide (InformativeState).
  *
  * ```tsx
  * import { Skeleton } from "@aexae/comete-design-system";

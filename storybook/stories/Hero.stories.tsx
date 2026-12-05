@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le hero est une section d'accroche pleine largeur placée en haut de page pour capter l'attention. Il combine généralement un titre, une description et une illustration ou un appel à l'action.",
+          "Texte d’accroche à très grande échelle : écran de bienvenue, page d’accueil, chiffre clé. Pas pour un titre de section (Heading) ni un état vide ou d’erreur (InformativeState).",
       },
       page: () => (
         <DocsTabsPage

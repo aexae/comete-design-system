@@ -43,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "L'indicateur de dépôt signale visuellement la zone de destination lors d'une opération de glisser-déposer. Il guide l'utilisateur en montrant précisément où l'élément sera inséré.",
+          "Ligne qui montre où l’élément sera déposé pendant un glisser-déposer : liste, colonnes, cartes. Pas pour séparer du contenu au repos : utiliser Divider.",
       },
       page: () => (
         <DocsTabsPage

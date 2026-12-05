@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le message de section affiche une information contextuelle, un avertissement ou une confirmation à l'intérieur d'une zone de contenu. Il se décline en plusieurs niveaux de sévérité pour adapter le ton au message.",
+          "Message dans le flux, à côté de ce qu’il concerne : aide, avertissement, erreur ou succès d’une section ou d’un formulaire. Pas pour toute l’application (Banner) ni un retour après action (Snackbar).",
       },
       page: () => (
         <DocsTabsPage

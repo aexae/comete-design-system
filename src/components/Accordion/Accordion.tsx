@@ -89,8 +89,8 @@ export interface AccordionContentProps {
 /**
  * Accordion — Comète Design System
  *
- * Ensemble de sections repliables. Le root gère l'ouverture (mode simple
- * par défaut, ou `multiple`). Piloté par `value` / `defaultValue`.
+ * Sections repliables empilées. Pour un contenu long dont on ne lit qu’une partie à la fois : FAQ,
+ * détails, réglages. Pas pour des vues de même niveau consultées tour à tour : utiliser Tabs.
  *
  * ```tsx
  * <Accordion defaultValue={["item-1"]}>

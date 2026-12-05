@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le stack empile ses éléments enfants verticalement ou horizontalement avec un espacement régulier. C'est le composant de mise en page fondamental pour organiser du contenu dans une direction unique.",
+          "Empile des éléments dans une seule direction avec un espacement régulier : contenu d’une carte, champs d’un formulaire, sections. Pas pour des éléments qui passent à la ligne (Cluster) ni une grille (Grid).",
       },
       page: () => (
         <DocsTabsPage

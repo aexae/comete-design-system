@@ -122,8 +122,9 @@ function useStepperContext(): StepperContextValue {
 /**
  * Stepper — Comète Design System
  *
- * Affiche une progression en étapes numérotées. Inspiré du
- * [Material UI Stepper](https://mui.com/material-ui/react-stepper/).
+ * Étapes numérotées d’un parcours séquentiel : assistant, long formulaire, commande. Montre
+ * l’étape courante et celles terminées. Pas pour des vues indépendantes (Tabs) ni une simple
+ * progression (ProgressBar).
  *
  * ```tsx
  * // Mode linear (par défaut)

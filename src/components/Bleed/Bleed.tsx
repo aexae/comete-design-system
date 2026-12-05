@@ -54,8 +54,9 @@ export interface BleedProps {
 /**
  * Bleed — Comète Design System
  *
- * Primitive de layout qui fait déborder son contenu au-delà de
- * son conteneur. Deux modes :
+ * Fait déborder un contenu au-delà du padding de son conteneur. Pour un média, un fond ou un
+ * séparateur bord à bord. Pas pour un simple espacement : utiliser Stack, ni pour la mise en page
+ * générale (Page, Grid).
  *
  * - **Relatif** (`inline`/`block`) : compense le padding du parent direct.
  * - **Full** (`isFull`) : traverse les gouttières de `<Page>` via

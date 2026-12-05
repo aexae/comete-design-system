@@ -171,7 +171,7 @@ for t in flat['tokens']:
 - `export function ComponentName(props): ReactElement` (pas de forwardRef sauf si ref explicitement nécessaire, comme `Button`)
 - Utiliser React Aria (`react-aria-components`) uniquement pour les composants interactifs
 - Types exportés : `ComponentNameAppearance`, `ComponentNameSize`, `ComponentNameProps`
-- JSDoc sur la fonction et les props non évidentes
+- JSDoc sur la fonction et les props non évidentes. Premier paragraphe = description du composant (règle dans `docs/figma-mcp-rules.md` §3, vérifiée par `src/components/descriptions.test.ts`), reprise dans la story et dans Figma
 
 **`src/components/ComponentName/ComponentName.module.css`**
 

@@ -21,12 +21,9 @@ export interface SearchFieldProps extends Omit<TextFieldProps, "elemBefore" | "t
 /**
  * SearchField — Comète Design System
  *
- * Champ de recherche standardisé. Encapsule TextField avec les conventions
- * du design system :
- * - Icône `EditorSearch` en elemBefore
- * - `isClearable` activé par défaut
- * - Placeholder "Rechercher" par défaut
- * - `aria-label` "Rechercher" par défaut
+ * Champ de recherche prêt à l’emploi : loupe, bouton d’effacement, libellé « Rechercher ». Pour
+ * filtrer ou chercher dans une liste ou une page. Pas pour une donnée de formulaire : utiliser
+ * TextField.
  *
  * ```tsx
  * import { SearchField } from "@aexae/comete-design-system";

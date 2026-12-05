@@ -27,9 +27,9 @@ export interface DividerProps {
 /**
  * Divider — Comète Design System
  *
- * Séparateur visuel, horizontal (par défaut) ou vertical,
- * utilisé pour délimiter des sections de contenu.
- * Basé sur `Separator` de React Aria (role="separator").
+ * Trait qui sépare deux groupes de contenu, horizontal ou vertical, sans ajouter de poids. Pas
+ * pour encadrer un bloc : utiliser Card. Pas d’empilement de traits pour créer de l’espace :
+ * utiliser Stack.
  *
  * ```tsx
  * import { Divider } from "@aexae/comete-design-system";

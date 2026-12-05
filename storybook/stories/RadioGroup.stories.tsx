@@ -17,6 +17,10 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
+      description: {
+        component:
+          "Groupe de boutons radio pour un choix unique parmi quelques options visibles, validé avec le formulaire. Pas pour plusieurs choix (CheckboxGroup), plus de 6 options (Select) ni un on/off immédiat (Switch).",
+      },
       page: () => (
         <DocsTabsPage
           guidelines={

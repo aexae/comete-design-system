@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur de semaine permet de choisir une semaine calendaire complète en un seul clic. Il convient aux plannings, tableaux de bord et rapports hebdomadaires.",
+          "Choix d’une semaine ou d’une période de semaines, unité de travail du planning : feuilles de temps, rapports hebdomadaires. Pas pour un jour précis (DatePicker) ni un mois (MonthPicker).",
       },
       page: () => (
         <DocsTabsPage

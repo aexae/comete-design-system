@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les cases à cocher permettent de sélectionner une ou plusieurs options dans une liste. Elles conviennent aux choix non exclusifs et aux formulaires nécessitant un consentement explicite.",
+          "Case à cocher pour une option indépendante validée avec le formulaire, ou pour sélectionner des lignes. Pas pour un réglage à effet immédiat (Switch) ni un choix exclusif (RadioGroup).",
       },
       page: () => (
         <DocsTabsPage

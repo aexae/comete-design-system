@@ -45,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "L'icon tile encadre une icône dans un conteneur coloré avec une forme et un fond définis. Il met en valeur l'icône dans les listes de fonctionnalités, les cartes ou les états informatifs.",
+          "Icône sur une tuile colorée, pour donner de la présence à une catégorie, une fonctionnalité ou un en-tête de carte. Pas pour une icône dans un texte ou un bouton (Icon) ni pour une personne (Avatar).",
       },
       page: () => (
         <DocsTabsPage

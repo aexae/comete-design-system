@@ -72,8 +72,9 @@ export interface PopupProps {
 /**
  * Popup — Comète Design System
  *
- * Conteneur flottant déclenché par un élément interactif.
- * Positionné automatiquement via React Aria + Popover DS.
+ * Brique de positionnement d’un contenu flottant par rapport à un déclencheur, sans gestion de
+ * dialogue. Pour construire un calque sur mesure. Pas pour un panneau interactif (Popover) ni des
+ * actions (Menu).
  *
  * ```tsx
  * import { Popup, Button } from "@aexae/comete-design-system";

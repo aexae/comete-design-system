@@ -390,33 +390,6 @@ function nextSortDirection(current: TableSortDirection): TableSortDirection {
 // -----------------------------------------------------------------------
 // Table (root)
 
-/**
- * Table — Comète Design System
- *
- * Table HTML sémantique composable, avec support de densité, de tri
- * et d'états ligne (hover, selected).
- *
- * ```tsx
- * <Table density="compact" aria-label="Utilisateurs">
- *   <TableHead>
- *     <TableRow>
- *       <TableHeaderCell isSortable sortDirection={sort} onSortChange={setSort}>
- *         Nom
- *       </TableHeaderCell>
- *       <TableHeaderCell>Statut</TableHeaderCell>
- *     </TableRow>
- *   </TableHead>
- *   <TableBody>
- *     {rows.map((r) => (
- *       <TableRow key={r.id} isSelected={r.id === selectedId}>
- *         <TableCell>{r.name}</TableCell>
- *         <TableCell><Tag label={r.status} /></TableCell>
- *       </TableRow>
- *     ))}
- *   </TableBody>
- * </Table>
- * ```
- */
 function TableRoot({
   density,
   className,
@@ -1113,6 +1086,34 @@ export interface TableComponent {
   Pager: typeof TablePager;
 }
 
+/**
+ * Table — Comète Design System
+ *
+ * Données en lignes et colonnes, à trier, comparer et sélectionner : listes d’entités, rapports.
+ * Avec pagination pour les grands volumes. Pas pour une seule information par ligne : utiliser
+ * List.
+ *
+ * ```tsx
+ * <Table density="compact" aria-label="Utilisateurs">
+ *   <TableHead>
+ *     <TableRow>
+ *       <TableHeaderCell isSortable sortDirection={sort} onSortChange={setSort}>
+ *         Nom
+ *       </TableHeaderCell>
+ *       <TableHeaderCell>Statut</TableHeaderCell>
+ *     </TableRow>
+ *   </TableHead>
+ *   <TableBody>
+ *     {rows.map((r) => (
+ *       <TableRow key={r.id} isSelected={r.id === selectedId}>
+ *         <TableCell>{r.name}</TableCell>
+ *         <TableCell><Tag label={r.status} /></TableCell>
+ *       </TableRow>
+ *     ))}
+ *   </TableBody>
+ * </Table>
+ * ```
+ */
 export const Table: TableComponent = Object.assign(TableRoot, {
   View: TableView,
   SelectionBar: TableSelectionBar,

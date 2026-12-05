@@ -97,7 +97,7 @@ const meta: Meta<ButtonProps> = {
     docs: {
       description: {
         component:
-          "Les boutons déclenchent des actions ou des événements lorsque l'utilisateur interagit avec eux. Ils se déclinent en plusieurs variantes pour hiérarchiser les actions principales, secondaires et tertiaires.",
+          "Déclenche une action : enregistrer, valider, ouvrir, supprimer. L’apparence hiérarchise l’action principale (contained) et les secondaires (outlined, subtle, link). Pas pour aller vers une page : utiliser un lien.",
       },
       page: () => (
         <DocsTabsPage

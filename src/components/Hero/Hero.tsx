@@ -68,8 +68,8 @@ const DEFAULT_AS: Record<HeroSize, HeroAs> = {
 /**
  * Hero — Comète Design System
  *
- * Texte d'accroche à très grande échelle. Réservé aux pages marketing,
- * Homes de métriques clés ou écrans de bienvenue.
+ * Texte d’accroche à très grande échelle : écran de bienvenue, page d’accueil, chiffre clé. Pas
+ * pour un titre de section (Heading) ni un état vide ou d’erreur (InformativeState).
  *
  * ```tsx
  * import { Hero } from "@aexae/comete-design-system";

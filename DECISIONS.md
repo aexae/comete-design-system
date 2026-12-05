@@ -2,6 +2,15 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-05 — Règle de description des composants (alpha.245)
+
+- **Décision** (Axel, « feu vert sur cette règle ») : chaque composant a une description de 240
+  caractères au plus : ce qu'il est, quand l'utiliser, quand ne pas l'utiliser et quoi prendre à
+  la place. Même texte dans le JSDoc, la story et Figma. Usages tirés des guidelines existantes et
+  des design systems du marché (Atlassian, Carbon, Polaris, Material).
+- **Inventaire des combinaisons** (Axel) : on garde toutes les combinaisons pour le moment.
+- **Tag** exclu de ce lot : refonte en cours dans une autre session.
+
 ## 2026-12-05 — Figma : ❖ Logo construit en parts, thème mono, dégradé sur les tokens de logo
 
 - **Thème mono dans les parts** (Axel) : `_LogoEntityIcon`, `_LogoEntityRootName` et

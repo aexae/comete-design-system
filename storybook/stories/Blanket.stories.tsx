@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le blanket est une couche semi-transparente qui recouvre le contenu de la page pour focaliser l'attention sur un élément au premier plan, comme une modale ou un drawer.",
+          "Voile semi-transparent qui couvre la page derrière un calque et capte le clic extérieur. Pour un calque sur mesure. Pas pour ModalDialog ou Drawer, qui ont déjà le leur.",
       },
       page: () => (
         <DocsTabsPage

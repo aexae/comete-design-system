@@ -39,7 +39,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le composant page structure la mise en page globale en organisant l'en-tête, le contenu principal et les barres latérales. Il gère les points de rupture et assure une disposition cohérente sur tous les écrans.",
+          "Squelette d’un écran d’application : barre de page, barre d’outils facultative et corps. Pour toutes les pages, avec une largeur de contenu commune. Pas pour un bloc à l’intérieur d’une page : utiliser Stack ou Grid.",
       },
       page: () => (
         <DocsTabsPage

@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le groupe de boutons bascule permet de sélectionner une ou plusieurs options dans un ensemble compact de boutons. Il convient aux filtres, aux changements de vue et aux options mutuellement exclusives ou cumulatives.",
+          "Boutons à bascule pour choisir parmi quelques options toujours visibles, avec effet immédiat : vue liste ou grille, filtre rapide. Pas pour un formulaire validé (RadioGroup, CheckboxGroup) ni des actions (ButtonGroup).",
       },
       page: () => (
         <DocsTabsPage

@@ -74,7 +74,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les cartes regroupent un contenu lié dans un conteneur délimité. Une carte neutre est une surface (`outlined`, `raised`), une carte colorée est un fond qui porte un sens (`subtle`, `bold`). Une carte est soit statique (elle peut contenir des boutons et des liens), soit actionnable en entier (`href` ou `onPress`, sans élément interactif à l'intérieur), soit sélectionnable dans un `CardGroup`, soit déplaçable par sa poignée.",
+          "Conteneur d’un contenu lié : résumé, aperçu, tuile. Statique, actionnable en entier, sélectionnable ou réordonnable. Pas pour une liste d’éléments homogènes (List) ni un message de statut (SectionMessage).\n\nLes cartes regroupent un contenu lié dans un conteneur délimité. Une carte neutre est une surface (`outlined`, `raised`), une carte colorée est un fond qui porte un sens (`subtle`, `bold`). Une carte est soit statique (elle peut contenir des boutons et des liens), soit actionnable en entier (`href` ou `onPress`, sans élément interactif à l'intérieur), soit sélectionnable dans un `CardGroup`, soit déplaçable par sa poignée.",
       },
       page: () => (
         <DocsTabsPage

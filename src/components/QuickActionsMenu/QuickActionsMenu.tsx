@@ -74,6 +74,12 @@ export interface QuickActionsMenuProps {
 // Composant
 
 /**
+ * QuickActionsMenu — Comète Design System
+ *
+ * Actions rapides de création ouvertes par le bouton central de la BottomNav : 2 à 5 pastilles
+ * courtes. Pas pour des destinations (item « Plus ») ni une action qui doit être expliquée
+ * (Drawer).
+ *
  * QuickActionsMenu — menu d'actions rapides du FAB (`BottomNav.Action`) : des **pastilles
  * flottantes** au-dessus d'un voile, une par action (pastille d'icône à gauche, libellé
  * à droite). La pastille est un `IconTile` (`medium`, `circle`) : c'est le composant du

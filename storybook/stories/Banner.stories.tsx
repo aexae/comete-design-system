@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les bannières affichent un message contextuel important en haut de page ou d'une section. Elles servent à communiquer des informations globales, des alertes système ou des actions requises.",
+          "Message pleine largeur en haut de l’écran, qui concerne toute l’application : maintenance, quota, alerte système. Pas pour une section précise (SectionMessage) ni un retour après action (Snackbar).",
       },
       page: () => (
         <DocsTabsPage

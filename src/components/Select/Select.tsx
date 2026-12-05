@@ -142,8 +142,8 @@ function SelectOptionItem({ children, ...props }: SelectOptionItemProps): ReactE
 /**
  * Select — Comète Design System
  *
- * Sélecteur déroulant accessible. Intègre Field (label + message)
- * et InputContainer (bordure + états visuels) comme le TextField.
+ * Liste déroulante pour choisir une valeur parmi des options nombreuses ou longues : pays, statut,
+ * catégorie. Pas pour 2 à 5 options visibles (RadioGroup) ni pour déclencher des actions (Menu).
  *
  * ```tsx
  * import { Select } from "@aexae/comete-design-system";

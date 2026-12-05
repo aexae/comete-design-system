@@ -82,9 +82,8 @@ function IconIndeterminate() {
 /**
  * Checkbox — Comète Design System
  *
- * Case à cocher accessible avec trois états visuels :
- * unchecked, checked et indeterminate.
- * Supporte la validation (isInvalid), le required et le disabled.
+ * Case à cocher pour une option indépendante validée avec le formulaire, ou pour sélectionner des
+ * lignes. Pas pour un réglage à effet immédiat (Switch) ni un choix exclusif (RadioGroup).
  *
  * ```tsx
  * import { Checkbox } from "@aexae/comete-design-system";
@@ -149,7 +148,9 @@ Checkbox.displayName = "Checkbox";
 /**
  * CheckboxGroup — Comète Design System
  *
- * Groupe de cases à cocher permettant la sélection multiple.
+ * Groupe de cases à cocher pour choisir plusieurs options non exclusives, validées avec le
+ * formulaire. Pas pour un choix unique (RadioGroup) ni un filtre instantané toujours visible
+ * (ToggleButtonGroup).
  *
  * ```tsx
  * <CheckboxGroup aria-label="Préférences" value={value} onChange={setValue}>

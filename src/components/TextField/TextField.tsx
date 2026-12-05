@@ -53,9 +53,9 @@ export interface TextFieldProps extends Omit<
 /**
  * TextField — Comète Design System
  *
- * Champ de saisie texte. Deux apparences : default (bordure complète)
- * et subtle (bordure basse uniquement). Supporte compact, disabled, invalid,
- * clear button et loading spinner.
+ * Champ de saisie d’un texte libre court : nom, e-mail, référence, avec libellé, aide et erreur.
+ * Pas pour une recherche (SearchField), un choix dans une liste (Select) ni un oui ou non (Switch,
+ * Checkbox).
  *
  * ```tsx
  * import { Field, TextField } from "@aexae/comete-design-system";

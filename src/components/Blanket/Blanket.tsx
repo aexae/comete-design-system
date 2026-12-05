@@ -20,8 +20,8 @@ export interface BlanketProps {
 /**
  * Blanket — Comète Design System
  *
- * Overlay plein écran semi-transparent affiché derrière les composants modaux
- * (modales, drawers…). Bloque l'interaction avec le contenu sous-jacent.
+ * Voile semi-transparent qui couvre la page derrière un calque et capte le clic extérieur. Pour un
+ * calque sur mesure. Pas pour ModalDialog ou Drawer, qui ont déjà le leur.
  *
  * ```tsx
  * // Overlay simple

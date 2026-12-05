@@ -83,8 +83,9 @@ function responsiveVars(prefix: string, value: GridResponsive<number> | undefine
 /**
  * Grid — Comète Design System
  *
- * Primitive de layout CSS Grid. Par défaut, une grille 12 colonnes qui
- * s'adapte aux breakpoints `mobile` / `tablet` / `laptop`.
+ * Grille de colonnes responsive : tableaux de bord, galeries de cartes, formulaires en colonnes.
+ * Pas pour un empilement dans une seule direction (Stack) ni des éléments de tailles variées qui
+ * passent à la ligne (Cluster).
  *
  * ```tsx
  * import { Grid } from "@aexae/comete-design-system";

@@ -6,6 +6,7 @@ import type { IconName } from "@aexae/comete-icons";
 import { iconRegistry } from "@aexae/comete-icons";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { Labeled, LabeledRow } from "./_labeled";
+import { GuidelinesFlat } from "./_guidelines";
 
 // -----------------------------------------------------------------------
 // Icon options (from registry — always in sync)
@@ -45,7 +46,31 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
-      page: () => <DocsTabsPage />,
+      page: () => (
+        <DocsTabsPage
+          guidelines={
+            <GuidelinesFlat
+              when={[
+                "Une action ou une option dans un Menu : libellé, icône et description facultatives.",
+                "Un raccourci clavier ou un sous-menu rattaché à une action.",
+              ]}
+              avoid={[
+                "Une destination de navigation → SideNavItem ou un lien.",
+                "Une ligne de données → ListItem.",
+                "Une valeur de formulaire → une option de Select.",
+              ]}
+              best={[
+                "Libellé à l’infinitif qui dit l’action (« Dupliquer », « Exporter en PDF »).",
+                "Regrouper les actions par sections et placer l’action destructrice en dernier, en couleur critique.",
+              ]}
+              accessibility={[
+                "Navigation au clavier (flèches, Entrée, Échap) gérée par React Aria.",
+                "Une icône seule ne suffit pas : toujours un libellé texte.",
+              ]}
+            />
+          }
+        />
+      ),
     },
     layout: "centered",
     design: {

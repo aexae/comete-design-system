@@ -40,9 +40,9 @@ export interface ClusterProps {
 /**
  * Cluster — Comète Design System
  *
- * Primitive de layout flex-wrap horizontal. Idéal pour grouper des
- * éléments hétérogènes qui doivent wraper sur plusieurs lignes :
- * tags, chips, actions, filtres, breadcrumbs…
+ * Aligne des éléments en ligne avec retour à la ligne automatique : tags, filtres, actions en
+ * nombre variable. Pas pour un empilement sur une seule ligne ou colonne (Stack) ni une grille en
+ * colonnes (Grid).
  *
  * ```tsx
  * import { Cluster } from "@aexae/comete-design-system";

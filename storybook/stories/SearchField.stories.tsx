@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le champ de recherche permet à l'utilisateur de saisir un terme pour filtrer ou rechercher du contenu. Il intègre une icône de recherche, un bouton d'effacement et supporte la recherche en temps réel.",
+          "Champ de recherche prêt à l’emploi : loupe, bouton d’effacement, libellé « Rechercher ». Pour filtrer ou chercher dans une liste ou une page. Pas pour une donnée de formulaire : utiliser TextField.",
       },
       page: () => (
         <DocsTabsPage

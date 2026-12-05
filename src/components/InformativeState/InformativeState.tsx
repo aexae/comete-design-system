@@ -31,10 +31,10 @@ export interface InformativeStateProps {
 // Composant
 
 /**
- * InformativeState — Comete Design System
+ * InformativeState — Comète Design System
  *
- * Affiche un etat informatif (empty state) avec illustration,
- * titre, description et boutons d'action optionnels.
+ * État pleine zone avec illustration, titre, explication et action : aucun résultat, contenu vide,
+ * erreur, succès. Pas pour un message dans le flux (SectionMessage) ni un chargement (Skeleton).
  *
  * ```tsx
  * import { InformativeState, Illustration, ButtonGroup, Button } from "@aexae/comete-design-system";

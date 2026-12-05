@@ -198,8 +198,9 @@ export type CalendarProps =
 /**
  * Calendar — Comète Design System
  *
- * Sélecteur de date/semaine/mois/année selon l'appearance.
- * Supporte 1 ou 2 calendriers côte à côte (appearance=date|month).
+ * Grille de dates affichée en permanence, pour choisir un jour, une semaine, un mois ou une
+ * période en voyant les dates voisines. Pas pour une date dans un formulaire : utiliser
+ * DatePicker.
  *
  * ```tsx
  * // Date unique

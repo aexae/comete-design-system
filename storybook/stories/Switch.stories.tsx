@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "L'interrupteur permet d'activer ou de désactiver un réglage avec un effet immédiat. Il est privilégié par rapport à la case à cocher lorsque le changement prend effet sans validation supplémentaire.",
+          "Interrupteur on/off dont l’effet est immédiat, sans validation : préférence, activation d’une option. Pas pour un choix validé avec un formulaire (Checkbox) ni un choix entre plusieurs options (RadioGroup).",
       },
       page: () => (
         <DocsTabsPage

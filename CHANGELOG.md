@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.245)
+
+- **Descriptions de composants** : chaque composant a une description qui dit ce qu'il est,
+  quand l'utiliser et quoi prendre à la place (240 caractères au plus). Même texte en tête du
+  JSDoc, de la page Storybook et du composant `❖` dans Figma. Le Tag suivra avec sa refonte.
+- **Guidelines** : onglet ajouté sur ScrollArea, Theme (« Thème sur un bloc »), Tab et MenuItem.
+  Toutes les pages de composant en ont un.
+- **Test** `src/components/descriptions.test.ts` : JSDoc conforme et story alignée, sinon la CI échoue.
+
 ### Ajouté (alpha.244)
 
 - **Règles ESLint partagées** : nouvel export `@aexae/comete-design-system/eslint`

@@ -44,6 +44,9 @@ export interface LogoProps {
 /**
  * Logo — Comète Design System
  *
+ * Logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence et le format adaptés au
+ * fond. Pas pour représenter une personne (Avatar) ni pour illustrer une action (Icon).
+ *
  * Affiche le logo d'une entité (Comète entreprise, Comète logiciel, OnTime, Link, Café Comète, etc.) dans
  * l'apparence souhaitée. Les couleurs sont résolues depuis les design tokens
  * CSS (`--logo-comete-*`) via les classes `.comete-logo--{appearance}`

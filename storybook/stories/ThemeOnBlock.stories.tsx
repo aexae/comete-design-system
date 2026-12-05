@@ -5,6 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { expect, within } from "storybook/test";
 import { Labeled, LabeledRow } from "./_labeled";
+import { GuidelinesFlat } from "./_guidelines";
+import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 
 type Mode = "light" | "dark";
 
@@ -63,9 +65,31 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     docs: {
+      page: () => (
+        <DocsTabsPage
+          guidelines={
+            <GuidelinesFlat
+              when={[
+                "Montrer un aperçu clair et sombre côte à côte.",
+                "Un encart dans le thème opposé à celui de la page.",
+              ]}
+              avoid={[
+                "Le thème de toute l’application → ThemeProvider.",
+                "Un attribut `data-theme` écrit à la main : il ne se transmet pas aux calques.",
+                "Une surface sombre fixe aux couleurs Comète → `surface.comete`, sans changer de thème.",
+              ]}
+              best={[
+                "Laisser les calques ouverts depuis le bloc (Popup, Select, ModalDialog…) reprendre son thème.",
+                "Poser un fond sur le bloc : le thème change les couleurs, pas la surface du parent.",
+              ]}
+              accessibility={["Vérifier les contrastes dans les deux thèmes du bloc."]}
+            />
+          }
+        />
+      ),
       description: {
         component:
-          "Le thème se pose d'ordinaire sur `<html>` (`ThemeProvider`). Le composant `Theme` le pose sur un bloc, par exemple pour un aperçu clair et sombre côte à côte. Le bloc est thémé en entier : tokens sémantiques, tokens de composant, couleur du texte, surface et contrôles natifs. Les calques flottants ouverts depuis le bloc (Popup, Menu, Select, ModalDialog, Drawer…) reprennent son thème, bien qu'ils soient rendus ailleurs dans la page (voir la page « Calques »). Utiliser `Theme` plutôt qu'un attribut `data-theme` écrit à la main : seul le composant transmet le thème aux calques.",
+          "Pose le thème clair ou sombre sur un bloc, quel que soit celui de la page : aperçu côte à côte, encart inversé. Pas pour le thème de toute l’application : utiliser ThemeProvider.\n\nLe thème se pose d'ordinaire sur `<html>` (`ThemeProvider`). Le composant `Theme` le pose sur un bloc, par exemple pour un aperçu clair et sombre côte à côte. Le bloc est thémé en entier : tokens sémantiques, tokens de composant, couleur du texte, surface et contrôles natifs. Les calques flottants ouverts depuis le bloc (Popup, Menu, Select, ModalDialog, Drawer…) reprennent son thème, bien qu'ils soient rendus ailleurs dans la page (voir la page « Calques »). Utiliser `Theme` plutôt qu'un attribut `data-theme` écrit à la main : seul le composant transmet le thème aux calques.",
       },
     },
   },

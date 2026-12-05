@@ -71,8 +71,8 @@ export interface TextProps {
 /**
  * Text — Comète Design System
  *
- * Texte courant pour les paragraphes, descriptions, libellés et contenu
- * de longueur variable. La taille par défaut est `medium` (14px).
+ * Texte courant : paragraphes, descriptions, libellés, avec l’échelle de tailles et de graisses du
+ * DS. Pas pour un titre (Heading), une accroche (Hero) ni du code (Code).
  *
  * ```tsx
  * import { Text } from "@aexae/comete-design-system";

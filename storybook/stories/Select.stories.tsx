@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le sélecteur permet de choisir une valeur parmi une liste d'options dans un menu déroulant. Il convient lorsque l'espace est limité ou que le nombre d'options dépasse ce qu'un groupe de radios peut afficher confortablement.",
+          "Liste déroulante pour choisir une valeur parmi des options nombreuses ou longues : pays, statut, catégorie. Pas pour 2 à 5 options visibles (RadioGroup) ni pour déclencher des actions (Menu).",
       },
       page: () => (
         <DocsTabsPage

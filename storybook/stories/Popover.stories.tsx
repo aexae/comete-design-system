@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le popover affiche un contenu riche dans un panneau flottant ancré à un élément déclencheur. Contrairement au tooltip, il peut contenir des éléments interactifs et reste ouvert jusqu'à fermeture explicite.",
+          "Panneau flottant ancré à un déclencheur, qui peut contenir des éléments interactifs : détails, mini-formulaire, aide. Pas pour une liste d’actions (Menu) ni une décision bloquante (ModalDialog).",
       },
       page: () => (
         <DocsTabsPage

@@ -80,7 +80,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le menu affiche une liste d'actions ou d'options dans un panneau contextuel déclenché par un bouton ou un clic droit. Il supporte les sous-menus, les sections et les états de sélection pour organiser des actions complexes.",
+          "Liste d’actions ouverte depuis un bouton ou un clic droit, avec sections et sous-menus : menu « … », actions de ligne. Pas pour choisir une valeur de formulaire (Select) ni naviguer entre des vues (Tabs).",
       },
       page: () => (
         <DocsTabsPage

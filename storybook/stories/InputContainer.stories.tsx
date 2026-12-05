@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le conteneur d'input fournit le cadre visuel commun (bordure, fond, états focus/erreur/disabled) partagé par tous les champs de saisie du design system. Il garantit la cohérence visuelle entre TextField, Select, DatePicker et autres contrôles.",
+          "Cadre visuel commun des champs : bordure, fond, états de focus, d’erreur et désactivé. Pour construire un champ sur mesure. Pas pour un champ standard : utiliser TextField, Select ou DatePicker.",
       },
       page: () => (
         <DocsTabsPage

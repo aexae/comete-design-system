@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Le groupe de boutons rassemble des actions liées dans un ensemble cohérent, avec un espacement et un alignement uniformes. Il facilite la hiérarchie visuelle entre action principale et actions secondaires.",
+          "Aligne 2 ou 3 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).",
       },
       page: () => (
         <DocsTabsPage
