@@ -240,6 +240,7 @@ export function Drawer({
     size === "auto" ? styles.auto : undefined,
     size === "full" ? styles.full : undefined,
     inline ? styles.inline : undefined,
+    depth > 0 ? styles.covered : undefined,
     className,
   ]
     .filter(Boolean)
@@ -309,6 +310,9 @@ export function Drawer({
 
   if (inline) {
     if (!isOpen && !inlineMounted) return null;
+    // Une largeur en pourcentage se calculerait sur le panneau, pas sur son conteneur :
+    // le contenu suit alors la largeur au lieu d'être figé pendant l'animation.
+    const freezeContent = sizeValue !== undefined && !sizeValue.includes("%");
     return (
       <DrawerLabelContext.Provider value={labelContext}>
         <section
@@ -322,7 +326,9 @@ export function Drawer({
           aria-describedby={describedBy}
           onAnimationEnd={handleInlineAnimationEnd}
         >
-          {children}
+          <div className={freezeContent ? styles.inlineContent : styles.inlineContentFluid}>
+            {children}
+          </div>
         </section>
       </DrawerLabelContext.Provider>
     );

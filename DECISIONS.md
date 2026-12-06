@@ -2,6 +2,21 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-06 : Drawer, rayons, empilement et mode inline (alpha.250, tokens 0.80.0)
+
+- **Rayons** (Axel) : 12 px sur left et right, 16 px gardés sur bottom. `drawer.radius` scindé en
+  `drawer.radius.side` et `drawer.radius.bottom`, retiré sans dépréciation (publié la veille).
+- **Empilement fluide** (Axel, « fluidifie l'animation de stack ») : le drawer recouvert recule par
+  `transform` au lieu d'élargir sa boîte (plus de recalcul de mise en page ni de texte qui se
+  réécrit), et suit la durée et la courbe d'entrée du drawer qui arrive (`.covered`). Il revient
+  avec celles de la sortie.
+- **Mode inline** (Axel, sursaut vu dans le navigateur, « retire la margin autour du volet ») :
+  mesuré image par image, le texte se réécrivait sur une largeur qui rétrécit (conteneur de 216 à
+  576 px de haut puis 186), et l'écart de 16 px avec la liste apparaissait et disparaissait d'un
+  coup. Le contenu est figé à sa largeur finale, le panneau prend la hauteur de son conteneur
+  (`contain: size`, sauf en `auto`), il est collé au bord sans coins ni marge, avec un filet côté
+  contenu. Hauteur du conteneur constante après correction.
+
 ## 2026-12-05 : descriptions Figma des six composants restants, ButtonSquare déprécié
 
 - **Décision (Axel)** : `❖ ButtonSquare` est déprécié, il ne survivra pas à la refonte de l’interface. Description Figma préfixée « DEPRECATED : », page renommée « ❖ ButtonSquare (deprecated) ». Le composant garde son nom (un préfixe `_` le retirerait de la publication et casserait les instances de Link).

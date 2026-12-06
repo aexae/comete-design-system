@@ -111,9 +111,18 @@
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  transition-property: top, bottom, left, right;
-  transition-duration: var(--duration-normal);
-  transition-timing-function: var(--easing-default);
+  /* Empilement : le drawer recouvert recule (transform, sans recalcul de mise en page
+     ni réécriture du texte) et ses bords libres se retirent. Il revient au rythme de la
+     sortie du drawer du dessus. */
+  transition-property: transform, top, bottom, left, right;
+  transition-duration: var(--_drawer-exit-duration);
+  transition-timing-function: var(--drawer-easing-exit);
+}
+
+/* Il recule au rythme de l'entrée du drawer qui le recouvre, pour glisser ensemble. */
+.drawer.covered {
+  transition-duration: var(--_drawer-enter-duration);
+  transition-timing-function: var(--drawer-easing-enter);
 }
 
 /* Drawer recouvert par un autre : un voile plus dense à chaque niveau. */
@@ -126,48 +135,58 @@
   border-radius: inherit;
   pointer-events: none;
   z-index: 1;
-  transition: opacity var(--duration-normal) var(--easing-default);
+  transition: opacity var(--_drawer-exit-duration) var(--drawer-easing-exit);
+}
+
+.drawer.covered::after {
+  transition-duration: var(--_drawer-enter-duration);
+  transition-timing-function: var(--drawer-easing-enter);
 }
 
 /* ==========================================================================
    Placement — position, taille et coins arrondis côté contenu seulement.
    Les drawers recouverts se retirent sur leurs bords libres (`--_depth-inset`)
-   et dépassent d'autant sur l'axe libre, pour qu'une bande paraisse derrière.
+   et reculent d'autant vers l'intérieur de l'écran (transform), pour qu'une
+   bande paraisse derrière le drawer du dessus.
    ========================================================================== */
 
 .left,
 .right {
   top: var(--_depth-inset);
   bottom: var(--_depth-inset);
-  width: calc(var(--_size) + var(--_depth-inset));
+  width: var(--_size);
 }
 
 .top,
 .bottom {
   left: var(--_depth-inset);
   right: var(--_depth-inset);
-  height: calc(var(--_size) + var(--_depth-inset));
+  height: var(--_size);
 }
 
 .left {
   left: 0;
-  border-radius: 0 var(--drawer-radius) var(--drawer-radius) 0;
+  border-radius: 0 var(--drawer-radius-side) var(--drawer-radius-side) 0;
+  transform: translateX(var(--_depth-inset));
 }
 
 .right {
   right: 0;
-  border-radius: var(--drawer-radius) 0 0 var(--drawer-radius);
+  border-radius: var(--drawer-radius-side) 0 0 var(--drawer-radius-side);
+  transform: translateX(calc(-1 * var(--_depth-inset)));
 }
 
 /* Déprécié : `placement="top"`. */
 .top {
   top: 0;
-  border-radius: 0 0 var(--drawer-radius) var(--drawer-radius);
+  border-radius: 0 0 var(--drawer-radius-bottom) var(--drawer-radius-bottom);
+  transform: translateY(var(--_depth-inset));
 }
 
 .bottom {
   bottom: 0;
-  border-radius: var(--drawer-radius) var(--drawer-radius) 0 0;
+  border-radius: var(--drawer-radius-bottom) var(--drawer-radius-bottom) 0 0;
+  transform: translateY(calc(-1 * var(--_depth-inset)));
 }
 
 /* Taille du contenu (ex. une SideNav) : pas de calc avec `auto`. */
@@ -201,7 +220,9 @@
 /* ==========================================================================
    Mode inline — panneau DANS LE FLUX (pas d'overlay). Le consommateur le place
    dans un conteneur flex/grid : le voisin se reflow à côté, il n'est pas
-   recouvert. Il s'ouvre et se replie en largeur.
+   recouvert. Il s'ouvre et se replie en largeur, collé au bord de son
+   conteneur : ni coins arrondis, ni marge autour (sinon l'écart apparaît et
+   disparaît d'un coup avec le panneau).
    ========================================================================== */
 
 .drawer.inline {
@@ -211,10 +232,49 @@
   width: var(--_size);
   align-self: stretch;
   flex: none;
-  /* En flux, pas d'ombre : une bordure suffit à séparer. */
+  flex-direction: row;
+  transform: none;
+  border-radius: 0;
+  /* En flux, pas d'ombre : un filet côté contenu suffit à séparer. */
   box-shadow: none;
-  border: var(--border-width-default) solid var(--border-neutral-subtle);
+  border: 0 solid var(--border-neutral-subtle);
   animation: inline-open var(--_drawer-enter-duration) var(--drawer-easing-enter);
+}
+
+/* Il prend la hauteur de son conteneur (son voisin, la page) et fait défiler son
+   contenu, sans jamais la dicter : sinon le conteneur change de hauteur quand le
+   panneau apparaît ou disparaît. Pas en `auto`, où le contenu donne la largeur. */
+.drawer.inline:not(.auto) {
+  contain: size;
+}
+
+.drawer.inline.left {
+  border-right-width: var(--border-width-default);
+}
+
+.drawer.inline.right {
+  border-left-width: var(--border-width-default);
+  justify-content: flex-end;
+}
+
+/* Le contenu garde sa largeur pendant l'ouverture et le repli : le panneau le
+   découvre au lieu de le réécrire à chaque image (sinon le texte se replie sur
+   plusieurs lignes et la hauteur du conteneur saute). Il reste collé au bord
+   extérieur. */
+.inlineContent {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: calc(var(--_size) - var(--border-width-default));
+  min-height: 0;
+}
+
+.inlineContentFluid {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
 }
 
 .drawer.inline.auto {
@@ -229,6 +289,7 @@
   from {
     width: 0;
     min-width: 0;
+    border-width: 0;
   }
 }
 
@@ -291,6 +352,11 @@
   .drawer.inline,
   .drawer.inline[data-state="closed"] {
     animation: none;
+  }
+
+  .drawer,
+  .drawer::after {
+    transition: none;
   }
 }
 

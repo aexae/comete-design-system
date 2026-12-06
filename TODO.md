@@ -13,9 +13,18 @@
   `placement × size` (18 variantes), Guidance remplie, `top` retiré. Les Drawer de navigation de
   ❖ Page et ❖ PageLayout passent en `placement=left, size=auto`. Reste : republier la
   bibliothèque.
-- **Revue visuelle** : glissement `right` et `bottom`, repli du mode inline, empilement à trois
-  niveaux et plein écran sous tablet à vérifier à l'œil dans Storybook. Les tests jouent la mise en
-  page mais pas le rendu.
+- **Revue visuelle** : glissement `right` et `bottom` et plein écran sous tablet à vérifier à l'œil
+  dans Storybook. Repli inline et empilement mesurés image par image le 2026-12-06 (alpha.250),
+  sans sursaut.
+- **Inline en pourcentage** : avec `extended`, `full` ou une largeur en %, le contenu suit la
+  largeur pendant l'animation (le pourcentage se calculerait sur le panneau) et peut se réécrire.
+  Mesurer la largeur finale en JS si le cas se présente.
+- **Inline sans hauteur de conteneur** : le panneau prend la hauteur de son conteneur
+  (`contain: size`). Seul dans un conteneur sans hauteur, il serait plat. À documenter si un
+  usage le montre.
+- ~~**Figma, rayons**~~ : fait le 2026-12-06. `drawer/radius` renommée `drawer/radius/side`
+  (12 px), `drawer/radius/bottom` créée (16 px) et liée à la variante bottom, ligne alpha.250 au
+  changelog. Reste : republier la bibliothèque.
 - **Confirmation de fermeture** : le DS fournit les interrupteurs (`isDismissable`,
   `isKeyboardDismissDisabled`), pas le dialogue « Quitter sans enregistrer ? ». Un pattern partagé
   avec ModalDialog serait utile.

@@ -302,6 +302,12 @@ describe("Drawer — empilement", () => {
     expect(getCssVar(getDialogByLabel("top"), "--_depth")).toBe("");
   });
 
+  it("marks covered drawers so they move with the drawer entering above", () => {
+    renderStack([{ label: "back" }, { label: "front" }]);
+    expect(getDialogByLabel("back").className).toContain("covered");
+    expect(getDialogByLabel("front").className).not.toContain("covered");
+  });
+
   it("applies depth equally for all placements", () => {
     (["left", "right", "bottom"] satisfies DrawerPlacement[]).forEach((placement) => {
       const { unmount } = renderStack([
@@ -345,6 +351,18 @@ describe("Drawer — mode inline", () => {
   it("ne rend rien quand isOpen est false (la place est rendue au voisin)", () => {
     renderDrawer({ mode: "inline", placement: "right", isOpen: false });
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
+  });
+
+  it("fige la largeur du contenu pendant l’animation pour une taille en longueur", () => {
+    renderDrawer({ mode: "inline", placement: "right", size: "narrow" });
+    const content = screen.getByRole("region").firstElementChild;
+    expect(content?.className).toBe("inlineContent");
+  });
+
+  it("laisse le contenu suivre la largeur pour une taille en pourcentage", () => {
+    renderDrawer({ mode: "inline", placement: "right", size: "extended" });
+    const content = screen.getByRole("region").firstElementChild;
+    expect(content?.className).toBe("inlineContentFluid");
   });
 
   it("se démonte à la fermeture quand aucune animation ne tourne", () => {

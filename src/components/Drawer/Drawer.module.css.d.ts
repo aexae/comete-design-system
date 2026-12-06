@@ -4,6 +4,7 @@ declare const styles: {
   readonly "body": string;
   readonly "bodyContent": string;
   readonly "bottom": string;
+  readonly "covered": string;
   readonly "drawer": string;
   readonly "drawer-hold": string;
   readonly "footer": string;
@@ -13,6 +14,8 @@ declare const styles: {
   readonly "inline": string;
   readonly "inline-close": string;
   readonly "inline-open": string;
+  readonly "inlineContent": string;
+  readonly "inlineContentFluid": string;
   readonly "left": string;
   readonly "modal": string;
   readonly "overlay": string;

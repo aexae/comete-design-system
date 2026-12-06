@@ -9,6 +9,23 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.250)
+
+- **Drawer, tokens 0.80.0 requis** : `--drawer-radius` est remplacé par `--drawer-radius-side`
+  (12 px, left et right) et `--drawer-radius-bottom` (16 px). Peer `>=0.80.0`.
+
+### Modifié (alpha.250)
+
+- **Drawer, coins** : 12 px sur les drawers left et right, 16 px gardés sur le drawer bottom.
+- **Drawer, empilement fluide** : le drawer recouvert recule par `transform` (sa largeur ne change
+  plus, son texte ne se réécrit plus) et s'assombrit au rythme du glissement du drawer qui arrive,
+  avec la même durée et la même courbe. Il revient au rythme de la sortie.
+- **Drawer inline sans sursaut** : le contenu garde sa largeur pendant l'ouverture et le repli (le
+  panneau le découvre), et le panneau prend la hauteur de son conteneur au lieu de la dicter. Il
+  est collé au bord de son conteneur : plus de coins arrondis, un filet côté contenu seulement, et
+  la story retire l'écart et la marge autour du panneau. Une taille en pourcentage laisse le
+  contenu suivre la largeur.
+
 ### Modifié (alpha.249)
 
 - **Avatar xsmall, notification en pastille** : sur un avatar xsmall, `notification` affiche une
