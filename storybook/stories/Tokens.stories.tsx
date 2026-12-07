@@ -25,7 +25,7 @@ import {
   useState,
 } from "react";
 import { VisuallyHidden, type Selection } from "react-aria-components";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import {
   Button,
@@ -64,7 +64,6 @@ import {
   type SelectItems,
 } from "@aexae/comete-design-system/components";
 import css from "./Tokens.stories.module.css";
-import { testOnly } from "./_storyTest";
 
 // =======================================================================
 // Parsing du CSS
@@ -2915,14 +2914,50 @@ type Story = StoryObj;
 export const AllTokens: Story = {
   name: "Token Explorer",
   render: () => <TokenExplorer />,
-  // Sous Vitest seulement : dans le navigateur, la recherche se remplirait puis se viderait à
-  // l'ouverture de la page.
-  play: testOnly(async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+};
+
+/** Recherche, puis « Voir le détail » du Token picker qui sélectionne le token dans la liste. */
+export const AllTokensTest: Story = {
+  ...AllTokens,
+  name: "Token Explorer (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({
+    canvasElement,
+    step,
+  }: {
+    canvasElement: HTMLElement;
+    step: (label: string, play: () => Promise<void>) => void | Promise<void>;
+  }) => {
     const canvas = within(canvasElement);
-    const search = await canvas.findByRole("searchbox");
-    await userEvent.type(search, "placeholder");
-    await expect(await canvas.findByText(/tokens? pour « placeholder »/)).toBeInTheDocument();
-    await expect(canvas.queryByText("Aucun token")).not.toBeInTheDocument();
-    await userEvent.clear(search);
-  }),
+    const page = within(document.body);
+
+    await step("la recherche filtre sur la description", async () => {
+      const search = await canvas.findByRole("searchbox");
+      await userEvent.type(search, "placeholder");
+      await expect(await canvas.findByText(/tokens? pour « placeholder »/)).toBeInTheDocument();
+      await expect(canvas.queryByText("Aucun token")).not.toBeInTheDocument();
+      await userEvent.clear(search);
+    });
+
+    await step("« Voir le détail » sélectionne le token dans la liste", async () => {
+      // Ligne ou tuile sélectionnée parmi les résultats (le menu des familles est hors de main).
+      const selectedResult = () =>
+        canvasElement.querySelector('main [aria-current="true"], main [class*="tileSelected"]');
+      await expect(selectedResult()).toBeNull();
+      await userEvent.click(canvas.getByRole("button", { name: "Token picker" }));
+      const dialog = within(await page.findByRole("dialog", { name: "Token picker" }));
+      // Première réponse à chaque question, jusqu'au token.
+      while (!dialog.queryByRole("button", { name: "Voir le détail" })) {
+        const answers = dialog.getByRole("list", { name: "Réponses" });
+        const first = within(answers).getAllByRole("button")[0];
+        if (!first) throw new Error("Aucune réponse proposée par le picker");
+        await userEvent.click(first);
+      }
+      await userEvent.click(dialog.getByRole("button", { name: "Voir le détail" }));
+      await waitFor(() =>
+        expect(page.queryByRole("dialog", { name: "Token picker" })).not.toBeInTheDocument()
+      );
+      await waitFor(() => expect(selectedResult()).not.toBeNull());
+    });
+  },
 };

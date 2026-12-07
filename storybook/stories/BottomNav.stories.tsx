@@ -370,9 +370,9 @@ export const PlusPage: Story = {
   render: () => <PlusPageDemo />,
 };
 
-// Test (masqué du sidebar) : le `play` ne se rejoue pas à l'ouverture de la story.
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
 export const PlusPageInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   parameters: { layout: "centered" },
   render: () => <PlusPageDemo />,
   play: async ({ canvasElement, step }) => {

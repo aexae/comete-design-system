@@ -1528,6 +1528,13 @@ export const ListeDeSection: Story = {
       </Page>
     );
   },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const ListeDeSectionTest: Story = {
+  ...ListeDeSection,
+  name: "Section list (site page) (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 

@@ -214,11 +214,12 @@ export const Default: StoryObj<PlaygroundArgs> = {
   },
 };
 
-// Test (masqué du sidebar) : ouverture, focus piégé, Échap, retour du focus, action.
+// Test : jouée par Vitest seulement, absente du menu et de la doc. Ouverture, focus piégé,
+// Échap, retour du focus, action.
 const onAction = fn();
 
 export const Interactions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
   parameters: { layout: "fullscreen" },
   render: () => <QuickActionsMenuDemo onAction={onAction} />,

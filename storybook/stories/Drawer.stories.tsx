@@ -547,6 +547,13 @@ export const InlineRight: Story = {
       </div>
     );
   },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const InlineRightTest: Story = {
+  ...InlineRight,
+  name: "Inline (right) (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
 

@@ -194,6 +194,13 @@ export const Link: Story = {
 /** Carte-bouton : survol, appui et anneau de focus. Vérifie l'appel de `onPress` au clic. */
 export const Actionable: Story = {
   args: { appearance: "raised", onPress: fn() },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const ActionableTest: Story = {
+  ...Actionable,
+  name: "Actionable (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({
     canvasElement,
     args,
@@ -207,9 +214,13 @@ export const Actionable: Story = {
   },
 };
 
-/** Vérifie l'activation au clavier (Enter). */
+/**
+ * Vérifie l'activation au clavier (Enter). Jouée par Vitest seulement, absente du menu et de
+ * la doc.
+ */
 export const KeyboardNavigation: Story = {
   name: "Keyboard navigation",
+  tags: ["!dev", "!autodocs"],
   args: { onPress: fn() },
   play: async ({
     canvasElement,
@@ -246,6 +257,13 @@ export const SelectableSingle: Story = {
       </Card>
     </CardGroup>
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const SelectableSingleTest: Story = {
+  ...SelectableSingle,
+  name: "Selectable (single) (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("Entreprise"));

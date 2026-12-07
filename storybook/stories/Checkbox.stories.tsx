@@ -138,8 +138,12 @@ export const Required: Story = {
 // -----------------------------------------------------------------------
 // Play functions — tests d'interaction
 
-/** Vérifie que onChange est appelé au clic. */
+/**
+ * Vérifie que onChange est appelé au clic. Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const ClickInteraction: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Click interaction",
   args: { label: "Click me", onChange: fn() },
   play: async ({
@@ -155,8 +159,12 @@ export const ClickInteraction: Story = {
   },
 };
 
-/** Vérifie que le checkbox disabled ne réagit pas. */
+/**
+ * Vérifie que le checkbox disabled ne réagit pas. Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const DisabledInteraction: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Disabled interaction",
   args: { label: "Disabled", isDisabled: true, onChange: fn() },
   play: async ({
@@ -172,8 +180,12 @@ export const DisabledInteraction: Story = {
   },
 };
 
-/** Vérifie la navigation clavier (Space). */
+/**
+ * Vérifie la navigation clavier (Space). Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const KeyboardNavigation: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Keyboard navigation",
   args: { label: "Keyboard", onChange: fn() },
   play: async ({

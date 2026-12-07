@@ -2,6 +2,25 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-07 : play functions qui manipulent la story → stories de test masquées
+
+- **Question** (Axel) : est-il normal que les stories jouent leurs tests à l'ouverture ? Oui,
+  Storybook joue toute play function à l'ouverture, elle sert d'abord à amener la story dans un
+  état à montrer. Les outils de test la réutilisent ensuite comme test.
+- **Décision** (Axel, option « story dédiée au test, masquée du menu ») : une play function qui
+  manipule la story (clic, saisie, clavier, focus, calque ouvert puis fermé) va dans une story
+  jumelle `<Nom>Test` avec `tags: ["!dev", "!autodocs"]` : absente du menu et de la doc, jouée par
+  Vitest. Une play function qui vérifie seulement, ou qui montre un état (Radio FocusVisible),
+  reste sur la story visible. Règle écrite dans CLAUDE.md (§5 Story Storybook).
+- **Remplace** `testOnly` et le repère `__COMETE_STORY_TEST__` de l'entrée suivante, supprimés.
+- **Contrainte** : l'indexeur de Storybook exige un tableau littéral, une constante importée fait
+  échouer l'indexation (« CSF: Expected tags array »).
+- **Périmètre** : 20 fichiers ont une play function (et non 74, le décompte précédent comptait les
+  `display:`). 22 jumelles créées (Calques ×7, Token Explorer, Avatar, Button ×2, Card ×2, Drawer,
+  PageTemplates, SideNav ×2, Table ×5), 8 stories de test masquées sans jumelle (Checkbox et Radio
+  ×3, Button et Card KeyboardNavigation), 10 stories déjà en `!dev` passées en `!autodocs` aussi.
+- **Token Explorer** : sa story de test vérifie aussi « Voir le détail » du Token picker.
+
 ## 2026-12-07 : tests de stories joués sous Vitest seulement (Calques, Token Explorer)
 
 - **Constat** (Axel) : dans les stories Calques, le focus passait d'un composant à l'autre. Dans le

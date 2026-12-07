@@ -2,14 +2,13 @@
 
 ## Storybook : play functions visibles (2026-12-07)
 
-- **Autres stories** : 74 fichiers ont une play function qui se joue aussi à l'ouverture. Seules
-  Calques et Token Explorer passent par `testOnly`. À trier : celles qui ouvrent un calque, tapent
-  ou déplacent le focus gênent la consultation (Drawer, Menu, Select, ModalDialog…), les autres
-  servent de démonstration dans le panneau Interactions.
+- FAIT : play functions qui manipulent la story passées dans des stories de test masquées
+  (`["!dev", "!autodocs"]`), voir DECISIONS. À arbitrer : QuickActionsMenu n'a pas de story
+  visible qui montre le menu ouvert depuis le FAB hors BottomNav (sa story Interactions est
+  masquée, Default est un playground).
 - **Card sans état sélectionné** : la palette du Token Explorer pose la bordure à la main. Un
   `isSelected` sur Card (tokens `--card-*-selected` déjà prêts) la remplacerait.
-- **Test du « Voir le détail »** : vérifié avec Playwright, sans test automatique. Une étape dans
-  la play function du Token Explorer le garderait.
+- FAIT : test du « Voir le détail » dans la story de test du Token Explorer.
 
 ## ❖ ButtonGroup : audit Figma et code (2026-12-07)
 

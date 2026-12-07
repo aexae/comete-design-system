@@ -165,6 +165,13 @@ export const Comete: Story = {
       url: figmaUrl("19940:280"),
     },
   },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const CometeTest: Story = {
+  ...Comete,
+  name: "Comete (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button"));
@@ -398,6 +405,13 @@ export const Inline: Story = {
 
 export const Disabled: Story = {
   args: { isDisabled: true, color: "comete", children: "Désactivé" },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const DisabledTest: Story = {
+  ...Disabled,
+  name: "Disabled (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button");
@@ -419,8 +433,12 @@ export const Loading: Story = {
 
 // ----------------------------------------------------------------------
 
-/** Vérifie la navigation clavier : Tab pour focus, Enter pour déclencher onPress */
+/**
+ * Vérifie la navigation clavier : Tab pour focus, Enter pour déclencher onPress. Jouée par
+ * Vitest seulement, absente du menu et de la doc.
+ */
 export const KeyboardNavigation: Story = {
+  tags: ["!dev", "!autodocs"],
   args: { color: "comete", children: "Action clavier" },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
