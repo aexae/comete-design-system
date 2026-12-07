@@ -223,6 +223,11 @@ Créer `storybook/stories/ComponentName.stories.tsx` :
 
 - `meta` avec `argTypes` pour chaque prop contrôlable et `parameters.design` pointant sur le COMPONENT_SET Figma
 - Chaque story individuelle lie son propre node Figma via `parameters.design`
+- **Play functions** : Storybook les joue à l'ouverture de la story. Une play function qui
+  manipule la story (clic, saisie, clavier, focus, calque ouvert puis fermé) va dans une story
+  jumelle `<Nom>Test` avec `tags: ["!dev", "!autodocs"]` (littéral exigé par l'indexeur), absente
+  du menu et de la doc mais jouée par Vitest. Une play function qui ne fait que vérifier, ou qui
+  amène la story dans un état à montrer, reste sur la story visible
 - Stories couvrant au minimum : toutes les apparences, tous les états (disabled, etc.), variantes de contenu
 
 ```ts

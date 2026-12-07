@@ -395,9 +395,9 @@ export const Unread: Story = {
   },
 };
 
-// Test (masqué du sidebar) : le `play` ne se rejoue pas à l'ouverture de la story.
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
 export const UnreadInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   args: Unread.args,
   render: Unread.render,
   play: async ({ canvasElement }) => {

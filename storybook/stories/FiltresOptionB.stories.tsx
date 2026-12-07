@@ -315,12 +315,11 @@ export const Mobile: Story = {
   render: () => <FiltresOptionBMobile />,
 };
 
-// Stories de test (interactions) — masquées du sidebar via `!dev`, mais
-// exécutées par le test-runner (vitest/CI). Elles portent les `play`
-// functions pour que les interactions ne se rejouent PAS à l'ouverture des
-// stories visibles ci-dessus.
+// Stories de test (interactions) : jouées par Vitest seulement, absentes du menu et de la
+// doc (tags `!dev` et `!autodocs`). Elles portent les `play` functions pour que les
+// interactions ne se rejouent pas à l'ouverture des stories visibles ci-dessus.
 export const DesktopInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   render: () => <FiltresOptionB initial={initialFilters()} />,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
@@ -469,7 +468,7 @@ export const DesktopInteractions: Story = {
 // Lyon visibles, zéro sous-traitant Vigilis).
 const ROLE_PARTENAIRE: Role = "partenaire";
 export const DesktopPartenaireInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   render: () => <FiltresOptionB role={ROLE_PARTENAIRE} initial={initialFilters()} />,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
@@ -501,7 +500,7 @@ export const DesktopPartenaireInteractions: Story = {
 };
 
 export const MobileInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   globals: { viewport: { value: "phone390" } },
   render: () => <FiltresOptionBMobile initial={initialFilters()} />,
   play: async ({ canvasElement, step }) => {

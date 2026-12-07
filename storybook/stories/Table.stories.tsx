@@ -489,11 +489,11 @@ export const Selection: Story = {
   render: (args) => <SelectionDemo {...args} />,
 };
 
-// Test (masqué du sidebar) : le `play` ne se rejoue pas à l'ouverture de la story.
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
 // Preuve d'intégration de `useTableSelection` (case d'en-tête ↔ lignes ↔ TableRow
 // isSelected ↔ barre de sélection). S'exécute en Browser Mode.
 export const SelectionInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   render: (args) => <SelectionDemo {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -582,6 +582,13 @@ export const RowLink: Story = {
       </Table>
     </div>
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const RowLinkTest: Story = {
+  ...RowLink,
+  name: "Row link (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     onNavigate.mockClear();
@@ -638,6 +645,13 @@ export const RowAction: Story = {
       </TableBody>
     </Table>
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const RowActionTest: Story = {
+  ...RowAction,
+  name: "Row action (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     onOpenPanel.mockClear();
@@ -740,9 +754,10 @@ export const Pager: Story = {
   },
 };
 
-// Test (masqué du sidebar) : précédente / suivante / page directe.
+// Test : jouée par Vitest seulement, absente du menu et de la doc. Précédente, suivante,
+// page directe.
 export const PagerInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   render: function PagerInteractionsStory() {
     const [page, setPage] = useState(0);
     return <Table.Pager page={page} pageCount={10} onPageChange={setPage} />;
@@ -1086,6 +1101,13 @@ export const ErrorState: Story = {
       </Table>
     </div>
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const ErrorStateTest: Story = {
+  ...ErrorState,
+  name: "Error state (test)",
+  tags: ["!dev", "!autodocs"],
   // Le bouton « Réessayer » de l'état d'erreur déclenche le callback `onRetry`.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -1408,6 +1430,13 @@ export const TableToList: Story = {
       </List>
     </div>
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const TableToListTest: Story = {
+  ...TableToList,
+  name: "Table to list (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole("list");
@@ -1851,6 +1880,13 @@ export const TableToCards: Story = {
   name: "Table to cards",
   parameters: { controls: { disable: true }, layout: "fullscreen" },
   render: () => <TableCardRecipe initialView="table" />,
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const TableToCardsTest: Story = {
+  ...TableToCards,
+  name: "Table to cards (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Départ en vue liste → un tableau est présent.

@@ -179,8 +179,12 @@ export const IndividualDisabled: Story = {
 // -----------------------------------------------------------------------
 // Play functions — tests d'interaction
 
-/** Vérifie que onChange est appelé au clic. */
+/**
+ * Vérifie que onChange est appelé au clic. Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const ClickInteraction: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Click interaction",
   render: (args) => (
     <RadioGroup {...args}>
@@ -201,8 +205,12 @@ export const ClickInteraction: Story = {
   },
 };
 
-/** Vérifie que le groupe disabled ne réagit pas. */
+/**
+ * Vérifie que le groupe disabled ne réagit pas. Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const DisabledInteraction: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Disabled interaction",
   args: { isDisabled: true },
   render: (args) => (
@@ -224,8 +232,12 @@ export const DisabledInteraction: Story = {
   },
 };
 
-/** Vérifie la navigation clavier (ArrowDown). */
+/**
+ * Vérifie la navigation clavier (ArrowDown). Jouée par Vitest seulement, absente du menu
+ * et de la doc.
+ */
 export const KeyboardNavigation: Story = {
+  tags: ["!dev", "!autodocs"],
   name: "Keyboard navigation",
   render: (args) => (
     <RadioGroup {...args} defaultValue="a">

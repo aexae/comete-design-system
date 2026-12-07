@@ -191,6 +191,13 @@ export const Interactive: Story = {
     size: "large",
     onPress: fn(),
   },
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const InteractiveTest: Story = {
+  ...Interactive,
+  name: "Interactive (test)",
+  tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button"));

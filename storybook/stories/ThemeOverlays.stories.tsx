@@ -6,7 +6,6 @@ import { useRef, useState } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { OVERLAY_CASES, type OverlayCase } from "./_overlayRegistry";
-import { testOnly } from "./_storyTest";
 
 type Mode = "light" | "dark";
 
@@ -54,7 +53,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Matrice de contrôle : chaque calque flottant du design system est ouvert depuis un bloc dont le thème diffère de celui de la page, et doit en reprendre le thème. Les calques viennent du registre `_overlayRegistry.tsx`. Un composant qui ouvre un calque sans y figurer fait échouer les tests. Ces stories sont jouées dans Chromium, WebKit et Firefox, par Vitest seulement : dans le navigateur, les calques restent fermés.",
+          "Matrice de contrôle : chaque calque flottant du design system est ouvert depuis un bloc dont le thème diffère de celui de la page, et doit en reprendre le thème. Les calques viennent du registre `_overlayRegistry.tsx`. Un composant qui ouvre un calque sans y figurer fait échouer les tests. Chaque situation a sa story de test, jouée dans Chromium, WebKit et Firefox par Vitest et absente du menu : les stories visibles gardent leurs calques fermés.",
       },
     },
   },
@@ -180,9 +179,15 @@ export const DarkBlockInLightPage: Story = {
   args: { mode: "dark" },
   globals: { theme: "light" },
   render: () => <Block mode="dark" />,
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const DarkBlockInLightPageTest: Story = {
+  ...DarkBlockInLightPage,
+  name: "Bloc sombre, page claire (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     await playRegistry(canvasElement, "dark", () => document.documentElement);
-  }),
+  },
 };
 
 export const LightBlockInDarkPage: Story = {
@@ -190,9 +195,15 @@ export const LightBlockInDarkPage: Story = {
   args: { mode: "light" },
   globals: { theme: "dark" },
   render: () => <Block mode="light" />,
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const LightBlockInDarkPageTest: Story = {
+  ...LightBlockInDarkPage,
+  name: "Bloc clair, page sombre (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     await playRegistry(canvasElement, "light", () => document.documentElement);
-  }),
+  },
 };
 
 export const NestedBlock: Story = {
@@ -204,10 +215,16 @@ export const NestedBlock: Story = {
       <Block mode="light" />
     </Block>
   ),
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const NestedBlockTest: Story = {
+  ...NestedBlock,
+  name: "Bloc clair dans un bloc sombre (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     // Le calque suit le bloc le plus proche (clair), pas l'ancêtre sombre.
     await playRegistry(canvasElement, "light", (root) => within(root).getByTestId("outer-block"));
-  }),
+  },
 };
 
 const BRAND_TOKEN = "--background-brand-bold-default";
@@ -224,7 +241,13 @@ export const BrandedBlock: Story = {
       <Block mode="light" />
     </BrandProvider>
   ),
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const BrandedBlockTest: Story = {
+  ...BrandedBlock,
+  name: "Marque et bloc clair, page sombre (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     const page = within(canvasElement).getByTestId("page-brand");
     // Le calque garde la marque ET le thème du bloc : sa couleur de marque est celle du
     // bloc clair, pas celle de la page sombre.
@@ -238,7 +261,7 @@ export const BrandedBlock: Story = {
         await expect(token(overlay, BRAND_TOKEN)).not.toBe(token(page, BRAND_TOKEN));
       }
     );
-  }),
+  },
 };
 
 // -----------------------------------------------------------------------
@@ -267,7 +290,13 @@ export const OverlayFromOverlay: Story = {
       <ModalWithPopup />
     </Block>
   ),
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const OverlayFromOverlayTest: Story = {
+  ...OverlayFromOverlay,
+  name: "Calque ouvert depuis un calque (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     const block = within(canvasElement).getByTestId("scope-block");
     const before = new Set(themedElements());
 
@@ -290,7 +319,7 @@ export const OverlayFromOverlay: Story = {
     }
 
     await closeOverlays(overlays);
-  }),
+  },
 };
 
 function ContainedModal(): ReactElement {
@@ -324,7 +353,13 @@ export const ContainedOverlay: Story = {
       <ContainedModal />
     </Block>
   ),
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const ContainedOverlayTest: Story = {
+  ...ContainedOverlay,
+  name: "Modale rendue dans un conteneur du bloc (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const block = canvas.getByTestId("scope-block");
     const container = canvas.getByTestId("container");
@@ -342,7 +377,7 @@ export const ContainedOverlay: Story = {
     await expectSameTheme(overlay, block, "dark", document.documentElement);
 
     await closeOverlays([overlay]);
-  }),
+  },
 };
 
 function SwitchingBlock(): ReactElement {
@@ -369,7 +404,13 @@ export const LiveSwitch: Story = {
   args: { mode: "dark" },
   globals: { theme: "light" },
   render: () => <SwitchingBlock />,
-  play: testOnly(async ({ canvasElement }) => {
+};
+
+export const LiveSwitchTest: Story = {
+  ...LiveSwitch,
+  name: "Thème du bloc changé pendant que le calque est ouvert (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
     const block = within(canvasElement).getByTestId("scope-block");
     const before = new Set(themedElements());
 
@@ -397,5 +438,5 @@ export const LiveSwitch: Story = {
     await expect(token(overlay, "--surface-overlay-default")).not.toBe(darkSurface);
 
     await closeOverlays([overlay]);
-  }),
+  },
 };

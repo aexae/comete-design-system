@@ -83,6 +83,13 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: () => <AppShell nav={<AppNav />} />,
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const DefaultTest: Story = {
+  ...Default,
+  name: "Default (test)",
+  tags: ["!dev", "!autodocs"],
   // Navigation clavier : Tab passe d'un item à l'autre, Enter active l'item
   // focalisé. La navigation réelle (href) est interceptée pour ne pas quitter
   // la story.
@@ -133,9 +140,9 @@ export const Rail: Story = {
   render: () => <AppShell nav={<AppNav />} mode="rail" />,
 };
 
-// Test (masqué du sidebar) : le `play` ne se rejoue pas à l'ouverture de la story.
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
 export const RailInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   render: Rail.render,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
@@ -288,7 +295,7 @@ export const MobileWeb: Story = {
 };
 
 export const MobileWebInteractions: Story = {
-  tags: ["!dev"],
+  tags: ["!dev", "!autodocs"],
   globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
   parameters: { layout: "fullscreen" },
   render: () => <MobileWebDemo />,
@@ -433,6 +440,13 @@ export const Scrollable: Story = {
     // hauteur et se fait rogner, pied compris.
     <AppShell nav={<SelectableNavSection items={SCROLL_NAV_ITEMS} />} />
   ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const ScrollableTest: Story = {
+  ...Scrollable,
+  name: "Scroll (long content) (test)",
+  tags: ["!dev", "!autodocs"],
   // Contenu long : le premier ET le dernier item restent focusables au clavier
   // (aucun item n'est piégé hors de l'ordre de tabulation par le défilement).
   play: async ({ canvasElement }) => {
