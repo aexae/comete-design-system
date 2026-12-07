@@ -47,8 +47,8 @@
 - **Inline sans hauteur de conteneur** : le panneau prend la hauteur de son conteneur
   (`contain: size`). Seul dans un conteneur sans hauteur, il serait plat. À documenter si un
   usage le montre.
-- ~~**Figma, rayons**~~ : fait le 2026-12-06. `drawer/radius` renommée `drawer/radius/side`
-  (12 px), `drawer/radius/bottom` créée (16 px) et liée à la variante bottom, ligne alpha.250 au
+- ~~**Figma, rayons**~~ : fait le 2026-12-07. Left et right sans coins (`drawer/radius/side`
+  supprimée), bottom lié à `drawer/radius/bottom` (16 px), lignes alpha.250 et alpha.251 au
   changelog. Reste : republier la bibliothèque.
 - **Confirmation de fermeture** : le DS fournit les interrupteurs (`isDismissable`,
   `isKeyboardDismissDisabled`), pas le dialogue « Quitter sans enregistrer ? ». Un pattern partagé

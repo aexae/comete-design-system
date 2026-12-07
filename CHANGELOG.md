@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.251)
+
+- **Drawer, coins** : les drawers left et right n'ont plus de coins arrondis. Le drawer bottom
+  garde ses 16 px (`--drawer-radius-bottom`). Tokens `>=0.81.0` (`--drawer-radius-side` retiré).
+
 ### Changements cassants (BREAKING) (alpha.250)
 
 - **Drawer, tokens 0.80.0 requis** : `--drawer-radius` est remplacé par `--drawer-radius-side`
