@@ -13,6 +13,15 @@
 - **Non tranché, laissé à Axel** : suppression de `count=4`, apparence du bouton secondaire,
   retour à la ligne en largeur étroite (voir TODO).
 
+## 2026-12-07 : Drawer latéral sans coins (alpha.251, tokens 0.81.0)
+
+- **Décision** (Axel, « je ne vois aucun radius en horizontal et c'est mieux, on reste à 0 ») :
+  les drawers left et right n'ont aucun coin arrondi, `--drawer-radius-side` est retiré. Le bottom
+  garde 16 px.
+- **Constat** : Axel ne voyait aucun coin, ni en latéral ni en bottom, parce que son Storybook
+  local tournait avec les tokens 0.79.0 (variables `--drawer-radius-*` absentes, déclaration
+  invalide, rayon à 0). Le Storybook déployé avait bien 12 et 16 px.
+
 ## 2026-12-06 : Drawer, rayons, empilement et mode inline (alpha.250, tokens 0.80.0)
 
 - **Rayons** (Axel) : 12 px sur left et right, 16 px gardés sur bottom. `drawer.radius` scindé en

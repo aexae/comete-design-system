@@ -144,7 +144,8 @@
 }
 
 /* ==========================================================================
-   Placement — position, taille et coins arrondis côté contenu seulement.
+   Placement — position et taille. Seul le drawer bottom a des coins arrondis,
+   côté contenu (les drawers left et right n'en ont aucun).
    Les drawers recouverts se retirent sur leurs bords libres (`--_depth-inset`)
    et reculent d'autant vers l'intérieur de l'écran (transform), pour qu'une
    bande paraisse derrière le drawer du dessus.
@@ -166,13 +167,11 @@
 
 .left {
   left: 0;
-  border-radius: 0 var(--drawer-radius-side) var(--drawer-radius-side) 0;
   transform: translateX(var(--_depth-inset));
 }
 
 .right {
   right: 0;
-  border-radius: var(--drawer-radius-side) 0 0 var(--drawer-radius-side);
   transform: translateX(calc(-1 * var(--_depth-inset)));
 }
 
@@ -221,7 +220,7 @@
    Mode inline — panneau DANS LE FLUX (pas d'overlay). Le consommateur le place
    dans un conteneur flex/grid : le voisin se reflow à côté, il n'est pas
    recouvert. Il s'ouvre et se replie en largeur, collé au bord de son
-   conteneur : ni coins arrondis, ni marge autour (sinon l'écart apparaît et
+   conteneur : ni marge autour (sinon l'écart apparaît et
    disparaît d'un coup avec le panneau).
    ========================================================================== */
 
@@ -234,7 +233,6 @@
   flex: none;
   flex-direction: row;
   transform: none;
-  border-radius: 0;
   /* En flux, pas d'ombre : un filet côté contenu suffit à séparer. */
   box-shadow: none;
   border: 0 solid var(--border-neutral-subtle);
