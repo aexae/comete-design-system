@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-07 : tests de stories joués sous Vitest seulement (Calques, Token Explorer)
+
+- **Constat** (Axel) : dans les stories Calques, le focus passait d'un composant à l'autre. Dans le
+  Token Explorer, la recherche se remplissait avec « placeholder » puis se vidait. Ce sont les
+  play functions (tests), que Storybook joue aussi quand on ouvre la story.
+- **Décision** : `testOnly` (`storybook/stories/_storyTest.ts`) enveloppe une play function qui
+  manipule la story. `.storybook/vitest.setup.ts` pose le repère, la CI et `pnpm test` les jouent
+  toujours (vérifié par un échec volontaire), le navigateur ne les joue plus.
+- **Token picker** (Axel) : « Voir le détail » sélectionne le token dans la liste, ouvre les pages
+  nécessaires et le fait défiler au centre. Dans la palette, la tuile prend la bordure d'une carte
+  sélectionnée (`--card-*-selected`).
+
 ## 2026-12-07 : ❖ ButtonGroup Figma, swaps et câblage de count=4
 
 - **Demande (Axel)** : « traite le ❖ ButtonGroup ». Le code n'a pas changé : le composant

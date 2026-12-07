@@ -64,6 +64,7 @@ import {
   type SelectItems,
 } from "@aexae/comete-design-system/components";
 import css from "./Tokens.stories.module.css";
+import { testOnly } from "./_storyTest";
 
 // =======================================================================
 // Parsing du CSS
@@ -1697,10 +1698,13 @@ const stateKey = (t: Token): string => `${t.level}:${t.path.replace(STATE_RE, ""
 function PaletteView({
   tokens,
   colorFormat,
+  selected,
   onSelect,
 }: {
   tokens: Token[];
   colorFormat: ColorFormat;
+  /** Token ouvert dans le détail, marqué dans la palette. */
+  selected: string | null;
   onSelect: (name: string) => void;
 }): ReactElement {
   const groups = useMemo(() => {
@@ -1725,6 +1729,7 @@ function PaletteView({
               <Card
                 key={t.name}
                 appearance="outlined"
+                className={t.name === selected ? css["tileSelected"] : undefined}
                 onPress={() => onSelect(t.name)}
                 aria-label={`${t.name}, ${formatValue(t.light, colorFormat)}`}
               >
@@ -2073,6 +2078,9 @@ function TokenExplorer(): ReactElement {
   const [history, setHistory] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  /** Token à amener à l'écran dans la liste (« Voir le détail » du picker). */
+  const [reveal, setReveal] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const copyState = useCopy();
 
   const setFamily = useCallback((next: string) => {
@@ -2133,6 +2141,26 @@ function TokenExplorer(): ReactElement {
   const limit = page.key === filterKey ? page.limit : PAGE_SIZE;
   const shown = results.slice(0, limit);
 
+  // Amène le token révélé à l'écran : ouvre assez de pages pour l'afficher, puis le fait
+  // défiler au centre une fois rendu. Attend que les filtres posés par `showToken` (recherche
+  // différée comprise) soient appliqués.
+  useEffect(() => {
+    if (!reveal || deferredQuery !== query) return;
+    const index = results.findIndex((t) => t.name === reveal);
+    if (index < 0) return;
+    if (index >= limit) {
+      setPage({ key: filterKey, limit: Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE });
+      return;
+    }
+    const target = resultsRef.current?.querySelector<HTMLElement>(
+      `[aria-current="true"], .${CSS.escape(css["tileSelected"] ?? "")}`
+    );
+    if (!target) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    setReveal(null);
+  }, [reveal, results, limit, filterKey, query, deferredQuery, tab]);
+
   const selectedToken = selected ? (TOKEN_BY_NAME.get(selected) ?? null) : null;
 
   const select = useCallback((name: string) => {
@@ -2182,6 +2210,7 @@ function TokenExplorer(): ReactElement {
     }
     setTab("all");
     select(name);
+    setReveal(name);
   };
 
   const familyLabel = FAMILY_BY_ID.get(family)?.label;
@@ -2487,7 +2516,12 @@ function TokenExplorer(): ReactElement {
         }
       />
     ) : showPalette ? (
-      <PaletteView tokens={results} colorFormat={colorFormat} onSelect={select} />
+      <PaletteView
+        tokens={results}
+        colorFormat={colorFormat}
+        selected={selected}
+        onSelect={select}
+      />
     ) : (
       <Stack gap="200">
         <List
@@ -2594,7 +2628,7 @@ function TokenExplorer(): ReactElement {
                     </Text>
                   </Stack>
                 </div>
-                {resultList}
+                <div ref={resultsRef}>{resultList}</div>
               </main>
 
               {isWide && (
@@ -2881,12 +2915,14 @@ type Story = StoryObj;
 export const AllTokens: Story = {
   name: "Token Explorer",
   render: () => <TokenExplorer />,
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  // Sous Vitest seulement : dans le navigateur, la recherche se remplirait puis se viderait à
+  // l'ouverture de la page.
+  play: testOnly(async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
     const search = await canvas.findByRole("searchbox");
     await userEvent.type(search, "placeholder");
     await expect(await canvas.findByText(/tokens? pour « placeholder »/)).toBeInTheDocument();
     await expect(canvas.queryByText("Aucun token")).not.toBeInTheDocument();
     await userEvent.clear(search);
-  },
+  }),
 };
