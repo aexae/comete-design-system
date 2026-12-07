@@ -731,3 +731,10 @@
   border-top-style: solid;
   border-top-color: var(--border-comete-primary-bold);
 }
+
+/* Tuile de la palette ouverte dans le détail (« Voir le détail » du token picker). Card n'a
+   pas d'état sélectionné : la bordure reprend celle d'une carte sélectionnée. */
+.tileSelected {
+  outline: var(--card-border-width-selected) solid var(--card-color-border-selected);
+  outline-offset: calc(-1 * var(--card-border-width-selected));
+}
