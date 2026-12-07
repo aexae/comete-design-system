@@ -2,8 +2,9 @@
 
 ## Figma : composants propres à Link (2026-12-05)
 
-- [ ] Vérifier dans le fichier Figma de Link les usages de `❖ ButtonSquare` (fiche agent, avec une seconde version locale du composant) et de `❖ Feedback`. Impossible depuis ici : le fichier n’est référencé dans aucun dépôt et le `FIGMA_TOKEN` du `.env` a expiré (401), ce qui bloque aussi les extractions REST.
-- [ ] `❖ ButtonSquare` déprécié : prévoir son remplacement (Button, IconTile) dans les écrans de Link lors de la refonte.
+- [x] Usages dans le front Link (`comete_webapp`, vérifié le 2026-12-07). `❖ ButtonSquare` correspond à `MActionButton` (`src/components/@material-extend/MActionBar/`, icône, libellé, pastille, coins en squircle), utilisé dans la fiche agent (`ResourceSheetActions`), `CompanyActions` et `ConnectionsToolbar`. `❖ Feedback` (une ModalDialog dans Figma) n’a aucun équivalent dans le front : maquette d’une fonctionnalité à venir, à confirmer (Axel).
+- [ ] Le `FIGMA_TOKEN` renouvelé n’a pas la portée `library_analytics:read` : l’usage des composants dans les autres fichiers Figma ne se lit pas par l’API (plan Enterprise).
+- [ ] `❖ ButtonSquare` déprécié : prévoir le remplacement de `MActionButton` (Button, IconTile) dans Link lors de la refonte.
 - [ ] Publier la bibliothèque Figma pour diffuser les descriptions.
 
 ## Drawer : suites de la refonte (2026-12-05, alpha.247)
