@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-07 : ❖ ButtonGroup Figma, swaps et câblage de count=4
+
+- **Demande (Axel)** : « traite le ❖ ButtonGroup ». Le code n'a pas changé : le composant
+  correspond déjà à Figma (rangée horizontale, écart `space100`, pas de retour à la ligne).
+- **Swaps** : les quatre propriétés d'échange proposent `❖ Button` au lieu d'un set disparu.
+- **count=4** : câblage remis dans l'ordre (quaternary, tertiary, secondary, primary de gauche à
+  droite), le principal reste à droite comme dans les autres variantes. Aucune instance touchée,
+  la variante n'est utilisée nulle part.
+- **Non tranché, laissé à Axel** : suppression de `count=4`, apparence du bouton secondaire,
+  retour à la ligne en largeur étroite (voir TODO).
+
 ## 2026-12-06 : Drawer, rayons, empilement et mode inline (alpha.250, tokens 0.80.0)
 
 - **Rayons** (Axel) : 12 px sur left et right, 16 px gardés sur bottom. `drawer.radius` scindé en
