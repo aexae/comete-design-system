@@ -1,5 +1,29 @@
 # TODO
 
+## ❖ ButtonGroup : audit Figma et code (2026-12-07)
+
+- FAIT dans Figma : les quatre propriétés d'échange (`primary`, `secondary`, `tertiary`,
+  `quaternary`) proposaient un set de boutons disparu, le panneau n'offrait donc aucun bouton.
+  Elles proposent maintenant `❖ Button`.
+- FAIT dans Figma : `count=4` était mal câblé. Deux boutons suivaient `tertiary`, le bouton
+  principal (à droite) suivait `quaternary` et changer `primary` n'avait aucun effet. Câblage
+  remis de gauche à droite : quaternary, tertiary, secondary, primary. `quaternary` passe par
+  défaut en bouton neutre (il proposait le bleu).
+- `count=4` contredit la règle « 2 à 3 actions liées » (description, Guidelines) et n'a aucune
+  instance. À supprimer si la règle tient, sinon élargir la règle. Décision d'Axel attendue.
+- Masters orphelins : `count=3` est encore utilisé dans trois masters absents de toute page,
+  deux `❖ PageHeader` et `❖ Page header/tablet`. Même traitement que les autres orphelins.
+- Bouton secondaire incohérent : les Guidelines demandent `outlined` ou `subtle` à gauche, mais
+  le JSDoc, la story « 2 buttons » et les valeurs par défaut Figma utilisent `contained` neutre.
+  Choisir une règle et aligner les trois.
+- Pas de retour à la ligne : `.group` est en `inline-flex` sans `flex-wrap`. Avec des libellés
+  longs dans un conteneur étroit (mobile, dialogue), les boutons débordent. Envisager
+  `flex-wrap: wrap` (vérifier PageBar et PageToolbar) ou une pile verticale sous `tablet`.
+- Rien ne limite le nombre d'enfants ni n'impose une seule action principale : la règle
+  n'est portée que par la documentation.
+- Écart à 8 px fixe (`space100`, primitive) quelle que soit la densité des boutons. Pas de token
+  `button-group/*`. À créer seulement si l'écart doit suivre la densité (accord nécessaire).
+
 ## Figma : composants propres à Link (2026-12-05)
 
 - [ ] Vérifier dans le fichier Figma de Link les usages de `❖ ButtonSquare` (fiche agent, avec une seconde version locale du composant) et de `❖ Feedback`. Impossible depuis ici : le fichier n’est référencé dans aucun dépôt et le `FIGMA_TOKEN` du `.env` a expiré (401), ce qui bloque aussi les extractions REST.
