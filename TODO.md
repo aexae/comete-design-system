@@ -3,9 +3,8 @@
 ## Storybook : play functions visibles (2026-12-07)
 
 - FAIT : play functions qui manipulent la story passées dans des stories de test masquées
-  (`["!dev", "!autodocs"]`), voir DECISIONS. À arbitrer : QuickActionsMenu n'a pas de story
-  visible qui montre le menu ouvert depuis le FAB hors BottomNav (sa story Interactions est
-  masquée, Default est un playground).
+  (`["!dev", "!autodocs"]`), voir DECISIONS. QuickActionsMenu a une story visible
+  « Menu ouvert » (bac à sable ouvert dès l'arrivée).
 - **Card sans état sélectionné** : la palette du Token Explorer pose la bordure à la main. Un
   `isSelected` sur Card (tokens `--card-*-selected` déjà prêts) la remplacerait.
 - FAIT : test du « Voir le détail » dans la story de test du Token Explorer.
