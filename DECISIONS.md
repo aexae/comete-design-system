@@ -2,6 +2,12 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-08 : story « Menu ouvert » pour QuickActionsMenu
+
+- **Décision** (Axel) : sa story de test étant masquée, QuickActionsMenu gagne une story visible
+  « Menu ouvert », le bac à sable de « Default » avec la couche ouverte dès l'arrivée. Pas de play
+  function : l'ouverture passe par l'arg `menuOpen`.
+
 ## 2026-12-07 : play functions qui manipulent la story → stories de test masquées
 
 - **Question** (Axel) : est-il normal que les stories jouent leurs tests à l'ouverture ? Oui,

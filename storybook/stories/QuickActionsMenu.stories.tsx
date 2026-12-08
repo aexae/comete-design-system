@@ -214,6 +214,16 @@ export const Default: StoryObj<PlaygroundArgs> = {
   },
 };
 
+/**
+ * La couche ouverte : voile, pastilles au-dessus du FAB pivoté en croix, focus dans le menu.
+ * Même bac à sable que « Default », ouvert dès l'arrivée. Le « + », le voile ou Échap la ferment.
+ */
+export const Open: StoryObj<PlaygroundArgs> = {
+  ...Default,
+  name: "Menu ouvert",
+  args: { ...PLAYGROUND_ARGS, menuOpen: true },
+};
+
 // Test : jouée par Vitest seulement, absente du menu et de la doc. Ouverture, focus piégé,
 // Échap, retour du focus, action.
 const onAction = fn();
