@@ -2,11 +2,11 @@
 
 ## Calques : double contour à harmoniser (2026-12-09, alpha.254, tokens 0.83.0)
 
-- **Panneaux des sélecteurs (Date, Time, Week, Month, Year) et Spotlight** : contour extérieur
+- ~~**Panneaux des sélecteurs (Date, Time, Week, Month, Year) et Spotlight**~~ : FAIT en alpha.255 (surface du Popover). Note d’origine : contour extérieur
   seul et rayon de 6 px, alors que le Popover a le double contour et 12 px. Ce sont des calques du
   même niveau : les aligner sur le Popover (à valider dans Figma, où ils n'ont aucun des deux).
-- **Popover Figma** : rayon lié à `DEPRECATED-popup/radius/inner`, à relier à `radius/150`.
-- **Valeurs en dur du Popover** : `min-width: 240px`, animations `150ms` et `100ms` en dur, à passer
+- ~~**Popover Figma**~~ : FAIT (variables `popover/*`). Note d’origine : rayon lié à `DEPRECATED-popup/radius/inner`, à relier à `radius/150`.
+- **Valeurs en dur du Popover** : `min-width` FAIT (`--popover-size-min-width`). Restent les animations `150ms` et `100ms` en dur, à passer
   sur des tokens (`--duration-*`, largeur).
 
 ## Surfaces sombres revues dans Figma (2026-12-09, alpha.252, tokens 0.82.0)
@@ -15,7 +15,7 @@
   que `surface.overlay.default` (#26272a). Une Card sur la page ressort davantage qu’un Popover, un
   Menu ou un Drawer, et un Drawer ouvert au-dessus de cartes paraît en retrait. À arbitrer dans
   Figma (TODO des tokens).
-- **Ombre de défilement invisible sur la page sombre** : `background.scroll-shadow.default` sombre
+- ~~**Ombre de défilement invisible sur la page sombre**~~ : FAIT en alpha.255 (tokens 0.84.0). Note d’origine : `background.scroll-shadow.default` sombre
   égale désormais `surface.default` sombre (ScrollArea, Table, zones défilantes posées sur la page).
 - **À vérifier visuellement en sombre** : InputContainer et champs (`background.field.default`
   #252a2c, désormais plus clair que la page), SideNav, PageBar, Table, Card, Drawer.

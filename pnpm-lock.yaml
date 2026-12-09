@@ -20,7 +20,7 @@ importers:
     devDependencies:
       '@aexae/comete-design-tokens':
         specifier: latest
-        version: 0.83.0
+        version: 0.84.0
       '@aexae/comete-icons':
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
@@ -29,7 +29,7 @@ importers:
         version: 0.1.0-alpha.7(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.83.0)(react@19.3.1)
+        version: 0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.15.0)
@@ -116,10 +116,10 @@ importers:
     dependencies:
       '@aexae/comete-design-system':
         specifier: file:..
-        version: file:(@aexae/comete-design-tokens@0.83.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: file:(@aexae/comete-design-tokens@0.84.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@aexae/comete-logos':
         specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.83.0)(react@19.3.1)
+        version: 0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -132,7 +132,7 @@ importers:
     devDependencies:
       '@aexae/comete-design-tokens':
         specifier: latest
-        version: 0.83.0
+        version: 0.84.0
       '@aexae/comete-icons':
         specifier: 0.15.0
         version: 0.15.0(react@19.3.1)
@@ -221,14 +221,14 @@ packages:
     resolution: {directory: '', type: directory}
     engines: {node: '>=22', pnpm: '>=10'}
     peerDependencies:
-      '@aexae/comete-design-tokens': '>=0.83.0'
+      '@aexae/comete-design-tokens': '>=0.84.0'
       '@aexae/comete-icons': ^0.15.0
       '@aexae/comete-illustrations': ^0.1.0-alpha.3
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@aexae/comete-design-tokens@0.83.0':
-    resolution: {integrity: sha512-MZZWPqgKWpJ3fQLLfIEt8gIL+EA4HMXHC2W85Y+40VvaC+vSc8Hg980Cf1GRwwdRWbV1eU2sulb1OU3KIroNCg==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.83.0/fe9e9c38b5a26a0c6b3ef61a6bcfff48d5364872}
+  '@aexae/comete-design-tokens@0.84.0':
+    resolution: {integrity: sha512-bFRZFpZcqmek6O7Vmd1IrH/Pjaed+rs9mI0uw/Sssfc32+wBvTTF40OGProk/44zxeA8EEgpoMBl2IfD7FDasQ==, tarball: https://npm.pkg.github.com/download/@aexae/comete-design-tokens/0.84.0/09734bf15bec92ab7c4c34f7bcb255edf104d9e0}
     engines: {node: '>=22'}
 
   '@aexae/comete-icons@0.15.0':
@@ -3692,9 +3692,9 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.83.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@aexae/comete-design-system@file:(@aexae/comete-design-tokens@0.84.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@aexae/comete-design-tokens': 0.83.0
+      '@aexae/comete-design-tokens': 0.84.0
       '@aexae/comete-icons': 0.15.0(react@19.3.1)
       '@aexae/comete-illustrations': 0.1.0-alpha.7(react@19.3.1)
       react: 19.3.1
@@ -3702,7 +3702,7 @@ snapshots:
       react-aria-components: 1.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
 
-  '@aexae/comete-design-tokens@0.83.0': {}
+  '@aexae/comete-design-tokens@0.84.0': {}
 
   '@aexae/comete-icons@0.15.0(react@19.3.1)':
     dependencies:
@@ -3712,9 +3712,9 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.83.0)(react@19.3.1)':
+  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)':
     dependencies:
-      '@aexae/comete-design-tokens': 0.83.0
+      '@aexae/comete-design-tokens': 0.84.0
       react: 19.3.1
 
   '@ast-grep/napi-darwin-arm64@0.36.3':

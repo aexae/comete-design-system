@@ -31,6 +31,7 @@ import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { Popover } from "../Popover/Popover.js";
+import { PopoverPanel } from "../Popover/PopoverPanel.js";
 import styles from "./DatePicker.module.css";
 
 // -----------------------------------------------------------------------
@@ -379,14 +380,14 @@ function EditableDatePicker<T extends DateValue = DateValue>({
             </AriaGroup>
 
             {isOpen && (
-              <div ref={popoverRef} role="dialog" className={styles.calendarPopover}>
+              <PopoverPanel ref={popoverRef} role="dialog" className={styles.calendarPopover}>
                 <Calendar
                   key={currentValue ? `${currentValue.year}-${currentValue.month}` : "empty"}
                   appearance="date"
                   value={currentValue ?? undefined}
                   onChange={handleCalendarChange}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         );
@@ -702,7 +703,7 @@ function EditableDateRangePicker<T extends DateValue = DateValue>({
             </AriaGroup>
 
             {isOpen && (
-              <div ref={popoverRef} role="dialog" className={styles.calendarPopover}>
+              <PopoverPanel ref={popoverRef} role="dialog" className={styles.calendarPopover}>
                 <Calendar
                   key={
                     currentValue
@@ -714,7 +715,7 @@ function EditableDateRangePicker<T extends DateValue = DateValue>({
                   value={currentValue ?? undefined}
                   onChange={handleCalendarChange}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         );

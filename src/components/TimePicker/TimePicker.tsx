@@ -25,6 +25,7 @@ import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { Popover } from "../Popover/Popover.js";
+import { PopoverPanel } from "../Popover/PopoverPanel.js";
 import styles from "./TimePicker.module.css";
 
 // -----------------------------------------------------------------------
@@ -387,7 +388,7 @@ function EditableTimePicker<T extends TimeValue = TimeValue>({
             </InputContainer>
 
             {isOpen && (
-              <div ref={popoverRef} className={styles.drumPopover}>
+              <PopoverPanel ref={popoverRef} className={styles.drumPopover}>
                 <TimeDrumPicker
                   value={currentValue}
                   onChange={handleDrumChange}
@@ -397,7 +398,7 @@ function EditableTimePicker<T extends TimeValue = TimeValue>({
                   hourCycle={ariaProps.hourCycle}
                   showSeconds={showSeconds}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         );

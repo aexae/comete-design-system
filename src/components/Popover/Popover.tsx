@@ -10,6 +10,7 @@ import {
 import { useThemeScopeProps, useThemeScopeWarning } from "../../contexts/ThemeScopeContext.js";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
 import styles from "./Popover.module.css";
+import surfaceStyles from "./PopoverSurface.module.css";
 
 // -----------------------------------------------------------------------
 // Types publics
@@ -90,6 +91,7 @@ export function Popover({
       {...themeScope.attributes}
       className={[
         styles.popover,
+        surfaceStyles.surface,
         themeScope.className,
         isScrollable && styles.hasScroll,
         matchTriggerWidth && styles.matchTriggerWidth,

@@ -9,6 +9,20 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.255)
+
+- **Popover, tokens de composant (tokens 0.84.0)** : le Popover lit `--popover-*` (surface,
+  contours, épaisseur, rayon, élévation, largeur minimale). Double contour concentrique sans
+  conteneur de plus : le filet intérieur est la bordure, le contour extérieur une ombre pleine
+  posée au-dehors. Peer `>=0.84.0`.
+- **Sélecteurs et Spotlight au style du Popover** : les panneaux des sélecteurs en mode éditable
+  passent par `PopoverPanel` (interne, rendu sur place pour garder le focus dans le champ et
+  l'ordre de tabulation). La carte du Spotlight reprend la même surface. Rayon de 12 px et double
+  contour partout.
+- **Ombre de défilement en sombre** : encre noire, de nouveau visible sur la page sombre.
+- **Gouttière de page sous `laptop`** : 16 px au lieu de 12 (`--page-spacing-gutter-mobile`),
+  comme Figma. PageBar, PageToolbar et PageBody s'élargissent d'autant.
+
 ### Modifié (alpha.254)
 
 - **Tokens 0.83.0 (valeurs Figma)** : en sombre, les surfaces surélevées (`--surface-raise-*`)

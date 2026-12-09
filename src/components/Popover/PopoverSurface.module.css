@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Surface du Popover — Comète Design System
+   Style partagé par le Popover, les panneaux des sélecteurs (PopoverPanel) et
+   la carte du Spotlight. Toutes les valeurs viennent des tokens `popover.*`.
+   ========================================================================== */
+
+/* Double contour concentrique, sans second conteneur : le filet intérieur est
+   la bordure de la boîte, le contour extérieur une ombre pleine de même
+   épaisseur posée au-dehors. Les deux partagent le centre de
+   `--popover-radius` : le navigateur arrondit le filet à « rayon moins
+   épaisseur » et le contour à « rayon plus épaisseur ». Aucun contenu ne peut
+   recouvrir le filet, puisqu'il est hors de la boîte de contenu. Même
+   géométrie dans Figma (contour OUTSIDE sur le cadre, filet INSIDE sur
+   l'enfant, même variable de rayon). */
+.surface {
+  background-color: var(--popover-color-surface);
+  border: var(--popover-border-width) solid var(--popover-color-border-inner);
+  border-radius: var(--popover-radius);
+  box-shadow:
+    0 0 0 var(--popover-border-width) var(--popover-color-border-outer),
+    var(--popover-elevation);
+}

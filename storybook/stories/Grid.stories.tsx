@@ -263,7 +263,7 @@ const layoutGridDoc = (bp: string) =>
   `Grille de mise en page visible (${bp}) : colonnes en surimpression, gouttières blanches, marges latérales de la Page. Miroir du style de grille Figma du même nom.`;
 
 /**
- * **Mobile** — 4 colonnes, gouttières de 16 px, marges de 12 px. Écran de
+ * **Mobile** — 4 colonnes, gouttières de 16 px, marges de 16 px. Écran de
  * connexion Comète Link : chaque bloc occupe les 4 colonnes.
  */
 export const LayoutGridMobile: Story = {
@@ -311,7 +311,7 @@ export const LayoutGridMobile: Story = {
 };
 
 /**
- * **Tablet** — 8 colonnes, gouttières de 24 px, marges de 12 px. Formulaire
+ * **Tablet** — 8 colonnes, gouttières de 24 px, marges de 16 px. Formulaire
  * en deux colonnes de 4, message et actions sur 8.
  */
 export const LayoutGridTablet: Story = {
