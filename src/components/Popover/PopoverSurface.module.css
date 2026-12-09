@@ -22,6 +22,26 @@
 }
 
 /* ==========================================================================
+   Panneau rendu sur place, passé dans la couche supérieure (PopoverPanel)
+   ========================================================================== */
+
+/* L'attribut `popover` apporte des styles du navigateur (marge, retrait, couleur,
+   défilement) : on les neutralise sans spécificité, pour laisser la main aux classes. */
+:where(.surface[popover]) {
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+/* Position calculée par PopoverPanel.tsx. Plus spécifique que la classe de position du
+   composant hôte, qu'elle remplace une fois le panneau dans la couche supérieure. */
+.surface[data-top-layer] {
+  position: fixed;
+  inset: var(--_panel-top) auto auto var(--_panel-left);
+  margin: 0;
+}
+
+/* ==========================================================================
    Mouvement — entrée et sortie du calque
    ========================================================================== */
 

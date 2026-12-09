@@ -273,12 +273,7 @@ export function Card({
         style={style}
         data-interactive
       >
-        {({ isFocusVisible }: { isFocusVisible: boolean }) => (
-          <>
-            {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
-            {content}
-          </>
-        )}
+        {content}
       </Item>
     );
   }
@@ -296,12 +291,7 @@ export function Card({
         style={style}
         data-interactive
       >
-        {({ isFocusVisible }) => (
-          <>
-            {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
-            {content}
-          </>
-        )}
+        {content}
       </Link>
     );
   }
@@ -377,7 +367,6 @@ function PressableCard({
       data-focus-visible={isFocusVisible || undefined}
       data-disabled={isDisabled || undefined}
     >
-      {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
       {children}
     </div>
   );

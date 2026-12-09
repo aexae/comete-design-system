@@ -1659,3 +1659,16 @@ intérieur, ombre pleine de même épaisseur = contour extérieur, même centre,
 le navigateur. En mode éditable, le champ garde le focus pendant la saisie et Tab passe du champ
 au calendrier : un portail casserait cet ordre. Spotlight garde son `ModalOverlay` (voile découpé
 autour de la cible), seule sa carte prend la surface du Popover.
+
+## 2026-12-09 — Card rogne son contenu, calendriers en couche supérieure (alpha.259)
+
+**Décision** (Axel : « le contenu d'une carte ne doit pas déborder », puis choix « rogner et
+sortir les calendriers ») : `Card` rogne son contenu sur son arrondi (`overflow: clip`). Les
+panneaux rendus sur place des sélecteurs (`PopoverPanel`) passent dans la couche supérieure du
+navigateur par l'API Popover, pour ne pas être coupés par la carte ni par aucun ancêtre.
+
+**Contexte / raison** : dans une carte, le fond d'un en-tête d'Accordion dépassait du coin
+arrondi. Rogner la carte coupait aussi le calendrier des sélecteurs en mode saisie, rendu sur
+place pour garder le focus dans le champ. La couche supérieure garde le panneau à sa place dans le
+DOM tout en le sortant du rognage. L'anneau de focus de la carte devient un `outline`, seul tracé
+que la carte ne rogne pas sur elle-même (écart assumé à la règle « focus = FocusRing »).

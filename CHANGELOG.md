@@ -9,6 +9,26 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.259)
+
+- **Card rogne son contenu** : `overflow: clip` sur la carte. Le fond d'un enfant pleine largeur
+  (en-tête d'Accordion, bandeau, image) s'arrête à l'arrondi et ne dépasse plus du coin. Tout
+  enfant qui dépassait volontairement de la carte (pastille à cheval sur un coin, anneau de focus
+  extérieur d'un élément collé au bord) est désormais coupé. Les calques en portail ne sont pas
+  concernés.
+
+### Modifié (alpha.259)
+
+- **Sélecteurs en mode saisie, calendrier hors rognage** : `PopoverPanel` passe dans la couche
+  supérieure du navigateur (API Popover, `popover="manual"`) à l'endroit où son CSS le plaçait. Il
+  reste à sa place dans le DOM (focus, tabulation, thème du bloc) et suit le champ au défilement
+  et au redimensionnement. Il s'ouvre vers le haut quand la place manque dessous, et reste dans la
+  largeur de la fenêtre. Sans API Popover, comportement inchangé.
+- **Card, anneau de focus** : dessiné en `outline` sur la carte (lien, bouton, élément de groupe),
+  à la place d'un `FocusRing` enfant que le rognage aurait coupé.
+- **Stories Card** : `ClippedContent`, `WithPicker` et sa jumelle de test, jouées dans Chromium,
+  WebKit et Firefox.
+
 ### Modifié (alpha.258)
 
 - **Popover, mouvement sur tokens** : entrée en `--duration-normal` et `--easing-entrance`, sortie
