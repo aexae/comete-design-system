@@ -1617,3 +1617,17 @@ pointe sur le filet intérieur). Panneaux des sélecteurs et Spotlight sur
 composant Figma lie. L'ombre interne évite un élément de plus dans le DOM et suit le rayon. Les
 panneaux des sélecteurs et Spotlight n'ont aucun des deux contours dans Figma : ils gardent
 l'équivalent de l'ancien token, à aligner sur le Popover (TODO).
+
+## 2026-12-09 — Popover : tokens de composant, surface partagée, contours concentriques
+
+**Décision** : le style du Popover (surface, double contour, rayon, élévation) vit dans
+`Popover/PopoverSurface.module.css`, sur les tokens `--popover-*`. Le Popover, `PopoverPanel`
+(interne) et la carte du Spotlight l'appliquent. Les sélecteurs en mode éditable gardent un
+panneau rendu sur place (`PopoverPanel`), pas un Popover en portail.
+
+**Contexte / raison** : Axel veut que les sélecteurs et Spotlight héritent du style du Popover, et
+des arrondis concentriques pour le double contour. Un seul conteneur suffit : bordure = filet
+intérieur, ombre pleine de même épaisseur = contour extérieur, même centre, arrondis calculés par
+le navigateur. En mode éditable, le champ garde le focus pendant la saisie et Tab passe du champ
+au calendrier : un portail casserait cet ordre. Spotlight garde son `ModalOverlay` (voile découpé
+autour de la cible), seule sa carte prend la surface du Popover.

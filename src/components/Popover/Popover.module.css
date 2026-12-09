@@ -9,16 +9,9 @@
    redéfinir d'ascenseur ni d'`overflow` ici — un `overflow` posé sur cette
    boîte créerait un second défileur imbriqué dans le premier. */
 .popover {
-  --badge-cutout-color-surface: var(--surface-overlay-default);
-  background-color: var(--surface-overlay-default);
-  /* Double contour (Figma) : contour extérieur en bordure, filet intérieur en
-     ombre interne juste sous la bordure, qui suit le rayon. */
-  border: var(--border-width-default) solid var(--border-surface-overlay-outer);
-  border-radius: var(--radius150);
-  box-shadow:
-    inset 0 0 0 var(--border-width-default) var(--border-surface-overlay-inner),
-    var(--elevation-large);
-  min-width: 240px;
+  /* Surface, double contour, rayon et élévation : PopoverSurface.module.css. */
+  --badge-cutout-color-surface: var(--popover-color-surface);
+  min-width: var(--popover-size-min-width);
 
   /* Plafond de sécurité : un overlay ne dépasse jamais du viewport. Ce n'est
      pas lui qui défile — c'est la zone défilante qu'il contient, et qui s'y
@@ -58,7 +51,7 @@
    popover est posé sur la surface « raise », pas sur la surface par défaut. */
 .scroll {
   flex: 1 1 auto;
-  --scroll-shadow-surface: var(--surface-overlay-default);
+  --scroll-shadow-surface: var(--popover-color-surface);
 }
 
 /* Match trigger width — le popover prend la largeur de son trigger */

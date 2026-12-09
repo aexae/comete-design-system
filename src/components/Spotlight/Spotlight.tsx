@@ -18,6 +18,7 @@ import { Button } from "../Button/Button.js";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup.js";
 import { ProgressIndicator } from "../ProgressIndicator/ProgressIndicator.js";
 import { ModalOverlay } from "../_overlay/ModalOverlay.js";
+import { popoverSurfaceClassName } from "../Popover/PopoverPanel.js";
 import styles from "./Spotlight.module.css";
 
 // -----------------------------------------------------------------------
@@ -403,7 +404,9 @@ export function Spotlight({
     );
   }
 
-  const dialogClasses = [styles.dialog, className].filter(Boolean).join(" ");
+  const dialogClasses = [styles.dialog, popoverSurfaceClassName, className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <ModalOverlay

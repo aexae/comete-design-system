@@ -10,6 +10,7 @@ import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { Popover } from "../Popover/Popover.js";
+import { PopoverPanel } from "../Popover/PopoverPanel.js";
 import styles from "./WeekPicker.module.css";
 
 // -----------------------------------------------------------------------
@@ -484,14 +485,14 @@ function SingleWeekPicker({
               />
             </div>
             {isOpen && (
-              <div className={styles.calendarDropdown}>
+              <PopoverPanel className={styles.calendarDropdown}>
                 <Calendar
                   appearance="week"
                   value={calendarValue}
                   onChange={handleWeekSelect}
                   isDisabled={isDisabled}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         ) : (
@@ -822,7 +823,7 @@ function RangeWeekPicker({
               />
             </div>
             {openPopover === "range" && (
-              <div className={styles.calendarDropdown}>{renderCalendar()}</div>
+              <PopoverPanel className={styles.calendarDropdown}>{renderCalendar()}</PopoverPanel>
             )}
           </div>
         ) : (

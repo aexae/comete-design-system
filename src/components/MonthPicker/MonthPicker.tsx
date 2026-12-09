@@ -10,6 +10,7 @@ import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { Popover } from "../Popover/Popover.js";
+import { PopoverPanel } from "../Popover/PopoverPanel.js";
 import styles from "./MonthPicker.module.css";
 
 // -----------------------------------------------------------------------
@@ -445,14 +446,14 @@ function SingleMonthPicker({
               />
             </div>
             {isOpen && (
-              <div className={styles.calendarDropdown}>
+              <PopoverPanel className={styles.calendarDropdown}>
                 <Calendar
                   appearance="month"
                   value={calendarValue}
                   onChange={handleMonthSelect}
                   isDisabled={isDisabled}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         ) : (
@@ -770,7 +771,7 @@ function RangeMonthPicker({
               />
             </div>
             {openPopover === "range" && (
-              <div className={styles.calendarDropdown}>{renderCalendar()}</div>
+              <PopoverPanel className={styles.calendarDropdown}>{renderCalendar()}</PopoverPanel>
             )}
           </div>
         ) : (

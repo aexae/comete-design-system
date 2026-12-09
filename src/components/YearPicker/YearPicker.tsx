@@ -10,6 +10,7 @@ import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { Popover } from "../Popover/Popover.js";
+import { PopoverPanel } from "../Popover/PopoverPanel.js";
 import styles from "./YearPicker.module.css";
 
 // -----------------------------------------------------------------------
@@ -305,14 +306,14 @@ function SingleYearPicker({
               />
             </div>
             {isOpen && (
-              <div className={styles.calendarDropdown}>
+              <PopoverPanel className={styles.calendarDropdown}>
                 <Calendar
                   appearance="year"
                   value={calendarValue}
                   onChange={handleYearSelect}
                   isDisabled={isDisabled}
                 />
-              </div>
+              </PopoverPanel>
             )}
           </div>
         ) : (
@@ -631,9 +632,9 @@ function RangeYearPicker({
               />
             </div>
             {openPopover === "range" && (
-              <div className={styles.calendarDropdown}>
+              <PopoverPanel className={styles.calendarDropdown}>
                 {calendars === 2 ? renderRangeCalendar() : renderSingleStartCalendar()}
-              </div>
+              </PopoverPanel>
             )}
           </div>
         ) : (

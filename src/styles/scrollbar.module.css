@@ -204,8 +204,10 @@
  * En sombre la rampe de filets s'effondre : `subtle` EST la surface et
  * `default` vaut `bold`. Rien à en tirer. On prend donc, dans chaque thème,
  * le jeton qui reste plus SOMBRE que la surface — une ombre, pas un trait :
- * la valeur de `--border-neutral-subtle` en clair, celle de la surface creusée
- * en sombre. `--background-scroll-shadow-default` porte cette bascule, comme
+ * la valeur de `--border-neutral-subtle` en clair, le noir en sombre (tokens
+ * 0.84.0). En sombre, l'encre doit rester plus foncée que TOUTE surface, page
+ * et creux compris : depuis que la page vaut le gris de la surface creusée,
+ * cette valeur ne s'y voyait plus. `--background-scroll-shadow-default` porte cette bascule, comme
  * le pouce plus haut : aucune règle `[data-theme]` ici.
  *
  * `--border-neutral-subtlest` (−21) ne se voit pas ; `--border-neutral-bold` (−74) tombe d'un
