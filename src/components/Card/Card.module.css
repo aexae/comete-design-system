@@ -25,6 +25,12 @@
   box-shadow: var(--_elevation);
   color: inherit;
   text-decoration: none;
+  /* Le contenu ne dépasse jamais de l'arrondi (fond d'un en-tête, image, liste pleine
+     largeur). `hidden` sert de repli aux moteurs sans `clip`, qui ne crée pas de zone
+     défilante. Les calques en portail et les panneaux des sélecteurs (couche supérieure)
+     ne sont pas concernés. */
+  overflow: hidden;
+  overflow: clip;
 }
 
 /* Bordure de sélection : par-dessus le contenu, distincte de l'anneau de focus. */
@@ -290,6 +296,13 @@
   transition-property: background-color, box-shadow;
   transition-duration: var(--card-duration-transition);
   transition-timing-function: var(--card-easing-transition);
+}
+
+/* Anneau de focus en `outline` : dessiné hors de la boîte, il n'est pas rogné par
+   `overflow: clip`, ce qu'un FocusRing enfant placé au-dehors serait. */
+.card[data-interactive][data-focus-visible] {
+  outline: var(--border-width-focused) solid var(--border-focused-default);
+  outline-offset: var(--size025);
 }
 
 .card[data-interactive][data-hovered] {

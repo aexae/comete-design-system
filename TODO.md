@@ -1096,3 +1096,23 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
 - [ ] **Plage de MonthPicker** : les champs « Mois AAAA » reposent sur `field-sizing: content`,
       absent de Firefox, où ils se partagent la largeur par `flex`. Le test passe dans les trois
       moteurs, le rendu diffère légèrement.
+
+## Card rognée et panneaux en couche supérieure (09/12/2026, alpha.259)
+
+- [ ] **Moteurs sans API Popover** (Safari et WebView iOS avant 17, Chrome avant 114, Firefox
+      avant 125) : le panneau d'un sélecteur en mode saisie reste positionné en CSS, donc rogné
+      par une `Card`. À arbitrer selon les versions minimales visées par `comete_webapp`.
+- [ ] **Suivi de position limité** : le panneau suit le défilement et le redimensionnement, pas un
+      changement de mise en page survenu pendant qu'il est ouvert (contenu qui se déplie au-dessus).
+- [ ] **Bascule sommaire** : le panneau s'ouvre vers le haut si la place manque dessous. Sans place
+      ni dessus ni dessous, il est coupé par la fenêtre et ne peut plus être atteint par
+      défilement (avant, il allongeait la page). L'animation d'entrée ne s'inverse pas.
+- [ ] **Card, contenu volontairement débordant** : pastille à cheval sur un coin ou anneau de
+      focus extérieur d'un élément collé au bord sont désormais coupés. Vérifier les écrans de
+      `comete_webapp` à la montée de version.
+- [ ] **Card, anneau de focus en `outline`** : écart à la convention `FocusRing`. Le rayon de
+      l'anneau suit celui de la carte au lieu d'une valeur fixe. À valider visuellement par Axel.
+- [ ] **Test du coin rogné dans WebKit** : contrôle par style calculé seulement, le pointage de
+      WebKit ignore l'arrondi. Rendu vérifié une fois par capture, pas par un test durable.
+- [ ] **Autres conteneurs arrondis** (Accordion hors carte, panneaux, listes) : pas de règle
+      commune de rognage, seule `Card` est traitée.

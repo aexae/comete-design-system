@@ -13,6 +13,7 @@ import {
   Tag,
   Cluster,
   Divider,
+  MonthPicker,
 } from "@aexae/comete-design-system/components";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
@@ -448,4 +449,85 @@ export const AllStates: Story = {
       ))}
     </Stack>
   ),
+};
+
+/** Bandeau pleine largeur : le fond s'arrête à l'arrondi de la carte, il ne dépasse pas du coin. */
+export const ClippedContent: Story = {
+  render: () => (
+    <Card appearance="outlined">
+      <div
+        data-testid="bandeau"
+        style={{
+          padding: "var(--space150) var(--space200)",
+          background: "var(--background-neutral-subtlest-default)",
+        }}
+      >
+        <Text weight="medium">Bandeau pleine largeur</Text>
+      </div>
+      <Body title="Contenu rogné" description="Aucun enfant ne dépasse de l'arrondi." />
+    </Card>
+  ),
+  play: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const band = within(canvasElement).getByTestId("bandeau");
+    const card = band.parentElement as HTMLElement;
+    const computed = getComputedStyle(card);
+    void expect(["clip", "hidden"]).toContain(computed.overflowX);
+    void expect(parseFloat(computed.borderTopLeftRadius)).toBeGreaterThan(0);
+
+    // REASON: WebKit rogne bien le coin à l'affichage, mais son pointage ignore l'arrondi
+    // d'un rognage. Le contrôle par pointage ne vaut que pour les autres moteurs.
+    const isWebKit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+    if (isWebKit) return;
+    const box = card.getBoundingClientRect();
+    // Dans le coin, hors de l'arrondi : le bandeau n'y est plus peint.
+    const atCorner = document.elementFromPoint(box.left + 1.5, box.top + 1.5);
+    void expect(band.contains(atCorner)).toBe(false);
+    // Un peu plus loin sur le bord, il l'est bien.
+    const inside = document.elementFromPoint(box.left + box.width / 2, box.top + 6);
+    void expect(band.contains(inside)).toBe(true);
+  },
+};
+
+/** Sélecteur en mode saisie dans une carte : son calendrier sort de la carte sans être rogné. */
+export const WithPicker: Story = {
+  render: () => (
+    <Card appearance="outlined">
+      <div style={{ padding: "var(--space200)" }}>
+        <MonthPicker aria-label="Période" />
+      </div>
+    </Card>
+  ),
+};
+
+export const WithPickerTest: Story = {
+  ...WithPicker,
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("textbox", { name: "Mois" }));
+    const panel = canvasElement.querySelector<HTMLElement>("[data-top-layer]");
+    if (!panel) throw new Error("Le calendrier n'est pas passé dans la couche supérieure.");
+    await expect(panel.matches(":popover-open")).toBe(true);
+
+    const card = canvasElement.querySelector<HTMLElement>("[class*='card']");
+    if (!card) throw new Error("Carte introuvable.");
+    const cardBox = card.getBoundingClientRect();
+    const panelBox = panel.getBoundingClientRect();
+    // Le calendrier dépasse le bas de la carte, et il y est bien peint.
+    await expect(panelBox.bottom).toBeGreaterThan(cardBox.bottom);
+    const below = document.elementFromPoint(
+      panelBox.left + panelBox.width / 2,
+      Math.min(panelBox.bottom, window.innerHeight) - 4
+    );
+    await expect(panel.contains(below)).toBe(true);
+    // Il reste collé sous le champ, à l'épaisseur de bordure près.
+    const field = canvas.getByRole("textbox", { name: "Mois" }).closest("[class*='root']");
+    if (!field) throw new Error("Champ introuvable.");
+    const fieldBox = field.getBoundingClientRect();
+    await expect(Math.abs(panelBox.left - fieldBox.left)).toBeLessThanOrEqual(4);
+    await expect(panelBox.top).toBeGreaterThanOrEqual(fieldBox.bottom - 4);
+    await expect(panelBox.top - fieldBox.bottom).toBeLessThanOrEqual(12);
+
+    await userEvent.keyboard("{Escape}");
+  },
 };
