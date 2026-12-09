@@ -378,45 +378,53 @@ function SingleMonthPicker({
         {isEditable ? (
           /* ---- Mode saisie : inputs mois/année + icône calendrier ---- */
           <div className={styles.content}>
-            <input
-              type="text"
-              inputMode="numeric"
-              className={styles.monthInput}
-              value={
-                monthFocused
-                  ? monthInput
-                  : month !== undefined
-                    ? String(month).padStart(2, "0")
-                    : ""
-              }
-              onChange={(e) => setMonthInput(e.target.value)}
-              onClick={() => !isDisabled && setIsOpen(true)}
-              onFocus={handleMonthInputFocus}
-              onBlur={handleMonthInputBlur}
-              onKeyDown={handleInputKeyDown}
-              disabled={isDisabled}
-              aria-label={month !== undefined ? `Mois : ${formatMonthLong(month, locale)}` : "Mois"}
-              placeholder="MM"
-            />
+            {/* REASON: le gabarit invisible porte le placeholder et donne sa largeur au champ. */}
+            <span className={styles.segment} data-sizer="MM">
+              <input
+                type="text"
+                inputMode="numeric"
+                className={styles.monthInput}
+                value={
+                  monthFocused
+                    ? monthInput
+                    : month !== undefined
+                      ? String(month).padStart(2, "0")
+                      : ""
+                }
+                onChange={(e) => setMonthInput(e.target.value)}
+                onClick={() => !isDisabled && setIsOpen(true)}
+                onFocus={handleMonthInputFocus}
+                onBlur={handleMonthInputBlur}
+                onKeyDown={handleInputKeyDown}
+                disabled={isDisabled}
+                aria-label={
+                  month !== undefined ? `Mois : ${formatMonthLong(month, locale)}` : "Mois"
+                }
+                placeholder="MM"
+              />
+            </span>
 
             <span className={styles.separator} aria-hidden="true">
               /
             </span>
 
-            <input
-              type="text"
-              inputMode="numeric"
-              className={styles.yearInput}
-              value={yearFocused ? yearInput : year !== undefined ? String(year) : ""}
-              onChange={(e) => setYearInput(e.target.value)}
-              onClick={() => !isDisabled && setIsOpen(true)}
-              onFocus={handleYearInputFocus}
-              onBlur={handleYearInputBlur}
-              onKeyDown={handleInputKeyDown}
-              disabled={isDisabled}
-              aria-label={year !== undefined ? `Année : ${year}` : "Année"}
-              placeholder="AAAA"
-            />
+            {/* REASON: le gabarit invisible porte le placeholder et donne sa largeur au champ. */}
+            <span className={[styles.segment, styles.yearSegment].join(" ")} data-sizer="AAAA">
+              <input
+                type="text"
+                inputMode="numeric"
+                className={styles.yearInput}
+                value={yearFocused ? yearInput : year !== undefined ? String(year) : ""}
+                onChange={(e) => setYearInput(e.target.value)}
+                onClick={() => !isDisabled && setIsOpen(true)}
+                onFocus={handleYearInputFocus}
+                onBlur={handleYearInputBlur}
+                onKeyDown={handleInputKeyDown}
+                disabled={isDisabled}
+                aria-label={year !== undefined ? `Année : ${year}` : "Année"}
+                placeholder="AAAA"
+              />
+            </span>
 
             <div className={styles.trailingButtons}>
               {showClear && (

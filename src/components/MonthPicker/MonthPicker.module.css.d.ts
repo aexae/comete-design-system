@@ -11,9 +11,11 @@ declare const styles: {
   readonly "rangeSeparator": string;
   readonly "rangeValue": string;
   readonly "root": string;
+  readonly "segment": string;
   readonly "separator": string;
   readonly "trailingButtons": string;
   readonly "yearInput": string;
+  readonly "yearSegment": string;
 };
 export = styles;
 

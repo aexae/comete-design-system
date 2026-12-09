@@ -265,20 +265,23 @@ function SingleYearPicker({
         {isEditable ? (
           /* ---- Mode saisie : input + icône calendrier ---- */
           <div className={styles.content}>
-            <input
-              type="text"
-              inputMode="numeric"
-              className={styles.yearInput}
-              value={isInputFocused ? inputValue : year !== undefined ? String(year) : ""}
-              onChange={(e) => setInputValue(e.target.value)}
-              onClick={() => !isDisabled && setIsOpen(true)}
-              onFocus={handleInputFocus}
-              onBlur={handleInputBlur}
-              onKeyDown={handleInputKeyDown}
-              disabled={isDisabled}
-              placeholder="AAAA"
-              aria-label={year !== undefined ? `Année : ${year}` : "Année"}
-            />
+            {/* REASON: le gabarit invisible porte le placeholder et donne sa largeur au champ. */}
+            <span className={styles.segment} data-sizer="AAAA">
+              <input
+                type="text"
+                inputMode="numeric"
+                className={styles.yearInput}
+                value={isInputFocused ? inputValue : year !== undefined ? String(year) : ""}
+                onChange={(e) => setInputValue(e.target.value)}
+                onClick={() => !isDisabled && setIsOpen(true)}
+                onFocus={handleInputFocus}
+                onBlur={handleInputBlur}
+                onKeyDown={handleInputKeyDown}
+                disabled={isDisabled}
+                placeholder="AAAA"
+                aria-label={year !== undefined ? `Année : ${year}` : "Année"}
+              />
+            </span>
             <div className={styles.trailingButtons}>
               {showClear && (
                 <Button
@@ -567,41 +570,47 @@ function RangeYearPicker({
         {isEditable ? (
           /* ---- Mode saisie : inputs + icône calendrier ---- */
           <div className={styles.rangeValue}>
-            <input
-              type="text"
-              inputMode="numeric"
-              className={styles.yearInput}
-              value={startFocused ? startInput : startYear !== undefined ? String(startYear) : ""}
-              onChange={(e) => setStartInput(e.target.value)}
-              onClick={() => !isDisabled && setOpenPopover("range")}
-              onFocus={handleStartInputFocus}
-              onBlur={handleStartInputBlur}
-              onKeyDown={handleInputKeyDown}
-              disabled={isDisabled}
-              aria-label={
-                startYear !== undefined ? `Année de début : ${startYear}` : "Année de début"
-              }
-              placeholder="AAAA"
-            />
+            {/* REASON: le gabarit invisible porte le placeholder et donne sa largeur au champ. */}
+            <span className={styles.segment} data-sizer="AAAA">
+              <input
+                type="text"
+                inputMode="numeric"
+                className={styles.yearInput}
+                value={startFocused ? startInput : startYear !== undefined ? String(startYear) : ""}
+                onChange={(e) => setStartInput(e.target.value)}
+                onClick={() => !isDisabled && setOpenPopover("range")}
+                onFocus={handleStartInputFocus}
+                onBlur={handleStartInputBlur}
+                onKeyDown={handleInputKeyDown}
+                disabled={isDisabled}
+                aria-label={
+                  startYear !== undefined ? `Année de début : ${startYear}` : "Année de début"
+                }
+                placeholder="AAAA"
+              />
+            </span>
 
             <span className={styles.rangeSeparator} aria-hidden="true">
               →
             </span>
 
-            <input
-              type="text"
-              inputMode="numeric"
-              className={styles.yearInput}
-              value={endFocused ? endInput : endYear !== undefined ? String(endYear) : ""}
-              onChange={(e) => setEndInput(e.target.value)}
-              onClick={() => !isDisabled && setOpenPopover("range")}
-              onFocus={handleEndInputFocus}
-              onBlur={handleEndInputBlur}
-              onKeyDown={handleInputKeyDown}
-              disabled={isDisabled}
-              aria-label={endYear !== undefined ? `Année de fin : ${endYear}` : "Année de fin"}
-              placeholder="AAAA"
-            />
+            {/* REASON: le gabarit invisible porte le placeholder et donne sa largeur au champ. */}
+            <span className={styles.segment} data-sizer="AAAA">
+              <input
+                type="text"
+                inputMode="numeric"
+                className={styles.yearInput}
+                value={endFocused ? endInput : endYear !== undefined ? String(endYear) : ""}
+                onChange={(e) => setEndInput(e.target.value)}
+                onClick={() => !isDisabled && setOpenPopover("range")}
+                onFocus={handleEndInputFocus}
+                onBlur={handleEndInputBlur}
+                onKeyDown={handleInputKeyDown}
+                disabled={isDisabled}
+                aria-label={endYear !== undefined ? `Année de fin : ${endYear}` : "Année de fin"}
+                placeholder="AAAA"
+              />
+            </span>
 
             <div className={styles.trailingButtons}>
               {showClear && (

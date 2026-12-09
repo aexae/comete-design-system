@@ -1058,3 +1058,15 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
   à l'installation chez les consommateurs.
 - **Builds non reproductibles hors lockfile** : un `pnpm install` sans lockfile prend la dernière
   version publiée, y compris un changement cassant des tokens.
+
+## Placeholders des sélecteurs (09/12/2026, alpha.256)
+
+- [ ] **Test de placeholder limité à MonthPicker et YearPicker** : `expectPlaceholdersToFit`
+      (`storybook/stories/_placeholderFit.ts`) ne mesure que les `input[placeholder]`. Les segments
+      React Aria de DatePicker, TimePicker et WeekPicker ne sont pas mesurés. À étendre si un
+      segment coupé apparaît.
+- [ ] **Largeurs en `ch` à proscrire pour un texte non numérique** : aucune garde ne l'interdit.
+      Une règle dans `src/tokens/` pourrait refuser `width: …ch` sur un champ à placeholder.
+- [ ] **Plage de MonthPicker** : les champs « Mois AAAA » reposent sur `field-sizing: content`,
+      absent de Firefox, où ils se partagent la largeur par `flex`. Le test passe dans les trois
+      moteurs, le rendu diffère légèrement.

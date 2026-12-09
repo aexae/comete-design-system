@@ -163,7 +163,7 @@ function SingleRender({ args }: { args: SingleWeekPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : S{week} / {year}
+        Sélection : {week !== undefined && year !== undefined ? `S${week} / ${year}` : "aucune"}
       </p>
     </div>
   );
@@ -217,7 +217,9 @@ function RangeRender({ args }: { args: RangeWeekPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : S{startWeek}/{startYear} → S{endWeek}/{endYear}
+        Sélection :{" "}
+        {startWeek !== undefined && startYear !== undefined ? `S${startWeek}/${startYear}` : "…"} →{" "}
+        {endWeek !== undefined && endYear !== undefined ? `S${endWeek}/${endYear}` : "…"}
       </p>
     </div>
   );
