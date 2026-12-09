@@ -89,7 +89,9 @@ export interface TagProps {
 /**
  * Tag — Comète Design System
  *
- * Étiquette compacte pour catégoriser, filtrer ou identifier du contenu.
+ * Étiquette compacte qui qualifie un élément par un statut, une catégorie ou un mot-clé,
+ * éventuellement retirable. Pas pour un compteur ou une notification (Badge) ni pour une action (Button).
+ *
  * Supporte 11 couleurs × 3 apparences × 2 formes.
  *
  * Deux familles de couleurs, à ne pas mélanger (ADR 0002) :

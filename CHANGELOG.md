@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation
+
+- **Tag** : description d’usage selon la règle des composants (JSDoc, story, Figma). Le Tag sort de la
+  liste `PENDING` de `descriptions.test.ts` : tous les composants sont désormais couverts.
+
 ### Modifié (alpha.252)
 
 - **Surfaces sombres, tokens 0.82.0** : valeurs revues dans Figma. En sombre, la page
