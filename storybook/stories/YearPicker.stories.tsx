@@ -9,6 +9,7 @@ import type {
 } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { expectPlaceholdersToFit } from "./_placeholderFit";
 
 // -----------------------------------------------------------------------
 // Figma
@@ -136,7 +137,7 @@ function SingleRender({ args }: { args: SingleYearPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : {year}
+        Sélection : {year ?? "aucune"}
       </p>
     </div>
   );
@@ -178,7 +179,7 @@ function RangeRender({ args }: { args: RangeYearPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : {startYear} → {endYear}
+        Sélection : {startYear ?? "…"} → {endYear ?? "…"}
       </p>
     </div>
   );
@@ -200,6 +201,19 @@ export const Default: Story = {
   render: ControlledRender,
   parameters: {
     design: { type: "figma", url: figmaUrl("3370:6839") },
+  },
+};
+
+/** Champ vide : le placeholder doit tenir en entier, en simple comme en plage. */
+export const Empty: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
+      <YearPicker aria-label="Simple" />
+      <YearPicker aria-label="Plage" isRange />
+    </div>
+  ),
+  play: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    expectPlaceholdersToFit(canvasElement);
   },
 };
 

@@ -9,6 +9,7 @@ import type {
 } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { expectPlaceholdersToFit } from "./_placeholderFit";
 
 // -----------------------------------------------------------------------
 // Figma
@@ -166,7 +167,10 @@ function SingleRender({ args }: { args: SingleMonthPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : {String(month).padStart(2, "0")}/{year}
+        Sélection :{" "}
+        {month !== undefined && year !== undefined
+          ? `${String(month).padStart(2, "0")}/${year}`
+          : "aucune"}
       </p>
     </div>
   );
@@ -221,8 +225,14 @@ function RangeRender({ args }: { args: RangeMonthPickerProps }) {
           color: "var(--text-neutral-subtlest-default)",
         }}
       >
-        Sélection : {String(startMonth).padStart(2, "0")}/{startYear} →{" "}
-        {String(endMonth).padStart(2, "0")}/{endYear}
+        Sélection :{" "}
+        {startMonth !== undefined && startYear !== undefined
+          ? `${String(startMonth).padStart(2, "0")}/${startYear}`
+          : "…"}{" "}
+        →{" "}
+        {endMonth !== undefined && endYear !== undefined
+          ? `${String(endMonth).padStart(2, "0")}/${endYear}`
+          : "…"}
       </p>
     </div>
   );
@@ -244,6 +254,19 @@ export const Default: Story = {
   render: ControlledRender,
   parameters: {
     design: { type: "figma", url: figmaUrl("3363:12640") },
+  },
+};
+
+/** Champ vide : le placeholder doit tenir en entier, en simple comme en plage. */
+export const Empty: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
+      <MonthPicker aria-label="Simple" />
+      <MonthPicker aria-label="Plage" isRange />
+    </div>
+  ),
+  play: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    expectPlaceholdersToFit(canvasElement);
   },
 };
 

@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.256)
+
+- **MonthPicker, YearPicker, placeholder coupé** : en mode saisie, le placeholder « MM » (et
+  « AAAA ») était rogné. La largeur du champ était exprimée en `ch`, unité calée sur le chiffre
+  « 0 », plus étroit que les capitales. Chaque champ est maintenant dimensionné par un gabarit
+  invisible qui reprend son placeholder (`.segment`, `data-sizer`). Story `Empty` ajoutée aux
+  deux composants, avec un test de mesure joué dans Chromium, WebKit et Firefox.
+- **Stories MonthPicker, YearPicker, WeekPicker** : le libellé « Sélection » n'affiche plus
+  `undefined` quand le champ est vidé.
+
 ### Storybook
 
 - **Icon Explorer et ID Omnis** : le volet de détail affiche les ID Omnis de l’icône. Une recherche

@@ -32,11 +32,35 @@
   min-width: 0;
 }
 
+/* Segment de saisie : un gabarit invisible reprend le placeholder et fixe la largeur
+   du champ. REASON: une largeur en `ch` est calée sur le chiffre « 0 », plus étroit que
+   les capitales du placeholder, qui se retrouvait coupé. */
+.segment {
+  display: inline-grid;
+  flex-shrink: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-ui-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xs);
+  letter-spacing: var(--letter-spacing-negative-tight);
+}
+
+.segment::after {
+  content: attr(data-sizer);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.segment > input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+}
+
 /* Input année (mode saisie) */
-/* width 4.75ch : 1ch est calé sur "0", mais "AAAA" majuscule est plus large
-   que "0000". 4.75ch laisse "AAAA" lisible sans couper. */
 .yearInput {
-  width: 4.75ch;
   border: none;
   outline: none;
   background: transparent;
