@@ -1,5 +1,18 @@
 # TODO
 
+## Icon Explorer : icônes absentes du fichier Figma (2026-12-09)
+
+- [ ] 28 icônes du paquet (comete-icons 0.15.0) n’ont pas de `Icon/<Nom>` dans le cadre 1:965 du
+      fichier Comète icons : AwardStar, CalendarProfile, CollapseAll, CollapseContent, DarkMode,
+      DeployedCode, Event, EventNote, ExpandLess, ExpandMore, Inbox, Label, License, LightMode,
+      LocationChip, MyLocation, NoteAdd, NotificationsOff, QuickReference, RestoreFromTrash,
+      RocketLaunch, SearchOff, Share, Shield, TaskAlt, Timelapse, UnfoldLess, UnfoldMore. Leur
+      bouton Figma ouvre la page des icônes. À recréer dans Figma ou à retirer du paquet.
+- [ ] Inversement, `Icon/Empty`, `Icon/Privacy` et `Icon/Unused` sont visibles dans Figma mais
+      absentes du paquet : lancer la synchro de comete-icons si elles sont validées.
+- [ ] `_iconFigmaNodes.ts` se périme quand des icônes sont ajoutées ou déplacées dans Figma :
+      relancer `pnpm figma:icon-nodes` avec chaque bump de comete-icons.
+
 ## Calques : double contour à harmoniser (2026-12-09, alpha.254, tokens 0.83.0)
 
 - ~~**Panneaux des sélecteurs (Date, Time, Week, Month, Year) et Spotlight**~~ : FAIT en alpha.255 (surface du Popover). Note d’origine : contour extérieur
