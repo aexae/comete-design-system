@@ -15,6 +15,11 @@ describe("PopoverPanel", () => {
     expect(panel.className).toContain(popoverSurfaceClassName);
   });
 
+  it("should enter with the Popover motion when it mounts", () => {
+    render(<PopoverPanel data-testid="panel" />);
+    expect(screen.getByTestId("panel").className).toContain("motionOnMount");
+  });
+
   it("should keep the className passed by the consumer", () => {
     render(<PopoverPanel data-testid="panel" className="calendar" />);
     expect(screen.getByTestId("panel").className).toContain("calendar");

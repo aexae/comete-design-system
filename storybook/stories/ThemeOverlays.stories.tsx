@@ -1,5 +1,15 @@
 // Thème de bloc et calques flottants — matrice de tests en navigateur
-import { Button, ModalDialog, Popup, Theme } from "@aexae/comete-design-system/components";
+import {
+  Button,
+  DatePicker,
+  ModalDialog,
+  MonthPicker,
+  Popup,
+  Theme,
+  TimePicker,
+  WeekPicker,
+  YearPicker,
+} from "@aexae/comete-design-system/components";
 import { BrandProvider } from "@aexae/comete-design-system/providers";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
@@ -440,5 +450,102 @@ export const LiveSwitchTest: Story = {
     await expect(token(overlay, "--surface-overlay-default")).not.toBe(darkSurface);
 
     await closeOverlays([overlay]);
+  },
+};
+
+// -----------------------------------------------------------------------
+// Sélecteurs en mode éditable : panneau rendu sur place
+
+/**
+ * En mode éditable, les sélecteurs rendent leur panneau (`PopoverPanel`) sur place, dans le
+ * bloc, pour garder le focus dans le champ. Il n'est pas un calque thémé : il hérite du bloc par
+ * le CSS. La matrice ne le voit pas, d'où cette situation dédiée.
+ */
+const EDITABLE_PICKERS: { name: string; render: () => ReactElement; open: string }[] = [
+  {
+    name: "DatePicker",
+    render: () => <DatePicker aria-label="Date" />,
+    open: "Ouvrir le calendrier",
+  },
+  {
+    name: "TimePicker",
+    render: () => <TimePicker aria-label="Heure" />,
+    open: "Ouvrir le sélecteur d'heure",
+  },
+  {
+    name: "MonthPicker",
+    render: () => <MonthPicker aria-label="Mois" />,
+    open: "Ouvrir le sélecteur de mois",
+  },
+  {
+    name: "WeekPicker",
+    render: () => <WeekPicker aria-label="Semaine" />,
+    open: "Ouvrir le sélecteur de semaine",
+  },
+  {
+    name: "YearPicker",
+    render: () => <YearPicker aria-label="Année" />,
+    open: "Ouvrir le sélecteur d'années",
+  },
+];
+
+export const EditablePickers: Story = {
+  name: "Sélecteurs éditables, panneau rendu sur place",
+  args: { mode: "dark" },
+  globals: { theme: "light" },
+  render: () => (
+    <Block mode="dark">
+      <div style={{ display: "grid", gap: "var(--space400)", width: "100%" }}>
+        {EDITABLE_PICKERS.map((picker) => (
+          <div key={picker.name} data-testid={`picker-${picker.name}`}>
+            {picker.render()}
+          </div>
+        ))}
+        {/* Témoins : la surface du popover dans le bloc, et sur la page. */}
+        <span data-testid="block-probe" style={{ background: "var(--popover-color-surface)" }} />
+      </div>
+    </Block>
+  ),
+};
+
+export const EditablePickersTest: Story = {
+  ...EditablePickers,
+  name: "Sélecteurs éditables, panneau rendu sur place (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const block = canvas.getByTestId("scope-block");
+    const blockSurface = getComputedStyle(canvas.getByTestId("block-probe")).backgroundColor;
+    const pageProbe = document.createElement("span");
+    pageProbe.style.background = "var(--popover-color-surface)";
+    document.body.append(pageProbe);
+    const pageSurface = getComputedStyle(pageProbe).backgroundColor;
+    pageProbe.remove();
+    await expect(blockSurface).not.toBe(pageSurface);
+
+    const radius = token(block, "--popover-radius");
+    for (const picker of EDITABLE_PICKERS) {
+      const scope = canvas.getByTestId(`picker-${picker.name}`);
+      const before = new Set(scope.querySelectorAll("*"));
+      await userEvent.click(within(scope).getByRole("button", { name: picker.open }));
+
+      // Le panneau : nouvel élément du sélecteur, arrondi au rayon du popover.
+      const panel = await waitFor(() => {
+        const found = [...scope.querySelectorAll<HTMLElement>("*")].find(
+          (element) =>
+            !before.has(element) && getComputedStyle(element).borderTopLeftRadius === radius
+        );
+        if (!found) throw new Error(`${picker.name} : aucun panneau ouvert`);
+        return found;
+      });
+      await expect(block).toContainElement(panel);
+      await expect(getComputedStyle(panel).backgroundColor).toBe(blockSurface);
+      await expect(getComputedStyle(panel).colorScheme).toBe("dark");
+
+      // Fermeture : Échap, ou un clic hors du sélecteur.
+      await userEvent.keyboard("{Escape}");
+      if (panel.isConnected) await userEvent.click(block);
+      await waitFor(() => expect(panel.isConnected).toBe(false));
+    }
   },
 };

@@ -9,7 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Modifié (alpha.257)
+### Modifié (alpha.258)
+
+- **Popover, mouvement sur tokens** : entrée en `--duration-normal` et `--easing-entrance`, sortie
+  en `--duration-fast` et `--easing-exit`, au lieu de 150 et 100 ms en dur. Le calque glisse de
+  `--space050` depuis le côté de son déclencheur (`data-placement` : au-dessus, il monte). Aucune
+  animation sous `prefers-reduced-motion: reduce`.
+- **Panneaux des sélecteurs en mode éditable** : ils entrent avec le même mouvement que le
+  Popover. Une story de test vérifie dans les trois moteurs qu'ils prennent la surface et le
+  thème du bloc.
 
 - **BrandProvider, texte du Button contained brand** : le texte est choisi par contraste sur le fond
   de marque généré, dans chaque thème. Il garde le texte clair (`text-on-dark-surface`) s'il atteint

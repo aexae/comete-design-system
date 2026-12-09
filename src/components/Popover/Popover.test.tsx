@@ -64,6 +64,24 @@ describe("Popover", () => {
       expect(dialog.closest("[class*='popover']")).toHaveClass("custom");
     });
   });
+
+  describe("surface et mouvement", () => {
+    it("should carry the shared surface and its enter and exit motion", async () => {
+      renderPopover();
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      const popover = screen.getByRole("dialog").closest("[class*='popover']");
+      expect(popover).toHaveClass("surface", "motion");
+    });
+
+    it("should declare no duration and no easing outside the tokens", () => {
+      const css = ["Popover.module.css", "PopoverSurface.module.css"]
+        .map((file) => readFileSync(new URL(file, import.meta.url), "utf8"))
+        .join("\n");
+      expect(css).not.toMatch(/\d+m?s\b/);
+      expect(css).not.toMatch(/\bease(-in|-out|-in-out)?\b/);
+      expect(css).toMatch(/prefers-reduced-motion: reduce/);
+    });
+  });
 });
 
 describe("Popover — zone défilante", () => {

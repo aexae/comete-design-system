@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-09 : Popover terminé avant de passer au suivant
+
+- **Décision** (Axel) : finir un composant sans laisser de dette avant d'en ouvrir un autre.
+- **Mouvement** : primitives `--duration-*` et `--easing-*`, sans token de composant (aucune
+  valeur propre au Popover). Entrée 200 ms (« transitions courantes d'un composant »), sortie
+  100 ms. Le pas de glissement suit `data-placement`, car un calque retourné au-dessus de son
+  déclencheur glissait jusque-là vers le haut, loin de lui.
+- **Figma** : le padding d'une instance de ❖ Popover se pose sur le `wrapper` (sous le filet
+  intérieur), jamais sur le cadre, sinon le filet s'écarte du contour extérieur avec le même
+  rayon et le double contour n'est plus concentrique.
+
 ## 2026-12-09 : texte du Button contained brand calculé sur le fond client
 
 - **Décision** (Axel) : la couleur du texte et de l'icône du Button contained brand se calcule

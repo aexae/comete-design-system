@@ -28,14 +28,7 @@
   overflow: hidden;
   outline: none;
 
-  /* React Aria popover enter/exit animation */
-  &[data-entering] {
-    animation: popover-fade-in 150ms ease-out;
-  }
-
-  &[data-exiting] {
-    animation: popover-fade-out 100ms ease-in;
-  }
+  /* Entrée et sortie : PopoverSurface.module.css (`.motion`). */
 }
 
 /* Colonne flex, UNIQUEMENT quand le popover porte une zone défilante : elle
@@ -57,28 +50,4 @@
 /* Match trigger width — le popover prend la largeur de son trigger */
 .matchTriggerWidth {
   width: var(--trigger-width);
-}
-
-@keyframes popover-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes popover-fade-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
