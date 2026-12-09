@@ -1579,3 +1579,13 @@ dans `storybook/`. La peer dependency passe de `^0.68.0` à `>=0.74.0`.
 resté épinglé en 0.73.0 et n'aurait pas eu `--page-bar-color-subtitle`. La peer `^0.68.0` laissait
 une appli en 0.68 sans couleur de sous-titre ; `>=` plutôt que `^`, car en 0.x `^` bloque sur la
 mineure (même règle que dans comete-icons).
+
+## 2026-12-09 — Surfaces sombres revues dans Figma (tokens 0.82.0)
+
+**Décision** : le DS passe aux tokens 0.82.0 (alpha.252, peer `>=0.82.0`). Aucun CSS Module ne
+change : les composants lisent déjà `--surface-*`.
+
+**Contexte / raison** : Axel a mis à jour les variables de surface et de gris dans Figma et
+demande de les reporter. En sombre, `surface.default`, `surface.sunken.default` et
+`surface.raise.default` changent d’alias, et la primitive `dark-grey.solid.200` (overlay) s’éclaircit.
+Détail dans le DECISIONS des tokens.

@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.252)
+
+- **Surfaces sombres, tokens 0.82.0** : valeurs revues dans Figma. En sombre, la page
+  (`--surface-default`) passe à #1d1d1f, le creux (`--surface-sunken-default`) à #18181a, le
+  surélevé (`--surface-raise-default`) à #303134 et les calques (`--surface-overlay-default`) à
+  #26272a. Le clair ne change pas. Peer `>=0.82.0`.
+
 ### Modifié (alpha.251)
 
 - **Drawer, coins** : les drawers left et right n'ont plus de coins arrondis. Le drawer bottom
