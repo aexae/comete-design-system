@@ -4,9 +4,9 @@
 // Principe : la teinte (H) et la chroma (C) viennent du client ; la luminosité (L)
 // de chaque palier est **fixée par le DS** (normalisée par rôle), avec clamp de gamut.
 // En clair, le contraste des fonds `bold` (palier 700, texte inversé 5,3:1) avec le texte
-// inversé est ainsi garanti par construction. En sombre, `bold` est en 600/500/400 et `boldest`
-// en 200/100/50 (tokens 0.52.0) : voir le TODO des tokens pour le contraste du texte sur `bold`
-// sombre, encore à arbitrer.
+// inversé est ainsi garanti par construction. En sombre, `bold` est en 700/600/500 et `boldest`
+// en 200/100/50, comme la famille `comete-*` des tokens. Le texte du Button contained brand
+// est choisi par contraste sur le fond généré (`brandForeground`).
 
 import { hexToRgb, oklchToHex, rgbToOklch } from "./oklch.js";
 
@@ -71,6 +71,12 @@ const TEXT_DARK: Record<Level, Triple> = {
   bold: [400, 300, 200],
   boldest: [300, 200, 100],
 };
+// `text-brand` en sombre : le niveau boldest monte d'un palier par rapport aux textes
+// posés sur une surface sombre fixe (`text-on-dark-surface-brand`), comme `text-comete`.
+const TEXT_BRAND_DARK: Record<Level, Triple> = {
+  ...TEXT_DARK,
+  boldest: [200, 100, 50],
+};
 
 // Valeurs fixes dans les deux thèmes : on-dark-surface reprend le sombre, on-light-surface le clair.
 const ON_SURFACE: Record<string, Stop> = {
@@ -88,7 +94,7 @@ const LIGHT_MAP: Record<string, Stop> = {
   ...states("background-brand-bold", [700, 800, 900]),
   ...states("background-brand-boldest", [800, 900, 950]),
   "border-brand-subtle": 200,
-  "border-brand-bold": 900,
+  "border-brand-bold": 700,
   "border-brand-boldest": 950,
   "icon-brand": 800,
   ...textGrid("text-brand", TEXT_LIGHT),
@@ -98,15 +104,21 @@ const LIGHT_MAP: Record<string, Stop> = {
 const DARK_MAP: Record<string, Stop> = {
   ...states("background-brand-subtlest", [900, 800, 700]),
   ...states("background-brand-subtle", [800, 700, 600]),
-  ...states("background-brand-bold", [600, 500, 400]),
+  ...states("background-brand-bold", [700, 600, 500]),
   ...states("background-brand-boldest", [200, 100, 50]),
   "border-brand-subtle": 800,
   "border-brand-bold": 100,
   "border-brand-boldest": 50,
   "icon-brand": 200,
-  ...textGrid("text-brand", TEXT_DARK),
+  ...textGrid("text-brand", TEXT_BRAND_DARK),
   ...ON_SURFACE,
 };
+
+/**
+ * Paliers de la rampe par token, en clair et en sombre. Exportés pour le test qui les
+ * compare à la famille `comete-*` des tokens (pas d'export public).
+ */
+export const BRAND_STOPS = { light: LIGHT_MAP, dark: DARK_MAP } as const;
 
 export interface BrandTheme {
   /** { "--background-brand-bold-default": "#…", … } pour le thème clair. */
@@ -131,6 +143,65 @@ export function generateBrandTheme(seedHex: string): BrandTheme {
     return out;
   };
   return { light: apply(LIGHT_MAP), dark: apply(DARK_MAP) };
+}
+
+// -----------------------------------------------------------------------
+// Texte et icône du Button contained brand, choisis par contraste sur le fond généré.
+
+/**
+ * Textes candidats posés sur un fond `brand-bold`, avec leur valeur (identique dans les
+ * deux thèmes). Un test vérifie que ces valeurs suivent les tokens.
+ */
+export const BRAND_FOREGROUND_CANDIDATES = [
+  { token: "--text-on-dark-surface-neutral-boldest-default", value: "#ffffff" },
+  { token: "--text-on-light-surface-neutral-boldest-default", value: "#252a2c" },
+] as const;
+
+/** Token de composant surchargé : le texte du Button contained brand (l'icône le suit). */
+export const BRAND_FOREGROUND_TOKEN = "--button-color-contained-brand-text-default";
+
+/** Contraste minimal visé pour un libellé de bouton (WCAG 1.4.3, texte courant). */
+const MIN_TEXT_CONTRAST = 4.5;
+
+const luminance = (hex: string): number => {
+  const lin = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const { r, g, b } = hexToRgb(hex);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+
+/** Rapport de contraste WCAG entre deux couleurs HEX opaques. */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const BOLD_BACKGROUNDS = STATES.map((state) => `--background-brand-bold-${state}`);
+
+/**
+ * Choisit le texte du Button contained brand pour un thème généré : le texte clair (valeur
+ * des tokens) s'il atteint 4,5:1 sur les trois états du fond, sinon le candidat dont le
+ * contraste le plus faible sur ces trois états est le plus haut.
+ */
+function pickForeground(colors: Record<string, string>): string {
+  const backgrounds = BOLD_BACKGROUNDS.map((name) => colors[name]!);
+  const scored = BRAND_FOREGROUND_CANDIDATES.map((candidate) => ({
+    token: candidate.token,
+    min: Math.min(...backgrounds.map((bg) => contrastRatio(candidate.value, bg))),
+  }));
+  const preferred = scored[0]!;
+  if (preferred.min >= MIN_TEXT_CONTRAST) return preferred.token;
+  return scored.reduce((best, next) => (next.min > best.min ? next : best)).token;
+}
+
+/**
+ * Surcharges des tokens de composant dont la couleur dépend du fond de marque généré :
+ * le texte du Button contained brand pointe vers le token de texte le plus lisible.
+ */
+export function brandForeground(theme: BrandTheme): BrandTheme {
+  return {
+    light: { [BRAND_FOREGROUND_TOKEN]: `var(${pickForeground(theme.light)})` },
+    dark: { [BRAND_FOREGROUND_TOKEN]: `var(${pickForeground(theme.dark)})` },
+  };
 }
 
 const block = (selector: string, vars: Record<string, string>): string => {
@@ -169,7 +240,10 @@ export interface BrandThemeCssOptions {
  */
 export function brandThemeToCss(seedHex: string, options: BrandThemeCssOptions = {}): string {
   const scope = options.scope ?? ":root";
-  const { light, dark } = generateBrandTheme(seedHex);
+  const theme = generateBrandTheme(seedHex);
+  const foreground = brandForeground(theme);
+  const light = { ...theme.light, ...foreground.light };
+  const dark = { ...theme.dark, ...foreground.dark };
 
   if (scope === ":root") {
     return [

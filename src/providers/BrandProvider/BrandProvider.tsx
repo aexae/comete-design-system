@@ -31,6 +31,9 @@ export interface BrandProviderProps {
  * </BrandProvider>
  * ```
  *
+ * Le texte du Button contained brand est choisi par contraste sur le fond généré, dans
+ * chaque thème : texte clair s'il atteint 4,5:1, sinon le plus lisible (`brandForeground`).
+ *
  * Le `<style>` est rendu dans l'arbre (SSR-safe). La génération est pure et
  * mémoïsée par `seed`/`name`. Une couleur HEX invalide est ignorée (aucun override).
  *

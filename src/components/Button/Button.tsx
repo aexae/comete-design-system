@@ -118,6 +118,9 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
     if (color === "warning") return "on-light-surface";
     // critical bold stays red 600 in both themes — needs fixed white icons
     if (color === "critical") return "on-dark-surface";
+    // brand : même texte clair fixe que le token par défaut. Sous BrandProvider, l'icône suit
+    // le texte choisi par contraste (Button.module.css, `.contained.brand .icon > svg`).
+    if (color === "brand") return "on-dark-surface";
     // Every other color except default renders a bold background with inverted text
     return color === "default" ? "default" : "inverted";
   }

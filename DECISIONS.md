@@ -2,6 +2,23 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-09 : texte du Button contained brand calculé sur le fond client
+
+- **Décision** (Axel) : la couleur du texte et de l'icône du Button contained brand se calcule
+  d'après le fond de marque du client et prend le token adapté.
+- **Mise en œuvre** : `BrandProvider` choisit entre `text-on-dark-surface-neutral-boldest-default`
+  et `text-on-light-surface-neutral-boldest-default`. Le texte clair est gardé s'il atteint 4,5:1
+  sur les trois états du fond, sinon le candidat au meilleur contraste minimal l'emporte. Aucun
+  token créé : la surcharge porte sur `--button-color-contained-brand-text-default`, et l'icône
+  hérite du texte (les tokens d'icône on-dark et on-light ont les mêmes valeurs).
+- **Raison** : avec `brand` sur le bouton principal (ButtonGroup, alpha.253), la lisibilité du CTA ne
+  doit pas dépendre de la couleur du client.
+
+## 2026-12-09 : `_❖ ButtonSquare` et Link
+
+- **Décision** (Axel) : le renommage `_❖ ButtonSquare` dans Figma ne pose pas de problème. Link ne
+  consomme pas ce DS, qui reste un outil pour les designers.
+
 ## 2026-12-08 : story « Menu ouvert » pour QuickActionsMenu
 
 - **Décision** (Axel) : sa story de test étant masquée, QuickActionsMenu gagne une story visible

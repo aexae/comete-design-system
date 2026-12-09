@@ -9,6 +9,19 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.257)
+
+- **BrandProvider, texte du Button contained brand** : le texte est choisi par contraste sur le fond
+  de marque généré, dans chaque thème. Il garde le texte clair (`text-on-dark-surface`) s'il atteint
+  4,5:1 au repos, au survol et à l'appui, sinon il prend le plus lisible des deux
+  (`text-on-light-surface` sur un fond clair). `BrandProvider` surcharge pour cela
+  `--button-color-contained-brand-text-default`, et l'icône du bouton suit le texte. Nouvelles
+  fonctions exportées `brandForeground` et `contrastRatio`.
+- **Générateur de marque resynchronisé avec les tokens** : `border-brand-bold` clair en palier 700
+  (était 900), `background-brand-bold` sombre en 700, 600 et 500 (était 600, 500 et 400),
+  `text-brand-boldest` sombre en 200, 100 et 50 (était 300, 200 et 100). Un test compare désormais
+  chaque palier du générateur à la famille `comete-*` des tokens.
+
 ### Corrigé (alpha.256)
 
 - **MonthPicker, YearPicker, placeholder coupé** : en mode saisie, le placeholder « MM » (et

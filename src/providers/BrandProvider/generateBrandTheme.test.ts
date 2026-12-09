@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { hexToRgb, oklchToHex, rgbToHex, rgbToOklch } from "./oklch";
-import { brandThemeToCss, generateBrandTheme } from "./generateBrandTheme";
+import {
+  BRAND_FOREGROUND_CANDIDATES,
+  BRAND_FOREGROUND_TOKEN,
+  BRAND_STOPS,
+  brandForeground,
+  brandThemeToCss,
+  contrastRatio,
+  generateBrandTheme,
+} from "./generateBrandTheme";
 import { readDeprecatedTokens, readTokenValues } from "../../tokens/cssTokens.testUtils";
 
 const HEX = /^#[0-9a-f]{6}$/;
@@ -68,7 +76,7 @@ describe("generateBrandTheme", () => {
   it("should push boldest further from the surface than bold in both themes", () => {
     const theme = generateBrandTheme("#1e3661");
     // Clair : boldest (800) plus sombre que bold (700). Sombre (tokens 0.52.0) : boldest
-    // (200) plus clair que bold (600).
+    // (200) plus clair que bold (700).
     expect(lightnessOf(theme.light["--background-brand-boldest-default"]!)).toBeLessThan(
       lightnessOf(theme.light["--background-brand-bold-default"]!)
     );
@@ -79,14 +87,91 @@ describe("generateBrandTheme", () => {
 
   it("should invert lightness roles between light and dark themes", () => {
     const theme = generateBrandTheme("#1e3661");
-    // bold est sombre en clair, clair en sombre.
-    expect(lightnessOf(theme.dark["--background-brand-bold-default"]!)).toBeGreaterThan(
-      lightnessOf(theme.light["--background-brand-bold-default"]!)
+    // bold part du même palier (700) dans les deux thèmes, puis fonce en clair au survol et
+    // à l'appui (800, 900) et s'éclaircit en sombre (600, 500).
+    expect(lightnessOf(theme.dark["--background-brand-bold-pressed"]!)).toBeGreaterThan(
+      lightnessOf(theme.light["--background-brand-bold-pressed"]!)
     );
   });
 
   it("should throw on an invalid seed", () => {
     expect(() => generateBrandTheme("not-a-color")).toThrow();
+  });
+
+  // REASON: un composant rendu en `brand` sans BrandProvider doit rendre comme en `comete`,
+  // et la marque générée doit suivre les mêmes paliers. Les tokens brand valent par défaut le
+  // bleu Comète : chaque token doit valoir le palier comete-blue que le générateur lui donne.
+  it.each(["light", "dark"] as const)(
+    "should map each brand token to the comete-blue stop of the tokens (%s)",
+    (mode) => {
+      const values = readTokenValues(mode);
+      const drift = Object.entries(BRAND_STOPS[mode])
+        .filter(([name, stop]) => values.get(`--${name}`) !== values.get(`--comete-blue-${stop}`))
+        .map(([name, stop]) => `--${name}: générateur ${stop}, tokens ${values.get(`--${name}`)}`);
+      expect(drift).toEqual([]);
+    }
+  );
+});
+
+describe("brandForeground", () => {
+  it.each(["light", "dark"] as const)(
+    "should keep the candidate values in sync with the tokens (%s)",
+    (mode) => {
+      const values = readTokenValues(mode);
+      for (const candidate of BRAND_FOREGROUND_CANDIDATES) {
+        expect(values.get(candidate.token)).toBe(candidate.value);
+      }
+      expect(values.has(BRAND_FOREGROUND_TOKEN)).toBe(true);
+    }
+  );
+
+  const minContrast = (fg: string, colors: Record<string, string>): number =>
+    Math.min(
+      ...["default", "hovered", "pressed"].map((state) =>
+        contrastRatio(fg, colors[`--background-brand-bold-${state}`]!)
+      )
+    );
+  const valueOf = (ref: string): string =>
+    BRAND_FOREGROUND_CANDIDATES.find((c) => `var(${c.token})` === ref)!.value;
+
+  it.each(["#1e3661", "#ff6a00", "#ffd400", "#00a86b", "#c0392b", "#7b2cbf", "#9ad1ff"])(
+    "should pick the light text when it reaches 4.5:1, else the most readable one (%s)",
+    (seed) => {
+      const theme = generateBrandTheme(seed);
+      const fg = brandForeground(theme);
+      for (const mode of ["light", "dark"] as const) {
+        const chosen = valueOf(fg[mode][BRAND_FOREGROUND_TOKEN]!);
+        const [light, dark] = BRAND_FOREGROUND_CANDIDATES.map((c) =>
+          minContrast(c.value, theme[mode])
+        );
+        if (light! >= 4.5) expect(chosen).toBe(BRAND_FOREGROUND_CANDIDATES[0].value);
+        else expect(minContrast(chosen, theme[mode])).toBe(Math.max(light!, dark!));
+      }
+    }
+  );
+
+  it("should switch to the dark text on a light brand background", () => {
+    // Fonds posés à la main : le choix lit le fond reçu, quelle que soit sa génération.
+    const bold = (hexes: [string, string, string]): Record<string, string> => ({
+      "--background-brand-bold-default": hexes[0],
+      "--background-brand-bold-hovered": hexes[1],
+      "--background-brand-bold-pressed": hexes[2],
+    });
+    const fg = brandForeground({
+      light: bold(["#1e3661", "#172a4b", "#101e36"]),
+      dark: bold(["#ffe066", "#ffd84a", "#ffcf2e"]),
+    });
+    expect(fg.light[BRAND_FOREGROUND_TOKEN]).toBe(
+      "var(--text-on-dark-surface-neutral-boldest-default)"
+    );
+    expect(fg.dark[BRAND_FOREGROUND_TOKEN]).toBe(
+      "var(--text-on-light-surface-neutral-boldest-default)"
+    );
+  });
+
+  it("should compute the WCAG ratio", () => {
+    expect(contrastRatio("#ffffff", "#000000")).toBeCloseTo(21, 5);
+    expect(contrastRatio("#777777", "#777777")).toBeCloseTo(1, 5);
   });
 });
 
@@ -136,6 +221,14 @@ describe("brandThemeToCss", () => {
     expect(css).toContain(
       `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) ${ACME}:not([data-theme]) {`
     );
+  });
+
+  it("should emit the contained brand button text in every block", () => {
+    const css = brandThemeToCss("#1e3661", { scope: ACME });
+    const counts = [
+      ...css.matchAll(/--button-color-contained-brand-text-default: var\(--text-on-/g),
+    ];
+    expect(counts.length).toBe(4);
   });
 
   it("should emit the same brand tokens in every block", () => {
