@@ -1,5 +1,21 @@
 # TODO
 
+## Surfaces sombres revues dans Figma (2026-12-09, alpha.252, tokens 0.82.0)
+
+- **Card plus claire que les calques en sombre** : `surface.raise.default` (#303134) est plus clair
+  que `surface.overlay.default` (#26272a). Une Card sur la page ressort davantage qu’un Popover, un
+  Menu ou un Drawer, et un Drawer ouvert au-dessus de cartes paraît en retrait. À arbitrer dans
+  Figma (TODO des tokens).
+- **Ombre de défilement invisible sur la page sombre** : `background.scroll-shadow.default` sombre
+  égale désormais `surface.default` sombre (ScrollArea, Table, zones défilantes posées sur la page).
+- **À vérifier visuellement en sombre** : InputContainer et champs (`background.field.default`
+  #252a2c, désormais plus clair que la page), SideNav, PageBar, Table, Card, Drawer.
+
+## Figma : Drawer, exemples manquants (2026-12-09)
+
+- Le mode inline (filet côté contenu seul, sans ombre, ni coins, ni marge) et la pile de drawers
+  (recul de 10 px et voile de 25 % par niveau) ne sont pas représentés sur la page ❖ Drawer.
+
 ## Storybook : play functions visibles (2026-12-07)
 
 - FAIT : play functions qui manipulent la story passées dans des stories de test masquées
