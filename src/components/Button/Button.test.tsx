@@ -109,7 +109,7 @@ describe("Button", () => {
 
   describe("couleur des icônes", () => {
     it.each([
-      ["contained", "brand", "inverted"],
+      ["contained", "brand", "on-dark-surface"],
       ["contained", "accent-teal", "inverted"],
       ["contained", "warning", "on-light-surface"],
       ["contained", "critical", "on-dark-surface"],

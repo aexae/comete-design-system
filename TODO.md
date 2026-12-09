@@ -61,10 +61,24 @@
   `❖ PageBar` compact menu. Les masters orphelins `❖ PageHeader` (deux sets), `❖ Page header/tablet`
   et `❖ PageLayout` n'ont plus aucune instance sur une page. Suppression possible avec l'accord
   d'Axel.
-- `brand` sur le bouton principal : l'ADR 0001 réserve `comete` aux éléments interactifs et `brand`
-  aux surfaces d'identité. Sans `BrandProvider` le rendu est le même, mais avec une couleur client
-  le CTA prend cette couleur, sans garantie de contraste du texte. Mettre l'ADR à jour ou vérifier
-  le contraste généré par `BrandProvider` sur `contained`.
+- FAIT (alpha.257) : sous `BrandProvider`, le texte du Button contained
+  brand est choisi par contraste sur le fond de marque généré (texte clair s'il atteint 4,5:1 sur
+  les trois états, sinon le plus lisible), et l'icône suit le texte. Décision d'Axel du 2026-12-09.
+- Le choix tombe toujours sur le texte clair aujourd'hui : le générateur fixe la luminosité de
+  chaque palier (ADR 0001), donc le fond `bold` a presque la même luminance quelle que soit la
+  couleur du client (blanc de 6,6 à 8:1 au repos). Le calcul ne changerait le résultat que si le
+  fond reprenait la couleur exacte du client. À trancher avec Axel.
+- Contraste insuffisant en sombre au survol et à l'appui : fond `bold` en paliers 600 et 500, texte
+  blanc de 3,2 à 4,0:1 sur la marque générée, et 4,0:1 puis 3,0:1 sur les bleus Comète 600 et 500
+  des tokens (Button contained comete et brand). Il n'existe qu'un token de texte par couleur de bouton, pas
+  un par état : il faudrait soit des paliers plus sombres, soit des tokens de texte par état
+  (création à valider).
+- Les luminosités du générateur (`STOP_L`) ne reprennent pas celles des primitives `comete-blue` :
+  un seed `#2467d1` donne un palier 700 plus sombre que `comete-blue-700` (blanc à 7,25:1 au lieu
+  d'environ 5,3:1). Une marque générée ne rend donc pas tout à fait comme le bleu Comète.
+- Icônes des Button contained comete, success, information et accents : couleur `inverted`, gris
+  foncé (`#374043`) en sombre, alors que leur texte reste blanc. Seuls critical (`on-dark-surface`),
+  warning (`on-light-surface`) et désormais brand ont une icône assortie au texte.
 - En `column`, l'action principale (dernière dans le DOM) est en bas. Inverser visuellement l'ordre
   casserait l'ordre de lecture et de focus (WCAG 1.3.2, 2.4.3).
 - Rien ne limite le nombre d'enfants ni n'impose une seule action principale : la règle
@@ -79,11 +93,10 @@
 - FAIT : apostrophe encodée en `&amp;amp;amp;#39;` dans la description du `❖ PageBar`, réécrite en ’.
 - Les en-têtes ne suivent pas les descriptions : toute nouvelle description de composant doit être
   recopiée dans l'en-tête de sa page (pas de lien automatique dans Figma).
-- `❖ ButtonSquare` est renommé `_❖ ButtonSquare` dans Figma, contrairement à la décision du
-  2026-12-05 (le préfixe `_` le retire de la publication et peut casser les instances de Link). Pas
-  de mon fait. À vérifier avec Axel.
-- Description de `❖ Logo / AppIcon` avec un point-virgule, et `❖ Logo / Mono` avec un tiret : à
-  reprendre selon la règle.
+- ~~`_❖ ButtonSquare` renommé avec un `_`~~ : sans conséquence, Link ne consomme pas le DS, qui
+  reste un outil pour les designers (Axel, 2026-12-09).
+- FAIT : descriptions de `❖ Logo / Mono`, `❖ Logo / AppIcon` et `❖ Logo / Events` réécrites selon la
+  règle (usage et contre-usage, sans tiret ni point-virgule).
 - La date « Dernière modification » des en-têtes n'est tenue à jour qu'à la main.
 
 ## Figma : composants propres à Link (2026-12-05)

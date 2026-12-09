@@ -276,6 +276,13 @@
 .contained.brand:not([data-disabled])[data-pressed] {
   background-color: var(--button-color-contained-brand-background-pressed);
 }
+/* REASON: sous BrandProvider, le texte est choisi par contraste sur le fond de marque généré
+   (--button-color-contained-brand-text-default pointe vers le texte on-dark-surface ou
+   on-light-surface). L'icône suit ce texte : icon-on-dark-surface et icon-on-light-surface ont
+   les mêmes valeurs que ces deux textes. Hors sélection, qui garde son icône `selected`. */
+.contained.brand:not([data-selected]) .icon > svg {
+  color: inherit;
+}
 
 .contained.accent-purple {
   background-color: var(--button-color-contained-accent-purple-background-default);

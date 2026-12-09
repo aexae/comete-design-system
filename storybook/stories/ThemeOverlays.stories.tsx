@@ -227,7 +227,9 @@ export const NestedBlockTest: Story = {
   },
 };
 
-const BRAND_TOKEN = "--background-brand-bold-default";
+// REASON: `bold` part du même palier (700) dans les deux thèmes. `boldest` (800 en clair,
+// 200 en sombre) distingue le bloc clair de la page sombre.
+const BRAND_TOKEN = "--background-brand-boldest-default";
 
 export const BrandedBlock: Story = {
   name: "Marque et bloc clair, page sombre",
