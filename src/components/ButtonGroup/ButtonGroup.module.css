@@ -10,3 +10,10 @@
   align-items: center;
   gap: var(--space100); /* 8px — itemSpacing Figma */
 }
+
+/* Pile pleine largeur : chaque bouton prend la largeur du groupe. */
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}

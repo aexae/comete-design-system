@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.253)
+
+- **ButtonGroup, prop `layout`** : `"inline"` (par défaut, rangée) ou `"column"` (boutons empilés
+  sur toute la largeur, pour un écran sous `tablet` ou un panneau étroit). L'ordre du DOM ne change
+  pas. Type `ButtonGroupLayout` exporté. Variante `layout` ajoutée au `❖ ButtonGroup` Figma.
+
+### Modifié (alpha.253)
+
+- **ButtonGroup, règle d'usage** : 2 à 4 boutons (au lieu de 2 ou 3). Hiérarchie documentée :
+  action principale `contained` `brand` à droite, secondaire `outlined` neutre, tertiaire `subtle`
+  neutre. Description, JSDoc, stories et Figma alignés.
+
 ### Documentation
 
 - **Tag** : description d’usage selon la règle des composants (JSDoc, story, Figma). Le Tag sort de la

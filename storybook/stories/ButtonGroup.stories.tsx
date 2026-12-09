@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Aligne 2 ou 3 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).",
+          "Aligne 2 à 4 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).",
       },
       page: () => (
         <DocsTabsPage
@@ -30,10 +30,11 @@ const meta = {
                 example: (
                   <ButtonGroup aria-label="Actions">
                     <Button appearance="subtle">Annuler</Button>
-                    <Button color="comete">Confirmer</Button>
+                    <Button appearance="outlined">Brouillon</Button>
+                    <Button color="brand">Publier</Button>
                   </ButtonGroup>
                 ),
-                caption: "2 à 3 actions liées, action principale à droite.",
+                caption: "2 à 4 actions liées, action principale à droite.",
               }}
               dontExample={{
                 example: (
@@ -48,7 +49,7 @@ const meta = {
                 caption: "Ne pas aligner une longue liste d'actions.",
               }}
               when={[
-                "Regrouper 2 à 3 actions liées d'une même zone (pied de formulaire, barre d'actions, dialogue).",
+                "Regrouper 2 à 4 actions liées d'une même zone (pied de formulaire, barre d'actions, dialogue).",
                 "Aligner et espacer des boutons de façon cohérente sans gérer le gap manuellement.",
               ]}
               avoid={[
@@ -57,8 +58,9 @@ const meta = {
                 "Une sélection segmentée (un seul actif à la fois) → ToggleButtonGroup.",
               ]}
               best={[
-                "Ordre recommandé : action principale (`contained`) à droite, secondaires (`outlined`/`subtle`) à gauche.",
-                "Une seule action principale par groupe ; fournir un `aria-label` décrivant le groupe.",
+                "Hiérarchie : action principale en `contained` `brand` à droite, secondaire en `outlined` neutre, tertiaire en `subtle` neutre à gauche.",
+                "Une seule action principale par groupe. Fournir un `aria-label` décrivant le groupe.",
+                "`layout=\"column\"` empile les boutons sur toute la largeur, sous `tablet` ou dans un panneau étroit. L'action principale, dernière dans l'ordre, est alors en bas.",
               ]}
               accessibility={[
                 "Fournir un `aria-label` décrivant le groupe d'actions.",
@@ -85,7 +87,7 @@ export const OneButton: Story = {
   parameters: { design: { type: "figma", url: figmaUrl("4608:17255") } },
   render: () => (
     <ButtonGroup>
-      <Button color="comete">Confirmer</Button>
+      <Button color="brand">Confirmer</Button>
     </ButtonGroup>
   ),
 };
@@ -95,8 +97,8 @@ export const TwoButtons: Story = {
   parameters: { design: { type: "figma", url: figmaUrl("4608:17267") } },
   render: () => (
     <ButtonGroup aria-label="Actions">
-      <Button>Annuler</Button>
-      <Button color="comete">Confirmer</Button>
+      <Button appearance="outlined">Annuler</Button>
+      <Button color="brand">Confirmer</Button>
     </ButtonGroup>
   ),
 };
@@ -107,11 +109,36 @@ export const ThreeButtons: Story = {
   render: () => (
     <ButtonGroup aria-label="Actions du formulaire">
       <Button appearance="subtle">Annuler</Button>
-      <Button appearance="outlined" color="comete">
-        Enregistrer en brouillon
-      </Button>
-      <Button color="comete">Publier</Button>
+      <Button appearance="outlined">Enregistrer en brouillon</Button>
+      <Button color="brand">Publier</Button>
     </ButtonGroup>
+  ),
+};
+
+export const FourButtons: Story = {
+  name: "4 buttons",
+  parameters: { design: { type: "figma", url: figmaUrl("19802:18019") } },
+  render: () => (
+    <ButtonGroup aria-label="Actions du document">
+      <Button appearance="subtle">Annuler</Button>
+      <Button appearance="subtle">Aperçu</Button>
+      <Button appearance="outlined">Enregistrer en brouillon</Button>
+      <Button color="brand">Publier</Button>
+    </ButtonGroup>
+  ),
+};
+
+/** Boutons empilés pleine largeur, pour un écran sous `tablet` ou un panneau étroit. */
+export const Column: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("21999:233") } },
+  render: () => (
+    <div style={{ width: 320 }}>
+      <ButtonGroup aria-label="Actions du formulaire" layout="column">
+        <Button appearance="subtle">Annuler</Button>
+        <Button appearance="outlined">Enregistrer en brouillon</Button>
+        <Button color="brand">Publier</Button>
+      </ButtonGroup>
+    </div>
   ),
 };
 

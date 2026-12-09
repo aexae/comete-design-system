@@ -25,29 +25,44 @@
   `isSelected` sur Card (tokens `--card-*-selected` déjà prêts) la remplacerait.
 - FAIT : test du « Voir le détail » dans la story de test du Token Explorer.
 
-## ❖ ButtonGroup : audit Figma et code (2026-12-07)
+## ❖ ButtonGroup : audit Figma et code (2026-12-07, alpha.253 le 2026-12-09)
 
-- FAIT dans Figma : les quatre propriétés d'échange (`primary`, `secondary`, `tertiary`,
-  `quaternary`) proposaient un set de boutons disparu, le panneau n'offrait donc aucun bouton.
-  Elles proposent maintenant `❖ Button`.
-- FAIT dans Figma : `count=4` était mal câblé. Deux boutons suivaient `tertiary`, le bouton
-  principal (à droite) suivait `quaternary` et changer `primary` n'avait aucun effet. Câblage
-  remis de gauche à droite : quaternary, tertiary, secondary, primary. `quaternary` passe par
-  défaut en bouton neutre (il proposait le bleu).
-- `count=4` contredit la règle « 2 à 3 actions liées » (description, Guidelines) et n'a aucune
-  instance. À supprimer si la règle tient, sinon élargir la règle. Décision d'Axel attendue.
-- Masters orphelins : `count=3` est encore utilisé dans trois masters absents de toute page,
-  deux `❖ PageHeader` et `❖ Page header/tablet`. Même traitement que les autres orphelins.
-- Bouton secondaire incohérent : les Guidelines demandent `outlined` ou `subtle` à gauche, mais
-  le JSDoc, la story « 2 buttons » et les valeurs par défaut Figma utilisent `contained` neutre.
-  Choisir une règle et aligner les trois.
-- Pas de retour à la ligne : `.group` est en `inline-flex` sans `flex-wrap`. Avec des libellés
-  longs dans un conteneur étroit (mobile, dialogue), les boutons débordent. Envisager
-  `flex-wrap: wrap` (vérifier PageBar et PageToolbar) ou une pile verticale sous `tablet`.
+- FAIT dans Figma : les quatre propriétés d'échange proposent `❖ Button` (elles pointaient un set
+  disparu), `count=4` recâblé (le principal à droite suit `primary`).
+- FAIT (alpha.253) : règle élargie à 2 à 4 boutons. Hiérarchie : principal `contained` `brand`,
+  secondaire `outlined` neutre, tertiaire (et quatrième) `subtle` neutre, dans le code, les stories
+  et les valeurs par défaut Figma.
+- FAIT (alpha.253) : prop `layout` `inline` ou `column` (boutons empilés pleine largeur), variante
+  `layout` dans Figma (8 variantes). L'application choisit `column` sous `tablet`, le composant ne
+  bascule pas seul.
+- FAIT : l'ancien `❖ PageHeader` d'un sticker masqué de la page ❖ Page est remplacé par
+  `❖ PageBar` compact menu. Les masters orphelins `❖ PageHeader` (deux sets), `❖ Page header/tablet`
+  et `❖ PageLayout` n'ont plus aucune instance sur une page. Suppression possible avec l'accord
+  d'Axel.
+- `brand` sur le bouton principal : l'ADR 0001 réserve `comete` aux éléments interactifs et `brand`
+  aux surfaces d'identité. Sans `BrandProvider` le rendu est le même, mais avec une couleur client
+  le CTA prend cette couleur, sans garantie de contraste du texte. Mettre l'ADR à jour ou vérifier
+  le contraste généré par `BrandProvider` sur `contained`.
+- En `column`, l'action principale (dernière dans le DOM) est en bas. Inverser visuellement l'ordre
+  casserait l'ordre de lecture et de focus (WCAG 1.3.2, 2.4.3).
 - Rien ne limite le nombre d'enfants ni n'impose une seule action principale : la règle
   n'est portée que par la documentation.
-- Écart à 8 px fixe (`space100`, primitive) quelle que soit la densité des boutons. Pas de token
-  `button-group/*`. À créer seulement si l'écart doit suivre la densité (accord nécessaire).
+
+## Figma : en-têtes de page (2026-12-09)
+
+- FAIT : la description du `Frame header` de 66 pages composants reprend la description du
+  composant (règle des 240 caractères). Titres corrigés : SectionMessage (était « Alert »), Tooltip
+  (était « Titre »), Table (espace final), ButtonSquare (deprecated). Breadcrumbs, Browser and OS
+  previews et Slot renseignés à la main. `❖ _Template` garde ses textes d'exemple.
+- FAIT : apostrophe encodée en `&amp;amp;amp;#39;` dans la description du `❖ PageBar`, réécrite en ’.
+- Les en-têtes ne suivent pas les descriptions : toute nouvelle description de composant doit être
+  recopiée dans l'en-tête de sa page (pas de lien automatique dans Figma).
+- `❖ ButtonSquare` est renommé `_❖ ButtonSquare` dans Figma, contrairement à la décision du
+  2026-12-05 (le préfixe `_` le retire de la publication et peut casser les instances de Link). Pas
+  de mon fait. À vérifier avec Axel.
+- Description de `❖ Logo / AppIcon` avec un point-virgule, et `❖ Logo / Mono` avec un tiret : à
+  reprendre selon la règle.
+- La date « Dernière modification » des en-têtes n'est tenue à jour qu'à la main.
 
 ## Figma : composants propres à Link (2026-12-05)
 
