@@ -141,7 +141,7 @@
   z-index: 1;
   margin-top: var(--space050);
   background-color: var(--surface-overlay-default);
-  border: 1px solid var(--border-surface-overlay);
+  border: 1px solid var(--border-surface-overlay-outer);
   border-radius: var(--radius0375);
   box-shadow: var(--elevation-large);
   outline: none;
