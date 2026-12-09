@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Les tags sont de petites étiquettes qui catégorisent, filtrent ou identifient un élément par un mot-clé. Ils peuvent être interactifs pour permettre à l'utilisateur de les ajouter ou de les retirer.",
+          "Étiquette compacte qui qualifie un élément par un statut, une catégorie ou un mot-clé, éventuellement retirable. Pas pour un compteur ou une notification (Badge) ni pour une action (Button).",
       },
       page: () => (
         <DocsTabsPage

@@ -16,7 +16,7 @@ const join = (...parts: string[]): string => parts.join("/");
 const MAX_LENGTH = 240;
 
 /** Composants en cours de refonte ailleurs : la liste ne peut que diminuer. */
-const PENDING = new Set(["Tag"]);
+const PENDING = new Set<string>([]);
 /** Story dont le nom diffère du composant. */
 const STORY_FILE: Record<string, string> = { Theme: "ThemeOnBlock" };
 
