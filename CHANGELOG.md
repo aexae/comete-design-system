@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Storybook
+
+- **Icon Explorer et ID Omnis** : le volet de détail affiche les ID Omnis de l’icône. Une recherche
+  faite de chiffres seulement affiche l’ID sous le nom de chaque icône trouvée (la recherche par ID
+  existe depuis comete-icons 0.15.0).
+- **Icon Explorer et Figma** : l’onglet Design ouvre la page du fichier « Comète icons », le volet
+  de détail ouvre l’icône elle-même. Table des nœuds générée par `pnpm figma:icon-nodes`
+  (`storybook/stories/_iconFigmaNodes.ts`).
+
 ### Modifié (alpha.255)
 
 - **Popover, tokens de composant (tokens 0.84.0)** : le Popover lit `--popover-*` (surface,

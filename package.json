@@ -44,6 +44,7 @@
     "lint:fix": "eslint src --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "figma:icon-nodes": "node scripts/figma-icon-nodes.mjs",
     "clean": "rimraf dist coverage"
   },
   "dependencies": {

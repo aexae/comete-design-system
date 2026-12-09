@@ -23,6 +23,7 @@ import type { CSSProperties, ComponentType, ReactElement } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { ICON_FIGMA_FILE, ICON_FIGMA_NODES } from "./_iconFigmaNodes";
 import { Labeled, LabeledRow } from "./_labeled";
 
 // ----------------------------------------------------------------------
@@ -37,6 +38,15 @@ const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A
 
 /** Builds a Figma URL with a specific node ID for the addon-designs panel */
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
+
+/**
+ * Lien vers une icône dans le fichier Figma « Comète icons », ou vers la page des
+ * icônes quand elle n'a pas de nœud relevé (table générée par `pnpm figma:icon-nodes`).
+ */
+const iconFigmaUrl = (name?: string): string => {
+  const nodeId = name !== undefined ? ICON_FIGMA_NODES[name] : undefined;
+  return `${ICON_FIGMA_FILE}?node-id=${(nodeId ?? "0:1").replace(":", "-")}`;
+};
 
 // ----------------------------------------------------------------------
 
@@ -385,11 +395,13 @@ interface IconCardProps {
   spacing: IconSpacing;
   isCopied: boolean;
   isSelected: boolean;
+  /** ID Omnis affichés sous le nom (recherche par ID uniquement). */
+  omnisIds?: string;
   onClick: (name: string, container: HTMLElement) => void;
 }
 
 /**
- * Carte de la grille — icône + nom uniquement.
+ * Carte de la grille — icône + nom, et ID Omnis quand la recherche est un ID.
  * Hover : background subtle + cursor pointer.
  * Sélectionnée (panneau ouvert) : outline brand.
  * Copiée : check + label « Copié ! » pendant 1.5 s.
@@ -403,6 +415,7 @@ function IconCard({
   spacing,
   isCopied,
   isSelected,
+  omnisIds,
   onClick,
 }: IconCardProps): ReactElement {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -465,6 +478,24 @@ function IconCard({
       >
         {isCopied ? "✓ Copié !" : name}
       </span>
+      {omnisIds !== undefined && (
+        <span
+          style={{
+            marginTop: -4,
+            fontSize: 10,
+            fontFamily: "var(--font-family-code), monospace",
+            color: "var(--text-neutral-subtle-default)",
+            textAlign: "center",
+            lineHeight: 1.2,
+            width: "100%",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {omnisIds}
+        </span>
+      )}
     </button>
   );
 }
@@ -554,6 +585,8 @@ function IconDetailPanel({
 
   // Code d'import — n'écrit que ce qui s'écarte des valeurs par défaut, pour
   // que le snippet reste collable tel quel sans bruit.
+  const omnisIds = getIconOmnisIds(name as IconName);
+
   const importCode = [
     `<Icon icon="${name}"`,
     panelVariant === "outlined" ? "" : ` appearance="${panelVariant}"`,
@@ -704,6 +737,23 @@ function IconDetailPanel({
               </span>
             )}
           </button>
+
+          {/* ID Omnis — identifiants de l'icône dans Comète desktop (Omnis). */}
+          <div>
+            <div style={sectionLabel}>ID Omnis</div>
+            <div
+              style={{
+                fontFamily: omnisIds.length > 0 ? "var(--font-family-code), monospace" : "inherit",
+                fontSize: 13,
+                color:
+                  omnisIds.length > 0
+                    ? "var(--text-neutral-boldest-default)"
+                    : "var(--text-neutral-subtlest-default)",
+              }}
+            >
+              {omnisIds.length > 0 ? omnisIds.join(", ") : "Aucun ID Omnis"}
+            </div>
+          </div>
 
           {/* Slider de taille */}
           <div>
@@ -871,6 +921,22 @@ function IconDetailPanel({
               </Button>
             </div>
           </div>
+
+          {/* Figma — ouvre le composant de l'icône dans le fichier Comète icons. */}
+          <div>
+            <div style={sectionLabel}>Figma</div>
+            <Button
+              appearance="outlined"
+              iconBefore="Figma"
+              iconAfter="OpenInNew"
+              isFullWidth
+              onPress={() => {
+                window.open(iconFigmaUrl(name), "_blank", "noopener,noreferrer");
+              }}
+            >
+              {name in ICON_FIGMA_NODES ? "Ouvrir l'icône dans Figma" : "Ouvrir la page des icônes"}
+            </Button>
+          </div>
         </div>
       </DrawerBody>
       <DrawerFooter>
@@ -928,6 +994,18 @@ function IconExplorer(): ReactElement {
       setCopied(null);
     }, 1500);
   }
+
+  // Recherche faite de chiffres seulement : c'est un ID Omnis, on l'affiche sous le
+  // nom de chaque icône (les ID qui commencent par la saisie, sinon tous).
+  const idQuery = search.trim();
+  const isIdSearch = /^\d+$/.test(idQuery);
+  const omnisCaption = (name: string): string | undefined => {
+    if (!isIdSearch) return undefined;
+    const ids = getIconOmnisIds(name as IconName).map(String);
+    const matching = ids.filter((id) => id.startsWith(idQuery));
+    const shown = matching.length > 0 ? matching : ids;
+    return shown.length > 0 ? shown.join(", ") : undefined;
+  };
 
   // Composant de l'icône sélectionnée (pour passer au panneau de détail).
   const selectedComponent =
@@ -1056,6 +1134,7 @@ function IconExplorer(): ReactElement {
                 spacing={GRID_ICON_SPACING}
                 isCopied={copied === name}
                 isSelected={selected === name}
+                omnisIds={omnisCaption(name)}
                 onClick={handleIconClick}
               />
             ))}
@@ -1081,6 +1160,11 @@ function IconExplorer(): ReactElement {
 
 export const Explorer: Story = {
   name: "Icon Explorer",
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    // REASON: l'onglet Design est fixe par story, il ouvre la page des icônes ;
+    // le lien vers l'icône sélectionnée est dans son volet de détail.
+    design: { type: "figma", url: iconFigmaUrl() },
+  },
   render: () => <IconExplorer />,
 };
