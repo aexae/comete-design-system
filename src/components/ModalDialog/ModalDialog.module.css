@@ -78,7 +78,7 @@
 .dialog {
   --badge-cutout-color-surface: var(--surface-overlay-default);
   background-color: var(--surface-overlay-default);
-  border: 1px solid var(--border-surface-overlay);
+  border: 1px solid var(--border-surface-overlay-inner);
   border-radius: var(--radius050);
   box-shadow: var(--elevation-xlarge);
   overflow: hidden;

@@ -1,8 +1,17 @@
 # TODO
 
+## Calques : double contour à harmoniser (2026-12-09, alpha.254, tokens 0.83.0)
+
+- **Panneaux des sélecteurs (Date, Time, Week, Month, Year) et Spotlight** : contour extérieur
+  seul et rayon de 6 px, alors que le Popover a le double contour et 12 px. Ce sont des calques du
+  même niveau : les aligner sur le Popover (à valider dans Figma, où ils n'ont aucun des deux).
+- **Popover Figma** : rayon lié à `DEPRECATED-popup/radius/inner`, à relier à `radius/150`.
+- **Valeurs en dur du Popover** : `min-width: 240px`, animations `150ms` et `100ms` en dur, à passer
+  sur des tokens (`--duration-*`, largeur).
+
 ## Surfaces sombres revues dans Figma (2026-12-09, alpha.252, tokens 0.82.0)
 
-- **Card plus claire que les calques en sombre** : `surface.raise.default` (#303134) est plus clair
+- ~~**Card plus claire que les calques en sombre**~~ : FAIT en alpha.254 (tokens 0.83.0, Figma corrigé). Note d’origine : `surface.raise.default` (#303134) est plus clair
   que `surface.overlay.default` (#26272a). Une Card sur la page ressort davantage qu’un Popover, un
   Menu ou un Drawer, et un Drawer ouvert au-dessus de cartes paraît en retrait. À arbitrer dans
   Figma (TODO des tokens).

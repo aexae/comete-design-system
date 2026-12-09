@@ -9,6 +9,21 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.254)
+
+- **Tokens 0.83.0 (valeurs Figma)** : en sombre, les surfaces surélevées (`--surface-raise-*`)
+  s'assombrissent et les calques (`--surface-overlay-default`) s'éclaircissent, le calque repasse
+  au-dessus de la carte. En clair, `--border-comete-primary-bold` et `--border-brand-bold` passent
+  au bleu 700 (Button outlined, Card outlined). Contour de Card raised visible en sombre. Icône de
+  BottomNav au repos un cran plus foncée. Peer `>=0.83.0`.
+- **Popover** : double contour comme dans Figma, contour extérieur
+  (`--border-surface-overlay-outer`) et filet intérieur (`--border-surface-overlay-inner`), rayon
+  de 12 px (`--radius150`, au lieu de 6 px).
+- **ModalDialog et Drawer** : filet intérieur seul (`--border-surface-overlay-inner`), comme dans
+  Figma. En clair, ce filet est invisible.
+- **Sélecteurs de date, d'heure, de semaine, de mois et d'année, Spotlight** :
+  `--border-surface-overlay` (déprécié) remplacé par `--border-surface-overlay-outer`.
+
 ### Ajouté (alpha.253)
 
 - **ButtonGroup, prop `layout`** : `"inline"` (par défaut, rangée) ou `"column"` (boutons empilés

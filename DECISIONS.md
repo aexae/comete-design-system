@@ -1603,3 +1603,17 @@ change : les composants lisent déjà `--surface-*`.
 demande de les reporter. En sombre, `surface.default`, `surface.sunken.default` et
 `surface.raise.default` changent d’alias, et la primitive `dark-grey.solid.200` (overlay) s’éclaircit.
 Détail dans le DECISIONS des tokens.
+
+## 2026-12-09 — Double contour des calques et Popover (tokens 0.83.0)
+
+**Décision** : Popover en contour extérieur (`border`) plus filet intérieur (ombre interne
+`inset 0 0 0 var(--border-width-default)`, ajoutée devant l'élévation), rayon `--radius150`.
+ModalDialog sur `--border-surface-overlay-inner` seul, Drawer via `--drawer-color-border` (qui
+pointe sur le filet intérieur). Panneaux des sélecteurs et Spotlight sur
+`--border-surface-overlay-outer` seul.
+
+**Contexte / raison** : Axel a scindé `border/surface/overlay` dans Figma et revu le Popover
+(« reporte mes changements sur les couleurs et le popover »). Chaque composant reprend ce que son
+composant Figma lie. L'ombre interne évite un élément de plus dans le DOM et suit le rayon. Les
+panneaux des sélecteurs et Spotlight n'ont aucun des deux contours dans Figma : ils gardent
+l'équivalent de l'ancien token, à aligner sur le Popover (TODO).

@@ -11,9 +11,13 @@
 .popover {
   --badge-cutout-color-surface: var(--surface-overlay-default);
   background-color: var(--surface-overlay-default);
-  border: 1px solid var(--border-surface-overlay);
-  border-radius: var(--radius0375);
-  box-shadow: var(--elevation-large);
+  /* Double contour (Figma) : contour extérieur en bordure, filet intérieur en
+     ombre interne juste sous la bordure, qui suit le rayon. */
+  border: var(--border-width-default) solid var(--border-surface-overlay-outer);
+  border-radius: var(--radius150);
+  box-shadow:
+    inset 0 0 0 var(--border-width-default) var(--border-surface-overlay-inner),
+    var(--elevation-large);
   min-width: 240px;
 
   /* Plafond de sécurité : un overlay ne dépasse jamais du viewport. Ce n'est
