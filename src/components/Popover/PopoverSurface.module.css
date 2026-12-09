@@ -20,3 +20,78 @@
     0 0 0 var(--popover-border-width) var(--popover-color-border-outer),
     var(--popover-elevation);
 }
+
+/* ==========================================================================
+   Mouvement — entrée et sortie du calque
+   ========================================================================== */
+
+/* Le calque glisse d'un petit pas depuis son déclencheur en apparaissant.
+   `data-placement` (posé par React Aria) donne le côté : au-dessus, il monte,
+   sur le côté, il glisse horizontalement. Sans placement (panneau rendu sur
+   place), il descend. */
+.motion {
+  --_popover-shift-x: 0;
+  --_popover-shift-y: calc(-1 * var(--space050));
+
+  &[data-placement="top"] {
+    --_popover-shift-y: var(--space050);
+  }
+
+  &[data-placement="left"] {
+    --_popover-shift-x: var(--space050);
+    --_popover-shift-y: 0;
+  }
+
+  &[data-placement="right"] {
+    --_popover-shift-x: calc(-1 * var(--space050));
+    --_popover-shift-y: 0;
+  }
+
+  /* Popover : états d'entrée et de sortie de React Aria, qui attend la fin de
+     l'animation de sortie avant de retirer le calque. */
+  &[data-entering] {
+    animation: popover-enter var(--duration-normal) var(--easing-entrance);
+  }
+
+  &[data-exiting] {
+    animation: popover-exit var(--duration-fast) var(--easing-exit);
+  }
+}
+
+/* Panneau rendu sur place (PopoverPanel) : il entre à son montage et disparaît
+   sans animation, React le retirant aussitôt. */
+.motionOnMount {
+  animation: popover-enter var(--duration-normal) var(--easing-entrance);
+}
+
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--_popover-shift-x), var(--_popover-shift-y));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes popover-exit {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--_popover-shift-x), var(--_popover-shift-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion[data-entering],
+  .motion[data-exiting],
+  .motionOnMount {
+    animation: none;
+  }
+}

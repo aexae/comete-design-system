@@ -10,7 +10,8 @@ export const popoverSurfaceClassName: string = surfaceStyles.surface;
  * Panneau au style du Popover (surface, double contour, rayon, élévation), rendu à sa place dans
  * le DOM. Sert aux sélecteurs en mode éditable : le champ garde le focus pendant la saisie et la
  * touche Tab passe du champ au calendrier, ce qu'un Popover rendu en portail ne permet pas.
- * Le positionnement reste au composant qui l'emploie.
+ * Il entre avec le même mouvement que le Popover. Le positionnement reste au composant qui
+ * l'emploie.
  */
 export const PopoverPanel = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   function PopoverPanel({ className, ...props }, ref) {
@@ -18,7 +19,9 @@ export const PopoverPanel = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEle
       <div
         ref={ref}
         {...props}
-        className={[surfaceStyles.surface, className].filter(Boolean).join(" ")}
+        className={[surfaceStyles.surface, surfaceStyles.motionOnMount, className]
+          .filter(Boolean)
+          .join(" ")}
       />
     );
   }

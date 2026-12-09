@@ -92,6 +92,7 @@ export function Popover({
       className={[
         styles.popover,
         surfaceStyles.surface,
+        surfaceStyles.motion,
         themeScope.className,
         isScrollable && styles.hasScroll,
         matchTriggerWidth && styles.matchTriggerWidth,

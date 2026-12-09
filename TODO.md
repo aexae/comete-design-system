@@ -13,14 +13,27 @@
 - [ ] `_iconFigmaNodes.ts` se périme quand des icônes sont ajoutées ou déplacées dans Figma :
       relancer `pnpm figma:icon-nodes` avec chaque bump de comete-icons.
 
-## Calques : double contour à harmoniser (2026-12-09, alpha.254, tokens 0.83.0)
+## Popover terminé (2026-12-09, alpha.258)
 
-- ~~**Panneaux des sélecteurs (Date, Time, Week, Month, Year) et Spotlight**~~ : FAIT en alpha.255 (surface du Popover). Note d’origine : contour extérieur
-  seul et rayon de 6 px, alors que le Popover a le double contour et 12 px. Ce sont des calques du
-  même niveau : les aligner sur le Popover (à valider dans Figma, où ils n'ont aucun des deux).
-- ~~**Popover Figma**~~ : FAIT (variables `popover/*`). Note d’origine : rayon lié à `DEPRECATED-popup/radius/inner`, à relier à `radius/150`.
-- **Valeurs en dur du Popover** : `min-width` FAIT (`--popover-size-min-width`). Restent les animations `150ms` et `100ms` en dur, à passer
-  sur des tokens (`--duration-*`, largeur).
+- FAIT : surface, double contour, rayon, élévation, largeur minimale sur `--popover-*` (alpha.255),
+  sélecteurs et Spotlight sur la même surface, mouvement d'entrée et de sortie sur
+  `--duration-*` et `--easing-*` avec `prefers-reduced-motion` (alpha.258), panneaux sur place des
+  sélecteurs couverts par une story de test de thème.
+- FAIT dans Figma : les 106 instances de ❖ Popover n'ont plus de padding sur le cadre (4 px venus
+  des `<Popover>` de ❖ TextField, 8 px sur deux exemples de ◆ Variables). Le padding est passé
+  dans le `wrapper`, sous le filet intérieur : les deux contours sont de nouveau concentriques.
+  Deux exemples de pages remplissaient le Popover avec `surface/overlay`, reliés à
+  `popover/color/surface`.
+- **Composant orphelin dans Figma** : « Figma parts / Time picker/open » (et d'autres porteurs de
+  14 instances de ❖ Popover) n'est sur aucune page et n'a aucune instance. À supprimer.
+- **Spotlight absent de Figma** : aucun composant ❖ Spotlight. Sa carte suit le Popover en code
+  seulement.
+- **Spotlight, animation morte** : `.dialog[data-entering]` et `[data-exiting]` ne se déclenchent
+  jamais (le `Dialog` de React Aria ne pose pas ces attributs). Durées `200ms` / `150ms`, pulsation
+  `2s` et `stroke-width: 2` en dur. À traiter avec le Spotlight (reprendre `.motionOnMount` de la
+  surface du Popover, une fois sa position calculée).
+- **Décalages React Aria en nombres** : `offset={4}` et `containerPadding={8}` du Popover reflètent
+  `--space050` et `--space100` sans les lire (React Aria attend des nombres).
 
 ## Surfaces sombres revues dans Figma (2026-12-09, alpha.252, tokens 0.82.0)
 
@@ -314,7 +327,7 @@ Figma. Reste :
 
 ## Épaisseurs de bordure en dur (2026-12-03)
 
-- Tokens 0.67.0 : `--border-width-default`, `--border-width-selected`, `--border-width-focused`. 26 déclarations `1px solid` / `2px solid` (bordures, outlines de focus) restent en dur dans `src/**/*.css`, Popover, pickers, ModalDialog et Spotlight compris (Drawer fait en alpha.247). À migrer, puis durcir la garde de `cssTokens.test.ts` pour refuser une épaisseur en px.
+- Tokens 0.67.0 : `--border-width-default`, `--border-width-selected`, `--border-width-focused`. 26 déclarations `1px solid` / `2px solid` (bordures, outlines de focus) restent en dur dans `src/**/*.css`, ModalDialog compris (Drawer fait en alpha.247, Popover, sélecteurs et Spotlight en alpha.255). À migrer, puis durcir la garde de `cssTokens.test.ts` pour refuser une épaisseur en px.
 
 ## Card : audit comparatif et refonte (2026-12-02)
 
@@ -1051,7 +1064,7 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
 - [ ] **Avertissement limité aux Popover** : les calques modaux (ModalDialog, Drawer, QuickActionsMenu, Spotlight) n'ont pas de déclencheur connu, ils ne signalent pas un `data-theme` écrit à la main. Le lint reste la barrière.
 - [ ] **Test de complétude par analyse du texte** : il repère les imports des enveloppes par motif. Un import détourné (alias, réexport) lui échapperait, le lint le rattrape. Le champ `component` du registre doit rester un littéral.
 - [ ] **Usages indirects** : un composant qui compose `Menu`, `Select` ou `Popup` sans importer d'enveloppe n'est pas exigé au registre (seul `AvatarGroup` y est inscrit à la main). Le calque qu'il ouvre est celui du composant composé, déjà couvert.
-- [ ] **Sélecteurs en mode éditable** : DatePicker, TimePicker, MonthPicker, WeekPicker et YearPicker rendent leur calque sur place dans ce mode. La matrice joue le mode navigation, qui passe par `Popover`. Le mode éditable hérite du bloc par le CSS, sans test dédié.
+- [x] **Sélecteurs en mode éditable** : leur panneau (`PopoverPanel`) est rendu sur place. Story de test dédiée « Sélecteurs éditables, panneau rendu sur place » (surface du bloc, `color-scheme`), jouée dans les trois moteurs (alpha.258).
 - [ ] **WebView Android** : absente de la matrice. Chromium en est proche, sans être identique.
 - [ ] **Règles ESLint côté applications** : `comete_webapp` doit importer `@aexae/comete-design-system/eslint` pour en bénéficier. `no-restricted-syntax` et `no-restricted-imports` écrasent une configuration du même nom déjà présente dans l'application : à fusionner à la main dans ce cas.
 - [ ] **Calque d'une bibliothèque tierce** dans une application : hors de portée du design system.
