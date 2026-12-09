@@ -86,4 +86,42 @@ describe("ButtonGroup", () => {
       expect(handleConfirm).toHaveBeenCalledOnce();
     });
   });
+
+  describe("layout", () => {
+    it("should render inline by default", () => {
+      render(
+        <ButtonGroup>
+          <Button>Annuler</Button>
+        </ButtonGroup>
+      );
+      const group = screen.getByRole("group");
+      expect(group).toHaveAttribute("data-layout", "inline");
+      expect(group).not.toHaveClass("column");
+    });
+
+    it("should stack the buttons when layout is column", () => {
+      render(
+        <ButtonGroup layout="column">
+          <Button>Annuler</Button>
+          <Button color="brand">Confirmer</Button>
+        </ButtonGroup>
+      );
+      const group = screen.getByRole("group");
+      expect(group).toHaveAttribute("data-layout", "column");
+      expect(group).toHaveClass("group", "column");
+    });
+
+    it("should keep the DOM order when layout is column", () => {
+      render(
+        <ButtonGroup layout="column">
+          <Button>Annuler</Button>
+          <Button color="brand">Confirmer</Button>
+        </ButtonGroup>
+      );
+      expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual([
+        "Annuler",
+        "Confirmer",
+      ]);
+    });
+  });
 });

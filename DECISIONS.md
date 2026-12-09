@@ -39,6 +39,20 @@
   nécessaires et le fait défiler au centre. Dans la palette, la tuile prend la bordure d'une carte
   sélectionnée (`--card-*-selected`).
 
+## 2026-12-09 : ButtonGroup à 4 boutons, hiérarchie et prop layout (alpha.253)
+
+- **Règle (Axel)** : un ButtonGroup aligne 2 à 4 boutons, au lieu de 2 ou 3.
+- **Hiérarchie (Axel)** : CTA `contained` `brand`, secondaire `outlined` neutre, tertiaire `subtle`
+  neutre. Appliqué au code (JSDoc, stories) et aux valeurs par défaut Figma. Tension avec l'ADR 0001
+  (`comete` pour l'interactif) notée dans le TODO.
+- **Empilement (Axel)** : par une prop `layout` (`inline`, `column`) plutôt qu'automatiquement sous
+  `tablet`. `column` étire les boutons sur la largeur du groupe et garde l'ordre du DOM, le principal
+  est donc en bas.
+- **Écart (Axel)** : 8 px quelle que soit la densité, pas de token `button-group/*`.
+- **Orphelins (Axel, « à remplacer »)** : la seule instance sur une page (sticker masqué de ❖ Page)
+  passe sur `❖ PageBar` compact menu. Les masters orphelins restent, sans référence.
+- **En-têtes de page (Axel)** : chaque `Frame header` porte la description du composant de la page.
+
 ## 2026-12-07 : ❖ ButtonGroup Figma, swaps et câblage de count=4
 
 - **Demande (Axel)** : « traite le ❖ ButtonGroup ». Le code n'a pas changé : le composant
