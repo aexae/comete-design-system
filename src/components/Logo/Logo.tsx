@@ -22,7 +22,7 @@ export interface LogoProps {
    * (`ontime`, `link`…). @default "comete-software"
    */
   entity?: LogoEntity;
-  /** Apparence visuelle. @default "brand" */
+  /** Apparence visuelle. `black` et `white` (Mono) pour la broderie, la gravure ou l’impression une couleur. @default "brand" */
   appearance?: LogoAppearance;
   /** Format d'affichage : icône seule, logo complet ou wordmark (dessin Figma des lettres, « o » en anneau, sans pictogramme). @default "logo" */
   format?: LogoFormat;
@@ -47,17 +47,19 @@ export interface LogoProps {
  * Logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence et le format adaptés au
  * fond. Pas pour représenter une personne (Avatar) ni pour illustrer une action (Icon).
  *
- * Affiche le logo d'une entité (Comète entreprise, Comète logiciel, OnTime, Link, Café Comète, etc.) dans
+ * Affiche le logo d'une entité (Comète entreprise, Comète logiciel, OnTime, Link, etc.) dans
  * l'apparence souhaitée. Les couleurs sont résolues depuis les design tokens
  * CSS (`--logo-comete-*`) via les classes `.comete-logo--{appearance}`
  * embarquées dans `@aexae/comete-logos`. Le thème light/dark est
- * automatique via `[data-theme]` sur `<html>`.
+ * automatique via `[data-theme]` sur `<html>`. Les entités `club` et `cafe` sont
+ * dépréciées : utiliser `EventLogo`.
  *
  * ```tsx
  * import { Logo } from "@aexae/comete-design-system";
  *
  * <Logo entity="comete-software" />
- * <Logo entity="cafe" taglineAlign="column" />
+ * <Logo entity="ontime" taglineAlign="column" />
+ * <Logo entity="link" appearance="black" />   // Mono, pour l'impression une couleur
  * <Logo entity="comete-software" appearance="inverted" format="icon" size={24} />
  * <Logo entity="comete-company" />   // logo de l'entreprise, avec la signature
  * ```

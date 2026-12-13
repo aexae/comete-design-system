@@ -1,4 +1,5 @@
 export * from "./Accordion";
+export * from "./AppIcon";
 export * from "./Button";
 export * from "./Avatar";
 export * from "./AvatarGroup";
@@ -16,6 +17,7 @@ export * from "./Code";
 export * from "./DatePicker";
 export * from "./Divider";
 export * from "./DropIndicator";
+export * from "./EventLogo";
 export * from "./Field";
 export * from "./FocusRing";
 export * from "./Grid";
