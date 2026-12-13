@@ -311,3 +311,30 @@ describe("CardGroup", () => {
     expect(screen.getByRole("checkbox")).toBeDisabled();
   });
 });
+
+describe("Card content layer", () => {
+  it("should wrap the children in the clipped content layer", () => {
+    render(<Card>Contenu</Card>);
+    const layer = screen.getByText("Contenu");
+    expect(layer).toHaveClass("content");
+    expect(layer.parentElement).toHaveClass("card");
+  });
+
+  it("should render the decoration outside the content layer", () => {
+    render(<Card decoration={<span>Nouveau</span>}>Contenu</Card>);
+    const decoration = screen.getByText("Nouveau").parentElement;
+    expect(decoration).toHaveClass("decoration");
+    expect(decoration?.parentElement).toHaveClass("card");
+    expect(screen.getByText("Contenu")).not.toContainElement(screen.getByText("Nouveau"));
+  });
+
+  it("should not render a decoration layer when none is given", () => {
+    const { container } = render(<Card>Contenu</Card>);
+    expect(container.querySelector(".decoration")).toBeNull();
+  });
+
+  it("should keep the loading skeleton inside the content layer", () => {
+    const { container } = render(<Card isLoading>Contenu</Card>);
+    expect(container.querySelector(".skeleton")?.parentElement).toHaveClass("content");
+  });
+});

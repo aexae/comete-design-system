@@ -1123,12 +1123,22 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
 - [ ] **Bascule sommaire** : le panneau s'ouvre vers le haut si la place manque dessous. Sans place
       ni dessus ni dessous, il est coupé par la fenêtre et ne peut plus être atteint par
       défilement (avant, il allongeait la page). L'animation d'entrée ne s'inverse pas.
-- [ ] **Card, contenu volontairement débordant** : pastille à cheval sur un coin ou anneau de
-      focus extérieur d'un élément collé au bord sont désormais coupés. Vérifier les écrans de
-      `comete_webapp` à la montée de version.
-- [ ] **Card, anneau de focus en `outline`** : écart à la convention `FocusRing`. Le rayon de
-      l'anneau suit celui de la carte au lieu d'une valeur fixe. À valider visuellement par Axel.
 - [ ] **Test du coin rogné dans WebKit** : contrôle par style calculé seulement, le pointage de
       WebKit ignore l'arrondi. Rendu vérifié une fois par capture, pas par un test durable.
 - [ ] **Autres conteneurs arrondis** (Accordion hors carte, panneaux, listes) : pas de règle
       commune de rognage, seule `Card` est traitée.
+
+## Card, couche de contenu rognée (13/12/2026, alpha.263)
+
+- [ ] **`padding` posé sur la carte** : la couche rognée est décalée d'autant, et un contenu collé
+      au coin de cette zone voit son angle arrondi. Aucune garde ne l'interdit. La règle
+      (« l'espacement se pose sur le contenu ») n'est écrite que dans la JSDoc et le CHANGELOG.
+- [ ] **Mise en page en grille sur la carte** : la couche de contenu reprend les propriétés flex
+      de la carte, pas `grid-template-*`. Un `display: grid` posé sur la carte ne structure plus
+      ses enfants.
+- [ ] **Anneau de focus extérieur d'un enfant collé au bord** : toujours coupé par la couche
+      rognée. Pratique à suivre : anneau intérieur pour les éléments pleine largeur (cas de
+      l'Accordion).
+- [ ] **`decoration` dans une carte actionnable** : la règle « aucun élément interactif dans une
+      carte actionnable » vaut aussi pour la décoration, sans garde.
+- [ ] **Composant Figma `Card`** : la prop `decoration` n'a pas d'équivalent dans Figma.

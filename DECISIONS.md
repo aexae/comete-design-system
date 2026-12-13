@@ -1729,3 +1729,16 @@ arrondi. Rogner la carte coupait aussi le calendrier des sélecteurs en mode sai
 place pour garder le focus dans le champ. La couche supérieure garde le panneau à sa place dans le
 DOM tout en le sortant du rognage. L'anneau de focus de la carte devient un `outline`, seul tracé
 que la carte ne rogne pas sur elle-même (écart assumé à la règle « focus = FocusRing »).
+
+## 2026-12-13 — Card : rognage sur une couche de contenu, prop `decoration` (alpha.263)
+
+**Décision** (Axel : « il ne faut pas couper ces éléments », puis « ok pour 1 », nom de prop
+`decoration` choisi par Axel) : la carte ne rogne plus elle-même. Son contenu passe dans une
+couche intérieure, seule rognée sur l'arrondi. Un élément qui doit dépasser se déclare par la prop
+`decoration`, rendue hors de cette couche.
+
+**Contexte / raison** : l'alpha.259 rognait toute la carte, ce qui coupait aussi les éléments
+voulus débordants (pastille à cheval sur un coin) et obligeait à dessiner l'anneau de focus en
+`outline`. Avec une couche dédiée, le débordement devient un choix explicite et l'anneau de focus
+revient au `FocusRing` commun. Inventaire préalable : aucun enfant débordant dans une carte dans
+le design system ni dans Storybook, `comete_webapp` n'utilise pas encore `Card`.

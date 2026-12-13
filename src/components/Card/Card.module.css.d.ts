@@ -14,6 +14,7 @@ declare const styles: {
   readonly "color-success": string;
   readonly "color-warning": string;
   readonly "content": string;
+  readonly "decoration": string;
   readonly "disabled": string;
   readonly "dragArea": string;
   readonly "dragIconRotated": string;
