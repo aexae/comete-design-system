@@ -104,6 +104,11 @@
   (était « Titre »), Table (espace final), ButtonSquare (deprecated). Breadcrumbs, Browser and OS
   previews et Slot renseignés à la main. `❖ _Template` garde ses textes d'exemple.
 - FAIT : apostrophe encodée en `&amp;amp;amp;#39;` dans la description du `❖ PageBar`, réécrite en ’.
+- **Descriptions, règle du 2026-12-13** : 10 composants passés (voir DECISIONS). Restent les 56
+  composants de `LEGACY` (`src/components/descriptions.test.ts`), leurs ❖ et leurs en-têtes, après
+  relecture du premier lot par Axel. Les descriptions Figma s'écrivent avec `descriptionMarkdown`
+  (le setter `description` encode `&` en `&amp;`).
+- **Lien Documentation des ❖** : à remplir quand un Storybook sera publié en ligne.
 - Les en-têtes ne suivent pas les descriptions : toute nouvelle description de composant doit être
   recopiée dans l'en-tête de sa page (pas de lien automatique dans Figma).
 - ~~`_❖ ButtonSquare` renommé avec un `_`~~ : sans conséquence, Link ne consomme pas le DS, qui

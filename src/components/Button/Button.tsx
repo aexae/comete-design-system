@@ -152,9 +152,10 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
 /**
  * Button — Comète Design System
  *
- * Déclenche une action : enregistrer, valider, ouvrir, supprimer. L’apparence hiérarchise l’action
- * principale (contained) et les secondaires (outlined, subtle, link). Pas pour aller vers une
- * page : utiliser un lien.
+ * Button déclenche une action, comme enregistrer ou supprimer. Son apparence indique l’importance
+ * de l’action dans la page.
+ *
+ * Pour aller vers une autre page, utiliser un lien.
  *
  * ```tsx
  * import { Button } from "@aexae/comete-design-system";
@@ -164,6 +165,8 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
  *   Supprimer
  * </Button>
  * ```
+ *
+ * @keywords bouton, action, CTA, call to action, valider, enregistrer, submit
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (

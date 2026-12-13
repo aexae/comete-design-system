@@ -89,9 +89,9 @@ export interface AvatarProps {
 /**
  * Avatar — Comète Design System
  *
- * Représente une personne ou une entité par une photo, des initiales ou une icône. Pour les
- * listes, commentaires et en-têtes de profil. Pas pour plusieurs personnes (AvatarGroup) ni pour
- * une marque (Logo).
+ * Avatar représente une personne ou une entité par une photo, des initiales ou une icône.
+ *
+ * Pour plusieurs personnes, utiliser AvatarGroup. Pour une marque, utiliser Logo.
  *
  * Displays a user avatar with photo, initials, or icon fallback.
  * Default fallback (no initials, no photo) is the Person icon.
@@ -107,6 +107,8 @@ export interface AvatarProps {
  * // Interactive
  * <Avatar initials="AB" onPress={() => openProfile()} isSelected={active} />
  * ```
+ *
+ * @keywords photo de profil, initiales, utilisateur, personne, profil, user
  */
 export function Avatar({
   size = "medium",

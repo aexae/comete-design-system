@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Aligne 2 à 4 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).",
+          "ButtonGroup aligne de 2 à 4 boutons liés, comme les actions d’un pied de formulaire ou d’un dialogue.\n\nPour un choix segmenté, utiliser ToggleButtonGroup. Pour une longue liste d’actions, utiliser Menu.",
       },
       page: () => (
         <DocsTabsPage

@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Interrupteur on/off dont l’effet est immédiat, sans validation : préférence, activation d’une option. Pas pour un choix validé avec un formulaire (Checkbox) ni un choix entre plusieurs options (RadioGroup).",
+          "Switch active ou désactive un réglage. Le changement s’applique tout de suite, sans validation.\n\nPour une option validée avec un formulaire, utiliser Checkbox. Pour choisir entre plusieurs options, utiliser RadioGroup.",
       },
       page: () => (
         <DocsTabsPage

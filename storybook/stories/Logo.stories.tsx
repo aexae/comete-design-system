@@ -65,7 +65,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence et le format adaptés au fond. Pas pour représenter une personne (Avatar) ni pour illustrer une action (Icon).",
+          "Logo affiche le logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence adaptée au fond.\n\nPour un logiciel dans un lanceur ou un store, utiliser AppIcon. Pour un événement, utiliser EventLogo.",
       },
       page: () => (
         <DocsTabsPage

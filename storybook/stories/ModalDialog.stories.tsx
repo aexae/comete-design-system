@@ -44,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Fenêtre modale qui interrompt la page pour une décision ou une tâche courte : confirmation, saisie brève. Pas pour un contenu long (Drawer) ni un message non bloquant (Snackbar, SectionMessage).",
+          "ModalDialog interrompt la page pour une décision ou une tâche courte. Le reste de l’écran est bloqué jusqu’à sa fermeture.\n\nPour un contenu long, utiliser Drawer. Pour un message qui ne bloque pas, utiliser Snackbar ou SectionMessage.",
       },
       page: () => (
         <DocsTabsPage

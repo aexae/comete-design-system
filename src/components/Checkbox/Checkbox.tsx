@@ -82,14 +82,18 @@ function IconIndeterminate() {
 /**
  * Checkbox — Comète Design System
  *
- * Case à cocher pour une option indépendante validée avec le formulaire, ou pour sélectionner des
- * lignes. Pas pour un réglage à effet immédiat (Switch) ni un choix exclusif (RadioGroup).
+ * Checkbox coche ou décoche une option indépendante, prise en compte à la validation du
+ * formulaire, ou sélectionne des lignes.
+ *
+ * Pour un réglage à effet immédiat, utiliser Switch. Pour un choix exclusif, utiliser RadioGroup.
  *
  * ```tsx
  * import { Checkbox } from "@aexae/comete-design-system";
  *
  * <Checkbox label="Accepter les conditions" isRequired />
  * ```
+ *
+ * @keywords case à cocher, cocher, sélection multiple, option, checkbox
  */
 export function Checkbox({
   label,
