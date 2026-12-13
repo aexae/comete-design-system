@@ -92,8 +92,17 @@ export interface CardProps {
    * carte n'est ni actionnable ni déplaçable et porte `aria-busy`. @default false
    */
   isLoading?: boolean;
-  /** Contenu de la carte. Ignoré si `isLoading`. */
+  /**
+   * Contenu de la carte, rogné sur son arrondi : rien n'en dépasse. Ignoré si `isLoading`.
+   * L'espacement intérieur se pose sur le contenu, pas sur la carte.
+   */
   children?: ReactNode;
+  /**
+   * Élément posé par-dessus la carte, **hors rognage** : il peut dépasser du bord (pastille à
+   * cheval sur un coin, ruban). Il se positionne lui-même en `position: absolute` par rapport
+   * à la carte et ne prend pas de place dans la mise en page.
+   */
+  decoration?: ReactNode;
   /** Classe CSS additionnelle. */
   className?: string;
   /** Styles inline additionnels. */
@@ -220,6 +229,7 @@ export function Card({
   isDisabled = false,
   isLoading = false,
   children,
+  decoration,
   className,
   style,
 }: CardProps): ReactElement {
@@ -243,22 +253,25 @@ export function Card({
     .filter(Boolean)
     .join(" ");
 
-  const content = isLoading ? (
-    <LoadingContent />
-  ) : isDraggable ? (
+  // Le contenu vit dans une couche rognée sur l'arrondi. Poignée, anneau de focus et
+  // décoration restent hors de cette couche : la carte elle-même ne rogne rien.
+  const content = (
     <>
-      <DragHandle
-        drag={drag}
-        cardRef={cardRef}
-        items={dragItems}
-        onDragStart={onDrag}
-        onDragEnd={onDragEnd}
-        onDraggingChange={setIsDragging}
-      />
-      <div className={styles.content}>{children}</div>
+      {isDraggable && (
+        <DragHandle
+          drag={drag}
+          cardRef={cardRef}
+          items={dragItems}
+          onDragStart={onDrag}
+          onDragEnd={onDragEnd}
+          onDraggingChange={setIsDragging}
+        />
+      )}
+      <div className={styles.content}>{isLoading ? <LoadingContent /> : children}</div>
+      {decoration !== undefined && decoration !== null && (
+        <div className={styles.decoration}>{decoration}</div>
+      )}
     </>
-  ) : (
-    children
   );
 
   // Élément d'un groupe sélectionnable : case à cocher ou bouton radio React Aria.
@@ -273,7 +286,12 @@ export function Card({
         style={style}
         data-interactive
       >
-        {content}
+        {({ isFocusVisible }: { isFocusVisible: boolean }) => (
+          <>
+            {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
+            {content}
+          </>
+        )}
       </Item>
     );
   }
@@ -291,7 +309,12 @@ export function Card({
         style={style}
         data-interactive
       >
-        {content}
+        {({ isFocusVisible }) => (
+          <>
+            {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
+            {content}
+          </>
+        )}
       </Link>
     );
   }
@@ -367,6 +390,7 @@ function PressableCard({
       data-focus-visible={isFocusVisible || undefined}
       data-disabled={isDisabled || undefined}
     >
+      {isFocusVisible && <FocusRing borderRadius={8} position="outside" offset={2} />}
       {children}
     </div>
   );

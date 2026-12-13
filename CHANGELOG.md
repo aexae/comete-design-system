@@ -9,6 +9,22 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.263)
+
+- **Card, prop `decoration`** : élément posé par-dessus la carte, hors rognage, qui peut dépasser
+  du bord (pastille à cheval sur un coin, ruban). Il se positionne lui-même par rapport à la carte.
+
+### Modifié (alpha.263)
+
+- **Card, rognage déplacé sur une couche de contenu** : la carte ne rogne plus rien elle-même
+  (alpha.259 rognait toute la carte). Ses enfants vivent dans une couche intérieure, seule rognée
+  sur l'arrondi. Anneau de focus, poignée de glissement et décoration restent entiers. La couche
+  reprend la mise en page flex posée sur la carte (direction, alignement, gouttière), donc un
+  `className` ou un `style` agit sur les enfants comme avant. Dimensions des cartes inchangées.
+- **Card, anneau de focus** : retour au `FocusRing` commun, l'`outline` de l'alpha.259 disparaît.
+- **À savoir** : l'espacement intérieur se pose sur le contenu. Posé sur la carte, il décale la
+  couche rognée d'autant.
+
 ### Modifié (alpha.262)
 
 - **Spotlight, tokens de composant (tokens 0.86.0)** : largeur de la carte

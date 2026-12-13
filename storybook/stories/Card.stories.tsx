@@ -469,10 +469,13 @@ export const ClippedContent: Story = {
   ),
   play: ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const band = within(canvasElement).getByTestId("bandeau");
-    const card = band.parentElement as HTMLElement;
-    const computed = getComputedStyle(card);
+    const layer = band.parentElement as HTMLElement;
+    const card = layer.parentElement as HTMLElement;
+    // Seule la couche de contenu rogne, la carte ne coupe rien.
+    const computed = getComputedStyle(layer);
     void expect(["clip", "hidden"]).toContain(computed.overflowX);
     void expect(parseFloat(computed.borderTopLeftRadius)).toBeGreaterThan(0);
+    void expect(getComputedStyle(card).overflowX).toBe("visible");
 
     // REASON: WebKit rogne bien le coin à l'affichage, mais son pointage ignore l'arrondi
     // d'un rognage. Le contrôle par pointage ne vaut que pour les autres moteurs.
@@ -485,6 +488,50 @@ export const ClippedContent: Story = {
     // Un peu plus loin sur le bord, il l'est bien.
     const inside = document.elementFromPoint(box.left + box.width / 2, box.top + 6);
     void expect(band.contains(inside)).toBe(true);
+  },
+};
+
+/**
+ * Décoration : un élément qui doit dépasser de la carte passe par `decoration`. Il est rendu
+ * hors de la couche rognée et se positionne lui-même par rapport à la carte.
+ */
+export const Decoration: Story = {
+  render: () => (
+    <div style={{ padding: "var(--space200)" }}>
+      <Card
+        appearance="outlined"
+        decoration={
+          <span
+            data-testid="pastille"
+            style={{
+              position: "absolute",
+              top: "calc(-1 * var(--space100))",
+              right: "calc(-1 * var(--space100))",
+            }}
+          >
+            <Tag label="Nouveau" color="information" />
+          </span>
+        }
+      >
+        <Body title="Carte décorée" description="La pastille chevauche le coin sans être coupée." />
+      </Card>
+    </div>
+  ),
+  play: ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const pill = within(canvasElement).getByTestId("pastille");
+    const card = pill.closest("[class*='card']");
+    if (!card) throw new Error("Carte introuvable.");
+    const cardBox = card.getBoundingClientRect();
+    const pillBox = pill.getBoundingClientRect();
+    // La pastille dépasse du haut et de la droite de la carte.
+    void expect(pillBox.top).toBeLessThan(cardBox.top);
+    void expect(pillBox.right).toBeGreaterThan(cardBox.right);
+    // Sa partie hors de la carte est bien peinte.
+    const outside = document.elementFromPoint(
+      pillBox.left + pillBox.width / 2,
+      (pillBox.top + cardBox.top) / 2
+    );
+    void expect(pill.contains(outside)).toBe(true);
   },
 };
 

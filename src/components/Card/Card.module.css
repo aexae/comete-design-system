@@ -25,12 +25,6 @@
   box-shadow: var(--_elevation);
   color: inherit;
   text-decoration: none;
-  /* Le contenu ne dépasse jamais de l'arrondi (fond d'un en-tête, image, liste pleine
-     largeur). `hidden` sert de repli aux moteurs sans `clip`, qui ne crée pas de zone
-     défilante. Les calques en portail et les panneaux des sélecteurs (couche supérieure)
-     ne sont pas concernés. */
-  overflow: hidden;
-  overflow: clip;
 }
 
 /* Bordure de sélection : par-dessus le contenu, distincte de l'anneau de focus. */
@@ -298,13 +292,6 @@
   transition-timing-function: var(--card-easing-transition);
 }
 
-/* Anneau de focus en `outline` : dessiné hors de la boîte, il n'est pas rogné par
-   `overflow: clip`, ce qu'un FocusRing enfant placé au-dehors serait. */
-.card[data-interactive][data-focus-visible] {
-  outline: var(--border-width-focused) solid var(--border-focused-default);
-  outline-offset: var(--size025);
-}
-
 .card[data-interactive][data-hovered] {
   background-color: var(--_bg-hovered);
   box-shadow: var(--_elevation-hovered);
@@ -369,10 +356,49 @@
   transform: rotate(-90deg);
 }
 
+/* ==========================================================================
+   Couche de contenu — seule partie rognée de la carte
+   ========================================================================== */
+
+/* Le contenu ne dépasse jamais de l'arrondi (fond d'un en-tête, image, liste pleine
+   largeur). La carte, elle, ne rogne rien : anneau de focus, poignée et décoration restent
+   entiers. `hidden` sert de repli aux moteurs sans `clip`, qui ne crée pas de zone défilante.
+   La couche reprend la mise en page flex posée sur la carte (direction, alignement,
+   gouttière), pour qu'un `className` ou un `style` du consommateur agisse sur les enfants
+   comme avant. */
 .content {
-  flex: 1 1 0%;
+  display: inherit;
+  flex-flow: inherit;
+  align-items: inherit;
+  align-content: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  flex: 1 1 auto;
+  align-self: stretch;
   min-width: 0;
   min-height: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Carte déplaçable : la direction de la carte place la poignée, pas le contenu. */
+.dragTop > .content,
+.dragLeft > .content {
+  display: block;
+  flex: 1 1 0%;
+}
+
+/* Décoration : par-dessus la carte, hors rognage, sans place dans la mise en page.
+   La couche ne capte pas le pointeur, ses enfants si. */
+.decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decoration > * {
+  pointer-events: auto;
 }
 
 .card[data-dragging] {
