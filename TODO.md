@@ -13,7 +13,7 @@
 - [ ] `_iconFigmaNodes.ts` se périme quand des icônes sont ajoutées ou déplacées dans Figma :
       relancer `pnpm figma:icon-nodes` avec chaque bump de comete-icons.
 
-## Popover terminé (2026-12-09, alpha.258)
+## Popover terminé (2026-12-09, alpha.258, suites en alpha.262)
 
 - FAIT : surface, double contour, rayon, élévation, largeur minimale sur `--popover-*` (alpha.255),
   sélecteurs et Spotlight sur la même surface, mouvement d'entrée et de sortie sur
@@ -24,16 +24,20 @@
   dans le `wrapper`, sous le filet intérieur : les deux contours sont de nouveau concentriques.
   Deux exemples de pages remplissaient le Popover avec `surface/overlay`, reliés à
   `popover/color/surface`.
-- **Composant orphelin dans Figma** : « Figma parts / Time picker/open » (et d'autres porteurs de
-  14 instances de ❖ Popover) n'est sur aucune page et n'a aucune instance. À supprimer.
-- **Spotlight absent de Figma** : aucun composant ❖ Spotlight. Sa carte suit le Popover en code
-  seulement.
-- **Spotlight, animation morte** : `.dialog[data-entering]` et `[data-exiting]` ne se déclenchent
-  jamais (le `Dialog` de React Aria ne pose pas ces attributs). Durées `200ms` / `150ms`, pulsation
-  `2s` et `stroke-width: 2` en dur. À traiter avec le Spotlight (reprendre `.motionOnMount` de la
-  surface du Popover, une fois sa position calculée).
-- **Décalages React Aria en nombres** : `offset={4}` et `containerPadding={8}` du Popover reflètent
-  `--space050` et `--space100` sans les lire (React Aria attend des nombres).
+- FAIT (alpha.262, tokens 0.86.0) : les trois suites du Popover.
+  - **Spotlight** : tokens `spotlight.*` (largeur de la carte, pulsation : couleur, épaisseur,
+    période), animation morte retirée au profit du mouvement d'entrée du Popover, joué une fois
+    la carte placée, pulsation arrêtée sous `prefers-reduced-motion`. Page ❖ Spotlight créée dans
+    Figma (❖ Spotlight simple et tour, partie `Code parts / Spotlight / <Content>`, exemples clair
+    et sombre), stories liées.
+  - **Spotlight, étape courante invisible** : l'avancement du tour était en apparence `inverted`
+    (point courant en `--icon-inverted`), blanc sur la carte claire. Passé en `default`.
+  - **Décalages en nombres** : `SPACE_PX` et `RADIUS_PX` (`src/tokens/pixels.ts`, interne),
+    vérifiés contre les tokens par `pixels.test.ts`, pour le Popover et le Spotlight.
+  - **Composants « orphelins » de Figma** : ce sont des composants déjà supprimés du canevas, que
+    Figma garde en interne (aucune page, impossible à supprimer). Seul un `❖ _TopNavigation`
+    supprimé restait utilisé, dans un sticker masqué de la page ❖ Page : remplacé par
+    `❖ PageBar` compact menu.
 
 ## Surfaces sombres revues dans Figma (2026-12-09, alpha.252, tokens 0.82.0)
 

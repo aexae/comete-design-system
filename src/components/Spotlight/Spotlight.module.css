@@ -39,21 +39,22 @@
 
 .pulse {
   fill: none;
-  stroke: var(--border-focused-default);
-  stroke-width: 2;
-  animation: spotlight-pulse 2s ease-in-out infinite;
+  stroke: var(--spotlight-pulse-color);
+  stroke-width: var(--spotlight-pulse-width);
+  animation: spotlight-pulse var(--spotlight-pulse-duration) var(--easing-default) infinite;
 }
 
+/* Au plus fort, le trait double et s'estompe. */
 @keyframes spotlight-pulse {
   0%,
   100% {
-    opacity: 1;
-    stroke-width: 2;
+    opacity: var(--opacity-100);
+    stroke-width: var(--spotlight-pulse-width);
   }
 
   50% {
-    opacity: 0.3;
-    stroke-width: 4;
+    opacity: var(--opacity-25);
+    stroke-width: calc(2 * var(--spotlight-pulse-width));
   }
 }
 
@@ -61,18 +62,13 @@
    Dialog card — flottant, positionné par JS
    ========================================================================== */
 
+/* Surface et mouvement d'entrée : ceux du Popover (PopoverSurface.module.css). La
+   largeur vient du token, la prop `width` la remplace en style inline. */
 .dialog {
   position: fixed;
+  width: var(--spotlight-size-width);
   max-width: calc(100vw - var(--space200));
   outline: none;
-
-  &[data-entering] {
-    animation: spotlight-dialog-in 200ms ease-out;
-  }
-
-  &[data-exiting] {
-    animation: spotlight-dialog-out 150ms ease-in;
-  }
 }
 
 /* ==========================================================================
@@ -117,29 +113,11 @@
 }
 
 /* ==========================================================================
-   Animations
+   Mouvement réduit : la pulsation s'arrête, le trait reste visible
    ========================================================================== */
 
-@keyframes spotlight-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spotlight-dialog-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-4px);
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
   }
 }

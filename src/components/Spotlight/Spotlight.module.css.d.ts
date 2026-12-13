@@ -7,8 +7,6 @@ declare const styles: {
   readonly "modal": string;
   readonly "overlay": string;
   readonly "pulse": string;
-  readonly "spotlight-dialog-in": string;
-  readonly "spotlight-dialog-out": string;
   readonly "spotlight-pulse": string;
   readonly "title": string;
 };

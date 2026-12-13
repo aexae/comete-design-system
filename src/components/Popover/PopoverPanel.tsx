@@ -12,6 +12,9 @@ import surfaceStyles from "./PopoverSurface.module.css";
 /** Classe de la surface du Popover, pour un calque qui n'est pas un `PopoverPanel` (Spotlight). */
 export const popoverSurfaceClassName: string = surfaceStyles.surface;
 
+/** Mouvement d’entrée du Popover joué au montage, pour un calque qui n’est pas un Popover (Spotlight). */
+export const popoverMotionOnMountClassName: string = surfaceStyles.motionOnMount;
+
 /**
  * Fait passer le panneau dans la couche supérieure du navigateur, à l'endroit exact où son CSS
  * le plaçait, et l'y maintient quand la page défile ou change de taille.
