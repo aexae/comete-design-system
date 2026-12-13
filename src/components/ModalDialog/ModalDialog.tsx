@@ -97,9 +97,11 @@ const APPEARANCE_ICON: Record<string, IconName | undefined> = {
 /**
  * ModalDialog — Comète Design System
  *
- * Fenêtre modale qui interrompt la page pour une décision ou une tâche courte : confirmation,
- * saisie brève. Pas pour un contenu long (Drawer) ni un message non bloquant (Snackbar,
- * SectionMessage).
+ * ModalDialog interrompt la page pour une décision ou une tâche courte. Le reste de l’écran est
+ * bloqué jusqu’à sa fermeture.
+ *
+ * Pour un contenu long, utiliser Drawer. Pour un message qui ne bloque pas, utiliser Snackbar ou
+ * SectionMessage.
  *
  * ```tsx
  * import { ModalDialog, Button, ButtonGroup } from "@aexae/comete-design-system";
@@ -119,6 +121,8 @@ const APPEARANCE_ICON: Record<string, IconName | undefined> = {
  *   <p>Cette action est irréversible.</p>
  * </ModalDialog>
  * ```
+ *
+ * @keywords modale, modal, dialog, popup, fenêtre, boîte de dialogue, confirmation
  */
 export function ModalDialog({
   appearance = "default",

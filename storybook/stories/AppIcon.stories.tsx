@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "AppIcon représente un logiciel Comète par son pictogramme sur une tuile carrée, pour un lanceur, un store ou un en-tête. Pour un onglet ou un favicon, utiliser Logo en format icon.",
+          "AppIcon représente un logiciel Comète par son pictogramme sur une tuile carrée, pour un lanceur, un store ou un en-tête.\n\nPour un onglet ou un favicon, utiliser Logo en format icon.",
       },
       page: () => (
         <DocsTabsPage

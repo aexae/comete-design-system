@@ -157,18 +157,53 @@ Puis `export * from "./<Nom>";` dans `src/components/index.ts`. Story dans
 
 ### Description d'un composant (règle)
 
-Règle validée par Axel le 2026-12-05. Chaque composant a une description en français de 240
-caractères au plus, qui dit **ce qu'il est**, **quand l'utiliser** et **quand ne pas l'utiliser,
-avec quoi prendre à la place**. Apostrophe typographique (’), sans tiret cadratin ni point-virgule.
-Exemple : « Interrupteur on/off dont l’effet est immédiat, sans validation. Pas pour un choix
-validé avec un formulaire (Checkbox) ni un choix entre plusieurs options (RadioGroup). »
+Règle validée par Axel le 2026-12-13, tirée de la comparaison de 12 design systems (Atlassian,
+Material, Carbon, Polaris, GOV.UK, Spectrum, Fluent, Primer, Lightning, Ant, Paste). Elle remplace
+la règle du 2026-12-05 (une phrase de 240 caractères), encore suivie par les composants listés dans
+`LEGACY` de `src/components/descriptions.test.ts`. Français, apostrophe typographique (’), ni tiret
+cadratin ni point-virgule.
 
-- **Même texte à trois endroits** : premier paragraphe du JSDoc du composant (après la ligne
-  « Nom — Comète Design System »), début de `parameters.docs.description.component` de sa story,
-  description du composant `❖` dans Figma.
-- **Onglet Guidelines** : chaque page de composant passe `guidelines` à `DocsTabsPage`
-  (`GuidelinesFlat` : quand l'utiliser, à éviter, bonnes pratiques, accessibilité).
-- `src/components/descriptions.test.ts` vérifie le JSDoc et la story (Figma n'est pas vérifiable).
+**§1, la définition (obligatoire, 140 caractères au plus).** Une phrase, deux si la seconde donne
+le comportement qui distingue le composant de ses voisins (effet immédiat, bloque la page,
+disparaît seul). Sujet = nom du composant sans article, suivi d'un verbe d'action au présent. Dire
+ce que le composant fait pour l'utilisateur, pas comment il est construit : pas de nom de prop, de
+valeur ni de token. Ni deux-points ni parenthèse, un exemple s'introduit par « comme ».
+
+**§2, l'orientation (si un voisin peut prêter à confusion, 140 caractères au plus).** Une phrase
+par voisin, deux au plus : « Pour <besoin>, utiliser <Composant>. ». Le besoin se formule du côté
+de l'utilisateur. Ne citer que des composants du DS ou un élément HTML courant (un lien). Sans
+voisin (Divider, Spinner…), pas de §2.
+
+**Mots-clés.** Synonymes français et anglais, noms courants ou d'autres DS, ce qu'un designer
+tape dans la recherche d'assets de Figma (« toggle », « modale », « dropdown »). Tag `@keywords`
+en fin de JSDoc, séparés par des virgules.
+
+Exemple :
+
+```
+Switch active ou désactive un réglage. Le changement s’applique tout de suite, sans validation.
+
+Pour une option validée avec un formulaire, utiliser Checkbox. Pour choisir entre plusieurs
+options, utiliser RadioGroup.
+
+@keywords interrupteur, toggle, bascule, on/off, activer, désactiver, réglage
+```
+
+| Emplacement                                          | Contenu                                                                 |
+| ---------------------------------------------------- | ----------------------------------------------------------------------- |
+| JSDoc du composant                                   | §1 et §2 après « Nom — Comète Design System », `@keywords` à la fin     |
+| Story, `parameters.docs.description.component`       | §1, ligne vide, §2, puis le reste de la page                            |
+| Description du composant `❖` dans Figma              | §1, ligne vide, §2, ligne vide, `Mots-clés : …` (texte de `@keywords`)  |
+| En-tête de la page Figma                             | §1 et §2, sans les mots-clés                                            |
+| Onglet Guidelines (`DocsTabsPage`, `GuidelinesFlat`) | Le détail : quand l'utiliser, à éviter, bonnes pratiques, accessibilité |
+
+Verbes de départ par famille : actions (déclenche, ouvre, regroupe), saisie (fait saisir, fait
+choisir, active ou désactive, coche), feedback (signale, confirme, indique la progression), calques
+(affiche … au-dessus de la page, interrompt), mise en page (organise, aligne, sépare), médias et
+identité (représente, affiche le logo).
+
+`src/components/descriptions.test.ts` vérifie le JSDoc et la story (Figma n'est pas vérifiable).
+Les composants propres à Figma suivent la même règle, sans JSDoc ni story.
 
 ### Conventions d'API (calquées sur les propriétés Figma)
 

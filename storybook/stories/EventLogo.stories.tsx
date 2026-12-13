@@ -40,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "EventLogo affiche le cartouche d’un événement Comète, le Club ou le Café, en version claire ou sombre selon le fond. Pour un logiciel de la gamme, utiliser Logo.",
+          "EventLogo affiche le cartouche d’un événement Comète, le Club ou le Café, en version claire ou sombre selon le fond.\n\nPour un logiciel de la gamme, utiliser Logo.",
       },
       page: () => (
         <DocsTabsPage

@@ -2,6 +2,19 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-13 : nouvelle règle des descriptions de composants, premier lot
+
+- **Décision** (Axel) : règle du rapport du 2026-12-09 adoptée, nom du composant sans article
+  (« Switch active… »), mots-clés ajoutés, gardés dans le code par un tag `@keywords` du JSDoc et
+  recopiés dans Figma (ligne « Mots-clés : … » de la description du ❖, pas dans l'en-tête).
+- **Premier lot** (à relire avant les autres) : AppIcon, Avatar, Button, ButtonGroup, Checkbox,
+  EventLogo, Logo, ModalDialog, SectionMessage, Switch, dans le code, la description des ❖ et
+  l'en-tête de page Figma (date passée au 2026-12-13). ❖ Logo / Mono, propre à Figma, suit la
+  même règle.
+- **Garde** : `descriptions.test.ts` vérifie la nouvelle règle hors de la liste `LEGACY`, qui ne
+  peut que diminuer.
+- **Pas de lien Storybook** dans le champ Documentation des ❖ : aucun Storybook publié en ligne.
+
 ## 2026-12-10 : AppIcon, EventLogo et Logo Mono dans le DS, `club` et `cafe` dépréciés
 
 - **Demande** (Axel) : les sets ❖ Logo / Mono, ❖ Logo / AppIcon et ❖ Logo / Events doivent exister

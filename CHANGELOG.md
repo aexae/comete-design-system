@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation (alpha.261)
+
+- **Nouvelle règle de description des composants** (`docs/figma-mcp-rules.md` §3) : une définition
+  qui commence par le nom du composant (140 caractères au plus), une orientation « Pour …,
+  utiliser … » si un voisin prête à confusion, et des mots-clés de recherche (`@keywords`)
+  recopiés dans Figma. Premier lot de 10 composants : AppIcon, Avatar, Button, ButtonGroup,
+  Checkbox, EventLogo, Logo, ModalDialog, SectionMessage, Switch. `descriptions.test.ts` applique
+  la nouvelle règle à ces composants, l'ancienne aux autres (liste `LEGACY`).
+
 ### Ajouté (alpha.260)
 
 - **AppIcon** : icône d'application d'un logiciel Comète, le pictogramme sur une tuile carrée en

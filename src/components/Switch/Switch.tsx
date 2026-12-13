@@ -96,9 +96,10 @@ function renderGlyph(
 /**
  * Switch — Comète Design System
  *
- * Interrupteur on/off dont l’effet est immédiat, sans validation : préférence, activation d’une
- * option. Pas pour un choix validé avec un formulaire (Checkbox) ni un choix entre plusieurs
- * options (RadioGroup).
+ * Switch active ou désactive un réglage. Le changement s’applique tout de suite, sans validation.
+ *
+ * Pour une option validée avec un formulaire, utiliser Checkbox. Pour choisir entre plusieurs
+ * options, utiliser RadioGroup.
  *
  * ```tsx
  * <Switch defaultChecked>Notifications</Switch>
@@ -106,6 +107,8 @@ function renderGlyph(
  *   Auto-save
  * </Switch>
  * ```
+ *
+ * @keywords interrupteur, toggle, bascule, on/off, activer, désactiver, réglage
  */
 export function Switch({
   isChecked,

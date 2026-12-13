@@ -97,7 +97,7 @@ const meta: Meta<ButtonProps> = {
     docs: {
       description: {
         component:
-          "Déclenche une action : enregistrer, valider, ouvrir, supprimer. L’apparence hiérarchise l’action principale (contained) et les secondaires (outlined, subtle, link). Pas pour aller vers une page : utiliser un lien.",
+          "Button déclenche une action, comme enregistrer ou supprimer. Son apparence indique l’importance de l’action dans la page.\n\nPour aller vers une autre page, utiliser un lien.",
       },
       page: () => (
         <DocsTabsPage

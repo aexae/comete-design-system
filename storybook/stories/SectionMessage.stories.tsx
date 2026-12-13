@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Message dans le flux, à côté de ce qu’il concerne : aide, avertissement, erreur ou succès d’une section ou d’un formulaire. Pas pour toute l’application (Banner) ni un retour après action (Snackbar).",
+          "SectionMessage signale une aide, un avertissement, une erreur ou un succès, à côté de la section ou du formulaire concerné.\n\nPour un message qui concerne toute l’application, utiliser Banner. Pour confirmer une action, utiliser Snackbar.",
       },
       page: () => (
         <DocsTabsPage

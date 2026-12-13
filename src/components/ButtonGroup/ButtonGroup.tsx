@@ -35,8 +35,11 @@ export interface ButtonGroupProps {
 /**
  * ButtonGroup — Comète Design System
  *
- * Aligne 2 à 4 boutons liés d’une même zone : pied de formulaire, barre d’actions, dialogue. Pas
- * pour un choix segmenté (ToggleButtonGroup) ni une longue liste d’actions (Menu).
+ * ButtonGroup aligne de 2 à 4 boutons liés, comme les actions d’un pied de formulaire ou d’un
+ * dialogue.
+ *
+ * Pour un choix segmenté, utiliser ToggleButtonGroup. Pour une longue liste d’actions, utiliser
+ * Menu.
  *
  * Hiérarchie : action principale en `contained` `brand` à droite, secondaire en `outlined`
  * neutre, tertiaire en `subtle` neutre.
@@ -52,6 +55,8 @@ export interface ButtonGroupProps {
  * @param aria-label - Libellé accessible du groupe
  * @param children   - Éléments Button
  * @param layout     - `inline` (rangée) ou `column` (pile pleine largeur)
+ *
+ * @keywords groupe de boutons, button group, barre d’actions, pied de formulaire, actions
  */
 export function ButtonGroup({
   "aria-label": ariaLabel,

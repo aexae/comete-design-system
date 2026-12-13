@@ -90,7 +90,7 @@ const meta: Meta<AvatarProps> = {
     docs: {
       description: {
         component:
-          "Représente une personne ou une entité par une photo, des initiales ou une icône. Pour les listes, commentaires et en-têtes de profil. Pas pour plusieurs personnes (AvatarGroup) ni pour une marque (Logo).",
+          "Avatar représente une personne ou une entité par une photo, des initiales ou une icône.\n\nPour plusieurs personnes, utiliser AvatarGroup. Pour une marque, utiliser Logo.",
       },
       page: () => (
         <DocsTabsPage

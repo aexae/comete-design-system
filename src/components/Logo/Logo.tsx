@@ -44,8 +44,11 @@ export interface LogoProps {
 /**
  * Logo — Comète Design System
  *
- * Logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence et le format adaptés au
- * fond. Pas pour représenter une personne (Avatar) ni pour illustrer une action (Icon).
+ * Logo affiche le logo officiel d’une entité ou d’un logiciel Comète, dans l’apparence adaptée au
+ * fond.
+ *
+ * Pour un logiciel dans un lanceur ou un store, utiliser AppIcon. Pour un événement, utiliser
+ * EventLogo.
  *
  * Affiche le logo d'une entité (Comète entreprise, Comète logiciel, OnTime, Link, etc.) dans
  * l'apparence souhaitée. Les couleurs sont résolues depuis les design tokens
@@ -63,6 +66,8 @@ export interface LogoProps {
  * <Logo entity="comete-software" appearance="inverted" format="icon" size={24} />
  * <Logo entity="comete-company" />   // logo de l'entreprise, avec la signature
  * ```
+ *
+ * @keywords marque, identité, brand, wordmark, logotype, Comète
  */
 export function Logo({
   entity = "comete-software",

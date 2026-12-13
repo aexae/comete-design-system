@@ -33,7 +33,10 @@ export interface EventLogoProps {
 /**
  * EventLogo — Comète Design System
  *
- * EventLogo affiche le cartouche d’un événement Comète, le Club ou le Café, en version claire ou sombre selon le fond. Pour un logiciel de la gamme, utiliser Logo.
+ * EventLogo affiche le cartouche d’un événement Comète, le Club ou le Café, en version claire ou
+ * sombre selon le fond.
+ *
+ * Pour un logiciel de la gamme, utiliser Logo.
  *
  * Remplace les entités `club` et `cafe` du Logo, dépréciées.
  *
@@ -43,6 +46,8 @@ export interface EventLogoProps {
  * <EventLogo event="club" />
  * <EventLogo event="cafe" theme="dark" aria-label="Café Comète" />
  * ```
+ *
+ * @keywords événement, event, club, café, cartouche, badge
  */
 export function EventLogo({
   event = "club",

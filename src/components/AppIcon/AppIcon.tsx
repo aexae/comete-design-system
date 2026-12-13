@@ -28,7 +28,10 @@ export interface AppIconProps {
 /**
  * AppIcon — Comète Design System
  *
- * AppIcon représente un logiciel Comète par son pictogramme sur une tuile carrée, pour un lanceur, un store ou un en-tête. Pour un onglet ou un favicon, utiliser Logo en format icon.
+ * AppIcon représente un logiciel Comète par son pictogramme sur une tuile carrée, pour un lanceur,
+ * un store ou un en-tête.
+ *
+ * Pour un onglet ou un favicon, utiliser Logo en format icon.
  *
  * La tuile prend la couleur de surface du thème, le pictogramme garde ses couleurs de marque.
  *
@@ -38,6 +41,8 @@ export interface AppIconProps {
  * <AppIcon entity="ontime" />
  * <AppIcon entity="link" size={40} aria-label="Comète Link" />
  * ```
+ *
+ * @keywords icône d’application, app icon, tuile, lanceur, store, logiciel
  */
 export function AppIcon({
   entity = "comete-software",

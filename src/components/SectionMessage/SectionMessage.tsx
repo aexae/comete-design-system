@@ -73,15 +73,19 @@ const ICON_COLORS: Record<SectionMessageAppearance, IconComponentProps["color"]>
 /**
  * SectionMessage — Comète Design System
  *
- * Message dans le flux, à côté de ce qu’il concerne : aide, avertissement, erreur ou succès d’une
- * section ou d’un formulaire. Pas pour toute l’application (Banner) ni un retour après action
- * (Snackbar).
+ * SectionMessage signale une aide, un avertissement, une erreur ou un succès, à côté de la section
+ * ou du formulaire concerné.
+ *
+ * Pour un message qui concerne toute l’application, utiliser Banner. Pour confirmer une action,
+ * utiliser Snackbar.
  *
  * ```tsx
  * <SectionMessage appearance="warning" title="Attention">
  *   Vérifiez les informations avant de continuer.
  * </SectionMessage>
  * ```
+ *
+ * @keywords alerte, encart, callout, notice, avertissement, inline alert, message
  */
 export function SectionMessage({
   appearance = "information",
