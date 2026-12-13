@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-13 : `Frame header` à 32 px des frames de travail
+
+- **Décision** (Axel) : sur chaque page Figma, l'en-tête (`Frame header`) se place à 32 px
+  au-dessus des frames de travail (Stickers, Components, Parts, Guidance…).
+- **Appliqué** aux 80 en-têtes du fichier (pages ❖, ◆, Changelog, `❖ _Template`) : seul
+  l'en-tête bouge, les frames restent en place. Les écarts allaient de -57 px (en-tête qui
+  chevauchait les frames, après l'allongement des descriptions) à 56 px. Sur ❖ FocusRing, l'image
+  posée au-dessus de l'en-tête a suivi.
+- **À retenir** : l'en-tête grandit avec sa description, il faut le recaler après chaque
+  changement de texte.
+
 ## 2026-12-13 : suites du Popover (Spotlight, décalages, Figma)
 
 - **Tokens `spotlight.*`** (Axel) : largeur de la carte et période de la pulsation en tokens de
