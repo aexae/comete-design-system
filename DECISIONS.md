@@ -2,6 +2,21 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-13 : suites du Popover (Spotlight, décalages, Figma)
+
+- **Tokens `spotlight.*`** (Axel) : largeur de la carte et période de la pulsation en tokens de
+  composant plutôt qu'en multiples écrits en dur. Couleur et épaisseur de la pulsation en alias de
+  `border.focused.default` et `border-width.focused`.
+- **Nombres attendus par une API JS** : constantes `SPACE_PX` et `RADIUS_PX`, internes, avec une
+  garde qui les compare aux tokens (même principe que `BREAKPOINTS`). Pas de lecture de variable
+  CSS au rendu : React Aria veut ses décalages avant toute mesure.
+- **❖ Spotlight dans Figma** : la carte reproduit la structure du Popover (cadre OUTSIDE, `wrapper`
+  INSIDE) liée aux variables `popover/*`, au lieu d'une instance de ❖ Popover. Figma n'expose pas
+  une instance imbriquée dans le slot d'une autre instance : le titre et le texte n'auraient pas
+  été modifiables depuis ❖ Spotlight.
+- **Avancement du tour en `default`** : c'est la seule apparence lisible sur la surface du
+  Popover dans les deux thèmes, et son point courant reprend le bleu du bouton principal.
+
 ## 2026-12-13 : nouvelle règle des descriptions de composants, premier lot
 
 - **Décision** (Axel) : règle du rapport du 2026-12-09 adoptée, nom du composant sans article

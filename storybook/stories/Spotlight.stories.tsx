@@ -10,10 +10,8 @@ import {
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
-// const FIGMA_FILE =
-//   "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
-// const figmaUrl = (nodeId: string) =>
-//   `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
+const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
+const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
 
 // -----------------------------------------------------------------------
 // Meta
@@ -58,6 +56,7 @@ const meta: Meta<typeof Spotlight> = {
       ),
     },
     layout: "centered",
+    design: { type: "figma", url: figmaUrl("22126:8485") },
   },
   argTypes: {
     placement: {
@@ -129,6 +128,7 @@ function DefaultRender(args: {
 }
 
 export const Default: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22126:8438") } },
   args: { placement: "bottom" },
   render: (args) => <DefaultRender {...args} />,
 };
@@ -265,6 +265,7 @@ function TourRender() {
 }
 
 export const Tour: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22126:8451") } },
   name: "Multi-step Tour",
   render: () => <TourRender />,
 };

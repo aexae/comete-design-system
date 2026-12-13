@@ -18,7 +18,8 @@ import { Button } from "../Button/Button.js";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup.js";
 import { ProgressIndicator } from "../ProgressIndicator/ProgressIndicator.js";
 import { ModalOverlay } from "../_overlay/ModalOverlay.js";
-import { popoverSurfaceClassName } from "../Popover/PopoverPanel.js";
+import { popoverMotionOnMountClassName, popoverSurfaceClassName } from "../Popover/PopoverPanel.js";
+import { RADIUS_PX, SPACE_PX } from "../../tokens/pixels.js";
 import styles from "./Spotlight.module.css";
 
 // -----------------------------------------------------------------------
@@ -61,15 +62,15 @@ export interface SpotlightProps {
   footer?: ReactNode;
   /** Position du dialog par rapport à la cible. @default "bottom" */
   placement?: SpotlightPlacement;
-  /** Décalage (px) entre la cible et le dialog. @default 8 */
+  /** Décalage (px) entre la cible et le dialog. @default 8 (`--space100`) */
   offset?: number;
-  /** Padding (px) autour de la cible dans le cutout. @default 4 */
+  /** Padding (px) autour de la cible dans le cutout. @default 4 (`--space050`) */
   targetPadding?: number;
-  /** Border-radius (px) du cutout autour de la cible. @default 4 */
+  /** Border-radius (px) du cutout autour de la cible. @default 4 (`--radius050`) */
   targetBorderRadius?: number;
   /** Active l'animation pulse autour de la cible. @default false */
   pulse?: boolean;
-  /** Largeur du dialog (px). @default 400 */
+  /** Largeur du dialog (px). Sans valeur, celle du token `--spotlight-size-width`. */
   width?: number;
   /** État ouvert/fermé (contrôlé). */
   isOpen?: boolean;
@@ -210,7 +211,7 @@ function computePosition(
   // Viewport clamping
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const margin = 8;
+  const margin = SPACE_PX.space100;
   left = Math.max(margin, Math.min(left, vw - dialogWidth - margin));
   top = Math.max(margin, Math.min(top, vh - dialogHeight - margin));
 
@@ -240,8 +241,10 @@ function DefaultTourActions({
 
   return (
     <>
+      {/* Apparence par défaut : la carte a la surface du Popover, claire en thème clair.
+          `inverted` (point courant en --icon-inverted) le rendrait invisible. */}
       <ProgressIndicator
-        appearance="inverted"
+        appearance="default"
         size="small"
         spacing="cozy"
         selectedIndex={activeStep}
@@ -307,11 +310,11 @@ export function Spotlight({
   actions,
   footer,
   placement = "bottom",
-  offset = 8,
-  targetPadding = 4,
-  targetBorderRadius = 4,
+  offset = SPACE_PX.space100,
+  targetPadding = SPACE_PX.space050,
+  targetBorderRadius = RADIUS_PX.radius050,
   pulse = false,
-  width = 400,
+  width,
   isOpen,
   onOpenChange,
   activeStep,
@@ -404,7 +407,13 @@ export function Spotlight({
     );
   }
 
-  const dialogClasses = [styles.dialog, popoverSurfaceClassName, className]
+  // Le mouvement d'entrée part une fois la carte placée : avant, elle est invisible en (0, 0).
+  const dialogClasses = [
+    styles.dialog,
+    popoverSurfaceClassName,
+    position && popoverMotionOnMountClassName,
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 

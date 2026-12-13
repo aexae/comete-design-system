@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -272,6 +273,24 @@ describe("Spotlight", () => {
       const dots = screen.getAllByRole("tab");
       expect(dots).toHaveLength(4);
     });
+
+    it("should show the current step with the default appearance on the light card", () => {
+      render(
+        <Spotlight
+          targetRef={targetRef}
+          isOpen
+          activeStep={1}
+          totalSteps={3}
+          onNext={vi.fn()}
+          onDone={vi.fn()}
+        >
+          Step 2
+        </Spotlight>
+      );
+      const dots = screen.getAllByRole("tab");
+      expect(dots[1]).toHaveClass("default", "selected");
+      expect(dots[1]).not.toHaveClass("inverted");
+    });
   });
 
   describe("SVG blanket", () => {
@@ -302,6 +321,63 @@ describe("Spotlight", () => {
       );
       const pulseRect = container.ownerDocument.querySelector("[class*='pulse']");
       expect(pulseRect).not.toBeInTheDocument();
+    });
+  });
+
+  describe("tokens et mouvement", () => {
+    it("should leave the card width to the token when width is not set", () => {
+      render(
+        <Spotlight targetRef={targetRef} isOpen>
+          Body
+        </Spotlight>
+      );
+      expect(screen.getByRole("dialog").style.width).toBe("");
+    });
+
+    it("should set the card width inline when width is set", () => {
+      render(
+        <Spotlight targetRef={targetRef} isOpen width={320}>
+          Body
+        </Spotlight>
+      );
+      expect(screen.getByRole("dialog").style.width).toBe("320px");
+    });
+
+    it("should start the Popover entry motion only once the card is placed", () => {
+      const { rerender } = render(
+        <Spotlight targetRef={targetRef} isOpen>
+          Body
+        </Spotlight>
+      );
+      // JSDOM ne mesure pas la carte : sans taille, elle n'est pas placée.
+      expect(screen.getByRole("dialog")).not.toHaveClass("motionOnMount");
+
+      const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+        x: 0,
+        y: 0,
+        width: 300,
+        height: 120,
+        top: 0,
+        right: 300,
+        bottom: 120,
+        left: 0,
+        toJSON() {},
+      });
+      rerender(
+        <Spotlight targetRef={targetRef} isOpen title="Placée">
+          Body
+        </Spotlight>
+      );
+      expect(screen.getByRole("dialog")).toHaveClass("surface", "motionOnMount");
+      spy.mockRestore();
+    });
+
+    it("should declare no duration, easing or stroke width outside the tokens", () => {
+      const css = readFileSync("src/components/Spotlight/Spotlight.module.css", "utf8");
+      expect(css).not.toMatch(/\d+m?s\b/);
+      expect(css).not.toMatch(/\bease(-in|-out|-in-out)?\b/);
+      expect(css).not.toMatch(/stroke-width:\s*\d/);
+      expect(css).toMatch(/prefers-reduced-motion: reduce/);
     });
   });
 });

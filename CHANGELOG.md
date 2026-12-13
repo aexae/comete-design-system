@@ -9,6 +9,20 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.262)
+
+- **Spotlight, tokens de composant (tokens 0.86.0)** : largeur de la carte
+  (`--spotlight-size-width`, la prop `width` la remplace) et pulsation (`--spotlight-pulse-*`).
+  Peer `>=0.86.0`.
+- **Spotlight, mouvement** : la carte entre avec le mouvement du Popover une fois placée.
+  L'ancienne animation ne se déclenchait jamais (le `Dialog` de React Aria ne pose pas
+  `data-entering`). La pulsation s'arrête sous `prefers-reduced-motion: reduce`.
+- **Spotlight, étape courante visible** : l'avancement du tour passe de `inverted` à `default`.
+  Son point courant était blanc sur la carte claire.
+- **Décalages en pixels** : les valeurs par défaut numériques du Popover (`offset`,
+  `containerPadding`) et du Spotlight (`offset`, `targetPadding`, `targetBorderRadius`, marge au
+  bord) viennent de constantes vérifiées contre `--space050`, `--space100` et `--radius050`.
+
 ### Documentation (alpha.261)
 
 - **Nouvelle règle de description des composants** (`docs/figma-mcp-rules.md` §3) : une définition
