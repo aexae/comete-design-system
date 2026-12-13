@@ -12,6 +12,7 @@
   posée au-dessus de l'en-tête a suivi.
 - **À retenir** : l'en-tête grandit avec sa description, il faut le recaler après chaque
   changement de texte.
+
 ## 2026-12-13 : suites du Popover (Spotlight, décalages, Figma)
 
 - **Tokens `spotlight.*`** (Axel) : largeur de la carte et période de la pulsation en tokens de
