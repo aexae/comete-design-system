@@ -9,6 +9,24 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.260)
+
+- **AppIcon** : icône d'application d'un logiciel Comète, le pictogramme sur une tuile carrée en
+  `--surface-default` (`entity`, `size`, 64 px par défaut). Set Figma ❖ Logo / AppIcon.
+- **EventLogo** : cartouche du Comète Club ou du Café Comète (`event`, `theme` selon le fond,
+  `size`). Set Figma ❖ Logo / Events.
+- **Logo Mono** : apparences `black` et `white` (set Figma ❖ Logo / Mono), pour la broderie, la
+  gravure ou l'impression une couleur. Story `Mono`.
+
+### Déprécié (alpha.260)
+
+- **Logo `entity="club"` et `entity="cafe"`** : remplacés par `EventLogo`. Toujours rendus,
+  retirés des stories, retrait à la prochaine version majeure de `@aexae/comete-logos`.
+
+### Dépendances (alpha.260)
+
+- `@aexae/comete-logos` 0.15.1 → 0.17.0.
+
 ### Changements cassants (BREAKING) (alpha.259)
 
 - **Card rogne son contenu** : `overflow: clip` sur la carte. Le fond d'un enfant pleine largeur

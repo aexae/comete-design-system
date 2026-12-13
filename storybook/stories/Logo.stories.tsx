@@ -14,10 +14,13 @@ import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, LabeledRow, Legend } from "./_labeled";
 
+/** Entités dépréciées (comete-logos 0.17.0) : le Club et le Café sont des événements, voir EventLogo. */
+const DEPRECATED_ENTITIES = new Set<LogoEntity>(["club", "cafe"]);
+
 /** All entities (company, software, product lines) from the registry — always up to date. */
-const ALL_ENTITIES = (Object.keys(logoRegistry) as LogoEntity[]).sort((a, b) =>
-  a.localeCompare(b, "fr")
-);
+const ALL_ENTITIES = (Object.keys(logoRegistry) as LogoEntity[])
+  .filter((entity) => !DEPRECATED_ENTITIES.has(entity))
+  .sort((a, b) => a.localeCompare(b, "fr"));
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -36,7 +39,7 @@ const meta = {
     },
     appearance: {
       control: "select",
-      options: ["brand", "neutral", "inverted"] satisfies LogoAppearance[],
+      options: ["brand", "neutral", "inverted", "black", "white"] satisfies LogoAppearance[],
     },
     format: {
       control: { type: "inline-radio" },
@@ -214,12 +217,43 @@ export const Inverted: Story = {
   ],
 };
 
+/**
+ * Mono : noir pur ou blanc pur, pour la broderie, la gravure, le tampon, l’impression une couleur
+ * ou un fond photo. `black` sur fond clair, `white` sur fond sombre.
+ */
+export const Mono: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {(["black", "white"] satisfies LogoAppearance[]).map((appearance) => (
+        <Labeled key={appearance} label={appearance}>
+          <div
+            style={{
+              padding: 16,
+              borderRadius: 8,
+              background: appearance === "white" ? "var(--black-100)" : "var(--white-100)",
+            }}
+          >
+            <Logo
+              entity={args.entity}
+              appearance={appearance}
+              format={args.format}
+              taglineAlign={args.taglineAlign}
+              size={args.size}
+            />
+          </div>
+        </Labeled>
+      ))}
+    </div>
+  ),
+  parameters: { design: { type: "figma", url: figmaUrl("19216:1281") } },
+};
+
 /** Taille large. */
 export const Large: Story = {
   args: { size: 48 },
 };
 
-/** TaglineAlign column : nom produit sous le wordmark (ou au-dessus pour Café). */
+/** TaglineAlign column : nom produit sous le wordmark. */
 export const TaglineAlignColumn: Story = {
   name: "TaglineAlign column",
   args: { taglineAlign: "column", entity: "ontime", size: 48 },

@@ -28,8 +28,8 @@ importers:
         specifier: 0.1.0-alpha.7
         version: 0.1.0-alpha.7(react@19.3.1)
       '@aexae/comete-logos':
-        specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
+        specifier: 0.17.0
+        version: 0.17.0(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.15.0)
@@ -118,8 +118,8 @@ importers:
         specifier: file:..
         version: file:(@aexae/comete-design-tokens@0.84.0)(@aexae/comete-icons@0.15.0(react@19.3.1))(@aexae/comete-illustrations@0.1.0-alpha.7(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@aexae/comete-logos':
-        specifier: 0.15.1
-        version: 0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
+        specifier: 0.17.0
+        version: 0.17.0(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -243,8 +243,8 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  '@aexae/comete-logos@0.15.1':
-    resolution: {integrity: sha512-IQGwmZvWKxcP+K2Q9Tp4CtVeDNBetpL6Ea8xDK8MNF4n1fGrOxahPfBtLHrJ6qaQRVANm/yWK4JezyFunaF4fA==, tarball: https://npm.pkg.github.com/download/@aexae/comete-logos/0.15.1/e0d787e5e35d9bed9dca20e7f79a68b52a4ffcd1}
+  '@aexae/comete-logos@0.17.0':
+    resolution: {integrity: sha512-F1f6UTBxRhjnqq6sq4oPPQr722szC4Hfa3Psbh/+6LX/eXcBXORX5T7FKvC+wxKZAPfKQuHBlswo5ywYNg2bvQ==, tarball: https://npm.pkg.github.com/download/@aexae/comete-logos/0.17.0/2bac5ecf55826190381e9820d693ff0f630ef1b2}
     engines: {node: '>=22'}
     peerDependencies:
       '@aexae/comete-design-tokens': '>=0.17.0'
@@ -3712,7 +3712,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@aexae/comete-logos@0.15.1(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)':
+  '@aexae/comete-logos@0.17.0(@aexae/comete-design-tokens@0.84.0)(react@19.3.1)':
     dependencies:
       '@aexae/comete-design-tokens': 0.84.0
       react: 19.3.1

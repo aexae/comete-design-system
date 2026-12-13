@@ -110,6 +110,13 @@
   reste un outil pour les designers (Axel, 2026-12-09).
 - FAIT : descriptions de `❖ Logo / Mono`, `❖ Logo / AppIcon` et `❖ Logo / Events` réécrites selon la
   règle (usage et contre-usage, sans tiret ni point-virgule).
+- FAIT (2026-12-10) : description Figma de `❖ Logo / AppIcon` corrigée (elle parlait d'une tuile
+  arrondie, la tuile est carrée). `❖ Logo / AppIcon` et `❖ Logo / Events` reprennent le texte du
+  JSDoc d'`AppIcon` et d'`EventLogo`. En-têtes de page à recopier à la main.
+- **`❖ Logo / Events` dark, contour lié à `border/inverted`** : gris foncé en thème sombre, alors
+  que le code le met en blanc (`--white-100`). Relier le contour Figma à `white/100`.
+- **Logo Explorer** : n'affiche pas encore les apparences `black` et `white` (il faudrait un fond
+  par apparence). La story `Mono` les montre.
 - La date « Dernière modification » des en-têtes n'est tenue à jour qu'à la main.
 
 ## Figma : composants propres à Link (2026-12-05)

@@ -2,6 +2,24 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-10 : AppIcon, EventLogo et Logo Mono dans le DS, `club` et `cafe` dépréciés
+
+- **Demande** (Axel) : les sets ❖ Logo / Mono, ❖ Logo / AppIcon et ❖ Logo / Events doivent exister
+  dans Storybook. Déprécier les entités `club` et `cafe` du Logo et ajouter les cartouches
+  d'événements.
+- **Décision** : deux composants DS, `AppIcon` et `EventLogo`, enveloppes des composants de
+  `@aexae/comete-logos` 0.17.0 avec la même gestion d'`aria-label` que `Logo`. Mono passe par
+  `appearance="black" | "white"` du Logo, comme la propriété Figma. Les entités dépréciées restent
+  rendues mais sortent des stories et des contrôles.
+
+## 2026-12-10 : descriptions de composants, nom sans article
+
+- **Décision** (Axel) : dans la nouvelle règle de description en cours de validation, la phrase
+  de définition commence par le nom du composant sans article (« Switch active ou désactive… »),
+  pas par un nom commun français.
+- **Raison** : pas de genre à choisir pour des noms anglais, nom identique au code et à Figma.
+  Les autres points de la règle (mots-clés Figma, longueur) restent à trancher.
+
 ## 2026-12-09 : Popover terminé avant de passer au suivant
 
 - **Décision** (Axel) : finir un composant sans laisser de dette avant d'en ouvrir un autre.
