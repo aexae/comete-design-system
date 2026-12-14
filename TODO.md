@@ -1,5 +1,12 @@
 # TODO
 
+## Icon Explorer : bouton « Script Omnis » (2026-12-14)
+
+- [ ] **Prochain ID libre calculé sur le classeur, pas sur Omnis** : `nextFreeOmnisId()` (comete-icons) lit l'instantané `data/omnis-icons.csv`. Deux personnes qui génèrent un script avant la mise à jour du classeur obtiennent le même ID, et `$import_icon` écrase alors l'icône déjà posée. Renseigner le classeur juste après l'import, ou faire chercher l'ID libre par le script lui-même.
+- [ ] **Avancées de `C:\comete_sql\scripts\in progress` non intégrées** : dossier du poste Windows, inaccessible depuis le Mac. Le format reste celui de `W_SCRIPT/script_icon`, défini dans `src/omnis-script.ts` de comete-icons.
+- [ ] **Rendu PNG différent de `pnpm omnis:script`** : canvas du navigateur ici, resvg en ligne de commande. Même format de fichier (PNG RGBA 8 bits), l'anticrénelage peut différer d'un pixel.
+- [ ] `_iconFigmaNodes.ts` ne connaît ni DominoMask (2279:503) ni ComedyMask (2279:534), ni les icônes ajoutées le 2026-12-10 (CalendarProfile…) : à régénérer avec `pnpm figma:icon-nodes` une fois `FIGMA_TOKEN` renouvelé. En attendant, le bouton Figma ouvre la page des icônes.
+
 ## Icon Explorer : icônes absentes du fichier Figma (2026-12-09)
 
 - [ ] 28 icônes du paquet (comete-icons 0.15.0) n’ont pas de `Icon/<Nom>` dans le cadre 1:965 du
