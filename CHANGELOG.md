@@ -9,6 +9,26 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.264)
+
+- **Icônes 0.18.0** (`@aexae/comete-icons`, peer `^0.18.0`, au lieu de `^0.15.0` qui excluait déjà
+  les versions 0.16 et 0.17) : `PhotoCamera` supprimée (utiliser `Camera`), `Reference` supprimée
+  (utiliser `LabelImportant`, qui reprend son dessin). Aucun usage dans le DS.
+
+### Ajouté (alpha.264)
+
+- **Icônes DominoMask et ComedyMask** (anonymisation, pseudonymisation), couleurs d'icône
+  `cometeSecondary`, `cycleDay`, `cycleNight` et `warningSubtle`. Toutes les icônes ont un ID Omnis.
+- **Icon Explorer, bouton « Script Omnis »** : télécharge le script qui ajoute l'icône dans
+  `#ICONS`, sur son ID ou sur le prochain slot libre (page et slot affichés). Nécessite oIcons page
+  et slot (`oicons_page_slot_154`).
+- **Icon Explorer, liens Figma** des 35 icônes qui n'en avaient pas.
+
+### Modifié (alpha.264)
+
+- **Couleur d'icône `comete`** : pointe sur `--icon-comete-primary` (et ses variantes sur surface
+  sombre ou claire) au lieu des tokens dépréciés.
+
 ### Ajouté (alpha.263)
 
 - **Card, prop `decoration`** : élément posé par-dessus la carte, hors rognage, qui peut dépasser
