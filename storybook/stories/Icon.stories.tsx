@@ -17,7 +17,13 @@ import * as Icons from "@aexae/comete-icons";
 import type { IconColor, IconName, IconProps, IconVariant } from "@aexae/comete-icons";
 // `searchIcons` / `getIconTags` / `getIconOmnisIds` : recherche par usage et par
 // ID Omnis, arrivée sur main depuis (#344). Conservée telle quelle.
-import { getIconOmnisIds, getIconTags, iconRegistry, searchIcons } from "@aexae/comete-icons";
+import {
+  getIconOmnisIds,
+  getIconTags,
+  iconRegistry,
+  nextFreeOmnisId,
+  searchIcons,
+} from "@aexae/comete-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ComponentType, ReactElement } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -25,6 +31,7 @@ import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { ICON_FIGMA_FILE, ICON_FIGMA_NODES } from "./_iconFigmaNodes";
 import { Labeled, LabeledRow } from "./_labeled";
+import { buildIconOmnisScript } from "./_omnisScript";
 
 // ----------------------------------------------------------------------
 // Build icon name list from the registry (always in sync with the package)
@@ -536,6 +543,7 @@ function IconDetailPanel({
   const [codeCopied, setCodeCopied] = useState(false);
   const [svgCopied, setSvgCopied] = useState(false);
   const [pngCopied, setPngCopied] = useState(false);
+  const [omnisError, setOmnisError] = useState<string | null>(null);
   const codeCopyTimerRef = useRef<number | null>(null);
   const svgCopyTimerRef = useRef<number | null>(null);
   const pngCopyTimerRef = useRef<number | null>(null);
@@ -551,6 +559,7 @@ function IconDetailPanel({
       setCodeCopied(false);
       setSvgCopied(false);
       setPngCopied(false);
+      setOmnisError(null);
     }
   }, [isOpen, name]);
 
@@ -586,6 +595,21 @@ function IconDetailPanel({
   // Code d'import — n'écrit que ce qui s'écarte des valeurs par défaut, pour
   // que le snippet reste collable tel quel sans bruit.
   const omnisIds = getIconOmnisIds(name as IconName);
+  // Icône déjà dans #ICONS : le script la réimporte sur son ID. Sinon, prochain
+  // ID libre d'après le classeur (data/omnis-icons.csv de comete-icons).
+  const omnisScriptId = omnisIds[0] ?? nextFreeOmnisId();
+
+  const handleDownloadOmnisScript = (): void => {
+    setOmnisError(null);
+    buildIconOmnisScript(name, Component, omnisScriptId)
+      .then(({ fileName, script }) => {
+        // Texte ASCII : l'encodage UTF-8 du Blob donne les mêmes octets qu'en Windows-1252.
+        downloadBlob(new Blob([script], { type: "text/plain" }), fileName);
+      })
+      .catch((error: unknown) => {
+        setOmnisError(error instanceof Error ? error.message : String(error));
+      });
+  };
 
   const importCode = [
     `<Icon icon="${name}"`,
@@ -752,6 +776,28 @@ function IconDetailPanel({
               }}
             >
               {omnisIds.length > 0 ? omnisIds.join(", ") : "Aucun ID Omnis"}
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <Button appearance="outlined" isFullWidth onPress={handleDownloadOmnisScript}>
+                {omnisIds.length > 0
+                  ? `Script Omnis (ID ${omnisScriptId})`
+                  : `Script Omnis, prochain ID libre (${omnisScriptId})`}
+              </Button>
+            </div>
+            <div
+              role={omnisError ? "alert" : undefined}
+              style={{
+                marginTop: 4,
+                fontSize: 12,
+                color: omnisError
+                  ? "var(--text-critical-bold-default)"
+                  : "var(--text-neutral-subtlest-default)",
+              }}
+            >
+              {omnisError ??
+                (omnisIds.length > 0
+                  ? "Réimporte l’icône dans #ICONS sur son ID : 16 px outlined et 32 px duotone."
+                  : "Ajoute l’icône dans #ICONS. Renseigner ensuite l’ID dans le classeur des icônes.")}
             </div>
           </div>
 
