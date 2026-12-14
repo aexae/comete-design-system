@@ -22,6 +22,7 @@ import {
   getIconTags,
   iconRegistry,
   nextFreeOmnisId,
+  omnisIconSlot,
   searchIcons,
 } from "@aexae/comete-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -598,6 +599,7 @@ function IconDetailPanel({
   // Icône déjà dans #ICONS : le script la réimporte sur son ID. Sinon, prochain
   // ID libre d'après le classeur (data/omnis-icons.csv de comete-icons).
   const omnisScriptId = omnisIds[0] ?? nextFreeOmnisId();
+  const omnisScriptSlot = omnisIconSlot(omnisScriptId);
 
   const handleDownloadOmnisScript = (): void => {
     setOmnisError(null);
@@ -795,9 +797,13 @@ function IconDetailPanel({
               }}
             >
               {omnisError ??
-                (omnisIds.length > 0
-                  ? "Réimporte l’icône dans #ICONS sur son ID : 16 px outlined et 32 px duotone."
-                  : "Ajoute l’icône dans #ICONS. Renseigner ensuite l’ID dans le classeur des icônes.")}
+                `${
+                  omnisIds.length > 0
+                    ? "Réimporte l’icône dans #ICONS sur son ID"
+                    : "Ajoute l’icône dans #ICONS. Renseigner ensuite l’ID dans le classeur des icônes"
+                }${
+                  omnisScriptSlot ? ` (${omnisScriptSlot.page}, slot ${omnisScriptSlot.slot})` : ""
+                }. Nécessite oIcons page et slot (oicons_page_slot_154).`}
             </div>
           </div>
 
