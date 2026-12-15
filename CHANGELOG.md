@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.266)
+
+- **Icônes 0.19.0** (`@aexae/comete-icons`, peer `^0.19.0`) : le dessin `spacing="none"` de 60
+  icônes remplit maintenant les 16 px, comme les autres (il gardait la marge du 24 px, réduit aux
+  2/3). Ces icônes paraissent plus grandes en `spacing="none"`, notamment dans `IconTile` et pour
+  les chevrons. Le 24 px (`spacing="default"`) ne change pas.
+- **Script Omnis de l'Icon Explorer** : le 16 px est exporté en duotone `spacing="none"`, le 32 px
+  reste en duotone `spacing="default"`.
+
 ### Documentation
 
 - **Banner, onglet Guidelines** : comparatif Banner, SectionMessage et Snackbar (portée, origine,
