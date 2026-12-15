@@ -2,6 +2,48 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-15 : Field : libellé natif, un seul registre de libellé (alpha.268)
+
+- **Décision** (demande Axel, MCE, arbitrée le 14 décembre) : `Field` rend son libellé dans un
+  `<label>` relié au contrôle et à son message. Le libellé d'une question d'évènement (jusqu'à
+  255 caractères) ne tenait pas dans l'ancien libellé (12 px, non sécable) ; la MCE écrivait son
+  propre `QuestionLabel` cinq fois.
+- **Un seul registre, pas de prop de taille** : un libellé de champ et une question sont le même
+  composant. Passage à 14 px / 20 px (`--font-size-ui-xs`, `--line-height-ui-s`, medium) pour tous
+  les libellés, retour à la ligne autorisé. Les essais intermédiaires (`labelVariant="question"`,
+  puis `labelSize="s" | "m"` à 16 px) sont abandonnés : deux tailles obligeaient l'appelant à
+  choisir selon la longueur du texte. Changement visible pour tous les champs existants
+  (12 → 14 px), signalé comme BREAKING.
+- **Densité `touch` : texte à 16 px / 24 px, hauteurs inchangées (14 décembre)** : WKWebView (iOS,
+  `@capacitor/ios`) zoome la page à la mise au point d'un champ dont le texte fait moins de 16 px ;
+  sur un rapport d'une dizaine de champs rempli au doigt, c'est autant de zooms à annuler. La
+  densité `touch` est celle des écrans mobiles, elle porte donc la correction : `InputContainer`
+  (`.densityTouch`) et le libellé de `Field` passent à `--font-size-ui-s` / `--line-height-ui-m`.
+  `compact` et `default` sont inchangés, le message reste à 12 px. **L'échelle de hauteurs
+  24 / 32 / 48 est explicitement laissée inchangée** (`--control-height-*`, paddings, radius,
+  `Button` : rien ne bouge) ; 16 / 24 tiennent dans les 48 px (bordure 2 × 2 + padding 2 × 8 =
+  20 px, soit 44 px). `Field` gagne `density`, résolue par `useDensity` ; il adopte la densité
+  explicite de son enfant à défaut de la sienne, et la lui transmet sinon.
+- **`nowrap` retiré** : un libellé long était tronqué en silence. Le dernier mot et l'astérisque
+  restent insécables ensemble (l'astérisque ne passe jamais seul à la ligne).
+- **`headingLevel` (2 à 6), facultatif** : GOV.UK/Tally/Google Forms rendent la question en titre
+  et réservent `<label>` aux options ; un `<label>` ne nomme pas un groupe de cases. Avec la prop,
+  le libellé est placé dans un titre. Pour un champ seul, le titre **contient** le `<label>`
+  (`<hN><label for>`, comme GOV.UK) : le rattachement natif est conservé, donc le clic sur la
+  question focalise toujours le champ ; le titre porte la typographie du libellé et n'ajoute rien
+  visuellement. Le clic n'est perdu que pour un groupe (plusieurs enfants, `role="group"` nommé par
+  le titre via `aria-labelledby`), où aucun `<label>` ne peut servir : c'est inévitable.
+  `aria-labelledby` reste aussi sur un composite dont le déclencheur n'est pas étiquetable
+  (`Select`). Le niveau n'a aucun effet visuel : il se choisit selon le plan de la page.
+- **65ch lié à `headingLevel`** : la mesure de lecture plafonne le champ entier (libellé et saisie
+  alignés), seulement pour la question en titre, pour ne pas plafonner les champs ordinaires. Plafond,
+  pas largeur imposée : la saisie garde la largeur de l'appelant. `65ch` est la seule valeur non
+  tokenisée (aucun token de mesure ; précédent : `MonthPicker`, `2.75ch`).
+- **Rattachement sans toucher aux contrôles** : `Field` clone son enfant unique et lui passe
+  `id`, `aria-describedby`, `aria-labelledby` (composites seulement, si pas d'`aria-label`),
+  `isRequired` (`validationBehavior="aria"`, pas d'attribut `required` natif) et `isInvalid`. Un
+  libellé vers un `Select` focalise son déclencheur.
+
 ## 2026-12-15 : guidelines aussi dans Figma, frame « Guidance »
 
 - **Décision** (Axel) : les guidelines d'un composant sont reprises dans Figma, sur sa page ❖, dans

@@ -104,6 +104,15 @@
   min-height: var(--control-height-touch, var(--size600));
 }
 
+/* Texte — densité `touch` seulement : 16 px minimum, sinon WKWebView (iOS) zoome la page à la
+   mise au point d'un champ. 16 px / 24 px tiennent dans les 48 px (bordure 2 × 2 + padding
+   2 × space100 = 20 px autour de l'interligne, soit 44 px) : la hauteur ne bouge pas. Les champs
+   héritent de ce texte (`font: inherit`). compact et default restent à 14 px / 18 px. */
+.densityTouch {
+  font-size: var(--font-size-ui-s);
+  line-height: var(--line-height-ui-m);
+}
+
 /* Bordered — padding + radius par densité */
 .densityCompact.bordered {
   padding: var(--space025) var(--control-padding-x-compact, var(--space050));

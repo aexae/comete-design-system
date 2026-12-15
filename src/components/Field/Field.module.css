@@ -19,14 +19,55 @@
 .label {
   font-family: var(--font-family-primary);
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-ui-xxs);
-  line-height: var(--line-height-ui-xxs);
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-s);
   color: var(--text-neutral-boldest-default);
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  align-self: stretch;
+  margin: 0;
+}
+
+/* Densité `touch` : 16 px / 24 px (WKWebView zoome sous 16 px à la mise au point d'un champ, et
+   le libellé suit la saisie). Le message reste à 12 px à toutes les densités. */
+.labelTouch {
+  font-size: var(--font-size-ui-s);
+  line-height: var(--line-height-ui-m);
 }
 
 .required {
   color: var(--text-critical-bold-default);
+}
+
+/* Dernier mot + astérisque : insécables ensemble, l'astérisque ne passe jamais seul à la ligne. */
+.lastWord {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Libellé en titre (`headingLevel`) : question longue (jusqu'à 255 caractères). Même typographie
+   que tout libellé (14 px / 20 px) ; `.label` remet la marge à 0 (un titre en a une par défaut).
+   65ch : mesure de lecture (aucun token de mesure n'existe), portée par le CHAMP ENTIER
+   (.fieldHeading) et non par le seul libellé : libellé et zone de saisie partagent la même largeur
+   et restent alignés à toute largeur de conteneur. C'est un plafond : la largeur de la saisie
+   reste celle que fixe l'appelant. Le `ch` se résout sur la police du champ, fixée à 14 px.
+   -------------------------------------------------------------------------- */
+
+.fieldHeading {
+  max-width: 65ch;
+  font-size: var(--font-size-ui-xs);
+}
+
+/* Densité `touch` : le `ch` du plafond se résout sur 16 px, comme le libellé. */
+.fieldTouch.fieldHeading {
+  font-size: var(--font-size-ui-s);
+}
+
+/* Plusieurs enfants sous un titre : groupe nommé par le titre, mêmes écarts que .field. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space050);
+  align-self: stretch;
 }
 
 /* ==========================================================================
