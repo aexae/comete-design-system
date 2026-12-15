@@ -20,7 +20,39 @@
 - [ ] **Prochain ID libre calculé sur le classeur, pas sur Omnis** : `nextFreeOmnisId()` (comete-icons) lit l'instantané `data/omnis-icons.csv`. Deux personnes qui génèrent un script avant la mise à jour du classeur obtiennent le même ID, et `$import_icon` écrase alors l'icône déjà posée. Renseigner le classeur juste après l'import, ou faire chercher l'ID libre par le script lui-même.
 - [ ] **Script lié à oIcons page et slot** (`oicons_page_slot_154`) : sans lui, le script s'arrête sans rien importer (trace log). Risques d'exécution listés dans le TODO de comete-icons (section « Génération du script d'import Omnis »).
 - [ ] **Rendu PNG différent de `pnpm omnis:script`** : canvas du navigateur ici, resvg en ligne de commande. Même format de fichier (PNG RGBA 8 bits), l'anticrénelage peut différer d'un pixel.
-- [ ] `_iconFigmaNodes.ts` ne connaît ni DominoMask (2279:503) ni ComedyMask (2279:534) ni LabelImportant (absente de Figma), ni les icônes ajoutées le 2026-12-10 (CalendarProfile…) : à régénérer avec `pnpm figma:icon-nodes` une fois `FIGMA_TOKEN` renouvelé. En attendant, le bouton Figma ouvre la page des icônes.
+- [x] `_iconFigmaNodes.ts` complété depuis Figma (451 sets, alpha.264). À relancer avec `pnpm figma:icon-nodes` après chaque ajout d'icône, FIGMA_TOKEN expiré à renouveler.
+- [ ] **CI sans `timeout-minutes`** : le 14/12 l'installation de WebKit et Firefox est restée bloquée 14 min (30 s d'habitude) sur la PR #469. Sans limite, un run bloqué occupe le runner jusqu'à 6 h. Poser `timeout-minutes` sur les jobs et les étapes Playwright.
+
+## Marque client (BrandProvider) : audit avant la story Foundation/Marque (2026-12-09)
+
+- [ ] **Rampe générée ≠ tokens publiés** : avec la couleur Comète en entrée (`#2467d1`), les 112
+      valeurs générées (56 tokens × 2 thèmes) diffèrent toutes des valeurs `brand-*` publiées
+      (ex. bold clair `#0951ba` au lieu de `#2467d1`, bold sombre qui change alors que le publié
+      est identique dans les deux thèmes). Le test ne compare que les noms. Brancher le
+      BrandProvider change donc le rendu même pour Comète. Caler `STOP_L` et les tables sur la
+      rampe `comete.blue` réelle, et tester les valeurs, pas seulement les noms.
+- [ ] **Fidélité de la couleur client** : L imposée par palier, donc la couleur exacte du client
+      n’apparaît nulle part. Jaune `#ffd400` → bold `#6b5700` (kaki), noir `#000000` → `#595959`
+      (gris), marine `#0b1f3a` → `#445a7a`. Prévoir un palier « ancre » qui garde la couleur
+      saisie quand son contraste le permet (logique Material 3 / Fluent), et un traitement des
+      teintes achromatiques et très sombres.
+- [ ] **Contraste en sombre** : texte encre sombre (`--text-inverted-boldest-default`, `#252a2c`) sur
+      `brand bold` sombre entre 2,7 et 3,2:1 sur 10 couleurs types. Blanc sur ce fond : 4,55 à
+      5,46:1. Choisir le texte posé sur `bold` par calcul de contraste, pas par thème.
+- [ ] **Entrée limitée au HEX, échec silencieux** : pas de `rgb()`, `hsl()`, `oklch()`, ni de retour
+      d’erreur (repli Comète muet). Exposer un `parseColor` + validation et un rapport de
+      contraste pour l’écran d’admin.
+- [ ] **`name` non validé** : interpolé tel quel dans le sélecteur et dans le `<style>`. Une valeur
+      venant des données tenant (`"] … [x="`) permet une injection CSS. Restreindre à
+      `^[a-z0-9-]+$` (ou utiliser un identifiant interne).
+- [ ] **Flash Comète → marque au rechargement** : la couleur arrive après identification de la
+      société. Mettre en cache la dernière marque (stockage local ou rendu serveur) dans Link.
+- [ ] **École A contredite par l’usage** : `Button` et `ButtonGroup` proposent `brand` sur le CTA,
+      alors que l’ADR 0001 réserve les éléments interactifs à `comete`. Le besoin Link (« la marque
+      remplace Comète dans les composants ») demande un ADR 0003 qui tranche le périmètre.
+- [ ] **Extraction depuis une URL** : à faire côté serveur ou outil d’admin (CORS, SSRF, temps de
+      réponse), jamais dans le DS ni au runtime du navigateur. Proposition à valider par un humain.
+- [ ] Démo `Couleur.stories.tsx` (`MarqueClient`) : `maxWidth: 720` écrit en dur.
 
 ## Icon Explorer : icônes absentes du fichier Figma (2026-12-09)
 
