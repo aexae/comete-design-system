@@ -1,5 +1,10 @@
 # TODO
 
+- **Storybook, onglet Guidelines en thème sombre** (constaté le 2026-12-15 sur Banner, à
+  `globals=theme:dark` dans l'iframe) : le fond de la page de doc reste blanc alors que les textes
+  passent en clair, titres et listes deviennent illisibles. Vérifier dans le manager Storybook,
+  puis poser le fond de la page de doc sur `--surface-default`.
+
 ## Icon Explorer : bouton « Script Omnis » (2026-12-14)
 
 - [ ] **Prochain ID libre calculé sur le classeur, pas sur Omnis** : `nextFreeOmnisId()` (comete-icons) lit l'instantané `data/omnis-icons.csv`. Deux personnes qui génèrent un script avant la mise à jour du classeur obtiennent le même ID, et `$import_icon` écrase alors l'icône déjà posée. Renseigner le classeur juste après l'import, ou faire chercher l'ID libre par le script lui-même.

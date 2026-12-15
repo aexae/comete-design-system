@@ -223,6 +223,22 @@ export interface GuidelinesProps {
   doExample?: { example: ReactNode; caption: string };
   /** Exemple « À éviter » (optionnel) — rendu visuel + légende. */
   dontExample?: { example: ReactNode; caption: string };
+  /**
+   * Comparatif avec les composants voisins (optionnel), placé avant « Quand l'utiliser ».
+   * `components` : le composant documenté en premier, puis ses voisins. Chaque ligne donne un
+   * critère et une cellule par composant, dans le même ordre.
+   */
+  compare?: GuidelinesCompare;
+}
+
+/** Tableau « choisir entre » : un critère par ligne, un composant par colonne. */
+export interface GuidelinesCompare {
+  /** Phrase d'introduction, par exemple la question à se poser. */
+  intro?: string;
+  /** Composants comparés, le composant documenté en premier. */
+  components: string[];
+  /** Critères : libellé et une cellule par composant. */
+  rows: { label: string; cells: string[] }[];
 }
 
 // -----------------------------------------------------------------------
@@ -535,6 +551,93 @@ function AccessibilityCallout({ items }: { items: string[] }): ReactElement {
  * (alternatives liées), « Bonnes pratiques » et encart Accessibilité.
  * Les cartes et l'encart ne s'affichent que si leurs données sont fournies.
  */
+/** Cellule du comparatif : texte enrichi (chips + liens), bordure basse. */
+const COMPARE_CELL = {
+  padding: "var(--space150) var(--space200)",
+  borderBottom: "var(--border-width-default) solid var(--border-neutral-subtle)",
+  fontFamily: "var(--font-family-primary)",
+  fontSize: "var(--font-size-ui-xs)",
+  lineHeight: "var(--line-height-ui-m)",
+  letterSpacing: "var(--letter-spacing-negative-tight)",
+  color: "var(--text-neutral-boldest-default)",
+  textAlign: "start",
+  verticalAlign: "top",
+} as const;
+
+function CompareTable({ compare }: { compare: GuidelinesCompare }): ReactElement {
+  return (
+    <section>
+      <SectionHeading dot="var(--text-comete-primary-bold-default)">
+        Choisir entre {compare.components.join(", ")}
+      </SectionHeading>
+      {compare.intro ? (
+        <p
+          style={{
+            margin: "var(--space150) 0 var(--space100)",
+            fontFamily: "var(--font-family-primary)",
+            fontSize: "var(--font-size-ui-xs)",
+            color: "var(--text-neutral-subtle-default)",
+          }}
+        >
+          {renderInline(compare.intro)}
+        </p>
+      ) : null}
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "var(--space100)" }}>
+          <thead>
+            <tr>
+              <th scope="col" style={{ ...COMPARE_CELL, width: "16%" }}>
+                <span style={{ color: "var(--text-neutral-subtle-default)" }}>Critère</span>
+              </th>
+              {compare.components.map((name, i) => (
+                <th
+                  key={name}
+                  scope="col"
+                  style={{
+                    ...COMPARE_CELL,
+                    fontWeight: "var(--font-weight-semibold)",
+                    background: i === 0 ? "var(--background-neutral-subtlest-default)" : undefined,
+                  }}
+                >
+                  {i === 0 ? name : renderInline(name)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {compare.rows.map((row) => (
+              <tr key={row.label}>
+                <th
+                  scope="row"
+                  style={{
+                    ...COMPARE_CELL,
+                    fontWeight: "var(--font-weight-medium)",
+                    color: "var(--text-neutral-subtle-default)",
+                  }}
+                >
+                  {row.label}
+                </th>
+                {row.cells.map((cell, i) => (
+                  <td
+                    key={i}
+                    style={{
+                      ...COMPARE_CELL,
+                      background:
+                        i === 0 ? "var(--background-neutral-subtlest-default)" : undefined,
+                    }}
+                  >
+                    {renderInline(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export function GuidelinesFlat({
   when,
   avoid,
@@ -542,6 +645,7 @@ export function GuidelinesFlat({
   accessibility,
   doExample,
   dontExample,
+  compare,
 }: GuidelinesProps): ReactElement {
   return (
     <div
@@ -566,6 +670,8 @@ export function GuidelinesFlat({
           <DoDontCard kind="dont" example={dontExample.example} caption={dontExample.caption} />
         </div>
       ) : null}
+
+      {compare ? <CompareTable compare={compare} /> : null}
 
       <section>
         <SectionHeading dot="var(--text-success-bold-default)">

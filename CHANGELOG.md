@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation
+
+- **Banner, onglet Guidelines** : comparatif Banner, SectionMessage et Snackbar (portée, origine,
+  emplacement, durée, annonce, exemple), cas d'usage et bonnes pratiques réécrits. L'encart
+  accessibilité dit maintenant ce que fait le composant (`role="alert"`, annonce immédiate).
+- **`GuidelinesFlat`** : prop `compare`, tableau « Choisir entre » réutilisable par les autres
+  pages de composant.
+
 ### Modifié (alpha.265)
 
 - **Icônes 0.18.1** : le script Omnis de l'Icon Explorer affiche la fenêtre W_WORKING pendant
