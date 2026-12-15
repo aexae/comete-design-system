@@ -74,7 +74,7 @@ async function rasterize(svg: string, px: number): Promise<Uint8Array> {
 }
 
 /**
- * Construit le script Omnis d'une icône (16 px outlined spacing none, 32 px
+ * Construit le script Omnis d’une icône (16 px duotone spacing none, 32 px
  * duotone) pour l'ID donné, et renvoie son nom de fichier et son texte.
  */
 export async function buildIconOmnisScript(
@@ -88,7 +88,7 @@ export async function buildIconOmnisScript(
       name,
       omnisId,
       png16: await rasterize(
-        bakeOmnisColors(iconSvg(Component, "outlined", "none"), tokens.resolve),
+        bakeOmnisColors(iconSvg(Component, "duotone", "none"), tokens.resolve),
         16
       ),
       png32: await rasterize(
