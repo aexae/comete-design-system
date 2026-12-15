@@ -42,6 +42,21 @@ const COMETE_VIEWPORTS = {
 
 // ----------------------------------------------------------------------
 
+/** Thème des globals pour une page de doc. Page MDX sans story : repli sur `data-theme`. */
+function readDocsTheme(context: ComponentProps<typeof DocsContainer>["context"]): string | null {
+  try {
+    // REASON: le type du contexte de story est trop large (signature d'index) pour lire `globals`.
+    const story = context.getStoryContext(context.storyById()) as {
+      globals?: Record<string, unknown>;
+    };
+    const theme = story.globals?.["theme"];
+    if (typeof theme === "string") return theme;
+  } catch {
+    // Pas de story principale (page MDX seule).
+  }
+  return document.documentElement.getAttribute("data-theme");
+}
+
 const withThemeProvider: Decorator = (Story) => {
   const [globals] = useGlobals(); // eslint-disable-line react-hooks/rules-of-hooks
   const mode = (globals["theme"] as "light" | "dark") ?? "light";
@@ -103,7 +118,10 @@ const preview: Preview = {
       // surchargeant `docs.page` dans son meta.
       page: () => <DocsTabsPage />,
       container: (props: ComponentProps<typeof DocsContainer>) => {
-        const initial = document.documentElement.getAttribute("data-theme") === "dark";
+        // Thème initial lu dans les globals (URL, toolbar) : au montage du conteneur, le décorateur
+        // n'a pas encore posé `data-theme`, et GLOBALS_UPDATED n'est pas émis pour les globals de
+        // départ. Sans cela, la page de doc restait en clair sur des tokens sombres.
+        const initial = readDocsTheme(props.context) === "dark";
         const [isDark, setIsDark] = useState(initial); // eslint-disable-line react-hooks/rules-of-hooks
         // eslint-disable-next-line react-hooks/rules-of-hooks
         useEffect(() => {

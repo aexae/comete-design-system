@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation
+
+- **Storybook, thème sombre des pages de doc** : la page suit le thème choisi dès l'ouverture
+  (globals de l'URL ou de la toolbar), fond posé sur `--surface-default`. Avant, elle restait
+  blanche avec des textes clairs. L'onglet choisi (Code, Guidelines) est conservé quand on
+  change de thème. Le tableau comparatif des guidelines n'a plus les lignes alternées de Storybook.
+
 ### Storybook
 
 - **Icon Explorer, volet d'une icône** : ordre de la maquette Figma (variantes, couleur, taille,

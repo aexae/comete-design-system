@@ -7,3 +7,11 @@ body {
   color: var(--text-neutral-boldest-default) !important;
   font-family: var(--font-family-primary, "Noto Sans"), sans-serif;
 }
+
+/* Fond des pages de doc sur la surface Comète : il suit le thème posé sur <html>, comme les
+ * stories et les guidelines. Le thème Storybook (#222325 en sombre) ne passe pas par les tokens,
+ * et `themes` refuse `var()` (couleurs lues par polished). Deux classes pour passer devant la
+ * classe émotion de Storybook. */
+.sbdocs.sbdocs-wrapper {
+  background-color: var(--surface-default);
+}

@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-15 : guidelines aussi dans Figma, frame « Guidance »
+
+- **Décision** (Axel) : les guidelines d'un composant sont reprises dans Figma, sur sa page ❖, dans
+  une frame `Guidance` à droite des frames de travail. Modèle : `Figma parts / _Section header`
+  (variante `guidance`, puis `accessibility`), un `_Subsection header` (`guidance topic`) par
+  rubrique, et un tableau de `_Cell / Master`. Premier exemple : ❖ Banner (22305:528).
+- **Contexte** : les guidelines n'existaient que dans Storybook, invisibles pour les designers.
+  Les cellules du modèle ne passent pas à la ligne : textes d'une ligne, plus courts que dans
+  Storybook, même contenu.
+
 ## 2026-12-15 : explication du script Omnis dans un popover
 
 - **Décision** (Axel) : dans le volet de l'Icon Explorer, l'explication du script Omnis peut

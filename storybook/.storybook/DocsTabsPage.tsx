@@ -2,7 +2,7 @@
 // Guidelines), façon Zeroheight. Le tab "Code" reprend le contenu autodocs
 // standard (titre, description, primary, controls, stories). Les tabs "Design"
 // et "Guidelines" ne s'affichent que si leur contenu est fourni via le meta.
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Controls,
   Description,
@@ -10,6 +10,7 @@ import {
   Stories,
   Subtitle,
   Title,
+  useOf,
 } from "@storybook/addon-docs/blocks";
 import { Tab, TabList, TabPanel, Tabs } from "@aexae/comete-design-system/components";
 
@@ -20,15 +21,27 @@ export interface DocsTabsPageProps {
   guidelines?: ReactNode;
 }
 
+// Onglet choisi, par page de doc. Changer de thème remonte la page : sans cette mémoire, elle
+// revenait sur l'onglet Code.
+const selectedTabByDoc = new Map<string, string>();
+
 /**
  * DocsTabsPage — remplace la page autodocs par défaut par une page à onglets.
  * Utilisée via `parameters.docs.page` dans le meta d'un composant.
  */
 export function DocsTabsPage({ design, guidelines }: DocsTabsPageProps): ReactNode {
+  const docId = useOf("meta", ["meta"]).preparedMeta.id;
+  const [selected, setSelected] = useState(() => selectedTabByDoc.get(docId) ?? "code");
   return (
     <>
       <Title />
-      <Tabs defaultSelectedKey="code">
+      <Tabs
+        selectedKey={selected}
+        onSelectionChange={(key) => {
+          selectedTabByDoc.set(docId, String(key));
+          setSelected(String(key));
+        }}
+      >
         <TabList aria-label="Documentation">
           <Tab id="code">Code</Tab>
           {design ? <Tab id="design">Design</Tab> : null}
