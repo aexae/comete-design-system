@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.265)
+
+- **Icônes 0.18.1** : le script Omnis de l'Icon Explorer affiche la fenêtre W_WORKING pendant
+  l'import, avec l'étape en cours, et un message en cas d'erreur. Il est téléchargé en Latin-1
+  (Windows-1252), pour garder les accents de ces messages.
+
 ### Changements cassants (BREAKING) (alpha.264)
 
 - **Icônes 0.18.0** (`@aexae/comete-icons`, peer `^0.18.0`, au lieu de `^0.15.0` qui excluait déjà

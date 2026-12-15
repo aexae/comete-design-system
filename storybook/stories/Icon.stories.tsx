@@ -597,16 +597,18 @@ function IconDetailPanel({
   // que le snippet reste collable tel quel sans bruit.
   const omnisIds = getIconOmnisIds(name as IconName);
   // Icône déjà dans #ICONS : le script la réimporte sur son ID. Sinon, prochain
-  // ID libre d'après le classeur (data/omnis-icons.csv de comete-icons).
+  // ID libre d'après data/omnis-icons.csv de comete-icons.
   const omnisScriptId = omnisIds[0] ?? nextFreeOmnisId();
   const omnisScriptSlot = omnisIconSlot(omnisScriptId);
 
   const handleDownloadOmnisScript = (): void => {
     setOmnisError(null);
     buildIconOmnisScript(name, Component, omnisScriptId)
-      .then(({ fileName, script }) => {
-        // Texte ASCII : l'encodage UTF-8 du Blob donne les mêmes octets qu'en Windows-1252.
-        downloadBlob(new Blob([script], { type: "text/plain" }), fileName);
+      .then(({ fileName, bytes }) => {
+        downloadBlob(
+          new Blob([new Uint8Array(bytes)], { type: "text/plain;charset=windows-1252" }),
+          fileName
+        );
       })
       .catch((error: unknown) => {
         setOmnisError(error instanceof Error ? error.message : String(error));

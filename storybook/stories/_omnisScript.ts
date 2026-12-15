@@ -11,6 +11,7 @@ import {
   buildOmnisImportScript,
   type IconProps,
   type OmnisScriptIcon,
+  omnisScriptBytes,
   omnisScriptFileName,
   wrapSvgInto32,
 } from "@aexae/comete-icons";
@@ -80,7 +81,7 @@ export async function buildIconOmnisScript(
   name: string,
   Component: ComponentType<IconProps>,
   omnisId: number
-): Promise<{ fileName: string; script: string }> {
+): Promise<{ fileName: string; bytes: Uint8Array }> {
   const tokens = createLightTokenResolver();
   try {
     const icon: OmnisScriptIcon = {
@@ -95,7 +96,11 @@ export async function buildIconOmnisScript(
         32
       ),
     };
-    return { fileName: omnisScriptFileName([icon]), script: buildOmnisImportScript([icon]) };
+    // REASON: corps en Latin-1 (accents des messages W_WORKING), jamais en UTF-8.
+    return {
+      fileName: omnisScriptFileName([icon]),
+      bytes: omnisScriptBytes(buildOmnisImportScript([icon])),
+    };
   } finally {
     tokens.dispose();
   }
