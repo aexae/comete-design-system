@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-15 : guidelines du Banner, comparatif avec SectionMessage et Snackbar
+
+- **Décision** (Axel) : l'onglet Guidelines du Banner s'ouvre sur un tableau « Choisir entre
+  Banner, SectionMessage, Snackbar » (portée, origine, emplacement, durée, annonce au lecteur
+  d'écran, exemple), précédé de la question à se poser. Le tableau est la prop `compare` de
+  `GuidelinesFlat`, réutilisable par les autres composants de feedback.
+- **Contexte** : le développeur hésitait entre les trois composants. Le critère qui tranche est
+  la portée du message (toute l'application, une section, l'action qui vient d'être faite).
+- **En attente** (Axel, 2026-12-15) : garder le bouton `link` sombre sur le Banner warning en thème
+  sombre. Approche proposée, non validée : le Banner fixe le thème de son contenu selon son fond
+  (clair pour warning, sombre pour les autres) avec le mécanisme de `Theme`. Voir TODO.
+
 ## 2026-12-13 : `Frame header` à 32 px des frames de travail
 
 - **Décision** (Axel) : sur chaque page Figma, l'en-tête (`Frame header`) se place à 32 px
