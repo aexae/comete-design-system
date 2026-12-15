@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Storybook
+
+- **Icon Explorer, bloc Omnis** : logo Omnis en tête du bloc, explication réduite à « Réimporte
+  l’icône sur son ID dans #ICONS. ».
+
 ### Documentation
 
 - **Storybook, thème sombre des pages de doc** : la page suit le thème choisi dès l'ouverture

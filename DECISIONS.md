@@ -18,6 +18,10 @@
   s'ouvrir dans un popover au clic sur l'icône Info, au lieu de l'infobulle sombre de la maquette.
 - **Raison** : le DS n'a pas de Tooltip, et l'explication reste lisible et accessible au clavier
   dans un popover.
+- **Texte** (Axel) : « Réimporte l’icône sur son ID dans #ICONS. », sans parler du script
+  `oicons_page_slot_154` que les lecteurs du Storybook ne connaissent pas. Sans ID, même tournure
+  avec le prochain ID libre.
+- **Logo Omnis** (Axel) : en tête du bloc, comme dans la maquette, à partir du PNG fourni.
 
 ## 2026-12-15 : guidelines du Banner, comparatif avec SectionMessage et Snackbar
 

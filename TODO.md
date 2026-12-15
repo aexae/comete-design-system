@@ -9,9 +9,10 @@
 
 ## Icon Explorer : volet aligné sur Figma (2026-12-15)
 
-- **Logo Omnis absent de `@aexae/comete-logos`** : la maquette porte le logo Omnis en tête du bloc,
-  le code affiche un intitulé « Omnis ». Logo d'un tiers : à ajouter aux logos seulement si l'usage
-  de la marque est autorisé.
+- **Logo Omnis en PNG dans le Storybook** (`storybook/stories/assets/omnis-logo.png`, fourni par
+  Axel) : image matricielle de 1600 × 308 affichée à 16 px de haut, hors de `@aexae/comete-logos`.
+  Un SVG serait plus net et plus léger. Marque d'un tiers : ne pas la reprendre dans le paquet de
+  logos ni dans le DS publié sans accord sur son usage.
 - **Infobulle placée sous l'icône, pas à droite** comme dans la maquette : le volet n'a pas la
   place à droite, le popover passait à gauche et masquait « Télécharger le script ».
 
