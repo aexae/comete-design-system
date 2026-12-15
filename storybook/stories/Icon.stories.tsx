@@ -24,7 +24,6 @@ import {
   getIconTags,
   iconRegistry,
   nextFreeOmnisId,
-  omnisIconSlot,
   searchIcons,
 } from "@aexae/comete-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -35,6 +34,7 @@ import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { ICON_FIGMA_FILE, ICON_FIGMA_NODES } from "./_iconFigmaNodes";
 import { Labeled, LabeledRow } from "./_labeled";
+import omnisLogo from "./assets/omnis-logo.png";
 import { buildIconOmnisScript } from "./_omnisScript";
 
 // ----------------------------------------------------------------------
@@ -608,15 +608,12 @@ function IconDetailPanel({
   // Icône déjà dans #ICONS : le script la réimporte sur son ID. Sinon, prochain
   // ID libre d'après data/omnis-icons.csv de comete-icons.
   const omnisScriptId = omnisIds[0] ?? nextFreeOmnisId();
-  const omnisScriptSlot = omnisIconSlot(omnisScriptId);
 
-  const omnisScriptHelp = `${
+  // Texte d'Axel (15/12/2026). Sans ID, même tournure pour le prochain ID libre.
+  const omnisScriptHelp =
     omnisIds.length > 0
-      ? "Réimporte l’icône sur son ID dans #ICONS"
-      : `Ajoute l’icône dans #ICONS sur le prochain ID libre (${omnisScriptId}), à renseigner ensuite dans data/omnis-icons.csv de comete-icons`
-  }${
-    omnisScriptSlot ? `, ${omnisScriptSlot.page} slot ${omnisScriptSlot.slot}` : ""
-  }. Jouer d’abord oicons_page_slot_154.`;
+      ? "Réimporte l’icône sur son ID dans #ICONS."
+      : `Ajoute l’icône dans #ICONS sur le prochain ID libre (${omnisScriptId}).`;
 
   const handleCopyOmnisId = (): void => {
     void navigator.clipboard.writeText(omnisIds.join(", "));
@@ -907,7 +904,11 @@ function IconDetailPanel({
 
           {/* Omnis — l'icône dans Comète desktop (#ICONS). */}
           <div>
-            <div style={sectionLabel}>Omnis</div>
+            <img
+              src={omnisLogo}
+              alt="Omnis"
+              style={{ display: "block", height: 16, width: "auto", marginBottom: 8 }}
+            />
             <div
               style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}
             >
