@@ -1,5 +1,12 @@
 # TODO
 
+- **Banner warning en thème sombre, bouton `link` clair sur fond jaune** (en attente de décision,
+  2026-12-15) : le fond du Banner est fixe, mais `--button-color-link-neutral-text-default` passe
+  en clair (#f7f8f8) en thème sombre. Approche proposée : le Banner (et le Snackbar) fixe le thème
+  de son contenu selon le fond, clair pour warning, sombre pour les autres, via `Theme` et un mode
+  de variable par variante dans Figma. Limite : un calque ouvert depuis le Banner en hérite.
+  Contournement sans changement du DS : `<Theme mode="light">` autour du bouton.
+
 - **Storybook, onglet Guidelines en thème sombre** (constaté le 2026-12-15 sur Banner, à
   `globals=theme:dark` dans l'iframe) : le fond de la page de doc reste blanc alors que les textes
   passent en clair, titres et listes deviennent illisibles. Vérifier dans le manager Storybook,
