@@ -43,12 +43,18 @@ export interface BannerProps {
  * (Snackbar).
  *
  * ```tsx
- * <Banner appearance="warning">Mise à jour programmée ce soir à 22h.</Banner>
- * <Banner appearance="critical">Impossible de se connecter au service.</Banner>
+ * <Banner appearance="warning">Vous êtes hors ligne. Vos modifications sont enregistrées sur cet appareil.</Banner>
+ * <Banner appearance="critical">Service indisponible. Nous rétablissons l’accès.</Banner>
  * <Banner appearance="announcement">Nouveau : export PDF des plannings.</Banner>
- * <Banner appearance="success">Sauvegarde effectuée avec succès.</Banner>
- * <Banner appearance="information">Maintenance prévue la semaine prochaine.</Banner>
+ * <Banner appearance="success">De nouveau en ligne.</Banner>
+ * <Banner appearance="information">Maintenance prévue dimanche de 2h à 4h. Le service restera accessible.</Banner>
  * ```
+ *
+ * Pas d’`onDismiss` ni de minuteur : le Banner affiche ce qu’on lui passe, rien de plus.
+ * L’application décide quel Banner monter et quand le retirer — par exemple le `success`
+ * « De nouveau en ligne » qui laisse place au vide après quelques secondes. La transition
+ * (warning → success → disparition) appartient au consommateur, portée par son état (voir
+ * la story « Retour en ligne »). Un seul Banner à la fois.
  *
  * @param appearance - Nature : "warning" (orange), "critical" (rouge), "announcement"
  *                     (violet, nouveautés et mises à jour majeures), "success" (vert),
