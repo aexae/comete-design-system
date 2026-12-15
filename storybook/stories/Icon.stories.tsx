@@ -662,6 +662,7 @@ function IconDetailPanel({
   const exportBase = [
     name,
     panelVariant,
+    `${panelSize}px`,
     panelColor === "default" ? "" : panelColor,
     panelSpacing === "default" ? "" : "sans-marge",
   ]
@@ -677,7 +678,7 @@ function IconDetailPanel({
    */
   const handleCopyPng = async (): Promise<void> => {
     if (!previewRef.current) return;
-    const blob = await buildPngBlob(previewRef.current);
+    const blob = await buildPngBlob(previewRef.current, panelSize);
     if (!blob) return;
 
     if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) {
@@ -702,7 +703,7 @@ function IconDetailPanel({
 
   const handleDownloadPng = (): void => {
     if (!previewRef.current) return;
-    void downloadPng(previewRef.current, `${exportBase}.png`);
+    void downloadPng(previewRef.current, `${exportBase}.png`, panelSize);
   };
 
   const sectionLabel: CSSProperties = {
