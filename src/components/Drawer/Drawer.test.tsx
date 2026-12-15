@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from "./Drawer";
@@ -440,7 +440,12 @@ describe("Drawer — mode inline", () => {
 });
 
 describe("Drawer — couloir de scrollbar de la page", () => {
-  const gutter = () => document.documentElement.style.getPropertyValue("scrollbar-gutter");
+  const root = () => document.documentElement;
+  const gutter = () => root().style.getPropertyValue("scrollbar-gutter");
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   it("should release the page scrollbar gutter while a modal drawer is open", () => {
     // React Aria pose `scrollbar-gutter: stable` sur <html> : le voile s'arrête avant ce
@@ -456,6 +461,37 @@ describe("Drawer — couloir de scrollbar de la page", () => {
     expect(gutter()).toBe("");
     const { unmount } = renderDrawer({ isOpen: true, mode: "inline", placement: "right" });
     expect(gutter()).toBe("");
+    unmount();
+  });
+
+  it("should pad the page by the scrollbar width so its content does not shift", () => {
+    // Fenêtre de 1200 px, <html> de 1185 px : barre de défilement de 15 px.
+    vi.spyOn(window, "innerWidth", "get").mockReturnValue(1200);
+    vi.spyOn(root(), "getBoundingClientRect").mockReturnValue({ width: 1185 } as DOMRect);
+    const { unmount } = renderDrawer({ isOpen: true });
+    expect(root().style.paddingRight).toBe("15px");
+    unmount();
+    expect(root().style.paddingRight).toBe("");
+  });
+
+  it("should compensate only once for stacked drawers", () => {
+    vi.spyOn(window, "innerWidth", "get").mockReturnValue(1200);
+    vi.spyOn(root(), "getBoundingClientRect").mockReturnValue({ width: 1185 } as DOMRect);
+    const first = renderDrawer({ isOpen: true });
+    const second = renderDrawer({ isOpen: true });
+    expect(root().style.paddingRight).toBe("15px");
+    second.unmount();
+    expect(root().style.paddingRight).toBe("15px");
+    first.unmount();
+    expect(root().style.paddingRight).toBe("");
+    expect(gutter()).toBe("");
+  });
+
+  it("should not pad the page when the scrollbar takes no room", () => {
+    vi.spyOn(window, "innerWidth", "get").mockReturnValue(1200);
+    vi.spyOn(root(), "getBoundingClientRect").mockReturnValue({ width: 1200 } as DOMRect);
+    const { unmount } = renderDrawer({ isOpen: true });
+    expect(root().style.paddingRight).toBe("");
     unmount();
   });
 });
