@@ -583,56 +583,63 @@ function CompareTable({ compare }: { compare: GuidelinesCompare }): ReactElement
         </p>
       ) : null}
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "var(--space100)" }}>
-          <thead>
-            <tr>
-              <th scope="col" style={{ ...COMPARE_CELL, width: "16%" }}>
-                <span style={{ color: "var(--text-neutral-subtle-default)" }}>Critère</span>
-              </th>
-              {compare.components.map((name, i) => (
-                <th
-                  key={name}
-                  scope="col"
-                  style={{
-                    ...COMPARE_CELL,
-                    fontWeight: "var(--font-weight-semibold)",
-                    background: i === 0 ? "var(--background-neutral-subtlest-default)" : undefined,
-                  }}
-                >
-                  {i === 0 ? name : renderInline(name)}
+        {/* `sb-unstyled` : sans lui, Storybook pose ses lignes alternées et ses bordures, qui ne
+            suivent pas les tokens (gris marqué en thème sombre). */}
+        <div className="sb-unstyled">
+          <table
+            style={{ width: "100%", borderCollapse: "collapse", marginTop: "var(--space100)" }}
+          >
+            <thead>
+              <tr>
+                <th scope="col" style={{ ...COMPARE_CELL, width: "16%" }}>
+                  <span style={{ color: "var(--text-neutral-subtle-default)" }}>Critère</span>
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {compare.rows.map((row) => (
-              <tr key={row.label}>
-                <th
-                  scope="row"
-                  style={{
-                    ...COMPARE_CELL,
-                    fontWeight: "var(--font-weight-medium)",
-                    color: "var(--text-neutral-subtle-default)",
-                  }}
-                >
-                  {row.label}
-                </th>
-                {row.cells.map((cell, i) => (
-                  <td
-                    key={i}
+                {compare.components.map((name, i) => (
+                  <th
+                    key={name}
+                    scope="col"
                     style={{
                       ...COMPARE_CELL,
+                      fontWeight: "var(--font-weight-semibold)",
                       background:
                         i === 0 ? "var(--background-neutral-subtlest-default)" : undefined,
                     }}
                   >
-                    {renderInline(cell)}
-                  </td>
+                    {i === 0 ? name : renderInline(name)}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {compare.rows.map((row) => (
+                <tr key={row.label}>
+                  <th
+                    scope="row"
+                    style={{
+                      ...COMPARE_CELL,
+                      fontWeight: "var(--font-weight-medium)",
+                      color: "var(--text-neutral-subtle-default)",
+                    }}
+                  >
+                    {row.label}
+                  </th>
+                  {row.cells.map((cell, i) => (
+                    <td
+                      key={i}
+                      style={{
+                        ...COMPARE_CELL,
+                        background:
+                          i === 0 ? "var(--background-neutral-subtlest-default)" : undefined,
+                      }}
+                    >
+                      {renderInline(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   );
