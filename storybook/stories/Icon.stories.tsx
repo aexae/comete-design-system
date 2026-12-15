@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Drawer,
   DrawerBody,
   DrawerFooter,
@@ -7,6 +8,7 @@ import {
   DrawerProvider,
   Field,
   Icon,
+  Popover,
   SearchField,
   Select,
   ToggleButton,
@@ -28,6 +30,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ComponentType, ReactElement } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Dialog, DialogTrigger } from "react-aria-components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { ICON_FIGMA_FILE, ICON_FIGMA_NODES } from "./_iconFigmaNodes";
@@ -545,9 +548,11 @@ function IconDetailPanel({
   const [svgCopied, setSvgCopied] = useState(false);
   const [pngCopied, setPngCopied] = useState(false);
   const [omnisError, setOmnisError] = useState<string | null>(null);
+  const [omnisIdCopied, setOmnisIdCopied] = useState(false);
   const codeCopyTimerRef = useRef<number | null>(null);
   const svgCopyTimerRef = useRef<number | null>(null);
   const pngCopyTimerRef = useRef<number | null>(null);
+  const omnisIdCopyTimerRef = useRef<number | null>(null);
 
   // Reset variant + couleur + taille + feedback à chaque ouverture sur une
   // nouvelle icône.
@@ -561,6 +566,7 @@ function IconDetailPanel({
       setSvgCopied(false);
       setPngCopied(false);
       setOmnisError(null);
+      setOmnisIdCopied(false);
     }
   }, [isOpen, name]);
 
@@ -574,6 +580,9 @@ function IconDetailPanel({
       }
       if (pngCopyTimerRef.current !== null) {
         window.clearTimeout(pngCopyTimerRef.current);
+      }
+      if (omnisIdCopyTimerRef.current !== null) {
+        window.clearTimeout(omnisIdCopyTimerRef.current);
       }
     },
     []
@@ -600,6 +609,25 @@ function IconDetailPanel({
   // ID libre d'après data/omnis-icons.csv de comete-icons.
   const omnisScriptId = omnisIds[0] ?? nextFreeOmnisId();
   const omnisScriptSlot = omnisIconSlot(omnisScriptId);
+
+  const omnisScriptHelp = `${
+    omnisIds.length > 0
+      ? "Réimporte l’icône sur son ID dans #ICONS"
+      : `Ajoute l’icône dans #ICONS sur le prochain ID libre (${omnisScriptId}), à renseigner ensuite dans data/omnis-icons.csv de comete-icons`
+  }${
+    omnisScriptSlot ? `, ${omnisScriptSlot.page} slot ${omnisScriptSlot.slot}` : ""
+  }. Jouer d’abord oicons_page_slot_154.`;
+
+  const handleCopyOmnisId = (): void => {
+    void navigator.clipboard.writeText(omnisIds.join(", "));
+    setOmnisIdCopied(true);
+    if (omnisIdCopyTimerRef.current !== null) {
+      window.clearTimeout(omnisIdCopyTimerRef.current);
+    }
+    omnisIdCopyTimerRef.current = window.setTimeout(() => {
+      setOmnisIdCopied(false);
+    }, 1500);
+  };
 
   const handleDownloadOmnisScript = (): void => {
     setOmnisError(null);
@@ -766,82 +794,6 @@ function IconDetailPanel({
             )}
           </button>
 
-          {/* ID Omnis — identifiants de l'icône dans Comète desktop (Omnis). */}
-          <div>
-            <div style={sectionLabel}>ID Omnis</div>
-            <div
-              style={{
-                fontFamily: omnisIds.length > 0 ? "var(--font-family-code), monospace" : "inherit",
-                fontSize: 13,
-                color:
-                  omnisIds.length > 0
-                    ? "var(--text-neutral-boldest-default)"
-                    : "var(--text-neutral-subtlest-default)",
-              }}
-            >
-              {omnisIds.length > 0 ? omnisIds.join(", ") : "Aucun ID Omnis"}
-            </div>
-            <div style={{ marginTop: 8 }}>
-              <Button appearance="outlined" isFullWidth onPress={handleDownloadOmnisScript}>
-                {omnisIds.length > 0
-                  ? `Script Omnis (ID ${omnisScriptId})`
-                  : `Script Omnis, prochain ID libre (${omnisScriptId})`}
-              </Button>
-            </div>
-            <div
-              role={omnisError ? "alert" : undefined}
-              style={{
-                marginTop: 4,
-                fontSize: 12,
-                color: omnisError
-                  ? "var(--text-critical-bold-default)"
-                  : "var(--text-neutral-subtlest-default)",
-              }}
-            >
-              {omnisError ??
-                `${
-                  omnisIds.length > 0
-                    ? "Réimporte l’icône dans #ICONS sur son ID"
-                    : "Ajoute l’icône dans #ICONS. Renseigner ensuite l’ID dans le classeur des icônes"
-                }${
-                  omnisScriptSlot ? ` (${omnisScriptSlot.page}, slot ${omnisScriptSlot.slot})` : ""
-                }. Nécessite oIcons page et slot (oicons_page_slot_154).`}
-            </div>
-          </div>
-
-          {/* Slider de taille */}
-          <div>
-            <div style={sectionLabel}>Taille — {panelSize} px</div>
-            <input
-              type="range"
-              min={PANEL_SIZE_MIN}
-              max={PANEL_SIZE_MAX}
-              step={4}
-              value={panelSize}
-              onChange={(e) => {
-                setPanelSize(Number(e.target.value));
-              }}
-              style={{
-                width: "100%",
-                cursor: "pointer",
-                accentColor: "var(--background-brand-bold-default)",
-              }}
-            />
-          </div>
-
-          {/* Couleur — la teinte choisie se propage à la preview ET aux
-              vignettes de variants, et part dans les exports : `buildExportSvg`
-              fige les styles calculés, donc le SVG et le PNG sortent déjà
-              peints. */}
-          <Select
-            label="Couleur"
-            items={COLORS.map((c) => ({ value: c, label: c }))}
-            value={panelColor}
-            onChange={(v) => {
-              if (v !== null) setPanelColor(v as IconColor);
-            }}
-          />
-
           {/* 3 variants cliquables */}
           <div>
             <div style={sectionLabel}>Variants — clique pour changer</div>
@@ -896,6 +848,39 @@ function IconDetailPanel({
             </div>
           </div>
 
+          {/* Couleur — la teinte choisie se propage à la preview ET aux
+              vignettes de variants, et part dans les exports : `buildExportSvg`
+              fige les styles calculés, donc le SVG et le PNG sortent déjà
+              peints. */}
+          <Select
+            label="Couleur"
+            items={COLORS.map((c) => ({ value: c, label: c }))}
+            value={panelColor}
+            onChange={(v) => {
+              if (v !== null) setPanelColor(v as IconColor);
+            }}
+          />
+
+          {/* Slider de taille */}
+          <div>
+            <div style={sectionLabel}>Taille — {panelSize} px</div>
+            <input
+              type="range"
+              min={PANEL_SIZE_MIN}
+              max={PANEL_SIZE_MAX}
+              step={4}
+              value={panelSize}
+              onChange={(e) => {
+                setPanelSize(Number(e.target.value));
+              }}
+              style={{
+                width: "100%",
+                cursor: "pointer",
+                accentColor: "var(--background-brand-bold-default)",
+              }}
+            />
+          </div>
+
           {/* Spacing — marge interne du viewBox. `none` colle le tracé aux
               bords, utile quand l'icône est déjà dans un conteneur qui porte
               son propre rembourrage. */}
@@ -917,6 +902,75 @@ function IconDetailPanel({
               ))}
             </ToggleButtonGroup>
           </div>
+
+          <Divider appearance="bold" />
+
+          {/* Omnis — l'icône dans Comète desktop (#ICONS). */}
+          <div>
+            <div style={sectionLabel}>Omnis</div>
+            <div
+              style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}
+            >
+              <Button
+                appearance="subtle"
+                iconBefore="ContentCopy"
+                isDisabled={omnisIds.length === 0}
+                onPress={handleCopyOmnisId}
+              >
+                {omnisIdCopied
+                  ? "✓ ID copié"
+                  : omnisIds.length > 0
+                    ? `Copier l’id Omnis (${omnisIds.join(", ")})`
+                    : "Aucun ID Omnis"}
+              </Button>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <Button
+                  appearance="subtle"
+                  iconBefore="Download"
+                  onPress={handleDownloadOmnisScript}
+                >
+                  {omnisIds.length > 0
+                    ? "Télécharger le script"
+                    : `Télécharger le script (ID ${omnisScriptId})`}
+                </Button>
+                <DialogTrigger>
+                  <Button appearance="subtle" iconBefore="Info" aria-label="À propos du script" />
+                  <Popover placement="bottom">
+                    <Dialog
+                      aria-label="À propos du script"
+                      style={{
+                        padding: "var(--space100) var(--space150)",
+                        outline: "none",
+                        maxWidth: 260,
+                      }}
+                    >
+                      <p
+                        style={{
+                          margin: 0,
+                          fontFamily: "var(--font-family-primary)",
+                          fontSize: "var(--font-size-ui-xxs)",
+                          lineHeight: "var(--line-height-ui-xxs)",
+                          color: "var(--text-neutral-boldest-default)",
+                        }}
+                      >
+                        {omnisScriptHelp}
+                      </p>
+                    </Dialog>
+                  </Popover>
+                </DialogTrigger>
+              </div>
+              {omnisError && (
+                <div
+                  role="alert"
+                  style={{ fontSize: 12, color: "var(--text-critical-bold-default)" }}
+                >
+                  {omnisError}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <Divider appearance="bold" />
 
           {/* Code d'import */}
           <div>
@@ -967,10 +1021,20 @@ function IconDetailPanel({
           <div>
             <div style={sectionLabel}>Télécharger</div>
             <div style={{ display: "flex", gap: 8 }}>
-              <Button appearance="outlined" isFullWidth onPress={handleDownloadSvg}>
+              <Button
+                appearance="outlined"
+                iconBefore="Download"
+                isFullWidth
+                onPress={handleDownloadSvg}
+              >
                 SVG
               </Button>
-              <Button appearance="outlined" isFullWidth onPress={handleDownloadPng}>
+              <Button
+                appearance="outlined"
+                iconBefore="Download"
+                isFullWidth
+                onPress={handleDownloadPng}
+              >
                 PNG
               </Button>
             </div>
@@ -994,16 +1058,24 @@ function IconDetailPanel({
         </div>
       </DrawerBody>
       <DrawerFooter>
-        <Button appearance="outlined" isFullWidth onPress={handleCopySvg}>
-          {svgCopied ? "✓ SVG copié" : "Copier le SVG"}
+        <Button
+          appearance="outlined"
+          iconBefore="ContentCopy"
+          isFullWidth
+          aria-label="Copier le SVG"
+          onPress={handleCopySvg}
+        >
+          {svgCopied ? "✓ Copié" : "SVG"}
         </Button>
         <Button
+          iconBefore="ContentCopy"
           isFullWidth
+          aria-label="Copier le PNG"
           onPress={() => {
             void handleCopyPng();
           }}
         >
-          {pngCopied ? "✓ PNG copié" : "Copier le PNG"}
+          {pngCopied ? "✓ Copié" : "PNG"}
         </Button>
       </DrawerFooter>
     </Drawer>

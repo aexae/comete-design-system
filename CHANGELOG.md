@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Storybook
+
+- **Icon Explorer, volet d'une icône** : ordre de la maquette Figma (variantes, couleur, taille,
+  spacing, puis Omnis, puis import et exports). Bloc Omnis : « Copier l’id Omnis » et
+  « Télécharger le script », l’explication dans un popover ouvert par l’icône Info. Boutons de
+  téléchargement et de copie avec leur icône.
+
 ### Modifié (alpha.266)
 
 - **Icônes 0.19.0** (`@aexae/comete-icons`, peer `^0.19.0`) : le dessin `spacing="none"` de 60
