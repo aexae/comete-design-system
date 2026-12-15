@@ -42,22 +42,81 @@ const meta = {
                 ),
                 caption: "Ne pas l'utiliser pour un message limité à une section.",
               }}
+              compare={{
+                intro:
+                  "La question à se poser : le message concerne-t-il toute l’application, une partie de l’écran, ou l’action que l’utilisateur vient de faire ?",
+                components: ["Banner", "SectionMessage", "Snackbar"],
+                rows: [
+                  {
+                    label: "Portée",
+                    cells: [
+                      "Toute l’application ou la page.",
+                      "Une section, un formulaire, un groupe de champs.",
+                      "L’action que l’utilisateur vient de faire.",
+                    ],
+                  },
+                  {
+                    label: "Origine",
+                    cells: [
+                      "Un état du système : maintenance, quota atteint, service indisponible.",
+                      "L’état du contenu affiché : aide, données incomplètes, erreur de validation.",
+                      "Une action de l’utilisateur : enregistrer, supprimer, envoyer.",
+                    ],
+                  },
+                  {
+                    label: "Emplacement",
+                    cells: [
+                      "En haut de l’écran, pleine largeur, avant le contenu.",
+                      "Dans le flux, juste au-dessus du contenu concerné.",
+                      "Flottant en bas de l’écran, au-dessus de la page.",
+                    ],
+                  },
+                  {
+                    label: "Durée",
+                    cells: [
+                      "Tant que la situation dure. L’application le retire quand elle est résolue.",
+                      "Tant que le contenu concerné est affiché.",
+                      "Quelques secondes. L’application le retire seule.",
+                    ],
+                  },
+                  {
+                    label: "Annonce",
+                    cells: [
+                      'Immédiate (`role="alert"`), elle interrompt le lecteur d’écran.',
+                      "Aucune, le message se lit avec le contenu.",
+                      'Polie (`role="status"`), à la fin de la lecture en cours.',
+                    ],
+                  },
+                  {
+                    label: "Exemple",
+                    cells: [
+                      "« Maintenance ce soir de 22 h à minuit. »",
+                      "« 3 fichiers n’ont pas pu être importés. »",
+                      "« Planning enregistré. »",
+                    ],
+                  },
+                ],
+              }}
               when={[
-                "Communiquer un message global concernant toute la page/l'app (maintenance, quota, annonce).",
-                "Message persistant pleine largeur, placé en haut du contenu.",
+                "Un message qui concerne toute l’application, quel que soit l’écran : maintenance programmée, service indisponible, licence ou quota bientôt atteint.",
+                "Une annonce produit importante (`announcement`) : nouvelle fonctionnalité, changement de comportement.",
+                "Une situation qui dure tant qu’elle n’est pas résolue, et que l’utilisateur doit voir en arrivant sur n’importe quel écran.",
               ]}
               avoid={[
-                "Un message lié à une section précise → SectionMessage.",
-                "Un retour transitoire après action → Snackbar.",
-                "Une décision bloquante → ModalDialog.",
+                "Un message lié à une section, un formulaire ou un champ → SectionMessage.",
+                "Une confirmation ou un échec après une action de l’utilisateur → Snackbar.",
+                "Une décision à prendre avant de continuer → ModalDialog.",
+                "Une erreur de saisie sur un champ précis → Field.",
               ]}
               best={[
-                "Un message concis + au plus une action ; apparence sémantique adaptée (`critical`/`warning`/`information`…).",
-                "Un seul Banner à la fois ; le placer avant le contenu principal.",
+                "Un seul Banner à la fois, placé avant le contenu principal.",
+                "Un message court, et au plus une action en bouton `link` (« Voir le détail », « Mettre à jour »).",
+                "Choisir l’apparence selon la gravité : `critical` pour un service indisponible, `warning` pour un risque à venir, `information` pour un fait utile, `success` pour la fin d’une situation, `announcement` pour une nouveauté.",
+                "Retirer le Banner dès que la situation est résolue : un Banner qui reste perd son effet.",
               ]}
               accessibility={[
-                "Annoncer le message via aria-live selon l'urgence (`assertive` pour `critical`).",
-                "L'apparence sémantique ne doit pas être le seul indicateur — garder un texte explicite.",
+                'Le Banner porte `role="alert"` : il est lu immédiatement, en interrompant le lecteur d’écran. Le réserver aux messages qui le justifient.',
+                "Ne pas compter sur la couleur seule : le texte doit dire la gravité ou la nature du message.",
               ]}
             />
           }
