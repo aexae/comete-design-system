@@ -26,8 +26,6 @@
   Axel) : image matricielle de 1600 × 308 affichée à 16 px de haut, hors de `@aexae/comete-logos`.
   Un SVG serait plus net et plus léger. Marque d'un tiers : ne pas la reprendre dans le paquet de
   logos ni dans le DS publié sans accord sur son usage.
-- **Infobulle placée sous l'icône, pas à droite** comme dans la maquette : le volet n'a pas la
-  place à droite, le popover passait à gauche et masquait « Télécharger le script ».
 
 ## Icon Explorer : bouton « Script Omnis » (2026-12-14)
 

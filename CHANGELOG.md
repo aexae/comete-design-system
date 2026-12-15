@@ -20,6 +20,11 @@ entre versions alpha.
 
 ### Storybook
 
+- **Icon Explorer, bloc Omnis** : l'explication s'affiche sous « Télécharger le script », le bouton
+  Info et son popover sont retirés.
+
+### Storybook
+
 - **Icon Explorer, bloc Omnis** : logo Omnis en tête du bloc, explication réduite à « Réimporte
   l’icône sur son ID dans #ICONS. ».
 
