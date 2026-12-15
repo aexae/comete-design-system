@@ -14,10 +14,6 @@
 
 ## Icon Explorer : volet aligné sur Figma (2026-12-15)
 
-- **Pas de Tooltip dans le DS** : la maquette (Comète icons, nœud 2368:17958) montre une infobulle
-  sombre sur l'icône Info du bloc Omnis (`❖ Tooltip`). Le code ouvre un Popover au clic à la place.
-  Un composant Tooltip (survol et focus, `Popover` comme enveloppe, entrée dans `_overlayRegistry`)
-  manque pour coller à Figma.
 - **Logo Omnis absent de `@aexae/comete-logos`** : la maquette porte le logo Omnis en tête du bloc,
   le code affiche un intitulé « Omnis ». Logo d'un tiers : à ajouter aux logos seulement si l'usage
   de la marque est autorisé.

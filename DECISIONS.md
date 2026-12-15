@@ -2,6 +2,13 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-15 : explication du script Omnis dans un popover
+
+- **Décision** (Axel) : dans le volet de l'Icon Explorer, l'explication du script Omnis peut
+  s'ouvrir dans un popover au clic sur l'icône Info, au lieu de l'infobulle sombre de la maquette.
+- **Raison** : le DS n'a pas de Tooltip, et l'explication reste lisible et accessible au clavier
+  dans un popover.
+
 ## 2026-12-15 : guidelines du Banner, comparatif avec SectionMessage et Snackbar
 
 - **Décision** (Axel) : l'onglet Guidelines du Banner s'ouvre sur un tableau « Choisir entre
