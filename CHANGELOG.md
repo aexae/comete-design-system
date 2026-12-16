@@ -9,6 +9,45 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté / Modifié (alpha.268)
+
+- **`Field`, libellé natif et rattachement au contrôle** : le libellé est maintenant un `<label>`
+  (et non un `<span>`) relié au contrôle par `htmlFor`. Quand `children` est un élément unique
+  (`TextField`, `Select`, `<input>`…), `Field` lui transmet un `id`, un `aria-describedby` vers le
+  message, l'état obligatoire (`aria-required`, sans attribut `required` natif) et l'état d'erreur
+  (`aria-invalid`). Cliquer sur le texte du libellé place le focus dans le champ. Le message
+  d'erreur (`messageType="critical"`) est rendu avec `role="alert"`. L'astérisque est masqué aux
+  lecteurs d'écran (l'état est porté par le contrôle) et reste collé au dernier mot du libellé.
+- **`Field`, prop `headingLevel`** (2 à 6) : place le libellé dans un **titre**, pour une question
+  qui doit figurer dans le plan de la page ou nommer un groupe de réponses. Le niveau n'a aucun
+  effet visuel (h2 sans titres de section, h3 avec). Champ seul : `<hN><label for>`, le rattachement
+  natif et le clic sur la question sont conservés. Plusieurs enfants (cases, boutons radio) :
+  `role="group"` nommé par le titre (`aria-labelledby`), sans `<label>`. La largeur du champ entier
+  est plafonnée à 65ch (mesure de lecture d'une question jusqu'à 255 caractères). Sans la prop,
+  rien ne change. Type `FieldHeadingLevel` exporté.
+
+- **Densité `touch` : texte à 16 px / 24 px** (`InputContainer` et libellé de `Field`). WKWebView
+  (iOS, `@capacitor/ios`) zoome la page à la mise au point d'un champ dont le texte fait moins de
+  16 px ; la densité `touch` est celle des écrans mobiles. À `touch` seulement, le texte de la
+  saisie passe de `--font-size-ui-xs` / `--line-height-ui-xs` à `--font-size-ui-s` /
+  `--line-height-ui-m`, et le libellé de 14 / 20 à ces mêmes tokens. `compact` et `default` ne
+  bougent pas (14 / 18 pour la saisie, 14 / 20 pour le libellé), le message reste à 12 / 16 partout.
+  **Aucune hauteur ne change** : l'échelle 24 / 32 / 48 est inchangée (16 / 24 tiennent dans les
+  48 px avec le padding `touch`).
+- **`Field`, prop `density`** (`compact | default | touch`) : résolue par `useDensity`, comme
+  `TextField`, `Select` et `Button`. Priorité : prop de `Field`, puis densité explicite de l'enfant,
+  puis `DensityProvider`, puis `default`. `Field` transmet la densité résolue à son enfant unique
+  si celui-ci n'en définit pas : libellé et saisie ne sont jamais à deux densités. Ce n'est pas
+  une taille de libellé (un seul registre).
+
+### Changements cassants (BREAKING) (alpha.268)
+
+- **`Field`, une seule taille de libellé : 14 px / 20 px, medium, qui revient à la ligne.** Le
+  libellé passe de 12 px à 14 px (`--font-size-ui-xs`) et `white-space: nowrap` est retiré : un
+  libellé long n'est plus coupé en silence. Le même composant sert « Nom du site » et une question
+  de 255 caractères. Visible sur tous les champs existants (libellé plus grand, hauteur du champ
+  +2 px par ligne de libellé). Pas de prop de taille.
+
 ### Corrigé (alpha.267)
 
 - **Drawer** : l'ouverture d'un drawer modal ne décale plus la page derrière lui. Le Drawer libérait
