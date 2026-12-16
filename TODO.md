@@ -1,5 +1,16 @@
 # TODO
 
+- **Figma, statut « Ready for dev » à poser à la main** (audit du 2026-12-16, l'API ne permet pas
+  de le changer). Retirer le statut de la frame `Components` des pages sans tokens dédiés :
+  Breadcrumbs, ButtonGroup, Calendar, Checkbox, Code, DatePicker, DateRangePicker,
+  DateTimePicker, FocusRing, InformativeState, Logo, Menu, MonthPicker, MonthRangePicker, Popup,
+  Radio, SectionMessage, Tabs, TimePicker, ToggleButtonGroup, WeekPicker, YearRangePicker, ainsi
+  que AutosaveIndicator (pas de composant React). Le poser sur Banner, BottomNav, Button, Card,
+  PageBar et Spotlight (pages en ✅). Règle : `docs/figma-mcp-rules.md` §3.
+- **Pages à tokens dédiés pas encore en ✅** : Drawer (mode inline et pile à dessiner), Page et
+  PageToolbar (recherche imbriquée sur `DEPRECATED-text-field/*`, écarts du 2026-11-20).
+  AutosaveIndicator : composant React à créer, puis migrer ses `DEPRECATED-tag/*`.
+
 - **Banner warning en thème sombre, bouton `link` clair sur fond jaune** (en attente de décision,
   2026-12-15) : le fond du Banner est fixe, mais `--button-color-link-neutral-text-default` passe
   en clair (#f7f8f8) en thème sombre. Approche proposée : le Banner (et le Snackbar) fixe le thème

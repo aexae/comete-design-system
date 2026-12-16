@@ -401,6 +401,20 @@ comete-design-system/
 Dépôts voisins : ../comete-design-tokens, ../comete-icons, ../comete-illustrations, ../comete-logos
 ```
 
+### Statut d'une page de composant (règle)
+
+Règle d'Axel du 2026-12-16. Une page `❖ Nom` prend un `✅` en fin de nom, et sa frame
+`Components` le statut Dev Mode « Ready for dev », quand les trois conditions sont réunies :
+
+1. le composant a sa famille de tokens dédiés (`tokens/component/<nom>/` dans
+   `comete-design-tokens`), chaque token existant en variable Figma ;
+2. le composant existe dans le code et lit ses tokens ;
+3. le `❖` Figma lie ses variables de famille, sans variable `DEPRECATED-*`, et aucun écart Figma ↔
+   code n'est ouvert dans `TODO.md`.
+
+Sans tokens dédiés, ni `✅` ni « Ready for dev ». Le statut Dev Mode ne se pose pas par l'API
+(`devStatus` en lecture seule pour le MCP) : il se change à la main dans Figma.
+
 ## 8. Checklist d'une intégration Figma
 
 1. `get_screenshot` + `get_design_context` du nœud ; `get_variable_defs` pour les tokens.

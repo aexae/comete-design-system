@@ -2,6 +2,22 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-16 : ✅ et « Ready for dev » réservés aux composants à tokens dédiés
+
+- **Décision** (Axel) : une page `❖` porte un `✅` et sa frame `Components` le statut « Ready for
+  dev » seulement si le composant a ses tokens dédiés et que code et Figma sont en phase. Critères
+  vérifiables dans `docs/figma-mcp-rules.md` §3 « Statut d'une page de composant ».
+- **Audit du jour** : 19 familles de tokens de composant, toutes présentes en variables Figma (seules
+  `popover.elevation` et `quick-actions-menu.item.elevation` sont des styles d'effet).
+  - `✅` retiré de ❖ ButtonGroup (pas de tokens dédiés) et de ❖ AutosaveIndicator (aucun
+    composant React, variables `DEPRECATED-tag/*` dans le `❖`).
+  - `✅` ajouté à ❖ Spinner (déjà en Ready for dev) et ❖ Spotlight (aligné en alpha.262).
+  - ❖ Avatar : les 532 focus rings passent de `DEPRECATED-focus-ring/radius/round` à
+    `radius-round`, plus aucune variable dépréciée dans le composant.
+- **Non marqués malgré leurs tokens** : ❖ Drawer (mode inline et pile absents de la page), ❖ Page
+  et ❖ PageToolbar (champ de recherche imbriqué sur `DEPRECATED-text-field/*`, écarts du
+  2026-11-20 dans le TODO des tokens). Illustration et QuickActionsMenu n'ont pas de page `❖`.
+
 ## 2026-12-15 : Field : libellé natif, un seul registre de libellé (alpha.268)
 
 - **Décision** (demande Axel, MCE, arbitrée le 14 décembre) : `Field` rend son libellé dans un
