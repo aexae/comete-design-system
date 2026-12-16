@@ -330,8 +330,16 @@ import { Icon } from "@aexae/comete-design-system";
 - Règles de navigation (décidées par l'application, pas par le DS) : application
   `BottomNav` sous `tablet`, `SideNav` dès `tablet` ; web `Drawer` sous `laptop`, `SideNav`
   persistante dès `laptop`.
-- Icône de navigation : `LeftPanelOpen` quand la nav est masquée ou en rail, `LeftPanelClose`
-  quand elle est visible (jamais `Menu`/hamburger). Dans un `Drawer`, `SideNav.Header onClose`.
+- Icône de navigation, selon que la nav est un **panneau** ou un **calque** :
+  - **SideNav persistante** (panneau/rail, web ≥ `laptop`, application ≥ `tablet`) : `LeftPanelOpen`
+    quand la nav est masquée ou en rail, `LeftPanelClose` quand elle est déployée. Jamais
+    `Menu`/hamburger : on déploie un panneau, on ne l'« ouvre » pas.
+  - **Nav en `Drawer`** (web sous `laptop`) : le déclencheur dans la `Page.Bar` est l'icône
+    `Menu` (hamburger) — c'est un calque qui s'ouvre par-dessus le contenu, pas un panneau qu'on
+    déploie. Dans le `Drawer`, l'en-tête ne porte pas de bouton de fermeture
+    (`showToggle={false}`) : on referme par le voile, Échap, ou en choisissant une rubrique.
+    `SideNav.Header onClose` (bouton `LeftPanelClose` dans l'en-tête) reste un cas particulier,
+    à ne fournir que s'il est réellement voulu.
 - `Page.Bar` compact et `Button collapseLabel` : sous `tablet` (container `page`).
 - Largeur de contenu : `Page contentWidth` (`full` par défaut, `wide` calé sur `laptop`, `medium`,
   `narrow`), jamais de `max-width` posé à la main sur une section. Variante `contentWidth` de `❖ Page`.
