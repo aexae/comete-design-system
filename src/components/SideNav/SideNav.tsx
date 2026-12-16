@@ -110,12 +110,13 @@ export interface SideNavHeaderProps {
    */
   showToggle?: boolean;
   /**
-   * Ferme la navigation quand elle est affichée **dans un `Drawer`** (web sous
-   * `BREAKPOINTS.laptop`). Fourni, l'en-tête affiche un bouton `LeftPanelClose`
-   * (« Fermer la navigation ») qui appelle `onClose`, à la place de la bascule
-   * `expanded` ⇄ `rail` (pas de rail dans un Drawer). Règle d'icône commune à
-   * toutes les largeurs : l'icône montre l'action, `LeftPanelClose` quand la nav
-   * est visible, `LeftPanelOpen` quand elle est masquée ou en rail.
+   * **Cas particulier**, pas le motif par défaut d'un `Drawer`. Fourni, l'en-tête
+   * affiche un bouton `LeftPanelClose` (« Fermer la navigation ») qui appelle
+   * `onClose`, à la place de la bascule `expanded` ⇄ `rail`. Par défaut, une nav en
+   * `Drawer` n'a **pas** de bouton de fermeture dans l'en-tête (`showToggle={false}`) :
+   * la fermeture passe par le Drawer lui-même (voile, Échap) et par la navigation.
+   * Ne fournir `onClose` que si un bouton de fermeture explicite dans l'en-tête est
+   * réellement voulu.
    */
   onClose?: () => void;
 }
@@ -577,9 +578,11 @@ SideNavEmpty.displayName = "SideNav.Empty";
  *   navigation.
  * - **Mobile navigateur web ET tablette (sous `BREAKPOINTS.laptop`)** : la SideNav passe
  *   **par-dessus** le viewport, dans un `Drawer placement="left"` ouvert par un
- *   bouton `LeftPanelOpen` (`Page.Bar.leading`) ; elle ne pousse jamais le contenu.
- *   Dans le Drawer, utiliser `<SideNav.Header onClose={…} />` : le bouton
- *   `LeftPanelClose` de l'en-tête ferme le Drawer (pas de rail à ce format). La tablette suit **exactement** la règle du mobile
+ *   bouton `Menu` (`Page.Bar.leading`) ; elle ne pousse jamais le contenu.
+ *   Dans le Drawer, l'en-tête ne porte **pas** de bouton de fermeture :
+ *   `<SideNav.Header showToggle={false} />`. La fermeture est assurée par le Drawer
+ *   lui-même (voile, Échap) et par la navigation (clic sur une rubrique) ; pas de rail
+ *   à ce format. La tablette suit **exactement** la règle du mobile
  *   web : elle n'a pas la largeur d'un rail de 80px ET d'un contenu confortable.
  * - **Desktop (à partir de `BREAKPOINTS.laptop`)** : la nav est **permanente** et ne
  *   disparaît jamais. `expanded` (240px) ou **`rail` (80px)** ; le rail est
