@@ -20,6 +20,13 @@ entre versions alpha.
 
 ### Storybook
 
+- **Icon Explorer, bloc Omnis** : l'explication s'affiche sous « Télécharger le script », le bouton
+  Info et son popover sont retirés.
+- **Icon Explorer, PNG** : la copie et le téléchargement du PNG suivent la taille choisie dans le
+  volet (ils sortaient toujours en 256 px). La taille entre dans le nom du fichier.
+
+### Storybook
+
 - **Icon Explorer, bloc Omnis** : logo Omnis en tête du bloc, explication réduite à « Réimporte
   l’icône sur son ID dans #ICONS. ».
 

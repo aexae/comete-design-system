@@ -12,7 +12,13 @@
   Les cellules du modèle ne passent pas à la ligne : textes d'une ligne, plus courts que dans
   Storybook, même contenu.
 
-## 2026-12-15 : explication du script Omnis dans un popover
+## 2026-12-15 : explication du script Omnis sous le bouton
+
+- **Décision** (Axel) : la phrase « Réimporte l’icône sur son ID dans #ICONS. » s'affiche sous
+  « Télécharger le script », sans bouton Info. Elle remplace le popover décidé plus tôt le même
+  jour (entrée ci-dessous). Une erreur de génération du script s'affiche à sa place.
+
+## 2026-12-15 : explication du script Omnis dans un popover (remplacée)
 
 - **Décision** (Axel) : dans le volet de l'Icon Explorer, l'explication du script Omnis peut
   s'ouvrir dans un popover au clic sur l'icône Info, au lieu de l'infobulle sombre de la maquette.

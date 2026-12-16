@@ -20,14 +20,25 @@
   tient déjà la page ne mesure pas la barre (React Aria a déjà posé le couloir, la mesure reste
   juste) mais suppose qu'aucun autre code n'a changé `padding-right` entre-temps.
 
+## Icon Explorer : copie du PNG (2026-12-15)
+
+- **Fond noir dans Figma, rien dans Omnis (Windows)** : le navigateur ne peut écrire que
+  `image/png` dans le presse-papiers. Sous Windows, Chrome y ajoute une image bitmap sans
+  transparence exploitable : Figma colle alors un fond noir, Omnis ne colle rien. Le PNG lui-même
+  est correct (RGBA, fond transparent). Pistes : pour Figma, « Copier le SVG » (collé en vecteur) ;
+  pour Omnis, télécharger le PNG puis le charger avec `pictconvfrom('PNG', binaire)` (méthode
+  `import_png` de Comète), ou passer par le script Omnis. Une copie sur fond blanc opaque
+  passerait partout mais perdrait la transparence. Non vérifié sous Windows.
+- **171 icônes sans forme pleine** : leur variante `filled` est identique à `outlined` (flèches,
+  chevrons, Delete, Search…). Choisir filled ne change donc rien pour elles. Delete a une forme
+  pleine dans Material : à vérifier dans Figma.
+
 ## Icon Explorer : volet aligné sur Figma (2026-12-15)
 
 - **Logo Omnis en PNG dans le Storybook** (`storybook/stories/assets/omnis-logo.png`, fourni par
   Axel) : image matricielle de 1600 × 308 affichée à 16 px de haut, hors de `@aexae/comete-logos`.
   Un SVG serait plus net et plus léger. Marque d'un tiers : ne pas la reprendre dans le paquet de
   logos ni dans le DS publié sans accord sur son usage.
-- **Infobulle placée sous l'icône, pas à droite** comme dans la maquette : le volet n'a pas la
-  place à droite, le popover passait à gauche et masquait « Télécharger le script ».
 
 ## Icon Explorer : bouton « Script Omnis » (2026-12-14)
 

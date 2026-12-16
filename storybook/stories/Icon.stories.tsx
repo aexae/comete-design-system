@@ -8,7 +8,6 @@ import {
   DrawerProvider,
   Field,
   Icon,
-  Popover,
   SearchField,
   Select,
   ToggleButton,
@@ -29,7 +28,6 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties, ComponentType, ReactElement } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Dialog, DialogTrigger } from "react-aria-components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { ICON_FIGMA_FILE, ICON_FIGMA_NODES } from "./_iconFigmaNodes";
@@ -664,6 +662,7 @@ function IconDetailPanel({
   const exportBase = [
     name,
     panelVariant,
+    `${panelSize}px`,
     panelColor === "default" ? "" : panelColor,
     panelSpacing === "default" ? "" : "sans-marge",
   ]
@@ -679,7 +678,7 @@ function IconDetailPanel({
    */
   const handleCopyPng = async (): Promise<void> => {
     if (!previewRef.current) return;
-    const blob = await buildPngBlob(previewRef.current);
+    const blob = await buildPngBlob(previewRef.current, panelSize);
     if (!blob) return;
 
     if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) {
@@ -704,7 +703,7 @@ function IconDetailPanel({
 
   const handleDownloadPng = (): void => {
     if (!previewRef.current) return;
-    void downloadPng(previewRef.current, `${exportBase}.png`);
+    void downloadPng(previewRef.current, `${exportBase}.png`, panelSize);
   };
 
   const sectionLabel: CSSProperties = {
@@ -924,7 +923,7 @@ function IconDetailPanel({
                     ? `Copier l’id Omnis (${omnisIds.join(", ")})`
                     : "Aucun ID Omnis"}
               </Button>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <div>
                 <Button
                   appearance="subtle"
                   iconBefore="Download"
@@ -934,40 +933,24 @@ function IconDetailPanel({
                     ? "Télécharger le script"
                     : `Télécharger le script (ID ${omnisScriptId})`}
                 </Button>
-                <DialogTrigger>
-                  <Button appearance="subtle" iconBefore="Info" aria-label="À propos du script" />
-                  <Popover placement="bottom">
-                    <Dialog
-                      aria-label="À propos du script"
-                      style={{
-                        padding: "var(--space100) var(--space150)",
-                        outline: "none",
-                        maxWidth: 260,
-                      }}
-                    >
-                      <p
-                        style={{
-                          margin: 0,
-                          fontFamily: "var(--font-family-primary)",
-                          fontSize: "var(--font-size-ui-xxs)",
-                          lineHeight: "var(--line-height-ui-xxs)",
-                          color: "var(--text-neutral-boldest-default)",
-                        }}
-                      >
-                        {omnisScriptHelp}
-                      </p>
-                    </Dialog>
-                  </Popover>
-                </DialogTrigger>
-              </div>
-              {omnisError && (
-                <div
-                  role="alert"
-                  style={{ fontSize: 12, color: "var(--text-critical-bold-default)" }}
+                {/* Sous le libellé du bouton, aligné sur son texte (après l'icône). */}
+                <p
+                  role={omnisError ? "alert" : undefined}
+                  style={{
+                    margin: 0,
+                    paddingLeft:
+                      "calc(var(--button-spacing-default-padding-x) + var(--button-size-default-icon) + var(--button-spacing-default-gap))",
+                    fontFamily: "var(--font-family-primary)",
+                    fontSize: "var(--font-size-ui-xxs)",
+                    lineHeight: "var(--line-height-ui-xxs)",
+                    color: omnisError
+                      ? "var(--text-critical-bold-default)"
+                      : "var(--text-neutral-subtle-default)",
+                  }}
                 >
-                  {omnisError}
-                </div>
-              )}
+                  {omnisError ?? omnisScriptHelp}
+                </p>
+              </div>
             </div>
           </div>
 
