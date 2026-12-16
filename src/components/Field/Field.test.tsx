@@ -261,7 +261,7 @@ describe("Field", () => {
       );
       const heading = screen.getByRole("heading");
       const label = container.querySelector("label");
-      expect(heading).toContainElement(label as HTMLElement);
+      expect(heading).toContainElement(label);
       expect(label).toHaveAttribute("for", screen.getByRole("textbox").id);
       // Le rattachement natif suffit : pas d'aria-labelledby sur un contrôle DOM.
       expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-labelledby");

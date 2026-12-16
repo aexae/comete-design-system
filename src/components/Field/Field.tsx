@@ -247,12 +247,14 @@ export function Field({
         // Champ seul : `<hN><label for>` comme GOV.UK. Le titre porte la typographie du libellé
         // (le `<label>` l'hérite) : il n'ajoute rien visuellement, et le clic est conservé.
         <HeadingTag className={labelClassName}>
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- REASON: confort souris seulement ; au clavier on atteint le contrôle directement, le libellé n'est pas un contrôle. */}
           <label id={labelId} htmlFor={inputId} onClick={focusControl}>
             <LabelContent label={label} isRequired={isRequired} />
           </label>
         </HeadingTag>
       )}
       {label !== undefined && !isHeading && (
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- REASON: confort souris seulement ; au clavier on atteint le contrôle directement, le libellé n'est pas un contrôle.
         <label
           id={labelId}
           htmlFor={control ? inputId : undefined}
