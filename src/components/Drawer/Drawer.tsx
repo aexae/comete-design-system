@@ -124,6 +124,12 @@ const PRESET_SIZE: Record<Exclude<DrawerSize, "auto">, string> = {
 /** Glissé (px) au-delà duquel relâcher la poignée ferme le drawer. */
 const SWIPE_CLOSE_THRESHOLD = 40;
 
+/**
+ * Verrou de la page partagé par les drawers modals ouverts : nombre de drawers qui
+ * le tiennent et `padding-right` de <html> à rendre quand le dernier se ferme.
+ */
+const pageLock = { count: 0, paddingRight: "" };
+
 // -----------------------------------------------------------------------
 // Composant
 
@@ -209,16 +215,33 @@ export function Drawer({
   // `overflow: hidden` ET `scrollbar-gutter: stable` : le couloir de la barre de
   // défilement reste réservé, mais le voile (`position: fixed; inset: 0`) s'arrête
   // avant lui, d'où une bande non voilée à droite. On libère ce couloir tant qu'un
-  // drawer modal est ouvert. L'effet du parent s'exécute après ceux des enfants
-  // (donc après React Aria). Au nettoyage on ne retire que notre valeur.
+  // drawer modal est ouvert, et on rend sa largeur en `padding-right` sur <html> :
+  // sans cette compensation, la barre disparaît et la page s'élargit d'autant (son
+  // contenu se décale). L'effet du parent s'exécute après ceux des enfants (donc
+  // après React Aria) : le couloir réservé se mesure alors entre la fenêtre et <html>.
+  // Seul le premier drawer modal ouvert compense, les suivants trouvent la page déjà
+  // verrouillée. Au nettoyage on ne retire que nos valeurs.
   useLayoutEffect(() => {
     if (inline || !isOpen || typeof document === "undefined") return undefined;
     const root = document.documentElement;
-    root.style.setProperty("scrollbar-gutter", "auto");
+    if (pageLock.count === 0) {
+      const gutter = Math.max(0, window.innerWidth - root.getBoundingClientRect().width);
+      pageLock.paddingRight = root.style.paddingRight;
+      root.style.setProperty("scrollbar-gutter", "auto");
+      if (gutter > 0) {
+        root.style.paddingRight = pageLock.paddingRight
+          ? `calc(${pageLock.paddingRight} + ${gutter}px)`
+          : `${gutter}px`;
+      }
+    }
+    pageLock.count += 1;
     return () => {
+      pageLock.count -= 1;
+      if (pageLock.count > 0) return;
       if (root.style.getPropertyValue("scrollbar-gutter") === "auto") {
         root.style.removeProperty("scrollbar-gutter");
       }
+      root.style.paddingRight = pageLock.paddingRight;
     };
   }, [inline, isOpen]);
 

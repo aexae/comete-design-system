@@ -7,6 +7,19 @@
   de variable par variante dans Figma. Limite : un calque ouvert depuis le Banner en hérite.
   Contournement sans changement du DS : `<Theme mode="light">` autour du bouton.
 
+## Drawer : page décalée à l'ouverture (2026-12-15, alpha.267)
+
+- **Éléments fixés de la page** : pendant qu'un drawer modal est ouvert, `<html>` reçoit un
+  `padding-right` de la largeur de la barre de défilement. Le contenu ne bouge plus, mais un élément
+  de la page en `position: fixed; right: 0` (barre d'outils collée, bouton flottant) se décale de
+  cette largeur. Aucun cas dans le DS aujourd'hui, à surveiller dans les applications.
+- **ModalDialog et Popup à vérifier** : ils gardent le couloir réservé par React Aria, donc pas de
+  décalage, mais probablement la bande non voilée à droite que le Drawer corrigeait. Les passer
+  par le même verrou de page que le Drawer s'ils la montrent.
+- **Mesure faite au premier drawer ouvert** : un drawer ouvert alors qu'une autre modale (ModalDialog)
+  tient déjà la page ne mesure pas la barre (React Aria a déjà posé le couloir, la mesure reste
+  juste) mais suppose qu'aucun autre code n'a changé `padding-right` entre-temps.
+
 ## Icon Explorer : volet aligné sur Figma (2026-12-15)
 
 - **Logo Omnis en PNG dans le Storybook** (`storybook/stories/assets/omnis-logo.png`, fourni par

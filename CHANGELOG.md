@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.267)
+
+- **Drawer** : l'ouverture d'un drawer modal ne décale plus la page derrière lui. Le Drawer libérait
+  le couloir de la barre de défilement (pour que le voile couvre tout l'écran) : la barre
+  disparaissait et la page s'élargissait d'autant, sur les postes où elle prend de la place
+  (Windows, macOS réglé pour toujours l'afficher). Il rend maintenant sa largeur en
+  `padding-right` sur `<html>`, une seule fois pour des drawers empilés, et la retire à la
+  fermeture.
+
 ### Storybook
 
 - **Icon Explorer, bloc Omnis** : logo Omnis en tête du bloc, explication réduite à « Réimporte
