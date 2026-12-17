@@ -1,14 +1,17 @@
 # TODO
 
-- **Figma, statut « Ready for dev » à poser à la main** (audit du 2026-12-16, l'API ne permet pas
+- ~~**Figma, statut « Ready for dev » à poser à la main**~~ FAIT par Axel le 2026-12-17 (audit du 2026-12-16, l'API ne permet pas
   de le changer). Retirer le statut de la frame `Components` des pages sans tokens dédiés :
   Breadcrumbs, ButtonGroup, Calendar, Checkbox, Code, DatePicker, DateRangePicker,
   DateTimePicker, FocusRing, InformativeState, Logo, Menu, MonthPicker, MonthRangePicker, Popup,
   Radio, SectionMessage, Tabs, TimePicker, ToggleButtonGroup, WeekPicker, YearRangePicker, ainsi
   que AutosaveIndicator (pas de composant React). Le poser sur Banner, BottomNav, Button, Card,
   PageBar et Spotlight (pages en ✅). Règle : `docs/figma-mcp-rules.md` §3.
-- **Pages à tokens dédiés pas encore en ✅** : Drawer (mode inline et pile à dessiner), Page et
-  PageToolbar (recherche imbriquée sur `DEPRECATED-text-field/*`, écarts du 2026-11-20).
+- **Pieds d'actions hors ButtonGroup** : ModalDialog (`.footer`, `--space100`) et Spotlight posent
+  encore leur propre écart entre boutons. À passer sur `ButtonGroup` avec leurs tokens dédiés.
+- **Figma ❖ Drawer et ❖ ButtonGroup** : passer leur frame `Components` en Ready for dev (✅ posés
+  le 2026-12-17, ButtonGroup a désormais son token).
+- **Pages à tokens dédiés pas encore en ✅** : Page et PageToolbar (recherche imbriquée sur `DEPRECATED-text-field/*`, écarts du 2026-11-20).
   AutosaveIndicator : composant React à créer, puis migrer ses `DEPRECATED-tag/*`.
 
 - **Banner warning en thème sombre, bouton `link` clair sur fond jaune** (en attente de décision,
@@ -140,10 +143,10 @@
 - **À vérifier visuellement en sombre** : InputContainer et champs (`background.field.default`
   #252a2c, désormais plus clair que la page), SideNav, PageBar, Table, Card, Drawer.
 
-## Figma : Drawer, exemples manquants (2026-12-09)
+## ~~Figma : Drawer, exemples manquants (2026-12-09)~~ FAIT le 2026-12-17
 
-- Le mode inline (filet côté contenu seul, sans ombre, ni coins, ni marge) et la pile de drawers
-  (recul de 10 px et voile de 25 % par niveau) ne sont pas représentés sur la page ❖ Drawer.
+- ~~Le mode inline (filet côté contenu seul, sans ombre, ni coins, ni marge) et la pile de drawers
+  (recul de 10 px et voile de 25 % par niveau) ne sont pas représentés sur la page ❖ Drawer.~~ Exemples inline et pile ajoutés en clair et en sombre.
 
 ## Storybook : play functions visibles (2026-12-07)
 

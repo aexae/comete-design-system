@@ -18,6 +18,17 @@
   et ❖ PageToolbar (champ de recherche imbriqué sur `DEPRECATED-text-field/*`, écarts du
   2026-11-20 dans le TODO des tokens). Illustration et QuickActionsMenu n'ont pas de page `❖`.
 
+## 2026-12-17 : ButtonGroup sur son token, pied de Drawer en ButtonGroup (alpha.269)
+
+- **Décision** (Axel) : un token `button-group.spacing.gap` (tokens 0.87.0) standardise l'écart
+  entre des boutons, pour qu'aucun développeur n'improvise. `ButtonGroup` le lit.
+- **Pied du Drawer** : il ne recréait l'écart que parce qu'il précédait `ButtonGroup`. Les actions s'y
+  posent désormais dans un `ButtonGroup` (Figma : instance `❖ ButtonGroup` dans `Figma parts /
+Drawer`, en colonne et en densité touch pour `bottom`, l'action principale en bas comme dans le
+  code). `DrawerFooter` ne l'impose pas : il peut porter un contenu mixte (case à cocher, texte).
+- **Figma** : exemples du mode inline et de la pile ajoutés à ❖ Drawer. ❖ Drawer et ❖ ButtonGroup
+  passent en ✅ (tokens dédiés, code et Figma liés).
+
 ## 2026-12-15 : Field : libellé natif, un seul registre de libellé (alpha.268)
 
 - **Décision** (demande Axel, MCE, arbitrée le 14 décembre) : `Field` rend son libellé dans un

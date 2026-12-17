@@ -8,12 +8,13 @@
 .group {
   display: inline-flex;
   align-items: center;
-  gap: var(--space100); /* 8px — itemSpacing Figma */
+  gap: var(--button-group-spacing-gap);
 }
 
 /* Pile pleine largeur : chaque bouton prend la largeur du groupe. */
 .column {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: stretch;
 }
