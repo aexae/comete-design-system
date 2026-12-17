@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius0375);
+  border-radius: var(--calendar-cell-radius);
   border: none;
   background: transparent;
   outline: none;
@@ -29,14 +29,14 @@
    `min-width` fixe un plancher 32 px pour que les colonnes ne s'écrasent pas
    quand plusieurs grilles partagent un conteneur (calendrier double / plage). */
 .cell[data-size="small"] {
-  height: var(--size400);
-  min-width: var(--size400);
+  height: var(--calendar-cell-size-default);
+  min-width: var(--calendar-cell-size-default);
 }
 
 /* lg — mois / année (48 px, largeur flexible) */
 .cell[data-size="large"] {
   flex: 1;
-  height: var(--size600);
+  height: var(--calendar-cell-size-large);
 }
 
 /* Span non-interactif (rendu à l'intérieur de AriaCalendarCell) */
@@ -54,7 +54,7 @@ span.cell {
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtle-default);
+  color: var(--calendar-cell-color-text-default);
   pointer-events: none;
   user-select: none;
 }
@@ -69,9 +69,9 @@ span.cell {
   left: 50%;
   transform: translateX(-50%);
   width: 60%;
-  height: var(--size050);
+  height: var(--calendar-today-size-indicator);
   border-radius: var(--radius-round);
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
   pointer-events: none;
 }
 
@@ -82,22 +82,22 @@ span.cell {
 button.cell:hover:not([data-disabled]):not([data-selected]):not([data-selection-start]):not(
     [data-selection-end]
   ) {
-  background-color: var(--background-neutral-subtle-hovered);
+  background-color: var(--calendar-cell-color-background-hovered);
 }
 
 button.cell:active:not([data-disabled]) {
-  background-color: var(--background-neutral-subtle-pressed);
+  background-color: var(--calendar-cell-color-background-pressed);
 }
 
 /* Hover fourni explicitement par React Aria (date grid) */
 .cell[data-hovered]:not([data-disabled]):not([data-selected]):not([data-selection-start]):not(
     [data-selection-end]
   ) {
-  background-color: var(--background-neutral-subtle-hovered);
+  background-color: var(--calendar-cell-color-background-hovered);
 }
 
 .cell[data-pressed]:not([data-disabled]) {
-  background-color: var(--background-neutral-subtle-pressed);
+  background-color: var(--calendar-cell-color-background-pressed);
 }
 
 /* ==========================================================================
@@ -105,7 +105,7 @@ button.cell:active:not([data-disabled]) {
    ========================================================================== */
 
 .cell[data-today] .cellText {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-today-color-text);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -115,11 +115,11 @@ button.cell:active:not([data-disabled]) {
 
 /* Sélection unique — pas une extrémité de plage */
 .cell[data-selected]:not([data-selection-start]):not([data-selection-end]) {
-  background-color: var(--background-comete-primary-subtlest-default);
+  background-color: var(--calendar-cell-color-background-selected);
 }
 
 .cell[data-selected]:not([data-selection-start]):not([data-selection-end]) .cellText {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-cell-color-text-selected);
 }
 
 /* ==========================================================================
@@ -130,42 +130,48 @@ button.cell:active:not([data-disabled]) {
 
 /* Plage — début */
 .cell[data-selection-start]:not([data-selection-end]) {
-  background-color: var(--border-comete-primary-bold);
-  border-radius: var(--radius0375) 0 0 var(--radius0375);
+  background-color: var(--calendar-cell-color-background-range-edge);
+  border-radius: var(--calendar-cell-radius) 0 0 var(--calendar-cell-radius);
 }
 
 .cell[data-selection-start]:not([data-selection-end]) .cellText {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Plage — fin */
 .cell[data-selection-end]:not([data-selection-start]) {
-  background-color: var(--border-comete-primary-bold);
-  border-radius: 0 var(--radius0375) var(--radius0375) 0;
+  background-color: var(--calendar-cell-color-background-range-edge);
+  border-radius: 0 var(--calendar-cell-radius) var(--calendar-cell-radius) 0;
 }
 
 .cell[data-selection-end]:not([data-selection-start]) .cellText {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Plage — unique (start = end) */
 .cell[data-selection-start][data-selection-end] {
-  background-color: var(--border-comete-primary-bold);
-  border-radius: var(--radius0375);
+  background-color: var(--calendar-cell-color-background-range-edge);
+  border-radius: var(--calendar-cell-radius);
 }
 
 .cell[data-selection-start][data-selection-end] .cellText {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Plage — milieu (selected, ni start ni end) — RangeCalendar uniquement */
 .cell[data-range-part] {
-  background-color: var(--background-comete-primary-subtlest-hovered);
+  background-color: var(--calendar-cell-color-background-range-middle);
   border-radius: 0;
 }
 
 .cell[data-range-part] .cellText {
-  color: var(--text-neutral-boldest-default);
+  color: var(--calendar-cell-color-text-range-middle);
+}
+
+/* Jour courant sur une borne de plage : le trait prend l'encre de la borne pour rester visible. */
+.cell[data-selection-start] .todayDot,
+.cell[data-selection-end] .todayDot {
+  background-color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* ==========================================================================
@@ -183,7 +189,7 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-unavailable] .cellText {
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-cell-color-text-muted);
   text-decoration: line-through;
 }
 
@@ -194,5 +200,5 @@ button.cell:disabled {
    ========================================================================== */
 
 .cell[data-outside-month] .cellText {
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-cell-color-text-muted);
 }

@@ -9,6 +9,24 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté / Modifié (alpha.270)
+
+- **`Calendar` sur ses tokens `calendar.*`** (tokens 0.88.0) : conteneur, en-tête, jours de la
+  semaine, cellules, jour courant, semaine en cours, double calendrier, liste horaire. Plus aucune
+  valeur en pixels dans ses modules CSS (garde dans `Calendar.test.tsx`).
+- **Sélection sur la famille `selected`** : bornes de plage en `background.selected.bold` (le fond
+  lisait un token de bordure), texte choisi en `text.selected` (au lieu d'un rôle de statut),
+  intervalle de plage plus clair, trait du jour courant en `border.selected` (et non la couleur du
+  focus). Rendus légèrement changés, en clair comme en sombre.
+- **Liste horaire** : créneaux de 32 px alignés sur les options de `Select` (28 px avant).
+- **Boutons précédent et suivant** : `Button` icône seule partout. Le double calendrier utilisait un
+  bouton React Aria brut avec des chevrons pleins de 20 px, le simple des chevrons de 24 px.
+- **Correctifs** : trait du jour courant lisible sur une borne de plage. Ligne de semaine
+  sélectionnée : le séparateur et le jour courant ne passent plus en blanc sur un fond clair.
+- **Story Calendar / Cellule** : rend le vrai `CalendarCell` au lieu de recopier ses styles (la copie
+  avait divergé).
+- **Tokens** : `@aexae/comete-design-tokens` `>=0.88.0`.
+
 ### Ajouté / Modifié (alpha.269)
 
 - **`ButtonGroup`, écart en token** : l'écart entre les boutons lit `--button-group-spacing-gap`

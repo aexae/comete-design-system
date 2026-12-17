@@ -27,7 +27,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-weekday-color-text);
   user-select: none;
 }
 
@@ -57,8 +57,8 @@
   display: grid;
   grid-template-columns: var(--size500) var(--size0625) repeat(7, 1fr);
   align-items: center;
-  height: var(--size400); /* ~32px — même hauteur qu'une cellule de date */
-  border-radius: var(--radius0375);
+  height: var(--calendar-cell-size-default); /* même hauteur qu'une cellule de date */
+  border-radius: var(--calendar-cell-radius);
   cursor: pointer;
   outline: none;
   transition-property: background-color;
@@ -68,16 +68,16 @@
 
 /* Hover — aucun état sélectionné */
 .weekRow:not([data-disabled]):not([data-state]):hover {
-  background-color: var(--background-neutral-subtle-hovered);
+  background-color: var(--calendar-cell-color-background-hovered);
 }
 
 .weekRow:not([data-disabled]):not([data-state]):active {
-  background-color: var(--background-neutral-subtle-pressed);
+  background-color: var(--calendar-cell-color-background-pressed);
 }
 
 /* Semaine en cours (contient aujourd'hui) */
 .weekRow[data-current-week]:not([data-state]):not([data-disabled]) {
-  background-color: var(--background-neutral-subtle-default);
+  background-color: var(--calendar-week-color-background-current);
 }
 
 /* Désactivé */
@@ -92,53 +92,53 @@
 
 /* Semaine unique sélectionnée */
 .weekRow[data-state="selected"] {
-  background-color: var(--background-comete-primary-subtlest-default);
+  background-color: var(--calendar-cell-color-background-selected);
 }
 
 .weekRow[data-state="selected"] .weekDayText,
 .weekRow[data-state="selected"] .weekNumberCell {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-cell-color-text-selected);
   font-weight: var(--font-weight-medium);
 }
 
 /* Début de plage */
 .weekRow[data-state="range-start"] {
-  background-color: var(--border-comete-primary-bold);
+  background-color: var(--calendar-cell-color-background-range-edge);
 }
 
 .weekRow[data-state="range-start"] .weekDayText,
 .weekRow[data-state="range-start"] .weekNumberCell {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Fin de plage */
 .weekRow[data-state="range-end"] {
-  background-color: var(--border-comete-primary-bold);
+  background-color: var(--calendar-cell-color-background-range-edge);
 }
 
 .weekRow[data-state="range-end"] .weekDayText,
 .weekRow[data-state="range-end"] .weekNumberCell {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Milieu de plage */
 .weekRow[data-state="range-part"] {
-  background-color: var(--background-comete-primary-subtlest-hovered);
+  background-color: var(--calendar-cell-color-background-range-middle);
   border-radius: 0;
 }
 
 .weekRow[data-state="range-part"] .weekDayText,
 .weekRow[data-state="range-part"] .weekNumberCell {
-  color: var(--text-neutral-boldest-default);
+  color: var(--calendar-cell-color-text-range-middle);
 }
 
 /* Supprime le border-radius adjacent pour une continuité visuelle */
 .weekRow[data-state="range-start"] {
-  border-radius: var(--radius0375) var(--radius0375) 0 0;
+  border-radius: var(--calendar-cell-radius) var(--calendar-cell-radius) 0 0;
 }
 
 .weekRow[data-state="range-end"] {
-  border-radius: 0 0 var(--radius0375) var(--radius0375);
+  border-radius: 0 0 var(--calendar-cell-radius) var(--calendar-cell-radius);
 }
 
 /* ==========================================================================
@@ -155,7 +155,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-cell-color-text-muted);
   user-select: none;
   pointer-events: none;
 }
@@ -167,13 +167,13 @@
   left: 0;
   top: 20%;
   bottom: 20%;
-  width: var(--size025);
+  width: var(--calendar-today-size-indicator);
   border-radius: var(--radius-round);
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
 }
 
 .weekRow[data-current-week]:not([data-state]) .weekNumberCell {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-today-color-text);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -188,22 +188,21 @@
   justify-self: center;
   width: var(--size050);
   height: 60%;
-  background-color: var(--border-neutral-subtle);
+  background-color: var(--calendar-week-color-divider);
   border-radius: var(--radius-round);
   pointer-events: none;
 }
 
 /* Divider — états sélectionnés avec fond bleu : blanc pour le contraste */
-.weekRow[data-state="selected"] .weekDivider,
 .weekRow[data-state="range-start"] .weekDivider,
 .weekRow[data-state="range-end"] .weekDivider {
-  background-color: var(--text-inverted-boldest-default);
+  background-color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Semaine en cours — divider en border-focused-default, indépendamment de l'état
    de sélection. Déclaré après pour gagner par ordre de source. */
 .weekRow[data-current-week] .weekDivider {
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
 }
 
 /* ==========================================================================
@@ -225,13 +224,13 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtle-default);
+  color: var(--calendar-cell-color-text-default);
   pointer-events: none;
 }
 
 /* Aujourd'hui */
 .weekDayCell[data-today] .weekDayText {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-today-color-text);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -242,51 +241,49 @@
   left: 50%;
   transform: translateX(-50%);
   width: 60%;
-  height: var(--size050);
+  height: var(--calendar-today-size-indicator);
   border-radius: var(--radius-round);
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
   pointer-events: none;
 }
 
 /* Today dans une rangée sélectionnée — texte inversé pour le contraste */
-.weekRow[data-state="selected"] .weekDayCell[data-today] .weekDayText,
 .weekRow[data-state="range-start"] .weekDayCell[data-today] .weekDayText,
 .weekRow[data-state="range-end"] .weekDayCell[data-today] .weekDayText {
-  color: var(--text-inverted-boldest-default);
+  color: var(--calendar-cell-color-text-range-edge);
 }
 
-.weekRow[data-state="selected"] .todayIndicator,
 .weekRow[data-state="range-start"] .todayIndicator,
 .weekRow[data-state="range-end"] .todayIndicator {
-  background-color: var(--text-inverted-boldest-default);
+  background-color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Semaine en cours sélectionnée : seul le background de la ligne change.
    Le texte, l'indicateur vertical et le divider conservent leur style "semaine en cours". */
 .weekRow[data-state="selected"][data-current-week] .weekNumberCell {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-today-color-text);
   font-weight: var(--font-weight-semibold);
 }
 
 .weekRow[data-state="selected"][data-current-week] .weekDivider {
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
 }
 
 .weekRow[data-state="selected"][data-current-week] .weekDayCell[data-today] .weekDayText {
-  color: var(--text-information-bold-default);
+  color: var(--calendar-today-color-text);
 }
 
 .weekRow[data-state="selected"][data-current-week] .todayIndicator {
-  background-color: var(--border-focused-default);
+  background-color: var(--calendar-today-color-indicator);
 }
 
 /* Indicateur vertical — inversé uniquement pour range-start/end (fond bleu foncé) */
 .weekRow[data-state="range-start"][data-current-week] .weekNumberCell::before,
 .weekRow[data-state="range-end"][data-current-week] .weekNumberCell::before {
-  background-color: var(--text-inverted-boldest-default);
+  background-color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* Hors du mois courant */
 .weekDayCell[data-outside-month] .weekDayText {
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-cell-color-text-muted);
 }

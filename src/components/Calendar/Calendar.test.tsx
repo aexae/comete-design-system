@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Tests unitaires des composants Calendar et RangeCalendar
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -159,5 +160,26 @@ describe("RangeCalendar", () => {
       const tds = container.querySelectorAll("tbody td");
       expect(tds.length).toBeGreaterThan(0);
     });
+  });
+});
+
+describe("Calendar tokens", () => {
+  const files = [
+    "Calendar.module.css",
+    "CalendarCell.module.css",
+    "WeekGrid.module.css",
+    "TimeCalendar.module.css",
+    "TimeDrumPicker.module.css",
+  ];
+
+  it.each(files)("should read its colors from calendar tokens when styling %s", (file) => {
+    const css = readFileSync(`src/components/Calendar/${file}`, "utf8");
+    // Fond de sélection pris sur un token de bordure, texte choisi sur un rôle de statut,
+    // repère du jour sur l'anneau de focus : remplacés par la famille calendar.
+    expect(css).not.toMatch(/var\(--border-comete/);
+    expect(css).not.toMatch(/var\(--text-information/);
+    expect(css).not.toMatch(/var\(--background-comete/);
+    expect(css).not.toMatch(/var\(--text-inverted/);
+    expect(css).not.toMatch(/:\s*\d+px/);
   });
 });

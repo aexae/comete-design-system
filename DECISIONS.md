@@ -18,6 +18,15 @@
   et ❖ PageToolbar (champ de recherche imbriqué sur `DEPRECATED-text-field/*`, écarts du
   2026-11-20 dans le TODO des tokens). Illustration et QuickActionsMenu n'ont pas de page `❖`.
 
+## 2026-12-17 : Calendar sur ses tokens dédiés (alpha.270)
+
+- **Décision** (Axel, « créé ses tokens ») : famille `calendar.*` (tokens 0.88.0), arbitrages détaillés
+  dans `comete-design-tokens/DECISIONS.md`. La sélection passe sur la famille `selected`, comme
+  Figma. Les noms des jours restent en `subtlest` (code) et la cellule choisie sans bordure (code),
+  Figma est aligné sur ces deux points.
+- **Navigation** : les flèches du double calendrier passent sur `Button` icône seule, comme le
+  calendrier simple.
+
 ## 2026-12-17 : ButtonGroup sur son token, pied de Drawer en ButtonGroup (alpha.269)
 
 - **Décision** (Axel) : un token `button-group.spacing.gap` (tokens 0.87.0) standardise l'écart

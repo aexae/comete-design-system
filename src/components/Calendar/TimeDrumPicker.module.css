@@ -23,7 +23,7 @@
   left: var(--space050);
   right: var(--space050);
   border-radius: var(--radius050);
-  background-color: var(--background-comete-primary-subtlest-default);
+  background-color: var(--calendar-cell-color-background-selected);
   pointer-events: none;
   z-index: 0;
 }

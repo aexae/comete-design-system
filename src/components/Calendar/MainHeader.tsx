@@ -9,7 +9,6 @@
 import type { ReactElement } from "react";
 import { ButtonContext } from "react-aria-components";
 import { Button } from "../Button/index.js";
-import { Icon } from "../Icon/index.js";
 import styles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
@@ -110,9 +109,8 @@ export function MainHeader({
       isDisabled={isDisabled}
       aria-label="Précédent"
       appearance="subtle"
-    >
-      <Icon icon="ChevronLeft" />
-    </Button>
+      iconBefore="ChevronLeft"
+    />
   ) : (
     <Button
       className={styles.navButton}
@@ -120,9 +118,8 @@ export function MainHeader({
       isDisabled={isDisabled}
       aria-label="Précédent"
       appearance="subtle"
-    >
-      <Icon icon="ChevronLeft" />
-    </Button>
+      iconBefore="ChevronLeft"
+    />
   );
 
   // Bouton droit : spacer | slot | callback
@@ -135,9 +132,8 @@ export function MainHeader({
       isDisabled={isDisabled}
       aria-label="Suivant"
       appearance="subtle"
-    >
-      <Icon icon="ChevronRight" />
-    </Button>
+      iconBefore="ChevronRight"
+    />
   ) : (
     <Button
       className={styles.navButton}
@@ -145,9 +141,8 @@ export function MainHeader({
       isDisabled={isDisabled}
       aria-label="Suivant"
       appearance="subtle"
-    >
-      <Icon icon="ChevronRight" />
-    </Button>
+      iconBefore="ChevronRight"
+    />
   );
 
   // WORKAROUND: ButtonContext.Provider value={{}} efface le contexte de slots
