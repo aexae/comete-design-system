@@ -9,6 +9,7 @@
 import type { ReactElement } from "react";
 import { ButtonContext } from "react-aria-components";
 import { Button } from "../Button/index.js";
+import { useCalendarDensity } from "./useCalendarDensity.js";
 import styles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
@@ -99,13 +100,15 @@ export function MainHeader({
   slotNav = false,
   className,
 }: MainHeaderProps): ReactElement {
+  const density = useCalendarDensity();
   // Bouton gauche : spacer | slot | callback
   const prevButton: ReactElement = hidePrev ? (
-    <span className={styles.navSpacer} aria-hidden="true" />
+    <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
   ) : slotNav ? (
     <Button
       slot="previous"
       className={styles.navButton}
+      density={density}
       isDisabled={isDisabled}
       aria-label="Précédent"
       appearance="subtle"
@@ -114,6 +117,7 @@ export function MainHeader({
   ) : (
     <Button
       className={styles.navButton}
+      density={density}
       onPress={onPrev}
       isDisabled={isDisabled}
       aria-label="Précédent"
@@ -124,11 +128,12 @@ export function MainHeader({
 
   // Bouton droit : spacer | slot | callback
   const nextButton: ReactElement = hideNext ? (
-    <span className={styles.navSpacer} aria-hidden="true" />
+    <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
   ) : slotNav ? (
     <Button
       slot="next"
       className={styles.navButton}
+      density={density}
       isDisabled={isDisabled}
       aria-label="Suivant"
       appearance="subtle"
@@ -137,6 +142,7 @@ export function MainHeader({
   ) : (
     <Button
       className={styles.navButton}
+      density={density}
       onPress={onNext}
       isDisabled={isDisabled}
       aria-label="Suivant"
@@ -154,6 +160,7 @@ export function MainHeader({
         onPress={onHeadingPress}
         isDisabled={isDisabled}
         aria-label={`Niveau supérieur — ${label}`}
+        iconAfter="ArrowDropDown"
         appearance="subtle"
       >
         <span>{label}</span>

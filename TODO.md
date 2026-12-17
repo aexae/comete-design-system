@@ -2,20 +2,20 @@
 
 - **Calendar, écarts de structure Figma ↔ code** (relevés le 2026-12-17, couleurs et tailles alignées
   sur `calendar/*`, plus aucune variable `DEPRECATED-calendar/*`) :
-  - noms des jours : `LUN MAR…` dans Figma, une lettre (`L M M…`) dans le code ;
-  - colonne `WEEK` (numéros de semaine) dans l'apparence `date` de Figma, absente du code ;
-  - titre du mois suivi d'un chevron dans Figma (il ouvre le niveau supérieur), sans indice visuel
-    dans le code alors qu'il est cliquable ;
+  - ~~noms des jours~~ (FAIT alpha.272 : `LUN MAR…` comme Figma) ;
+  - colonne `WEEK` dans l'apparence `date` de Figma (sans numéros, les jours y sont décalés d'une
+    colonne) : à retirer de Figma. Dans le sélecteur de semaine, Figma écrit `WEEK`, le code `S` ;
+  - ~~titre du mois sans chevron~~ (FAIT alpha.272 : `ArrowDropDown` comme Figma) ;
   - grille des années : défilante dans Figma, 4 × 5 paginée dans le code ;
   - liste horaire : instance `<SelectOption>` dans Figma, encore liée à
-    `DEPRECATED-select/option/min-height` (10 liaisons, dette de ❖ Select) ;
-  - cellules de mois et d'année passées à 48 px dans Figma comme dans le code : vérifier la mise
-    en page de ❖ Calendar et des pickers.
-- **Calendar, recommandations** (rapport du 2026-12-17, à arbitrer) : cibles tactiles de 32 px sans
-  densité `touch` (sous les 44 à 48 px d'iOS et Android), date choisie en fond pâle alors que le
-  marché la remplit, jour courant et date choisie de la même couleur, dates hors du mois à peine
-  distinctes, `Calendar` qui regroupe huit sélecteurs dans un seul composant, `WeekGrid` en grille
-  ARIA écrite à la main, pas de saisie au clavier de la date dans le calendrier seul.
+    `DEPRECATED-select/option/min-height` (10 liaisons). Traitée avec les tokens de Select (Axel) ;
+  - Figma à reporter : date choisie pleine, contour du jour courant, dates du mois en `boldest`,
+    densité touch (tokens 0.89.0, variables déjà à jour) ;
+  - découpage en composants par granularité (décision du 2026-12-17), code puis Figma.
+- **Calendar, recommandations restantes** : calendrier double inutilisable sous `tablet` (deux mois
+  côte à côte demandent environ 600 px), pas de saisie au clavier de la date dans le calendrier
+  seul, libellés « Précédent », « Suivant », « Semaine » en français quelle que soit la `locale`,
+  DatePicker en feuille du bas ou sélecteur natif sur mobile.
 - **Illustration** : page ❖ Illustration créée le 2026-12-17 (sans ✅). Les illustrations statiques
   du fichier Icons Set sont liées à des primitives (`blue-grey/*`, `blue/*`…) et à d'anciennes
   variables, pas aux tokens `illustration.*` (lus seulement par l'illustration animée
@@ -614,8 +614,8 @@ Couleur `--text-brand`), bloc d'aide Welcome passé sur `Card bold comete`, past
   tokens). Reste Logo, Illustration, Icon. ~~`--text-disabled` (déprécié) affiché sans mention~~ (remplacé par l'exemple `opacity-disabled`, alpha.210).
 - **Breadcrumbs.stories:170** : bouton custom `outline: none` sans FocusRing (pas de focus
   clavier visible).
-- **CalendarCell.stories** : recopie les styles du composant (`CellPreview`) au lieu de
-  l'utiliser, a dérivé. ~~utilise `--icon-disabled`~~ (FAIT alpha.210).
+- ~~**CalendarCell.stories** : recopie les styles du composant~~ (FAIT alpha.270, rend le vrai
+  `CalendarCell`).
 - **Divers** : Statut (Stack bordé → Card outlined), Table (h3 stylé, point d'état en token de
   texte), Tag (points 8 px en dur), Stepper (`<button>` natif), `_guidelines` CodeChip → `Code`,
   PageTemplates.module.css (`rgba(255,0,76,…)`), `_rechercheGlobale` (repli `#fff3b0` inutile),

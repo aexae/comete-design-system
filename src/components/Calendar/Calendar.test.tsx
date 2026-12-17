@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CalendarDate } from "@internationalized/date";
+import { CalendarDate, Time } from "@internationalized/date";
 import { Calendar } from "./Calendar.js";
 import { RangeCalendar } from "./RangeCalendar.js";
 
@@ -160,6 +160,77 @@ describe("RangeCalendar", () => {
       const tds = container.querySelectorAll("tbody td");
       expect(tds.length).toBeGreaterThan(0);
     });
+  });
+});
+
+// -----------------------------------------------------------------------
+// Rendu de la refonte : noms des jours, densité, sélecteur de semaine, liste horaire
+
+describe("Calendar refonte", () => {
+  it("should show abbreviated weekday names without period when rendering a date grid", () => {
+    const { container } = render(
+      <Calendar aria-label="Calendrier" defaultValue={new CalendarDate(2026, 4, 15)} />
+    );
+    // React Aria masque l'en-tête aux lecteurs d'écran : chaque cellule porte sa date complète.
+    const headers = [...container.querySelectorAll("thead th")].map((h) => h.textContent);
+    expect(headers).toHaveLength(7);
+    headers.forEach((h) => expect(h).not.toMatch(/\.$/));
+    expect(headers.every((h) => (h ?? "").length >= 2)).toBe(true);
+  });
+
+  it("should mark cells as touch when density is touch", () => {
+    const { container } = render(
+      <Calendar
+        aria-label="Calendrier"
+        density="touch"
+        defaultValue={new CalendarDate(2026, 4, 15)}
+      />
+    );
+    expect(container.querySelector('[data-density="touch"]')).not.toBeNull();
+  });
+
+  it("should expose a single tab stop and selected state when rendering the week grid", () => {
+    render(
+      <Calendar
+        appearance="week"
+        defaultValue={{ start: new CalendarDate(2026, 4, 13), end: new CalendarDate(2026, 4, 19) }}
+      />
+    );
+    const rows = screen.getAllByRole("row").filter((r) => r.hasAttribute("aria-selected"));
+    expect(rows.filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    const selected = rows.find((r) => r.getAttribute("aria-selected") === "true");
+    expect(selected).toHaveAttribute("tabindex", "0");
+    expect(selected?.getAttribute("aria-label")).toMatch(
+      /^Semaine 16, du 13 avril 2026 au 19 avril 2026$/
+    );
+  });
+
+  it("should move focus to the next week when pressing ArrowDown in the week grid", async () => {
+    const user = userEvent.setup();
+    render(
+      <Calendar
+        appearance="week"
+        defaultValue={{ start: new CalendarDate(2026, 4, 13), end: new CalendarDate(2026, 4, 19) }}
+      />
+    );
+    const rows = screen.getAllByRole("row").filter((r) => r.hasAttribute("aria-selected"));
+    const selectedIndex = rows.findIndex((r) => r.getAttribute("aria-selected") === "true");
+    rows[selectedIndex]?.focus();
+    await user.keyboard("{ArrowDown}");
+    expect(rows[selectedIndex + 1]).toHaveFocus();
+    expect(rows[selectedIndex + 1]).toHaveAttribute("tabindex", "0");
+  });
+
+  it("should select a time slot when clicking it in uncontrolled mode", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Calendar appearance="time" defaultValue={new Time(14, 30)} onChange={onChange} />);
+    await user.click(screen.getByRole("option", { name: "14 : 45" }));
+    expect(screen.getByRole("option", { name: "14 : 45" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ hour: 14, minute: 45 }));
   });
 });
 

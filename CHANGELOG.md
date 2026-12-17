@@ -9,6 +9,18 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.272)
+
+- **`Calendar`, recommandations du rapport** (tokens 0.89.0) : date choisie en fond plein, jour
+  courant entouré d'un contour neutre, dates du mois plus contrastées, noms des jours abrégés
+  (`LUN`, `MAR`…), flèche `ArrowDropDown` sur le titre du mois.
+- **Densité touch** : prop `density` (ou `DensityProvider`), cellules, lignes de semaine et
+  flèches à 48 px.
+- **Sélecteur de semaine accessible** : une seule ligne dans l'ordre de tabulation, flèches,
+  Début, Fin, Page précédente et suivante, `aria-selected`, noms accessibles en toutes lettres.
+- **Liste horaire** (`appearance="time"`) : sur la `ListBox` de React Aria, sélection en mode non
+  contrôlé (`defaultValue`), clavier, ascenseur visible, créneau choisi centré au montage.
+
 ### Modifié (alpha.271)
 
 - **`ButtonGroup` en `column` : action principale en haut**, comme dans Figma. Les boutons

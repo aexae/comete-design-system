@@ -52,11 +52,9 @@
   padding: var(--space025) var(--space050);
 }
 
-/* Boutons de navigation précédent / suivant : Button subtle, carré de la taille d'une cellule.
-   Survol, appui, focus et désactivé viennent de Button. */
+/* Boutons de navigation précédent / suivant : Button subtle icône seule, à la densité du
+   calendrier (32 px, 48 px en touch). Survol, appui, focus et désactivé viennent de Button. */
 .navButton {
-  width: var(--calendar-cell-size-default);
-  height: var(--calendar-cell-size-default);
   flex-shrink: 0;
 }
 
@@ -81,6 +79,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
   color: var(--calendar-weekday-color-text);
+  text-transform: uppercase;
   user-select: none;
 }
 
@@ -175,4 +174,9 @@
   width: var(--calendar-cell-size-default);
   height: var(--calendar-cell-size-default);
   flex-shrink: 0;
+}
+
+.navSpacer[data-density="touch"] {
+  width: var(--calendar-cell-size-touch);
+  height: var(--calendar-cell-size-touch);
 }

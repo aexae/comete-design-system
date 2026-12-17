@@ -1,6 +1,6 @@
 // WeekGrid — Comète Design System (interne)
 // Grille de sélection de semaine : interaction hover/focus/sélection au niveau de la ligne.
-import { useState, type ReactElement, type CSSProperties } from "react";
+import { useRef, useState, type ReactElement, type CSSProperties } from "react";
 import type { RangeValue, DateValue } from "react-aria-components";
 import {
   type CalendarDate,
@@ -11,10 +11,13 @@ import {
   today,
   getLocalTimeZone,
 } from "@internationalized/date";
+import { formatWeekRange, formatFullDate } from "./weekLabels.js";
 import { FocusRing } from "../FocusRing/index.js";
 import { MainHeader } from "./MainHeader.js";
 import { MonthCalendar } from "./MonthCalendar.js";
 import styles from "./WeekGrid.module.css";
+import { useCalendarDensity } from "./useCalendarDensity.js";
+import { formatWeekday } from "./weekday.js";
 import calStyles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
@@ -59,14 +62,14 @@ function getWeeksForMonth(month: CalendarDate, locale: string): WeekData[] {
   });
 }
 
-/** Retourne les labels d'une seule lettre des jours (ex : "L", "M"…) pour la locale donnée. */
+/** Retourne les noms abrégés des jours (ex : « LUN », « MAR »…) pour la locale donnée. */
 function getDayLabels(locale: string): string[] {
   // NOTE: On utilise le lundi 5 jan 2026 comme point de départ — semaine ISO complète.
   const monday = new Date(2026, 0, 5);
   return Array.from({ length: 7 }, (_, i) => {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
-    return new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d).toUpperCase();
+    return formatWeekday(new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d));
   });
 }
 
@@ -281,6 +284,11 @@ export function WeekGrid({
       <WeekPanel
         weeks={weeks}
         dayLabels={dayLabels}
+        label={heading}
+        locale={locale}
+        isMultiSelect={mode === "period"}
+        onPrevPage={handlePrev}
+        onNextPage={handleNext}
         value={displayValue}
         isDisabled={isDisabled}
         onSelect={handleSelect}
@@ -298,6 +306,11 @@ export function WeekGrid({
 function WeekPanel({
   weeks,
   dayLabels,
+  label,
+  locale,
+  isMultiSelect,
+  onPrevPage,
+  onNextPage,
   value,
   isDisabled,
   onSelect,
@@ -307,6 +320,15 @@ function WeekPanel({
 }: {
   weeks: WeekData[];
   dayLabels: string[];
+  /** Nom accessible de la grille : le mois affiché. */
+  label: string;
+  locale: string;
+  /** Sélection d'une période (plusieurs semaines). */
+  isMultiSelect: boolean;
+  /** Page Précédente : mois précédent. */
+  onPrevPage?: () => void;
+  /** Page Suivante : mois suivant. */
+  onNextPage?: () => void;
   value?: RangeValue<CalendarDate>;
   isDisabled: boolean;
   onSelect: (start: CalendarDate, end: CalendarDate) => void;
@@ -314,6 +336,55 @@ function WeekPanel({
   onHoverLeave: () => void;
   todayDate: CalendarDate;
 }) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isRowEnabled = (week: WeekData) => !isDisabled && !week.isOutsideMonth.every(Boolean);
+  const isInWeek = (date: CalendarDate | undefined, week: WeekData) =>
+    !!date && date.compare(week.weekStart) >= 0 && date.compare(week.weekEnd) <= 0;
+
+  // Tabulation itinérante : une seule ligne dans l'ordre de tabulation, la semaine choisie,
+  // sinon la semaine en cours, sinon la première semaine du mois.
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const defaultIndex = (() => {
+    const pick = (test: (w: WeekData) => boolean) =>
+      weeks.findIndex((w) => isRowEnabled(w) && test(w));
+    const selected = pick((w) => isInWeek(value?.start, w));
+    if (selected >= 0) return selected;
+    const current = pick((w) => isInWeek(todayDate, w));
+    if (current >= 0) return current;
+    return Math.max(
+      0,
+      pick(() => true)
+    );
+  })();
+  const tabIndexRow =
+    activeIndex !== null && weeks[activeIndex] && isRowEnabled(weeks[activeIndex])
+      ? activeIndex
+      : defaultIndex;
+
+  // Flèches haut et bas, Début, Fin : ligne voisine. Page précédente et suivante : mois voisin.
+  const handleGridKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const enabled = weeks.map((w, i) => (isRowEnabled(w) ? i : -1)).filter((i) => i >= 0);
+    const pos = enabled.indexOf(tabIndexRow);
+    let next: number | undefined;
+    if (e.key === "ArrowDown") next = enabled[Math.min(pos + 1, enabled.length - 1)];
+    else if (e.key === "ArrowUp") next = enabled[Math.max(pos - 1, 0)];
+    else if (e.key === "Home") next = enabled[0];
+    else if (e.key === "End") next = enabled[enabled.length - 1];
+    else if (e.key === "PageUp" && onPrevPage) {
+      e.preventDefault();
+      onPrevPage();
+      return;
+    } else if (e.key === "PageDown" && onNextPage) {
+      e.preventDefault();
+      onNextPage();
+      return;
+    } else return;
+    e.preventDefault();
+    if (next === undefined) return;
+    setActiveIndex(next);
+    gridRef.current?.querySelectorAll<HTMLElement>('[role="row"]')[next]?.focus();
+  };
+
   return (
     <>
       {/* En-têtes des colonnes */}
@@ -329,11 +400,22 @@ function WeekPanel({
       </div>
 
       {/* Grille des semaines */}
-      <div role="grid" className={styles.weekGrid}>
-        {weeks.map((week) => (
+      <div
+        ref={gridRef}
+        role="grid"
+        tabIndex={-1}
+        aria-label={label}
+        aria-multiselectable={isMultiSelect || undefined}
+        className={styles.weekGrid}
+        onKeyDown={handleGridKeyDown}
+      >
+        {weeks.map((week, index) => (
           <WeekRow
             key={`${week.weekNumber}-${week.weekStart.toString()}`}
             week={week}
+            locale={locale}
+            isTabStop={index === tabIndexRow}
+            onFocusRow={() => setActiveIndex(index)}
             value={value}
             isDisabled={isDisabled}
             onSelect={onSelect}
@@ -352,6 +434,9 @@ function WeekPanel({
 
 function WeekRow({
   week,
+  locale,
+  isTabStop,
+  onFocusRow,
   value,
   isDisabled,
   onSelect,
@@ -360,6 +445,10 @@ function WeekRow({
   todayDate,
 }: {
   week: WeekData;
+  locale: string;
+  /** Ligne atteinte par Tab (tabulation itinérante). */
+  isTabStop: boolean;
+  onFocusRow: () => void;
   value?: RangeValue<CalendarDate>;
   isDisabled: boolean;
   onSelect: (start: CalendarDate, end: CalendarDate) => void;
@@ -367,6 +456,7 @@ function WeekRow({
   onHoverLeave: () => void;
   todayDate: CalendarDate;
 }) {
+  const density = useCalendarDensity();
   const [isFocusVisible, setIsFocusVisible] = useState(false);
 
   const rowState = getRowState(week.weekStart, week.weekEnd, value);
@@ -391,16 +481,21 @@ function WeekRow({
 
   const handleFocus = (e: React.FocusEvent<HTMLDivElement>) => {
     setIsFocusVisible(e.currentTarget.matches(":focus-visible"));
+    onFocusRow();
   };
 
   return (
     <div
       role="row"
       className={styles.weekRow}
+      data-density={density === "touch" ? "touch" : undefined}
       data-state={rowState}
       data-current-week={isCurrentWeek || undefined}
       data-disabled={rowDisabled || undefined}
-      tabIndex={rowDisabled ? -1 : 0}
+      aria-selected={rowState !== undefined}
+      aria-disabled={rowDisabled || undefined}
+      aria-label={`Semaine ${week.weekNumber}, ${formatWeekRange(week.weekStart, week.weekEnd, locale)}`}
+      tabIndex={!rowDisabled && isTabStop ? 0 : -1}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       onFocus={handleFocus}
@@ -434,7 +529,7 @@ function WeekRow({
             className={styles.weekDayCell}
             data-outside-month={isOutside || undefined}
             data-today={isToday || undefined}
-            aria-label={`${day.day} ${day.month} ${day.year}`}
+            aria-label={formatFullDate(day, locale)}
           >
             <span className={styles.weekDayText}>{day.day}</span>
             {isToday && <span className={styles.todayIndicator} aria-hidden="true" />}
@@ -568,6 +663,8 @@ export function DualWeekGrid({
     onHover: handleHover,
     onHoverLeave: handleHoverLeave,
     todayDate,
+    locale,
+    isMultiSelect: true,
   };
 
   return (
@@ -587,7 +684,12 @@ export function DualWeekGrid({
           onHeadingPress={() => handleDrillUp("left")}
           isDisabled={isDisabled}
         />
-        <WeekPanel weeks={leftWeeks} {...sharedPanel} />
+        <WeekPanel
+          weeks={leftWeeks}
+          label={formatMonthYear(leftMonth, locale)}
+          onPrevPage={() => setLeftMonth((m) => m.subtract({ months: 1 }))}
+          {...sharedPanel}
+        />
       </div>
 
       {/* Panel droit */}
@@ -599,7 +701,12 @@ export function DualWeekGrid({
           onHeadingPress={() => handleDrillUp("right")}
           isDisabled={isDisabled}
         />
-        <WeekPanel weeks={rightWeeks} {...sharedPanel} />
+        <WeekPanel
+          weeks={rightWeeks}
+          label={formatMonthYear(rightMonth, locale)}
+          onNextPage={() => setLeftMonth((m) => m.add({ months: 1 }))}
+          {...sharedPanel}
+        />
       </div>
     </div>
   );
