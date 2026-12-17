@@ -27,6 +27,29 @@
   avec l'illustration en propriété d'échange (27 illustrations de la bibliothèque Icons Set). Pas de ✅
   tant que les illustrations statiques ne lisent pas les tokens `illustration.*`.
 
+## 2026-12-17 : Calendar, recommandations retenues (alpha.272)
+
+- **Décision** (Axel, sur le rapport Calendar) :
+  - densité touch : cellules, lignes de semaine et flèches à 48 px (`calendar.cell.size.touch`),
+    prop `density` ou `DensityProvider`. `compact` reste en `default`, une cible de 24 px étant
+    trop petite pour une date ;
+  - date, mois, année ou semaine choisie en fond plein, comme Material, Atlassian, Spectrum ;
+  - jour courant marqué d'un contour neutre, plus de la couleur de la sélection ;
+  - dates du mois en `text.neutral.boldest`, les dates hors du mois restent en `subtlest` (elles
+    y étaient déjà, l'écart venait de la teinte des dates du mois) ;
+  - noms des jours abrégés comme dans Figma (`LUN MAR…`), Figma fait foi ;
+  - titre du mois suivi d'`ArrowDropDown`, qui signale qu'il ouvre le niveau supérieur ;
+  - sélecteur de semaine : une seule ligne dans l'ordre de tabulation (flèches, Début, Fin, Page
+    précédente et suivante), `aria-selected` et `aria-disabled` sur les lignes, noms accessibles en
+    toutes lettres (« Semaine 16, du 13 avril 2026 au 19 avril 2026 »). Pas de reconstruction sur
+    la grille de React Aria : elle ne sait pas sélectionner une ligne ni porter la colonne des
+    numéros de semaine ;
+  - découpage par granularité (Calendar, RangeCalendar, WeekCalendar, MonthCalendar,
+    YearCalendar), l'heure sort du Calendar : PR suivante.
+- **Liste horaire** : reconstruite sur la `ListBox` de React Aria. La story imposait une valeur
+  sans la mettre à jour, d'où la sélection inerte. Ascenseur toujours visible. Le reste de la liste
+  attend les tokens de Select (Axel).
+
 ## 2026-12-17 : ButtonGroup en colonne, action principale en haut (alpha.271)
 
 - **Décision** (Axel, Figma fait foi) : empilés, les boutons mettent l'action principale en haut,

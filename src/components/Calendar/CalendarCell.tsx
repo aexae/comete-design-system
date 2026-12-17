@@ -3,6 +3,7 @@
 import { useState, type ReactElement, type FocusEvent, type CSSProperties } from "react";
 import { FocusRing } from "../FocusRing/index.js";
 import styles from "./CalendarCell.module.css";
+import { useCalendarDensity } from "./useCalendarDensity.js";
 
 // -----------------------------------------------------------------------
 // Types publics
@@ -137,10 +138,12 @@ export function CalendarCell({
   };
   const handleBlur = () => setInternalFocusVisible(false);
 
+  const density = useCalendarDensity();
   const cellClassName = [styles.cell, className].filter(Boolean).join(" ");
 
   const dataAttrs = {
     "data-size": size,
+    "data-density": density === "touch" ? "touch" : undefined,
     "data-selected": (isSelected && !isRangePart) || undefined,
     "data-selection-start": isSelectionStart || undefined,
     "data-selection-end": isSelectionEnd || undefined,
@@ -156,7 +159,7 @@ export function CalendarCell({
   const content = (
     <>
       <span className={styles.cellText}>{children}</span>
-      {isToday && <span className={styles.todayDot} aria-hidden="true" />}
+      {isToday && <span className={styles.todayRing} aria-hidden="true" />}
       {focusVisible && <FocusRing borderRadius={3} position="inside" />}
     </>
   );

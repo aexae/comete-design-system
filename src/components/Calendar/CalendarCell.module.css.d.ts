@@ -1,7 +1,7 @@
 declare const styles: {
   readonly "cell": string;
   readonly "cellText": string;
-  readonly "todayDot": string;
+  readonly "todayRing": string;
 };
 export = styles;
 

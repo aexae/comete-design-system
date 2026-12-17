@@ -18,6 +18,7 @@ import {
 import type { RangeValue } from "react-aria-components";
 import { type CalendarDate } from "@internationalized/date";
 import { Button } from "../Button/index.js";
+import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
 import { CalendarCell as CometeCalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
 import { WeekGrid, DualWeekGrid } from "./WeekGrid.js";
@@ -31,6 +32,8 @@ import { YearCalendar } from "./YearCalendar.js";
 import { DualYearCalendar, DualYearSingleCalendar, YearRangeCalendar } from "./DualYearCalendar.js";
 import { TimeCalendar } from "./TimeCalendar.js";
 import type { TimeCalendarProps as TimeCalendarComponentProps } from "./TimeCalendar.js";
+import { useCalendarDensity } from "./useCalendarDensity.js";
+import { formatWeekday } from "./weekday.js";
 import styles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
@@ -57,6 +60,11 @@ interface CalendarBaseProps {
    * @default false
    */
   isRange?: boolean;
+  /**
+   * Densité. `touch` agrandit cellules, lignes de semaine et flèches à 48 px, pour le doigt.
+   * Sans valeur, la densité héritée d'un `DensityProvider` s'applique.
+   */
+  density?: Density;
   /** Classe CSS additionnelle. */
   className?: string;
   /** Styles inline additionnels. */
@@ -174,6 +182,7 @@ export interface YearRangeCalendarExternalProps extends CalendarBaseProps {
 export interface TimeCalendarCalendarProps extends CalendarBaseProps {
   appearance: "time";
   value?: TimeCalendarComponentProps["value"];
+  defaultValue?: TimeCalendarComponentProps["defaultValue"];
   onChange?: TimeCalendarComponentProps["onChange"];
   /** Intervalle en minutes. @default 15 */
   step?: number;
@@ -215,7 +224,12 @@ export type CalendarProps =
  * @param calendars  - Nombre de calendriers côte à côte (1 | 2)
  * @param isOpen     - État ouvert/fermé contrôlé par un DatePicker parent
  */
-export function Calendar(props: CalendarProps): ReactElement {
+export function Calendar({ density, ...props }: CalendarProps): ReactElement {
+  const content = <CalendarContent {...props} />;
+  return density ? <DensityProvider density={density}>{content}</DensityProvider> : content;
+}
+
+function CalendarContent(props: CalendarProps): ReactElement {
   // NOTE: isOpen est accepté sans être utilisé ici — le rendu est délégué
   // au composant DatePicker qui wrappera Calendar dans un popover.
 
@@ -360,6 +374,7 @@ function DualPanelHeadingButton({
           onPress={() => onDrillUp(date, panel)}
           isDisabled={isDisabled}
           aria-label={`Niveau supérieur — ${label}`}
+          iconAfter="ArrowDropDown"
           appearance="subtle"
         >
           <span>{label}</span>
@@ -448,9 +463,13 @@ function DateGrid({
       className={[styles.calendar, className].filter(Boolean).join(" ")}
     >
       <CalendarDateHeader onDrillUp={handleDrillUp} isDisabled={isDisabled} />
-      <CalendarGrid className={styles.grid}>
+      <CalendarGrid weekdayStyle="short" className={styles.grid}>
         <CalendarGridHeader>
-          {(day) => <CalendarHeaderCell className={styles.headerCell}>{day}</CalendarHeaderCell>}
+          {(day) => (
+            <CalendarHeaderCell className={styles.headerCell}>
+              {formatWeekday(day)}
+            </CalendarHeaderCell>
+          )}
         </CalendarGridHeader>
         <SingleCalendarGridBody calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
@@ -480,6 +499,7 @@ function DualDateCalendar({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
 }: Omit<DateCalendarProps, "appearance" | "calendars" | "isOpen" | "onChange" | "autoFocus">) {
+  const density = useCalendarDensity();
   // NOTE: value/defaultValue proviennent de DateCalendarProps (DateValue unique).
   // On les utilise uniquement pour initialiser le mois visible via defaultFocusedValue.
   // REASON: focusedValue (contrôlé) sans onFocusChange bloque la gestion interne du focus
@@ -541,6 +561,7 @@ function DualDateCalendar({
         <Button
           slot="previous"
           className={styles.navButton}
+          density={density}
           aria-label="Précédent"
           appearance="subtle"
           iconBefore="ChevronLeft"
@@ -551,11 +572,11 @@ function DualDateCalendar({
           onDrillUp={handleDrillUp}
           isDisabled={isDisabled}
         />
-        <span className={styles.navSpacer} aria-hidden="true" />
+        <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
       </div>
       {/* Panel droit — header flex : spacer + heading (flex: 1) + chevron */}
       <div className={styles.dualPanelHeaderRight}>
-        <span className={styles.navSpacer} aria-hidden="true" />
+        <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
         <DualPanelHeadingButton
           offset={1}
           className={styles.dualPanelHeading}
@@ -565,15 +586,20 @@ function DualDateCalendar({
         <Button
           slot="next"
           className={styles.navButton}
+          density={density}
           aria-label="Suivant"
           appearance="subtle"
           iconBefore="ChevronRight"
         />
       </div>
-      <CalendarGrid className={[styles.grid, styles.dualGrid1].join(" ")}>
+      <CalendarGrid weekdayStyle="short" className={[styles.grid, styles.dualGrid1].join(" ")}>
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
-      <CalendarGrid offset={{ months: 1 }} className={[styles.grid, styles.dualGrid2].join(" ")}>
+      <CalendarGrid
+        weekdayStyle="short"
+        offset={{ months: 1 }}
+        className={[styles.grid, styles.dualGrid2].join(" ")}
+      >
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
     </AriaRangeCalendar>
@@ -630,7 +656,7 @@ function DateRangeGrid({
       className={[styles.calendar, className].filter(Boolean).join(" ")}
     >
       <RangeCalendarDateHeader onDrillUp={handleDrillUp} isDisabled={isDisabled} />
-      <CalendarGrid className={styles.grid}>
+      <CalendarGrid weekdayStyle="short" className={styles.grid}>
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
     </AriaRangeCalendar>
@@ -652,6 +678,7 @@ function DualDateRangeCalendar({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
 }: Omit<DateRangeCalendarProps, "appearance" | "calendars" | "isOpen" | "isRange" | "autoFocus">) {
+  const density = useCalendarDensity();
   const initialFocus = value?.start ?? defaultValue?.start;
 
   const [drillLevel, setDrillLevel] = useState<"date" | "month">("date");
@@ -704,6 +731,7 @@ function DualDateRangeCalendar({
         <Button
           slot="previous"
           className={styles.navButton}
+          density={density}
           aria-label="Précédent"
           appearance="subtle"
           iconBefore="ChevronLeft"
@@ -714,11 +742,11 @@ function DualDateRangeCalendar({
           onDrillUp={handleDrillUp}
           isDisabled={isDisabled}
         />
-        <span className={styles.navSpacer} aria-hidden="true" />
+        <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
       </div>
       {/* Panel droit — header flex : spacer + heading (flex: 1) + chevron */}
       <div className={styles.dualPanelHeaderRight}>
-        <span className={styles.navSpacer} aria-hidden="true" />
+        <span className={styles.navSpacer} data-density={density} aria-hidden="true" />
         <DualPanelHeadingButton
           offset={1}
           className={styles.dualPanelHeading}
@@ -728,15 +756,20 @@ function DualDateRangeCalendar({
         <Button
           slot="next"
           className={styles.navButton}
+          density={density}
           aria-label="Suivant"
           appearance="subtle"
           iconBefore="ChevronRight"
         />
       </div>
-      <CalendarGrid className={[styles.grid, styles.dualGrid1].join(" ")}>
+      <CalendarGrid weekdayStyle="short" className={[styles.grid, styles.dualGrid1].join(" ")}>
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
-      <CalendarGrid offset={{ months: 1 }} className={[styles.grid, styles.dualGrid2].join(" ")}>
+      <CalendarGrid
+        weekdayStyle="short"
+        offset={{ months: 1 }}
+        className={[styles.grid, styles.dualGrid2].join(" ")}
+      >
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
       </CalendarGrid>
     </AriaRangeCalendar>
@@ -824,7 +857,11 @@ function CalendarGridContent({ calendarDisabled }: { calendarDisabled: boolean }
   return (
     <>
       <CalendarGridHeader>
-        {(day) => <CalendarHeaderCell className={styles.headerCell}>{day}</CalendarHeaderCell>}
+        {(day) => (
+          <CalendarHeaderCell className={styles.headerCell}>
+            {formatWeekday(day)}
+          </CalendarHeaderCell>
+        )}
       </CalendarGridHeader>
       <CalendarGridBody>
         {(date) => (

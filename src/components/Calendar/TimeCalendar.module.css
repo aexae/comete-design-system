@@ -23,6 +23,8 @@
 /* Option individuelle */
 .timeOption {
   display: flex;
+  box-sizing: border-box;
+  outline: none;
   align-items: center;
   min-height: var(--calendar-time-option-size-min-height);
   padding-inline: var(--calendar-time-option-spacing-padding-x);
@@ -41,7 +43,12 @@
   border-radius: var(--calendar-time-option-radius);
 }
 
-.timeOption:hover:not(:disabled) {
+.timeOption[data-focus-visible] {
+  outline: var(--border-width-focused) solid var(--border-focused-default);
+  outline-offset: calc(-1 * var(--border-width-focused));
+}
+
+.timeOption[data-hovered]:not([data-disabled]) {
   background-color: var(--calendar-cell-color-background-hovered);
 }
 
@@ -51,11 +58,14 @@
   font-weight: var(--font-weight-medium);
 }
 
-.timeOption[data-selected]:hover:not(:disabled) {
+.timeOption[data-selected][data-hovered]:not([data-disabled]) {
   background-color: var(--calendar-time-option-color-background-selected-hovered);
 }
 
-.timeOption:disabled {
+.timeCalendar[data-disabled] {
   opacity: var(--opacity-disabled);
-  cursor: default;
+}
+
+.timeOption[data-disabled] {
+  cursor: not-allowed;
 }

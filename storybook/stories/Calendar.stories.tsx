@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CalendarDate, Time } from "@internationalized/date";
 import type { DateValue, RangeValue } from "react-aria-components";
 import { Calendar, type CalendarAppearance } from "@aexae/comete-design-system/components";
-import { expect, waitFor } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
@@ -347,6 +347,20 @@ export const Default: Story = {
   render: (args: Args) => renderCalendar(args),
 };
 
+/** Sans valeur : le mois du jour courant, marqué d'un contour neutre. */
+export const Today: Story = {
+  name: "Date — jour courant",
+  parameters: { design: { type: "figma", url: figmaUrl("3223:8583") } },
+  render: () => <Calendar aria-label="Calendrier" />,
+};
+
+/** Densité touch : cellules, lignes et flèches de 48 px, pour le doigt sur mobile et tablette. */
+export const Touch: Story = {
+  name: "Date — touch",
+  parameters: { design: { type: "figma", url: figmaUrl("3223:8583") } },
+  render: (args: Args) => renderCalendar(args, { density: "touch" }),
+};
+
 export const Controlled: Story = {
   name: "Date — controlled",
   parameters: { design: { type: "figma", url: figmaUrl("3223:8583") } },
@@ -443,14 +457,15 @@ export const YearDisabled: Story = {
  * `appearance="time"` — liste de créneaux horaires.
  *
  * Seule apparence du Calendar à défiler : la zone est un `ScrollArea`
- * (`visibility="auto"`, ombres de débordement), plafonnée à 240px. Au
- * montage, le créneau sélectionné est centré dans la vue.
+ * (ascenseur toujours visible, ombres de débordement), à hauteur plafonnée. Au
+ * montage, le créneau sélectionné est centré dans la vue. Clic, flèches, Début et
+ * Fin choisissent un créneau.
  */
 export const TimeSlots: Story = {
   name: "Time — créneaux",
   args: { appearance: "time" },
   parameters: { controls: { disable: true } },
-  render: () => <Calendar appearance="time" value={new Time(14, 30)} step={15} />,
+  render: () => <Calendar appearance="time" defaultValue={new Time(14, 30)} step={15} />,
   play: async () => {
     const liste = document.body.querySelector<HTMLElement>(
       '[role="listbox"][aria-label="Sélecteur d\'heure"]'
@@ -477,5 +492,36 @@ export const TimeSlots: Story = {
       await expect(sr.top).toBeGreaterThanOrEqual(vr.top - 1);
       await expect(sr.bottom).toBeLessThanOrEqual(vr.bottom + 1);
     });
+  },
+};
+
+/** Clic et clavier sur la liste horaire : la sélection suit, la zone défile jusqu'au créneau. */
+export const TimeSlotsTest: Story = {
+  name: "Time — créneaux (test)",
+  tags: ["!dev", "!autodocs"],
+  args: { appearance: "time" },
+  render: () => <Calendar appearance="time" defaultValue={new Time(14, 30)} step={15} />,
+  play: async () => {
+    const liste = document.body.querySelector<HTMLElement>('[role="listbox"]')!;
+    const viewport = liste.closest<HTMLElement>('[class*="viewport"]')!;
+    const option = (label: string) =>
+      [...liste.querySelectorAll<HTMLElement>('[role="option"]')].find(
+        (o) => o.textContent === label
+      )!;
+
+    // Clic : le créneau devient le seul choisi.
+    await userEvent.click(option("14 : 45"));
+    await expect(option("14 : 45")).toHaveAttribute("aria-selected", "true");
+    await expect(option("14 : 30")).toHaveAttribute("aria-selected", "false");
+
+    // Clavier : Fin va au dernier créneau, la zone défile jusqu'à lui.
+    await userEvent.keyboard("{End}");
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(option("23 : 45")).toHaveAttribute("aria-selected", "true"));
+    await waitFor(() =>
+      expect(option("23 : 45").getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        viewport.getBoundingClientRect().bottom + 1
+      )
+    );
   },
 };

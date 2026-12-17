@@ -66,6 +66,11 @@
   transition-timing-function: var(--easing-default);
 }
 
+/* Densité touch : ligne de 48 px, cible tactile. */
+.weekRow[data-density="touch"] {
+  height: var(--calendar-cell-size-touch);
+}
+
 /* Hover — aucun état sélectionné */
 .weekRow:not([data-disabled]):not([data-state]):hover {
   background-color: var(--calendar-cell-color-background-hovered);
@@ -97,7 +102,6 @@
 
 .weekRow[data-state="selected"] .weekDayText,
 .weekRow[data-state="selected"] .weekNumberCell {
-  color: var(--calendar-cell-color-text-selected);
   font-weight: var(--font-weight-medium);
 }
 
@@ -193,16 +197,15 @@
   pointer-events: none;
 }
 
-/* Divider — états sélectionnés avec fond bleu : blanc pour le contraste */
-.weekRow[data-state="range-start"] .weekDivider,
-.weekRow[data-state="range-end"] .weekDivider {
-  background-color: var(--calendar-cell-color-text-range-edge);
-}
-
-/* Semaine en cours — divider en border-focused-default, indépendamment de l'état
-   de sélection. Déclaré après pour gagner par ordre de source. */
+/* Semaine en cours : repère neutre, comme le contour du jour courant. */
 .weekRow[data-current-week] .weekDivider {
   background-color: var(--calendar-today-color-indicator);
+}
+
+/* Ligne pleine (semaine choisie, début ou fin de plage) : le séparateur prend l'encre du fond. */
+.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
+  .weekDivider {
+  background-color: var(--calendar-cell-color-text-range-edge);
 }
 
 /* ==========================================================================
@@ -228,58 +231,33 @@
   pointer-events: none;
 }
 
-/* Aujourd'hui */
+/* Aujourd'hui : numéro en graisse plus forte, entouré d'un contour neutre. */
 .weekDayCell[data-today] .weekDayText {
   color: var(--calendar-today-color-text);
   font-weight: var(--font-weight-semibold);
 }
 
-/* Indicateur point sous le jour actuel */
 .todayIndicator {
   position: absolute;
-  bottom: var(--space025);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60%;
-  height: var(--calendar-today-size-indicator);
-  border-radius: var(--radius-round);
-  background-color: var(--calendar-today-color-indicator);
+  inset: var(--space025);
+  border-radius: var(--calendar-cell-radius);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--calendar-today-color-indicator);
   pointer-events: none;
 }
 
-/* Today dans une rangée sélectionnée — texte inversé pour le contraste */
-.weekRow[data-state="range-start"] .weekDayCell[data-today] .weekDayText,
-.weekRow[data-state="range-end"] .weekDayCell[data-today] .weekDayText {
+/* Ligne pleine : textes, numéro de semaine, repère et contour prennent l'encre du fond. */
+.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
+  :is(.weekDayText, .weekNumberCell) {
   color: var(--calendar-cell-color-text-range-edge);
 }
 
-.weekRow[data-state="range-start"] .todayIndicator,
-.weekRow[data-state="range-end"] .todayIndicator {
-  background-color: var(--calendar-cell-color-text-range-edge);
+.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
+  .todayIndicator {
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--calendar-cell-color-text-range-edge);
 }
 
-/* Semaine en cours sélectionnée : seul le background de la ligne change.
-   Le texte, l'indicateur vertical et le divider conservent leur style "semaine en cours". */
-.weekRow[data-state="selected"][data-current-week] .weekNumberCell {
-  color: var(--calendar-today-color-text);
-  font-weight: var(--font-weight-semibold);
-}
-
-.weekRow[data-state="selected"][data-current-week] .weekDivider {
-  background-color: var(--calendar-today-color-indicator);
-}
-
-.weekRow[data-state="selected"][data-current-week] .weekDayCell[data-today] .weekDayText {
-  color: var(--calendar-today-color-text);
-}
-
-.weekRow[data-state="selected"][data-current-week] .todayIndicator {
-  background-color: var(--calendar-today-color-indicator);
-}
-
-/* Indicateur vertical — inversé uniquement pour range-start/end (fond bleu foncé) */
-.weekRow[data-state="range-start"][data-current-week] .weekNumberCell::before,
-.weekRow[data-state="range-end"][data-current-week] .weekNumberCell::before {
+.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
+  .weekNumberCell::before {
   background-color: var(--calendar-cell-color-text-range-edge);
 }
 
