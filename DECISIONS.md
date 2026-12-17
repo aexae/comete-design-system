@@ -18,6 +18,15 @@
   et ❖ PageToolbar (champ de recherche imbriqué sur `DEPRECATED-text-field/*`, écarts du
   2026-11-20 dans le TODO des tokens). Illustration et QuickActionsMenu n'ont pas de page `❖`.
 
+## 2026-12-17 : QuickActionsMenu sans page Figma, page ❖ Illustration
+
+- **QuickActionsMenu** (Axel) : sous-composant, utilisé seulement par le bouton d'action de la
+  BottomNav. Il garde ses tokens `quick-actions-menu.*` mais n'a pas de page `❖` ni de ✅ propre :
+  il suit la page ❖ BottomNav.
+- **Illustration** : page ❖ Illustration créée, composant `❖ Illustration` en `size` 128 / 256 / 512
+  avec l'illustration en propriété d'échange (27 illustrations de la bibliothèque Icons Set). Pas de ✅
+  tant que les illustrations statiques ne lisent pas les tokens `illustration.*`.
+
 ## 2026-12-17 : Calendar sur ses tokens dédiés (alpha.270)
 
 - **Décision** (Axel, « créé ses tokens ») : famille `calendar.*` (tokens 0.88.0), arbitrages détaillés
