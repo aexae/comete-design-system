@@ -1,5 +1,14 @@
 # TODO
 
+- **pnpm 12 (2026-12-17)** :
+  - `Dockerfile.dev` n'a aucun accès au registre `@aexae` (ni `.npmrc` ni jeton copiés) : l'image
+    ne peut pas s'installer. Passer le jeton en secret de build (`--mount=type=secret`), jamais en
+    `ARG` ni dans une couche.
+  - Pair non satisfait : `eslint-plugin-jsx-a11y` 6.10.2 et `eslint-plugin-react` 7.37.5 déclarent
+    eslint ≤ 9, le dépôt est en eslint 10 (fonctionne, à suivre aux prochaines versions).
+  - Node local 25.8.1 hors des plages `engines` de jsdom, tsup et vitest (`^22.22.2 || ^24.15.0 ||
+    > =26`) : la CI est en Node 22, utiliser une LTS en local.
+  - `glob@13.0.7` (forcé par l'override `typed-css-modules>glob`) est marqué déprécié.
 - **Calendar, écarts de structure Figma ↔ code** (relevés le 2026-12-17, couleurs et tailles alignées
   sur `calendar/*`, plus aucune variable `DEPRECATED-calendar/*`) :
   - ~~noms des jours~~ (FAIT alpha.272 : `LUN MAR…` comme Figma) ;

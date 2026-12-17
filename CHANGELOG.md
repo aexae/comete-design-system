@@ -9,6 +9,11 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Outillage
+
+- **pnpm 12.29.0** : le jeton GitHub Packages se déclare dans le `.npmrc` utilisateur, plus dans
+  celui du dépôt (voir README). Storybook dépend du DS en `workspace:*`. Lockfile régénéré.
+
 ### Changements cassants (BREAKING) (alpha.273)
 
 - **`Calendar` divisé par granularité** (décision d'Axel) : `appearance`, `isRange`, `calendars` et

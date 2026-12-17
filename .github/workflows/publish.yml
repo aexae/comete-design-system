@@ -27,6 +27,11 @@ jobs:
           registry-url: https://npm.pkg.github.com
           cache: pnpm
 
+      - name: Configure GitHub Packages auth
+        # REASON: pnpm 12 ignore les variables d'environnement dans le .npmrc du dépôt.
+        # Le jeton passe par le .npmrc utilisateur (celui de setup-node s'il en a créé un).
+        run: echo "//npm.pkg.github.com/:_authToken=\${NPM_AUTH_TOKEN}" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         env:

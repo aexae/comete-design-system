@@ -4,10 +4,15 @@ Design system Comète — composants React accessibles, thémables et 100% pilot
 
 ## Installation
 
-Les deux packages sont publiés sur **GitHub Packages**. Configurer le registry dans un `.npmrc` :
+Les deux packages sont publiés sur **GitHub Packages**. Le registre se déclare dans le `.npmrc` du projet :
 
 ```ini
 @aexae:registry=https://npm.pkg.github.com
+```
+
+Le jeton, lui, va dans le `.npmrc` **utilisateur** (`~/.npmrc`) : depuis pnpm 12, un `.npmrc` de dépôt ne peut plus lire de variable d'environnement dans ses identifiants (la ligne est ignorée et l'installation échoue en 401).
+
+```ini
 //npm.pkg.github.com/:_authToken=${NPM_AUTH_TOKEN}
 ```
 
