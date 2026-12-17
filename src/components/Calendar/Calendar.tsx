@@ -11,7 +11,6 @@ import {
   CalendarGridBody,
   CalendarGridHeader,
   CalendarHeaderCell,
-  Button as AriaButton,
   ButtonContext,
   type DateValue,
   useLocale,
@@ -19,7 +18,6 @@ import {
 import type { RangeValue } from "react-aria-components";
 import { type CalendarDate } from "@internationalized/date";
 import { Button } from "../Button/index.js";
-import { Icon } from "../Icon/index.js";
 import { CalendarCell as CometeCalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
 import { WeekGrid, DualWeekGrid } from "./WeekGrid.js";
@@ -540,9 +538,13 @@ function DualDateCalendar({
     >
       {/* Panel gauche — header flex : chevron + heading (flex: 1) + spacer */}
       <div className={styles.dualPanelHeaderLeft}>
-        <AriaButton slot="previous" className={styles.navButton}>
-          <Icon icon="ChevronLeft" size={20} appearance="filled" />
-        </AriaButton>
+        <Button
+          slot="previous"
+          className={styles.navButton}
+          aria-label="Précédent"
+          appearance="subtle"
+          iconBefore="ChevronLeft"
+        />
         <DualPanelHeadingButton
           offset={0}
           className={styles.dualPanelHeading}
@@ -560,9 +562,13 @@ function DualDateCalendar({
           onDrillUp={handleDrillUp}
           isDisabled={isDisabled}
         />
-        <AriaButton slot="next" className={styles.navButton}>
-          <Icon icon="ChevronRight" size={20} appearance="filled" />
-        </AriaButton>
+        <Button
+          slot="next"
+          className={styles.navButton}
+          aria-label="Suivant"
+          appearance="subtle"
+          iconBefore="ChevronRight"
+        />
       </div>
       <CalendarGrid className={[styles.grid, styles.dualGrid1].join(" ")}>
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />
@@ -695,9 +701,13 @@ function DualDateRangeCalendar({
     >
       {/* Panel gauche — header flex : chevron + heading (flex: 1) + spacer */}
       <div className={styles.dualPanelHeaderLeft}>
-        <AriaButton slot="previous" className={styles.navButton}>
-          <Icon icon="ChevronLeft" size={20} appearance="filled" />
-        </AriaButton>
+        <Button
+          slot="previous"
+          className={styles.navButton}
+          aria-label="Précédent"
+          appearance="subtle"
+          iconBefore="ChevronLeft"
+        />
         <DualPanelHeadingButton
           offset={0}
           className={styles.dualPanelHeading}
@@ -715,9 +725,13 @@ function DualDateRangeCalendar({
           onDrillUp={handleDrillUp}
           isDisabled={isDisabled}
         />
-        <AriaButton slot="next" className={styles.navButton}>
-          <Icon icon="ChevronRight" size={20} appearance="filled" />
-        </AriaButton>
+        <Button
+          slot="next"
+          className={styles.navButton}
+          aria-label="Suivant"
+          appearance="subtle"
+          iconBefore="ChevronRight"
+        />
       </div>
       <CalendarGrid className={[styles.grid, styles.dualGrid1].join(" ")}>
         <CalendarGridContent calendarDisabled={isDisabled ?? false} />

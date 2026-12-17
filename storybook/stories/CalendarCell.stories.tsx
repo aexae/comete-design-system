@@ -1,122 +1,23 @@
-// CalendarCell — états visuels (story de référence design)
-// Chaque état est rendu en isolation via des styles inline utilisant les design tokens.
-// Aucun contexte Calendar requis — correspond à la vue "Parts" du fichier Figma.
+// CalendarCell — états visuels de la cellule de calendrier.
+// Chaque état est rendu par le vrai composant CalendarCell : la page suit les tokens calendar.*.
+
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { CSSProperties } from "react";
+import { CalendarCell, type CalendarCellProps } from "@aexae/comete-design-system";
 import { Labeled } from "./_labeled";
 
-// -----------------------------------------------------------------------
-// Constantes de style — reprises à l'identique de Calendar.module.css
+type CellState = Omit<CalendarCellProps, "children">;
 
-const BASE_CELL: CSSProperties = {
-  position: "relative",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "var(--size400)",
-  height: "var(--size400)",
-  borderRadius: "var(--radius0375)",
-  cursor: "pointer",
-  outline: "none",
-  flexShrink: 0,
-};
-
-const BASE_TEXT: CSSProperties = {
-  fontFamily: "var(--font-family-primary)",
-  fontSize: "var(--font-size-ui-xs)",
-  fontWeight: "var(--font-weight-regular)",
-  lineHeight: "var(--line-height-ui-xs)",
-  color: "var(--text-neutral-subtle-default)",
-  pointerEvents: "none",
-  userSelect: "none",
-};
-
-// -----------------------------------------------------------------------
-// Composant cellule isolée
-
-interface CellPreviewProps {
-  /** Numéro affiché dans la cellule. */
-  day?: number;
-  /** Couleur d'arrière-plan de la cellule. */
-  background?: string;
-  /** Border-radius CSS (supporte les valeurs composites pour range start/end). */
-  borderRadius?: string;
-  /** Couleur du texte. */
-  color?: string;
-  /** Graisse du texte. */
-  fontWeight?: string;
-  /** Opacité (état désactivé). */
-  opacity?: string;
-  /** Curseur CSS. */
-  cursor?: CSSProperties["cursor"];
-  /** Text-decoration (état indisponible). */
-  textDecoration?: string;
-  /** Affiche le point indicateur "aujourd'hui" sous le numéro. */
-  todayIndicator?: boolean;
-  /** Affiche un anneau de focus (box-shadow inset). */
-  focusRing?: boolean;
-  /** Étiquette sous la cellule. */
-  label: string;
-}
-
-function CellPreview({
-  day = 15,
-  background = "transparent",
-  borderRadius = "var(--radius0375)",
-  color = "var(--text-neutral-subtle-default)",
-  fontWeight = "var(--font-weight-regular)",
-  opacity,
-  cursor = "pointer",
-  textDecoration,
-  todayIndicator = false,
-  focusRing = false,
-  label,
-}: CellPreviewProps) {
+function CellPreview({ label, ...state }: { label: string } & CellState) {
   return (
     <Labeled label={label} style={{ whiteSpace: "nowrap" }}>
-      <div
-        style={{
-          ...BASE_CELL,
-          background,
-          borderRadius,
-          cursor,
-          opacity,
-          boxShadow: focusRing ? "inset 0 0 0 2px var(--border-focused-default)" : undefined,
-        }}
-      >
-        <span
-          style={{
-            ...BASE_TEXT,
-            color,
-            fontWeight,
-            textDecoration,
-          }}
-        >
-          {day}
-        </span>
-        {todayIndicator && (
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              bottom: "var(--space050)",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "60%",
-              height: "var(--size050)",
-              borderRadius: "var(--radius-round)",
-              backgroundColor: "var(--border-focused-default)",
-              pointerEvents: "none",
-            }}
-          />
-        )}
+      <div style={{ width: "var(--calendar-cell-size-default)" }}>
+        <CalendarCell interactive={false} {...state}>
+          15
+        </CalendarCell>
       </div>
     </Labeled>
   );
 }
-
-// -----------------------------------------------------------------------
-// Meta
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 
@@ -155,66 +56,18 @@ export const AllStates: StoryObj = {
       }}
     >
       <CellPreview label="Défaut" />
-
-      <CellPreview label="Survol" background="var(--background-neutral-subtle-hovered)" />
-
-      <CellPreview label="Pressé" background="var(--background-neutral-subtle-pressed)" />
-
-      <CellPreview
-        label="Aujourd'hui"
-        color="var(--text-information-bold-default)"
-        fontWeight="var(--font-weight-semibold)"
-        todayIndicator
-      />
-
-      <CellPreview
-        label="Sélectionné"
-        background="var(--background-comete-primary-subtlest-default)"
-        color="var(--text-information-bold-default)"
-      />
-
-      <CellPreview
-        label="Plage — début"
-        background="var(--border-comete-primary-bold)"
-        borderRadius="var(--radius0375) 0 0 var(--radius0375)"
-        color="var(--text-inverted-boldest-default)"
-      />
-
-      <CellPreview
-        label="Plage — milieu"
-        background="var(--background-comete-primary-subtlest-hovered)"
-        borderRadius="0"
-        color="var(--text-neutral-boldest-default)"
-      />
-
-      <CellPreview
-        label="Plage — fin"
-        background="var(--border-comete-primary-bold)"
-        borderRadius="0 var(--radius0375) var(--radius0375) 0"
-        color="var(--text-inverted-boldest-default)"
-      />
-
-      <CellPreview
-        label="Plage — seule"
-        background="var(--border-comete-primary-bold)"
-        color="var(--text-inverted-boldest-default)"
-      />
-
-      <CellPreview
-        label="Désactivé"
-        color="var(--text-neutral-boldest-default)"
-        opacity="var(--opacity-disabled)"
-        cursor="not-allowed"
-      />
-
-      <CellPreview
-        label="Indisponible"
-        color="var(--text-neutral-subtlest-default)"
-        textDecoration="line-through"
-        cursor="default"
-      />
-
-      <CellPreview label="Focus" focusRing />
+      <CellPreview label="Survol" isHovered />
+      <CellPreview label="Pressé" isPressed />
+      <CellPreview label="Aujourd'hui" isToday />
+      <CellPreview label="Sélectionné" isSelected />
+      <CellPreview label="Plage — début" isSelected isSelectionStart />
+      <CellPreview label="Plage — milieu" isSelected isRangePart />
+      <CellPreview label="Plage — fin" isSelected isSelectionEnd />
+      <CellPreview label="Plage — seule" isSelected isSelectionStart isSelectionEnd />
+      <CellPreview label="Hors du mois" isOutsideMonth />
+      <CellPreview label="Indisponible" isUnavailable />
+      <CellPreview label="Désactivé" isDisabled />
+      <CellPreview label="Focus" isFocusVisible />
     </div>
   ),
 };

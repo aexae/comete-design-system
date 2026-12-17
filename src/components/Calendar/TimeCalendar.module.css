@@ -7,7 +7,7 @@
    listbox. Le plafond vit ICI, sur la zone, et non sur la liste : posé sur la
    liste, il la ferait déborder de la zone au lieu de la faire défiler. */
 .scroll {
-  max-height: 240px;
+  max-height: var(--calendar-time-size-max-height);
 }
 
 /* La liste des créneaux. Ni `overflow` ni plafond : c'est la zone qui défile.
@@ -24,9 +24,9 @@
 .timeOption {
   display: flex;
   align-items: center;
-  min-height: var(--size350);
-  padding-inline: var(--space150);
-  padding-block: var(--space050);
+  min-height: var(--calendar-time-option-size-min-height);
+  padding-inline: var(--calendar-time-option-spacing-padding-x);
+  padding-block: var(--calendar-time-option-spacing-padding-y);
   border: none;
   background: transparent;
   cursor: pointer;
@@ -37,22 +37,22 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-boldest-default);
-  border-radius: var(--radius050);
+  color: var(--calendar-time-option-color-text-default);
+  border-radius: var(--calendar-time-option-radius);
 }
 
 .timeOption:hover:not(:disabled) {
-  background-color: var(--background-neutral-subtle-hovered);
+  background-color: var(--calendar-cell-color-background-hovered);
 }
 
 .timeOption[data-selected] {
-  background-color: var(--background-comete-primary-bold-default);
-  color: var(--text-inverted-boldest-default);
+  background-color: var(--calendar-time-option-color-background-selected);
+  color: var(--calendar-time-option-color-text-selected);
   font-weight: var(--font-weight-medium);
 }
 
 .timeOption[data-selected]:hover:not(:disabled) {
-  background-color: var(--background-comete-primary-bold-hovered);
+  background-color: var(--calendar-time-option-color-background-selected-hovered);
 }
 
 .timeOption:disabled {

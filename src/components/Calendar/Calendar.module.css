@@ -12,11 +12,11 @@
 .calendar {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space050);
-  padding: var(--space100);
+  gap: var(--calendar-spacing-gap);
+  padding: var(--calendar-spacing-padding);
   width: max-content;
-  min-width: 280px;
-  min-height: var(--size3200);
+  min-width: var(--calendar-size-min-width);
+  min-height: var(--calendar-size-min-height);
   outline: none;
 }
 
@@ -39,7 +39,7 @@
   font-size: var(--font-size-ui-xs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-boldest-default);
+  color: var(--calendar-heading-color-text);
 }
 
 /* Bouton heading interactif — drill-up vers le niveau supérieur.
@@ -48,44 +48,16 @@
 .headingButton {
   flex: 1;
   gap: var(--space025);
-  color: var(--text-neutral-boldest-default);
+  color: var(--calendar-heading-color-text);
   padding: var(--space025) var(--space050);
 }
 
-/* Boutons de navigation précédent / suivant */
+/* Boutons de navigation précédent / suivant : Button subtle, carré de la taille d'une cellule.
+   Survol, appui, focus et désactivé viennent de Button. */
 .navButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size400);
-  height: var(--size400);
-  border-radius: var(--radius0375);
-  border: none;
-  background: transparent;
-  color: var(--icon-neutral-bold);
-  cursor: pointer;
-  outline: none;
-  transition-property: background-color, opacity;
-  transition-duration: var(--duration-fast);
-  transition-timing-function: var(--easing-default);
-}
-
-.navButton[data-hovered]:not([data-disabled]) {
-  background-color: var(--background-neutral-subtle-hovered);
-}
-
-.navButton[data-pressed]:not([data-disabled]) {
-  background-color: var(--background-neutral-subtle-pressed);
-}
-
-.navButton[data-disabled] {
-  opacity: var(--opacity-disabled);
-  cursor: not-allowed;
-}
-
-.navButton[data-focus-visible] {
-  outline: 2px solid var(--border-focused-default);
-  outline-offset: 2px;
+  width: var(--calendar-cell-size-default);
+  height: var(--calendar-cell-size-default);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -108,7 +80,7 @@
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtlest-default);
+  color: var(--calendar-weekday-color-text);
   user-select: none;
 }
 
@@ -128,7 +100,7 @@
 
 .dualCalendar {
   display: inline-flex;
-  gap: var(--space200);
+  gap: var(--calendar-dual-spacing-gap);
   align-items: flex-start;
 }
 
@@ -137,7 +109,7 @@
 
    Layout CSS Grid sur 3 colonnes :
      col 1 : grille du mois gauche (auto)
-     col 2 : espacement entre les deux calendriers (var(--space200))
+     col 2 : espacement entre les deux calendriers (`--calendar-dual-spacing-gap`)
      col 3 : grille du mois droit (auto)
 
    Ligne 1 : nav + titres (flèches à côté des headings)
@@ -146,9 +118,9 @@
 
 .dualLinkedCalendar {
   display: inline-grid;
-  grid-template-columns: auto var(--space200) auto;
-  row-gap: var(--space050);
-  padding: var(--space100);
+  grid-template-columns: auto var(--calendar-dual-spacing-gap) auto;
+  row-gap: var(--calendar-spacing-gap);
+  padding: var(--calendar-spacing-padding);
   outline: none;
 }
 
@@ -200,7 +172,7 @@
    ========================================================================== */
 
 .navSpacer {
-  width: var(--size400);
-  height: var(--size400);
+  width: var(--calendar-cell-size-default);
+  height: var(--calendar-cell-size-default);
   flex-shrink: 0;
 }

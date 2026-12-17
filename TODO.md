@@ -1,5 +1,26 @@
 # TODO
 
+- **Calendar, écarts de structure Figma ↔ code** (relevés le 2026-12-17, couleurs et tailles alignées
+  sur `calendar/*`, plus aucune variable `DEPRECATED-calendar/*`) :
+  - noms des jours : `LUN MAR…` dans Figma, une lettre (`L M M…`) dans le code ;
+  - colonne `WEEK` (numéros de semaine) dans l'apparence `date` de Figma, absente du code ;
+  - titre du mois suivi d'un chevron dans Figma (il ouvre le niveau supérieur), sans indice visuel
+    dans le code alors qu'il est cliquable ;
+  - grille des années : défilante dans Figma, 4 × 5 paginée dans le code ;
+  - liste horaire : instance `<SelectOption>` dans Figma, encore liée à
+    `DEPRECATED-select/option/min-height` (10 liaisons, dette de ❖ Select) ;
+  - cellules de mois et d'année passées à 48 px dans Figma comme dans le code : vérifier la mise
+    en page de ❖ Calendar et des pickers.
+- **Calendar, recommandations** (rapport du 2026-12-17, à arbitrer) : cibles tactiles de 32 px sans
+  densité `touch` (sous les 44 à 48 px d'iOS et Android), date choisie en fond pâle alors que le
+  marché la remplit, jour courant et date choisie de la même couleur, dates hors du mois à peine
+  distinctes, `Calendar` qui regroupe huit sélecteurs dans un seul composant, `WeekGrid` en grille
+  ARIA écrite à la main, pas de saisie au clavier de la date dans le calendrier seul.
+- **Illustration** : page ❖ Illustration créée le 2026-12-17 (sans ✅). Les illustrations statiques
+  du fichier Icons Set sont liées à des primitives (`blue-grey/*`, `blue/*`…) et à d'anciennes
+  variables, pas aux tokens `illustration.*` (lus seulement par l'illustration animée
+  `NfcBadgeScan`) : elles ne suivent pas le thème sombre. À relier dans Icons Set, puis
+  regénérer `comete-illustrations`. JSDoc encore au format LEGACY.
 - ~~**Figma, statut « Ready for dev » à poser à la main**~~ FAIT par Axel le 2026-12-17 (audit du 2026-12-16, l'API ne permet pas
   de le changer). Retirer le statut de la frame `Components` des pages sans tokens dédiés :
   Breadcrumbs, ButtonGroup, Calendar, Checkbox, Code, DatePicker, DateRangePicker,
