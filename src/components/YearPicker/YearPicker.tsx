@@ -5,7 +5,7 @@ import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { Dialog as AriaDialog, DialogTrigger } from "react-aria-components";
 import type { RangeValue } from "react-aria-components";
 import { Button } from "../Button/Button.js";
-import { Calendar } from "../Calendar/Calendar.js";
+import { YearCalendar } from "../YearCalendar/YearCalendar.js";
 import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
@@ -310,8 +310,7 @@ function SingleYearPicker({
             </div>
             {isOpen && (
               <PopoverPanel className={styles.calendarDropdown}>
-                <Calendar
-                  appearance="year"
+                <YearCalendar
                   value={calendarValue}
                   onChange={handleYearSelect}
                   isDisabled={isDisabled}
@@ -342,8 +341,7 @@ function SingleYearPicker({
               </Button>
               <Popover triggerRef={containerRef} placement="bottom start" shouldFlip={false}>
                 <AriaDialog className={styles.dialog}>
-                  <Calendar
-                    appearance="year"
+                  <YearCalendar
                     value={calendarValue}
                     onChange={handleYearSelect}
                     isDisabled={isDisabled}
@@ -523,10 +521,9 @@ function RangeYearPicker({
   // -- Calendar helpers --
 
   const renderRangeCalendar = () => (
-    <Calendar
-      appearance="year"
-      isRange
-      calendars={2}
+    <YearCalendar
+      selectionMode="range"
+      panels={2}
       value={rangeValue}
       onChange={handleRangeSelect}
       onIntermediateStart={handleIntermediateStart}
@@ -535,21 +532,11 @@ function RangeYearPicker({
   );
 
   const renderSingleStartCalendar = () => (
-    <Calendar
-      appearance="year"
-      value={startValue}
-      onChange={handleStartYearSelect}
-      isDisabled={isDisabled}
-    />
+    <YearCalendar value={startValue} onChange={handleStartYearSelect} isDisabled={isDisabled} />
   );
 
   const renderSingleEndCalendar = () => (
-    <Calendar
-      appearance="year"
-      value={endValue}
-      onChange={handleEndYearSelect}
-      isDisabled={isDisabled}
-    />
+    <YearCalendar value={endValue} onChange={handleEndYearSelect} isDisabled={isDisabled} />
   );
 
   return (

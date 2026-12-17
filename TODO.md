@@ -11,7 +11,11 @@
     `DEPRECATED-select/option/min-height` (10 liaisons). Traitée avec les tokens de Select (Axel) ;
   - Figma à reporter : date choisie pleine, contour du jour courant, dates du mois en `boldest`,
     densité touch (tokens 0.89.0, variables déjà à jour) ;
-  - découpage en composants par granularité (décision du 2026-12-17), code puis Figma.
+  - découpage par granularité : FAIT dans le code (alpha.273), à faire dans Figma (❖ Calendar,
+    ❖ RangeCalendar, ❖ WeekCalendar, ❖ MonthCalendar, ❖ YearCalendar, ❖ TimeList), stories
+    liées pour l'instant au set ❖ Calendar `3223:8583`.
+- **TimeList** : lit encore `calendar.time.*` (tokens nés avec le Calendar). À passer sur une
+  famille propre, ou sur celle de Select, avec les tokens de Select.
 - **Calendar, recommandations restantes** : calendrier double inutilisable sous `tablet` (deux mois
   côte à côte demandent environ 600 px), pas de saisie au clavier de la date dans le calendrier
   seul, libellés « Précédent », « Suivant », « Semaine » en français quelle que soit la `locale`,

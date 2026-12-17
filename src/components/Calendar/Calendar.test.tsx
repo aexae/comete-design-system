@@ -5,7 +5,9 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CalendarDate, Time } from "@internationalized/date";
 import { Calendar } from "./Calendar.js";
-import { RangeCalendar } from "./RangeCalendar.js";
+import { RangeCalendar } from "../RangeCalendar/RangeCalendar.js";
+import { WeekCalendar } from "../WeekCalendar/WeekCalendar.js";
+import { TimeList } from "../TimeList/TimeList.js";
 
 // NOTE: React Aria utilise la locale du navigateur (en-US dans jsdom) pour les labels
 // des boutons de navigation — on évite de dépendre de ces strings localisées.
@@ -191,8 +193,7 @@ describe("Calendar refonte", () => {
 
   it("should expose a single tab stop and selected state when rendering the week grid", () => {
     render(
-      <Calendar
-        appearance="week"
+      <WeekCalendar
         defaultValue={{ start: new CalendarDate(2026, 4, 13), end: new CalendarDate(2026, 4, 19) }}
       />
     );
@@ -208,8 +209,7 @@ describe("Calendar refonte", () => {
   it("should move focus to the next week when pressing ArrowDown in the week grid", async () => {
     const user = userEvent.setup();
     render(
-      <Calendar
-        appearance="week"
+      <WeekCalendar
         defaultValue={{ start: new CalendarDate(2026, 4, 13), end: new CalendarDate(2026, 4, 19) }}
       />
     );
@@ -224,7 +224,7 @@ describe("Calendar refonte", () => {
   it("should select a time slot when clicking it in uncontrolled mode", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Calendar appearance="time" defaultValue={new Time(14, 30)} onChange={onChange} />);
+    render(<TimeList defaultValue={new Time(14, 30)} onChange={onChange} />);
     await user.click(screen.getByRole("option", { name: "14 : 45" }));
     expect(screen.getByRole("option", { name: "14 : 45" })).toHaveAttribute(
       "aria-selected",
@@ -239,7 +239,6 @@ describe("Calendar tokens", () => {
     "Calendar.module.css",
     "CalendarCell.module.css",
     "WeekGrid.module.css",
-    "TimeCalendar.module.css",
     "TimeDrumPicker.module.css",
   ];
 

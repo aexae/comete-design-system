@@ -5,7 +5,7 @@ import { CalendarDate, today, getLocalTimeZone, startOfWeek } from "@internation
 import { Dialog as AriaDialog, DialogTrigger, useLocale } from "react-aria-components";
 import type { RangeValue } from "react-aria-components";
 import { Button } from "../Button/Button.js";
-import { Calendar } from "../Calendar/Calendar.js";
+import { WeekCalendar } from "../WeekCalendar/WeekCalendar.js";
 import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
@@ -486,8 +486,7 @@ function SingleWeekPicker({
             </div>
             {isOpen && (
               <PopoverPanel className={styles.calendarDropdown}>
-                <Calendar
-                  appearance="week"
+                <WeekCalendar
                   value={calendarValue}
                   onChange={handleWeekSelect}
                   isDisabled={isDisabled}
@@ -518,8 +517,7 @@ function SingleWeekPicker({
               </Button>
               <Popover triggerRef={containerRef} placement="bottom start" shouldFlip={false}>
                 <AriaDialog className={styles.dialog}>
-                  <Calendar
-                    appearance="week"
+                  <WeekCalendar
                     value={calendarValue}
                     onChange={handleWeekSelect}
                     isDisabled={isDisabled}
@@ -626,7 +624,7 @@ function RangeWeekPicker({
   };
 
   // -- Handler calendar range selection --
-  // Le Calendar appearance="week" retourne une plage de jours. On extrait la
+  // WeekCalendar retourne une plage de jours. On extrait la
   // semaine ISO du lundi de la plage de début, et celle du lundi de la plage
   // de fin.
 
@@ -736,9 +734,8 @@ function RangeWeekPicker({
   const rootClassNames = [styles.root, className].filter(Boolean).join(" ");
 
   const renderCalendar = () => (
-    <Calendar
-      appearance="week"
-      mode="period"
+    <WeekCalendar
+      selectionMode="period"
       value={calendarValue}
       onChange={handleRangeSelect}
       onIntermediateStart={handleIntermediateStart}

@@ -128,7 +128,7 @@ export function CalendarCell({
   tabIndex,
 }: CalendarCellProps): ReactElement {
   // NOTE: Le focus visible est auto-géré quand interactive=true et qu'aucune
-  // valeur externe n'est fournie (cas MonthCalendar, YearCalendar).
+  // valeur externe n'est fournie (cas MonthGrid, YearGrid).
   // Pour la grille date (interactive=false), React Aria fournit isFocusVisible.
   const [internalFocusVisible, setInternalFocusVisible] = useState(false);
   const focusVisible = externalFocusVisible ?? internalFocusVisible;

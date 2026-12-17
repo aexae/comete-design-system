@@ -27,6 +27,21 @@
   avec l'illustration en propriété d'échange (27 illustrations de la bibliothèque Icons Set). Pas de ✅
   tant que les illustrations statiques ne lisent pas les tokens `illustration.*`.
 
+## 2026-12-17 : Calendar divisé par granularité (alpha.273)
+
+- **Décision** (Axel, option « par granularité ») : `Calendar` (jour), `RangeCalendar` (période
+  de jours), `WeekCalendar`, `MonthCalendar`, `YearCalendar`, chacun dans son dossier. Mois et
+  année gardent une prop `selectionMode` (`single` | `range`), la semaine `week` | `period`. Les
+  grilles partagées restent internes dans `Calendar/` (`DateGrids`, `WeekGrid`, `MonthGrid`,
+  `YearGrid`, `calendarCommon`).
+- **`panels` et non `visibleMonths`** : proposé `visibleMonths` à Axel, mais pour `MonthCalendar`
+  et `YearCalendar` les deux grilles sont deux années ou deux pages de vingt ans. Un seul nom pour
+  les cinq composants, `panels={2}`.
+- **L'heure sort du Calendar** : `TimeList`, son propre composant. Il lit encore les tokens
+  `calendar.time.*`, à déplacer avec les tokens de Select (Axel : la liste horaire sera traitée
+  avec Select).
+- **Descriptions** au format du 2026-12-13 pour les six composants, `Calendar` sort de `LEGACY`.
+
 ## 2026-12-17 : Calendar, recommandations retenues (alpha.272)
 
 - **Décision** (Axel, sur le rapport Calendar) :

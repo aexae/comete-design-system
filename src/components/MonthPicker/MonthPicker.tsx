@@ -5,7 +5,7 @@ import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { Dialog as AriaDialog, DialogTrigger, useLocale } from "react-aria-components";
 import type { RangeValue } from "react-aria-components";
 import { Button } from "../Button/Button.js";
-import { Calendar } from "../Calendar/Calendar.js";
+import { MonthCalendar } from "../MonthCalendar/MonthCalendar.js";
 import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
@@ -455,8 +455,7 @@ function SingleMonthPicker({
             </div>
             {isOpen && (
               <PopoverPanel className={styles.calendarDropdown}>
-                <Calendar
-                  appearance="month"
+                <MonthCalendar
                   value={calendarValue}
                   onChange={handleMonthSelect}
                   isDisabled={isDisabled}
@@ -487,8 +486,7 @@ function SingleMonthPicker({
               </Button>
               <Popover triggerRef={containerRef} placement="bottom start" shouldFlip={false}>
                 <AriaDialog className={styles.dialog}>
-                  <Calendar
-                    appearance="month"
+                  <MonthCalendar
                     value={calendarValue}
                     onChange={handleMonthSelect}
                     isDisabled={isDisabled}
@@ -679,19 +677,17 @@ function RangeMonthPicker({
 
   const renderCalendar = () =>
     calendars === 2 ? (
-      <Calendar
-        appearance="month"
-        isRange
-        calendars={2}
+      <MonthCalendar
+        selectionMode="range"
+        panels={2}
         value={rangeValue}
         onChange={handleRangeSelect}
         onIntermediateStart={handleIntermediateStart}
         isDisabled={isDisabled}
       />
     ) : (
-      <Calendar
-        appearance="month"
-        isRange
+      <MonthCalendar
+        selectionMode="range"
         value={rangeValue}
         onChange={handleRangeSelect}
         onIntermediateStart={handleIntermediateStart}
