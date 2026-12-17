@@ -141,12 +141,19 @@ const pageLock = { count: 0, paddingRight: "" };
  * (Popover).
  *
  * ```tsx
- * import { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from "@aexae/comete-design-system";
+ * import {
+ *   Drawer, DrawerHeader, DrawerBody, DrawerFooter, ButtonGroup, Button,
+ * } from "@aexae/comete-design-system";
  *
  * <Drawer isOpen={isOpen} onOpenChange={setIsOpen}>
  *   <DrawerHeader subtitle="12 résultats" onClose={() => setIsOpen(false)}>Filtres</DrawerHeader>
  *   <DrawerBody>Contenu défilant</DrawerBody>
- *   <DrawerFooter><Button>Appliquer</Button></DrawerFooter>
+ *   <DrawerFooter>
+ *     <ButtonGroup aria-label="Actions">
+ *       <Button appearance="subtle">Annuler</Button>
+ *       <Button>Appliquer</Button>
+ *     </ButtonGroup>
+ *   </DrawerFooter>
  * </Drawer>
  * ```
  */
@@ -534,7 +541,10 @@ export interface DrawerFooterProps {
 }
 
 /**
- * DrawerFooter — Pied du drawer (boutons d'action), toujours visible sous le contenu défilant.
+ * DrawerFooter — Pied du drawer, toujours visible sous le contenu défilant.
+ *
+ * Les boutons d'action s'y posent dans un `ButtonGroup`, qui fixe leur écart. En bas d'écran
+ * (`placement="bottom"`), `layout="column"` les empile sur toute la largeur.
  */
 export function DrawerFooter({ children, className }: DrawerFooterProps): ReactElement {
   return <div className={[styles.footer, className].filter(Boolean).join(" ")}>{children}</div>;

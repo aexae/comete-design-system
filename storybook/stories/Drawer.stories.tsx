@@ -8,6 +8,7 @@ import {
   DrawerFooter,
   DrawerProvider,
   Button,
+  ButtonGroup,
   type DrawerPlacement,
   type DrawerSize,
   type DrawerMode,
@@ -170,10 +171,12 @@ function DrawerStory({
           ))}
         </DrawerBody>
         <DrawerFooter>
-          <Button appearance="subtle" onPress={() => setIsOpen(false)}>
-            Annuler
-          </Button>
-          <Button onPress={() => setIsOpen(false)}>Confirmer</Button>
+          <ButtonGroup aria-label="Actions" layout={placement === "bottom" ? "column" : "inline"}>
+            <Button appearance="subtle" onPress={() => setIsOpen(false)}>
+              Annuler
+            </Button>
+            <Button onPress={() => setIsOpen(false)}>Confirmer</Button>
+          </ButtonGroup>
         </DrawerFooter>
       </Drawer>
     </div>

@@ -1,4 +1,5 @@
 // Tests unitaires du composant ButtonGroup
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -122,6 +123,14 @@ describe("ButtonGroup", () => {
         "Annuler",
         "Confirmer",
       ]);
+    });
+  });
+
+  describe("tokens", () => {
+    it("should read the gap from the button-group token when styling the group", () => {
+      const css = readFileSync("src/components/ButtonGroup/ButtonGroup.module.css", "utf8");
+      expect(css).toContain("gap: var(--button-group-spacing-gap)");
+      expect(css).not.toMatch(/gap:\s*var\(--space/);
     });
   });
 });

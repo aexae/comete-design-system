@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté / Modifié (alpha.269)
+
+- **`ButtonGroup`, écart en token** : l'écart entre les boutons lit `--button-group-spacing-gap`
+  (tokens 0.87.0, même valeur qu'avant). Toute rangée de boutons passe par `ButtonGroup`.
+- **`ButtonGroup layout="column"`** prend toute la largeur de son conteneur, même dans un parent en
+  flex (pied de Drawer).
+- **`DrawerFooter`** : la documentation et les stories posent les actions dans un `ButtonGroup`,
+  empilé (`column`) pour un drawer `bottom`. Le pied garde son propre écart pour un contenu mixte.
+- **Tokens** : `@aexae/comete-design-tokens` `>=0.87.0`.
+
 ### Ajouté / Modifié (alpha.268)
 
 - **`Field`, libellé natif et rattachement au contrôle** : le libellé est maintenant un `<label>`
