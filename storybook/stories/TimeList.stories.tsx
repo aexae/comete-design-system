@@ -7,7 +7,7 @@ import { GuidelinesFlat } from "./_guidelines";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
-const CALENDAR_SET = "3223:8583";
+const FIGMA_NODE = "4127:36465";
 
 const meta = {
   title: "Components/TimeList",
@@ -41,7 +41,7 @@ const meta = {
       ),
     },
     layout: "centered",
-    design: { type: "figma", url: figmaUrl(CALENDAR_SET) },
+    design: { type: "figma", url: figmaUrl(FIGMA_NODE) },
   },
   argTypes: {
     step: {

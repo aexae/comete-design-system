@@ -7,7 +7,7 @@ import { GuidelinesFlat } from "./_guidelines";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
-const CALENDAR_SET = "3223:8583";
+const FIGMA_NODE = "22629:4202";
 
 const valueStyle = { fontFamily: "var(--font-family-code), monospace", fontSize: 13 } as const;
 
@@ -43,7 +43,7 @@ const meta = {
       ),
     },
     layout: "centered",
-    design: { type: "figma", url: figmaUrl(CALENDAR_SET) },
+    design: { type: "figma", url: figmaUrl(FIGMA_NODE) },
   },
   argTypes: {
     panels: {
