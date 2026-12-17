@@ -544,7 +544,8 @@ export interface DrawerFooterProps {
  * DrawerFooter — Pied du drawer, toujours visible sous le contenu défilant.
  *
  * Les boutons d'action s'y posent dans un `ButtonGroup`, qui fixe leur écart. En bas d'écran
- * (`placement="bottom"`), `layout="column"` les empile sur toute la largeur.
+ * (`placement="bottom"`), `layout="column"` les empile sur toute la largeur, action principale en
+ * haut.
  */
 export function DrawerFooter({ children, className }: DrawerFooterProps): ReactElement {
   return <div className={[styles.footer, className].filter(Boolean).join(" ")}>{children}</div>;

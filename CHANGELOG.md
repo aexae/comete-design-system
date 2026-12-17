@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.271)
+
+- **`ButtonGroup` en `column` : action principale en haut**, comme dans Figma. Les boutons
+  s'écrivent toujours action principale en dernier, le groupe les inverse en colonne, dans le DOM
+  comme à l'écran. Pied `bottom` du `Drawer` concerné.
+
 ### Ajouté / Modifié (alpha.270)
 
 - **`Calendar` sur ses tokens `calendar.*`** (tokens 0.88.0) : conteneur, en-tête, jours de la

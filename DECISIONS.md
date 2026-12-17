@@ -27,6 +27,17 @@
   avec l'illustration en propriété d'échange (27 illustrations de la bibliothèque Icons Set). Pas de ✅
   tant que les illustrations statiques ne lisent pas les tokens `illustration.*`.
 
+## 2026-12-17 : ButtonGroup en colonne, action principale en haut (alpha.271)
+
+- **Décision** (Axel, Figma fait foi) : empilés, les boutons mettent l'action principale en haut,
+  comme dans les prototypes MCE et On Time. Variantes `layout=column` de ❖ ButtonGroup et pied
+  `bottom` du Drawer déjà dans cet ordre dans Figma.
+- **Code** : les boutons s'écrivent une seule fois, action principale en dernier comme en rangée.
+  En `column`, `ButtonGroup` inverse ses enfants. L'ordre du DOM suit celui de l'écran, donc la
+  tabulation part aussi de l'action principale. Un `column-reverse` en CSS aurait donné un ordre de
+  tabulation inverse de l'ordre visuel (WCAG 2.4.3), d'où l'inversion en React.
+- **Limite** : un fragment compte pour un seul enfant, ses boutons ne sont pas inversés entre eux.
+
 ## 2026-12-17 : Calendar sur ses tokens dédiés (alpha.270)
 
 - **Décision** (Axel, « créé ses tokens ») : famille `calendar.*` (tokens 0.88.0), arbitrages détaillés
@@ -42,8 +53,8 @@
   entre des boutons, pour qu'aucun développeur n'improvise. `ButtonGroup` le lit.
 - **Pied du Drawer** : il ne recréait l'écart que parce qu'il précédait `ButtonGroup`. Les actions s'y
   posent désormais dans un `ButtonGroup` (Figma : instance `❖ ButtonGroup` dans `Figma parts /
-Drawer`, en colonne et en densité touch pour `bottom`, l'action principale en bas comme dans le
-  code). `DrawerFooter` ne l'impose pas : il peut porter un contenu mixte (case à cocher, texte).
+Drawer`, en colonne et en densité touch pour `bottom`). Ordre corrigé le jour même, voir l'entrée
+  suivante. `DrawerFooter` ne l'impose pas : il peut porter un contenu mixte (case à cocher, texte).
 - **Figma** : exemples du mode inline et de la pile ajoutés à ❖ Drawer. ❖ Drawer et ❖ ButtonGroup
   passent en ✅ (tokens dédiés, code et Figma liés).
 
