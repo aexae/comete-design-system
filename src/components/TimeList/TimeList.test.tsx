@@ -1,17 +1,17 @@
-// Tests unitaires de TimeCalendar — zone défilante
+// Tests unitaires de TimeList — zone défilante
 import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Time } from "@internationalized/date";
-import { TimeCalendar } from "./TimeCalendar";
+import { TimeList } from "./TimeList.js";
 
-describe("TimeCalendar — zone défilante", () => {
-  const css = readFileSync("src/components/Calendar/TimeCalendar.module.css", "utf8")
+describe("TimeList — zone défilante", () => {
+  const css = readFileSync("src/components/TimeList/TimeList.module.css", "utf8")
     // Les commentaires citent volontairement l'ancienne couche.
     .replace(/\/\*[\s\S]*?\*\//g, "");
 
   it("should wrap the listbox in a ScrollArea rather than scrolling it", () => {
-    render(<TimeCalendar value={new Time(14, 30)} />);
+    render(<TimeList value={new Time(14, 30)} />);
     const liste = screen.getByRole("listbox", { name: "Sélecteur d'heure" });
     // La zone défilante ENVELOPPE la liste : le rôle et le nom accessible
     // restent sur la liste, l'ascenseur va sur la zone.

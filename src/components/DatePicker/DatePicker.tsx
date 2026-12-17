@@ -27,6 +27,7 @@ import { today, getLocalTimeZone } from "@internationalized/date";
 import type { CalendarDate } from "@internationalized/date";
 import { Button } from "../Button/Button.js";
 import { Calendar } from "../Calendar/Calendar.js";
+import { RangeCalendar } from "../RangeCalendar/RangeCalendar.js";
 import { InputContainer } from "../InputContainer/InputContainer.js";
 import type { InputContainerAppearance } from "../InputContainer/InputContainer.js";
 import { DensityProvider, type Density } from "../../contexts/DensityContext.js";
@@ -383,7 +384,6 @@ function EditableDatePicker<T extends DateValue = DateValue>({
               <PopoverPanel ref={popoverRef} role="dialog" className={styles.calendarPopover}>
                 <Calendar
                   key={currentValue ? `${currentValue.year}-${currentValue.month}` : "empty"}
-                  appearance="date"
                   value={currentValue ?? undefined}
                   onChange={handleCalendarChange}
                 />
@@ -489,7 +489,6 @@ function NavigationDatePicker<T extends DateValue = DateValue>({
             <Popover triggerRef={containerRef} placement="bottom start" shouldFlip={false}>
               <AriaDialog className={styles.dialog}>
                 <Calendar
-                  appearance="date"
                   value={resolvedValue}
                   onChange={handleCalendarSelect}
                   isDisabled={isDisabled}
@@ -704,14 +703,12 @@ function EditableDateRangePicker<T extends DateValue = DateValue>({
 
             {isOpen && (
               <PopoverPanel ref={popoverRef} role="dialog" className={styles.calendarPopover}>
-                <Calendar
+                <RangeCalendar
                   key={
                     currentValue
                       ? `${currentValue.start.year}-${currentValue.start.month}`
                       : "empty"
                   }
-                  appearance="date"
-                  isRange
                   value={currentValue ?? undefined}
                   onChange={handleCalendarChange}
                 />

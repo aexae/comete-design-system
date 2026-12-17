@@ -1,15 +1,15 @@
-// YearCalendar — Comète Design System
+// YearGrid — Comète Design System
 import { useState, type CSSProperties } from "react";
 import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { CalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
-import styles from "./YearCalendar.module.css";
+import styles from "./YearGrid.module.css";
 import calStyles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
 // Types publics
 
-export interface YearCalendarProps {
+export interface YearGridProps {
   /**
    * Année sélectionnée — représentée par un CalendarDate quelconque de l'année
    * (seul year est utilisé).
@@ -42,7 +42,7 @@ export function decadeStart(year: number): number {
 // Composant
 
 /**
- * YearCalendar — Comète Design System
+ * YearGrid — Comète Design System
  *
  * Sélecteur d'année : grille 4 × 5 affichant 20 années consécutives.
  * Navigation par plage de 20 ans (boutons précédent / suivant).
@@ -51,7 +51,7 @@ export function decadeStart(year: number): number {
  * ```tsx
  * import { CalendarDate } from "@internationalized/date";
  *
- * <YearCalendar
+ * <YearGrid
  *   defaultValue={new CalendarDate(2026, 1, 1)}
  *   onChange={(date) => console.log(date.year)}
  * />
@@ -62,13 +62,13 @@ export function decadeStart(year: number): number {
  * @param onChange     - Callback à chaque sélection
  * @param isDisabled   - Désactive le composant
  */
-export function YearCalendar({
+export function YearGrid({
   value,
   defaultValue,
   onChange,
   isDisabled = false,
   className,
-}: YearCalendarProps) {
+}: YearGridProps) {
   const todayDate = today(getLocalTimeZone());
   const initialYear = (value ?? defaultValue)?.year ?? todayDate.year;
 
@@ -96,7 +96,7 @@ export function YearCalendar({
       className={[calStyles.calendar, styles.yearCalendar, className].filter(Boolean).join(" ")}
       data-disabled={isDisabled || undefined}
     >
-      {/* NOTE: YearCalendar est le niveau max — heading non interactif (pas de onHeadingPress). */}
+      {/* NOTE: YearGrid est le niveau max — heading non interactif (pas de onHeadingPress). */}
       <MainHeader
         label={`${rangeStart}–${rangeEnd}`}
         onPrev={handlePrev}

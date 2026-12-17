@@ -67,7 +67,7 @@ export interface MainHeaderProps {
  * Gère les variantes de navigation : slot React Aria, callbacks custom, spacer.
  *
  * ```tsx
- * // Dans un calendrier custom (MonthCalendar, YearCalendar…)
+ * // Dans un calendrier custom (MonthGrid, YearGrid…)
  * <MainHeader
  *   label="2026"
  *   onPrev={() => setYear(y => y - 1)}

@@ -9,6 +9,30 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.273)
+
+- **`Calendar` divisé par granularité** (décision d'Axel) : `appearance`, `isRange`, `calendars` et
+  `isOpen` disparaissent.
+
+  | Avant                                     | Après                                     |
+  | ----------------------------------------- | ----------------------------------------- |
+  | `<Calendar />`                            | `<Calendar />`                            |
+  | `<Calendar isRange />`                    | `<RangeCalendar />`                       |
+  | `<Calendar appearance="week" />`          | `<WeekCalendar />`                        |
+  | `mode="period"`                           | `selectionMode="period"`                  |
+  | `<Calendar appearance="month" isRange />` | `<MonthCalendar selectionMode="range" />` |
+  | `<Calendar appearance="year" />`          | `<YearCalendar />`                        |
+  | `<Calendar appearance="time" />`          | `<TimeList />`                            |
+  | `calendars={2}`                           | `panels={2}`                              |
+
+- L'ancien `RangeCalendar` (enveloppe de React Aria sans en-tête Comète, inutilisé) et
+  `WeekCalendar.tsx` (doublon mort de la grille de semaines) sont remplacés.
+
+### Corrigé (alpha.273)
+
+- **`Calendar panels={2}`** (ex-`calendars={2}`) : le double calendrier à date unique reposait
+  sur un calendrier de plage et ignorait `value` et `onChange`. Il choisit désormais une date.
+
 ### Modifié (alpha.272)
 
 - **`Calendar`, recommandations du rapport** (tokens 0.89.0) : date choisie en fond plein, jour

@@ -5,8 +5,8 @@ import type { RangeValue } from "react-aria-components";
 import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { CalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
-import { GRID_SIZE, decadeStart } from "./YearCalendar.js";
-import styles from "./YearCalendar.module.css";
+import { GRID_SIZE, decadeStart } from "./YearGrid.js";
+import styles from "./YearGrid.module.css";
 import calStyles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------

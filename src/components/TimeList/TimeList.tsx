@@ -1,5 +1,4 @@
-// TimeCalendar — Comète Design System
-// Liste défilante de créneaux horaires (pas de 15 min par défaut).
+// TimeList — Comète Design System
 import { useEffect, useMemo, useRef, useState, type ReactElement, type CSSProperties } from "react";
 import {
   ListBox as AriaListBox,
@@ -10,12 +9,12 @@ import {
 } from "react-aria-components";
 import { Time } from "@internationalized/date";
 import { ScrollArea } from "../ScrollArea/ScrollArea.js";
-import styles from "./TimeCalendar.module.css";
+import styles from "./TimeList.module.css";
 
 // -----------------------------------------------------------------------
 // Types publics
 
-export interface TimeCalendarProps {
+export interface TimeListProps {
   /** Heure sélectionnée (mode contrôlé). */
   value?: TimeValue | null;
   /** Heure sélectionnée au départ (mode non contrôlé). */
@@ -65,17 +64,23 @@ function slotKey(time: TimeValue): string {
 // Composant
 
 /**
- * TimeCalendar — Comète Design System
+ * TimeList — Comète Design System
  *
- * Liste défilante de créneaux horaires. Repose sur la `ListBox` de React Aria : flèches,
- * Début et Fin au clavier, saisie des premiers chiffres, sélection annoncée. Au montage, le
- * créneau choisi est centré dans la zone.
+ * TimeList fait choisir une heure dans une liste de créneaux réguliers, comme toutes les quinze
+ * minutes.
+ *
+ * Pour une heure dans un formulaire, utiliser TimePicker.
+ *
+ * Flèches, Début, Fin et saisie des premiers chiffres au clavier. Au montage, le créneau choisi
+ * est centré dans la zone.
  *
  * ```tsx
- * <TimeCalendar defaultValue={new Time(14, 30)} onChange={(t) => console.log(t)} />
+ * <TimeList defaultValue={new Time(14, 30)} onChange={(t) => console.log(t)} />
  * ```
+ *
+ * @keywords heure, time, créneau, horaire, liste d’heures, time slot, rendez-vous
  */
-export function TimeCalendar({
+export function TimeList({
   value,
   defaultValue = null,
   onChange,
@@ -84,7 +89,7 @@ export function TimeCalendar({
   "aria-label": ariaLabel = "Sélecteur d'heure",
   className,
   style,
-}: TimeCalendarProps): ReactElement {
+}: TimeListProps): ReactElement {
   const listRef = useRef<HTMLDivElement>(null);
   const slots = useMemo(() => generateTimeSlots(step), [step]);
   const [internalValue, setInternalValue] = useState<TimeValue | null>(defaultValue);
@@ -131,7 +136,7 @@ export function TimeCalendar({
         selectedKeys={selectedKeys}
         onSelectionChange={handleSelectionChange}
         disabledKeys={disabledKeys}
-        className={[styles.timeCalendar, className].filter(Boolean).join(" ")}
+        className={[styles.list, className].filter(Boolean).join(" ")}
         data-disabled={isDisabled || undefined}
       >
         {slots.map((time) => (

@@ -5,9 +5,9 @@ import type { RangeValue } from "react-aria-components";
 import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { CalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
-import { getMonthLabels } from "./MonthCalendar.js";
-import { YearCalendar } from "./YearCalendar.js";
-import styles from "./MonthCalendar.module.css";
+import { getMonthLabels } from "./MonthGrid.js";
+import { YearGrid } from "./YearGrid.js";
+import styles from "./MonthGrid.module.css";
 import calStyles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
@@ -222,7 +222,7 @@ export function MonthRangeCalendar({
 
   if (drillLevel === "year") {
     return (
-      <YearCalendar
+      <YearGrid
         defaultValue={new CalendarDate(displayYear, 1, 1)}
         isDisabled={isDisabled}
         className={className}
@@ -362,7 +362,7 @@ export function DualMonthSingleCalendar({
   if (drillLevel === "year") {
     const pivotYear = drilledPanel === "right" ? rightYear : leftYear;
     return (
-      <YearCalendar
+      <YearGrid
         defaultValue={new CalendarDate(pivotYear, 1, 1)}
         isDisabled={isDisabled}
         className={className}
@@ -507,7 +507,7 @@ export function DualMonthCalendar({
   if (drillLevel === "year") {
     const pivotYear = drilledPanel === "right" ? rightYear : leftYear;
     return (
-      <YearCalendar
+      <YearGrid
         defaultValue={new CalendarDate(pivotYear, 1, 1)}
         isDisabled={isDisabled}
         className={className}

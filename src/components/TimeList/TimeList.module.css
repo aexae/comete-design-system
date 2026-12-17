@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TimeCalendar — Comète Design System
+   TimeList — Comète Design System
    Liste scrollable de créneaux horaires.
    ========================================================================== */
 
@@ -13,7 +13,7 @@
 /* La liste des créneaux. Ni `overflow` ni plafond : c'est la zone qui défile.
    Le retrait vit sur la liste, donc DANS le défileur — posé sur la zone, le
    dernier créneau se collerait au bord bas dès qu'on défile. */
-.timeCalendar {
+.list {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -62,7 +62,7 @@
   background-color: var(--calendar-time-option-color-background-selected-hovered);
 }
 
-.timeCalendar[data-disabled] {
+.list[data-disabled] {
   opacity: var(--opacity-disabled);
 }
 

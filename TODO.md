@@ -3,15 +3,22 @@
 - **Calendar, écarts de structure Figma ↔ code** (relevés le 2026-12-17, couleurs et tailles alignées
   sur `calendar/*`, plus aucune variable `DEPRECATED-calendar/*`) :
   - ~~noms des jours~~ (FAIT alpha.272 : `LUN MAR…` comme Figma) ;
-  - colonne `WEEK` dans l'apparence `date` de Figma (sans numéros, les jours y sont décalés d'une
-    colonne) : à retirer de Figma. Dans le sélecteur de semaine, Figma écrit `WEEK`, le code `S` ;
+  - ~~colonne `WEEK` dans les grilles de jours de Figma~~ (FAIT : masquée). Dans le sélecteur de
+    semaine, Figma écrit `WEEK`, le code `S` ;
   - ~~titre du mois sans chevron~~ (FAIT alpha.272 : `ArrowDropDown` comme Figma) ;
   - grille des années : défilante dans Figma, 4 × 5 paginée dans le code ;
   - liste horaire : instance `<SelectOption>` dans Figma, encore liée à
     `DEPRECATED-select/option/min-height` (10 liaisons). Traitée avec les tokens de Select (Axel) ;
-  - Figma à reporter : date choisie pleine, contour du jour courant, dates du mois en `boldest`,
-    densité touch (tokens 0.89.0, variables déjà à jour) ;
-  - découpage en composants par granularité (décision du 2026-12-17), code puis Figma.
+  - découpage par granularité : FAIT dans le code (alpha.273) et dans Figma (sets ❖ Calendar
+    `3223:8583`, ❖ RangeCalendar `22629:12732`, ❖ WeekCalendar `22629:4188`, ❖ MonthCalendar
+    `22629:4195`, ❖ YearCalendar `22629:4202`, composant ❖ TimeList `4127:36465`, `isOpen`
+    devenu `view`). Manquent dans Figma : `panels=2` de ❖ WeekCalendar et ❖ YearCalendar, la
+    densité touch, les libellés de variantes du gabarit (retirés, ils ne correspondaient plus) ;
+  - ~~Figma à reporter : date choisie pleine, contour du jour courant~~ (FAIT : variables 0.89.0,
+    contour sur les variantes `today=true` de `<CalendarCell>`, colonne `WEEK` masquée dans les
+    grilles de jours, titres de mois et d'années corrigés).
+- **TimeList** : lit encore `calendar.time.*` (tokens nés avec le Calendar). À passer sur une
+  famille propre, ou sur celle de Select, avec les tokens de Select.
 - **Calendar, recommandations restantes** : calendrier double inutilisable sous `tablet` (deux mois
   côte à côte demandent environ 600 px), pas de saisie au clavier de la date dans le calendrier
   seul, libellés « Précédent », « Suivant », « Semaine » en français quelle que soit la `locale`,

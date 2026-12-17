@@ -14,7 +14,7 @@ import {
 import { formatWeekRange, formatFullDate } from "./weekLabels.js";
 import { FocusRing } from "../FocusRing/index.js";
 import { MainHeader } from "./MainHeader.js";
-import { MonthCalendar } from "./MonthCalendar.js";
+import { MonthGrid } from "./MonthGrid.js";
 import styles from "./WeekGrid.module.css";
 import { useCalendarDensity } from "./useCalendarDensity.js";
 import { formatWeekday } from "./weekday.js";
@@ -167,7 +167,7 @@ export function WeekGrid({
 
   const [displayedMonth, setDisplayedMonth] = useState<CalendarDate>(startOfMonth(initialMonth));
 
-  // Niveau d'affichage : "week" = grille de semaines, "month" = MonthCalendar drill-up.
+  // Niveau d'affichage : "week" = grille de semaines, "month" = MonthGrid drill-up.
   const [drillLevel, setDrillLevel] = useState<"week" | "month">("week");
 
   // État interne pour le mode non contrôlé
@@ -250,7 +250,7 @@ export function WeekGrid({
   // En mode drill-up : afficher le sélecteur de mois.
   if (drillLevel === "month") {
     return (
-      <MonthCalendar
+      <MonthGrid
         defaultValue={displayedMonth}
         isDisabled={isDisabled}
         className={className}
@@ -573,7 +573,7 @@ export function DualWeekGrid({
   // Le panel droit affiche toujours le mois suivant le panel gauche.
   const rightMonth = leftMonth.add({ months: 1 });
 
-  // Niveau d'affichage : "week" = grilles de semaines, "month" = MonthCalendar drill-up (simple).
+  // Niveau d'affichage : "week" = grilles de semaines, "month" = MonthGrid drill-up (simple).
   const [drillLevel, setDrillLevel] = useState<"week" | "month">("week");
   // Panel ayant déclenché le drill-up : détermine quel panel est mis à jour au retour.
   const [drilledPanel, setDrilledPanel] = useState<"left" | "right">("left");
@@ -642,7 +642,7 @@ export function DualWeekGrid({
   if (drillLevel === "month") {
     const pivotMonth = drilledPanel === "right" ? rightMonth : leftMonth;
     return (
-      <MonthCalendar
+      <MonthGrid
         defaultValue={pivotMonth}
         isDisabled={isDisabled}
         className={className}

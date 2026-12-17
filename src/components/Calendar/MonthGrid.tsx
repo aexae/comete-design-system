@@ -1,16 +1,16 @@
-// MonthCalendar — Comète Design System
+// MonthGrid — Comète Design System
 import { useState, type CSSProperties } from "react";
 import { CalendarDate, today, getLocalTimeZone } from "@internationalized/date";
 import { CalendarCell } from "./CalendarCell.js";
 import { MainHeader } from "./MainHeader.js";
-import { YearCalendar } from "./YearCalendar.js";
-import styles from "./MonthCalendar.module.css";
+import { YearGrid } from "./YearGrid.js";
+import styles from "./MonthGrid.module.css";
 import calStyles from "./Calendar.module.css";
 
 // -----------------------------------------------------------------------
 // Types publics
 
-export interface MonthCalendarProps {
+export interface MonthGridProps {
   /**
    * Mois sélectionné — représenté par un CalendarDate quelconque du mois
    * (seuls year et month sont utilisés).
@@ -49,7 +49,7 @@ export function getMonthLabels(locale: string): string[] {
 // Composant
 
 /**
- * MonthCalendar — Comète Design System
+ * MonthGrid — Comète Design System
  *
  * Sélecteur de mois : grille 3 × 4 affichant les 12 mois de l'année.
  * Navigation par année (boutons précédent / suivant).
@@ -58,7 +58,7 @@ export function getMonthLabels(locale: string): string[] {
  * ```tsx
  * import { CalendarDate } from "@internationalized/date";
  *
- * <MonthCalendar
+ * <MonthGrid
  *   defaultValue={new CalendarDate(2026, 3, 1)}
  *   onChange={(date) => console.log(date.year, date.month)}
  * />
@@ -70,14 +70,14 @@ export function getMonthLabels(locale: string): string[] {
  * @param locale       - Locale BCP 47 pour les noms de mois
  * @param isDisabled   - Désactive le composant
  */
-export function MonthCalendar({
+export function MonthGrid({
   value,
   defaultValue,
   onChange,
   locale = "fr-FR",
   isDisabled = false,
   className,
-}: MonthCalendarProps) {
+}: MonthGridProps) {
   const todayDate = today(getLocalTimeZone());
   const initialYear = (value ?? defaultValue)?.year ?? todayDate.year;
 
@@ -118,7 +118,7 @@ export function MonthCalendar({
   // En mode drill-up : afficher le sélecteur d'année à la place de la grille de mois.
   if (drillLevel === "year") {
     return (
-      <YearCalendar
+      <YearGrid
         defaultValue={new CalendarDate(displayYear, 1, 1)}
         isDisabled={isDisabled}
         className={className}
