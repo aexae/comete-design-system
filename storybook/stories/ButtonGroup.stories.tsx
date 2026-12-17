@@ -60,7 +60,7 @@ const meta = {
               best={[
                 "Hiérarchie : action principale en `contained` `brand` à droite, secondaire en `outlined` neutre, tertiaire en `subtle` neutre à gauche.",
                 "Une seule action principale par groupe. Fournir un `aria-label` décrivant le groupe.",
-                "`layout=\"column\"` empile les boutons sur toute la largeur, sous `tablet` ou dans un panneau étroit. L'action principale, dernière dans l'ordre, est alors en bas.",
+                "`layout=\"column\"` empile les boutons sur toute la largeur, sous `tablet` ou dans un panneau étroit. Les boutons s'écrivent comme en rangée, action principale en dernier : le groupe la remonte en haut, dans l'ordre du DOM comme à l'écran.",
               ]}
               accessibility={[
                 "Fournir un `aria-label` décrivant le groupe d'actions.",
@@ -128,7 +128,10 @@ export const FourButtons: Story = {
   ),
 };
 
-/** Boutons empilés pleine largeur, pour un écran sous `tablet` ou un panneau étroit. */
+/**
+ * Boutons empilés pleine largeur, pour un écran sous `tablet` ou un panneau étroit. Ils s'écrivent
+ * comme en rangée, action principale en dernier : le groupe la remonte en haut.
+ */
 export const Column: Story = {
   parameters: { design: { type: "figma", url: figmaUrl("21999:233") } },
   render: () => (

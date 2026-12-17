@@ -112,9 +112,22 @@ describe("ButtonGroup", () => {
       expect(group).toHaveClass("group", "column");
     });
 
-    it("should keep the DOM order when layout is column", () => {
+    it("should put the main action first in the DOM when layout is column", () => {
       render(
         <ButtonGroup layout="column">
+          <Button>Annuler</Button>
+          <Button color="brand">Confirmer</Button>
+        </ButtonGroup>
+      );
+      expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual([
+        "Confirmer",
+        "Annuler",
+      ]);
+    });
+
+    it("should keep the written order when layout is inline", () => {
+      render(
+        <ButtonGroup>
           <Button>Annuler</Button>
           <Button color="brand">Confirmer</Button>
         </ButtonGroup>

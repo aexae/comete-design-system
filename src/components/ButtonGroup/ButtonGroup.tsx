@@ -1,5 +1,5 @@
 // ButtonGroup — Comète Design System
-import type { ReactElement, ReactNode } from "react";
+import { Children, type ReactElement, type ReactNode } from "react";
 import styles from "./ButtonGroup.module.css";
 
 // -----------------------------------------------------------------------
@@ -18,8 +18,9 @@ export interface ButtonGroupProps {
   children: ReactNode;
   /**
    * Disposition des boutons. `column` les empile sur toute la largeur, pour un écran étroit
-   * (sous `tablet`) ou un panneau. L'ordre du DOM ne change pas : l'action principale, placée
-   * en dernier, se retrouve en bas.
+   * (sous `tablet`) ou un panneau. Les boutons s'écrivent dans le même ordre pour les deux
+   * dispositions, action principale en dernier : en `column`, le groupe les inverse pour la mettre
+   * en haut. L'ordre du DOM suit celui de l'écran, la tabulation part donc de l'action principale.
    * @default "inline"
    */
   layout?: ButtonGroupLayout;
@@ -41,8 +42,9 @@ export interface ButtonGroupProps {
  * Pour un choix segmenté, utiliser ToggleButtonGroup. Pour une longue liste d’actions, utiliser
  * Menu.
  *
- * Hiérarchie : action principale en `contained` `brand` à droite, secondaire en `outlined`
- * neutre, tertiaire en `subtle` neutre.
+ * Hiérarchie : action principale en `contained` `brand` à droite (en haut en `column`),
+ * secondaire en `outlined` neutre, tertiaire en `subtle` neutre. Les boutons s'écrivent action
+ * principale en dernier, quelle que soit la disposition.
  *
  * ```tsx
  * <ButtonGroup aria-label="Actions">
@@ -75,7 +77,7 @@ export function ButtonGroup({
         .join(" ")}
       style={style}
     >
-      {children}
+      {layout === "column" ? Children.toArray(children).reverse() : children}
     </div>
   );
 }
