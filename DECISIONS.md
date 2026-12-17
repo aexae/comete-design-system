@@ -18,6 +18,21 @@
   et ❖ PageToolbar (champ de recherche imbriqué sur `DEPRECATED-text-field/*`, écarts du
   2026-11-20 dans le TODO des tokens). Illustration et QuickActionsMenu n'ont pas de page `❖`.
 
+## 2026-12-17 : passage à pnpm 12.29.0
+
+- **Jeton GitHub Packages hors du dépôt** : pnpm 12 n'expand plus les variables d'environnement
+  dans les identifiants d'un `.npmrc` de dépôt (la ligne est ignorée, l'installation échoue en
+  401). Le `.npmrc` du dépôt ne garde que le registre `@aexae`. Le jeton va dans le `.npmrc`
+  utilisateur (`//npm.pkg.github.com/:_authToken=${NPM_AUTH_TOKEN}`), et la CI l'y écrit dans une
+  étape dédiée avant chaque installation.
+- **Storybook dépend du DS en `workspace:*`** au lieu de `file:..` : pnpm 12 ne sait pas écrire
+  l'entrée `file:..` dans le lockfile (« Empty path after `file:` scheme »). Storybook importe déjà
+  le DS par alias vers `src/`, la dépendance ne sert qu'à tirer ses dépendances. Le lien remplace
+  la copie, ce qui supprime aussi les copies périmées après une modification du DS.
+- **Lockfile régénéré** : l'ancien étant illisible par pnpm 12, les versions ont été résolues à
+  nouveau dans les plages déclarées (`react-aria-components` 1.23.0, Storybook 10.6.10, Vite
+  8.4.4…). Build, tests unitaires et tests de stories verts.
+
 ## 2026-12-17 : QuickActionsMenu sans page Figma, page ❖ Illustration
 
 - **QuickActionsMenu** (Axel) : sous-composant, utilisé seulement par le bouton d'action de la
