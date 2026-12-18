@@ -276,6 +276,11 @@ describe("Calendar jour courant", () => {
     expect(marked).toHaveLength(1);
   });
 
+  it("should label the week number column SEM. when rendering a WeekCalendar", () => {
+    const { container } = render(<WeekCalendar aria-label="Semaine" />);
+    expect(container.querySelector(".weekHeaderNum")).toHaveTextContent("SEM.");
+  });
+
   it("should color the indicator by cell state when styled", () => {
     const css = readFileSync("src/components/Calendar/CalendarCell.module.css", "utf8");
     expect(css).toMatch(/var\(--calendar-today-color-indicator\)/);

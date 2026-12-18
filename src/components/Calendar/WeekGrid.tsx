@@ -389,7 +389,7 @@ function WeekPanel({
     <>
       {/* En-têtes des colonnes */}
       <div className={styles.weekHeaderRow} aria-hidden="true">
-        <span className={styles.weekHeaderNum}>S</span>
+        <span className={styles.weekHeaderNum}>SEM.</span>
         {/* NOTE: spacer pour aligner avec la colonne divider des lignes de données */}
         <span aria-hidden="true" />
         {dayLabels.map((label, i) => (
