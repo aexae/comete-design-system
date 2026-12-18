@@ -9,6 +9,19 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.276)
+
+- **Tokens 0.94.0** (peer `>=0.94.0`) : la famille `--calendar-time-option-*` disparaît (8 tokens).
+  Une surcharge locale de ces variables n'a plus d'effet. Le retrait de la liste horaire passe par
+  `--calendar-time-spacing-padding-x` et `--calendar-time-spacing-padding-y`.
+
+### Modifié (alpha.276)
+
+- **TimeList** : chaque créneau prend le rendu d'un élément de `List` (hauteur, retrait, typographie,
+  survol, sélection en fond clair et texte bleu, sans arrondi), comme la liste refaite dans Figma
+  avec ❖ List. La hauteur reste plafonnée par `--calendar-time-size-max-height`.
+- **WeekCalendar** : l'en-tête de la colonne des numéros de semaine devient « SEM. », comme Figma.
+
 ### Corrigé (alpha.275)
 
 - **Calendar, date du jour choisie** : son numéro reste clair sur la pastille du jour courant, dans

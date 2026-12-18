@@ -17,30 +17,30 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: var(--space050);
+  padding: var(--calendar-time-spacing-padding-y) var(--calendar-time-spacing-padding-x);
 }
 
-/* Option individuelle */
+/* Option individuelle : même rendu qu'un ListItem de List (hauteur, retrait,
+   typographie, couleurs de survol et de sélection), sans arrondi. */
 .timeOption {
   display: flex;
   box-sizing: border-box;
   outline: none;
   align-items: center;
-  min-height: var(--calendar-time-option-size-min-height);
-  padding-inline: var(--calendar-time-option-spacing-padding-x);
-  padding-block: var(--calendar-time-option-spacing-padding-y);
+  min-height: var(--size500);
+  padding: var(--space125) var(--space200);
   border: none;
   background: transparent;
   cursor: pointer;
   width: 100%;
   text-align: start;
+  transition: background-color var(--duration-fast) var(--easing-default);
 
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-ui-xs);
+  font-size: var(--font-size-ui-s);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-ui-xs);
-  color: var(--calendar-time-option-color-text-default);
-  border-radius: var(--calendar-time-option-radius);
+  line-height: var(--line-height-ui-s);
+  color: var(--text-neutral-boldest-default);
 }
 
 .timeOption[data-focus-visible] {
@@ -48,18 +48,25 @@
   outline-offset: calc(-1 * var(--border-width-focused));
 }
 
-.timeOption[data-hovered]:not([data-disabled]) {
-  background-color: var(--calendar-cell-color-background-hovered);
+.timeOption[data-hovered]:not([data-selected], [data-disabled]) {
+  background-color: var(--background-neutral-subtle-hovered);
+}
+
+.timeOption[data-pressed]:not([data-selected], [data-disabled]) {
+  background-color: var(--background-neutral-subtle-pressed);
 }
 
 .timeOption[data-selected] {
-  background-color: var(--calendar-time-option-color-background-selected);
-  color: var(--calendar-time-option-color-text-selected);
-  font-weight: var(--font-weight-medium);
+  background-color: var(--background-selected-subtle-default);
+  color: var(--text-selected-default);
 }
 
 .timeOption[data-selected][data-hovered]:not([data-disabled]) {
-  background-color: var(--calendar-time-option-color-background-selected-hovered);
+  background-color: var(--background-selected-subtle-hovered);
+}
+
+.timeOption[data-selected][data-pressed]:not([data-disabled]) {
+  background-color: var(--background-selected-subtle-pressed);
 }
 
 .list[data-disabled] {
@@ -68,4 +75,10 @@
 
 .timeOption[data-disabled] {
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeOption {
+    transition: none;
+  }
 }

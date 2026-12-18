@@ -2,6 +2,19 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Calendar prêt pour le développement, derniers écarts (alpha.276)
+
+- **TimeList** (Axel) : Figma refait la liste horaire avec ❖ List. Le code suit : rendu d'un élément
+  de `List`, famille `calendar.time.option.*` supprimée (tokens 0.94.0, option « Nettoyer »), retrait
+  de la liste en `calendar.time.spacing.padding-x/-y`. Hauteur plafonnée à 240 px comme le code.
+- **Colonne des semaines** (Axel) : « SEM. » dans le code et dans Figma, à la place de `S` et `WEEK`.
+- **Grille des années** (Axel) : paginée par 20 comme le code. Figma retire l'ascenseur, aligne les
+  pages sur le code (2020–2039) et le titre n'a plus de flèche, il n'est pas cliquable.
+- Figma complété sans arbitrage : `panels=2` pour ❖ WeekCalendar et ❖ YearCalendar, chevrons des
+  doubles grilles comme le code (pas de « suivant » à gauche ni de « précédent » à droite),
+  propriété `density` sur `<CalendarCell>` et les cinq sets (touch = `calendar/cell/size/touch`),
+  ❖ FocusRing relié aux rayons `radius*` au lieu des `DEPRECATED-focus-ring/radius/*`.
+
 ## 2026-12-18 : Calendar, numéro clair sur la pastille du jour choisi (alpha.275)
 
 - **Décision** (Axel, option C de la frame de démonstration Figma) : pastille
