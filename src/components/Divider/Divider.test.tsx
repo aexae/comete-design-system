@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { Divider } from "./Divider";
@@ -44,5 +45,12 @@ describe("Divider", () => {
     const sep = getByRole("separator");
     expect(sep.className).toContain("bold");
     expect(sep.className).not.toContain("subtle");
+  });
+
+  it("should read only the divider tokens when styled", () => {
+    const css = readFileSync("src/components/Divider/Divider.module.css", "utf8");
+    const vars = [...css.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]);
+    expect(vars.length).toBeGreaterThan(0);
+    expect(vars.every((v) => v?.startsWith("--divider-"))).toBe(true);
   });
 });

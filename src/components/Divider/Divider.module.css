@@ -1,7 +1,6 @@
 /* ==========================================================================
    Divider — Comète Design System
-   Séparateur visuel horizontal ou vertical.
-   Aucune valeur hardcodée : tokens uniquement.
+   Trait horizontal ou vertical. Tokens de la famille divider.
    ========================================================================== */
 
 .divider {
@@ -11,28 +10,26 @@
   flex-shrink: 0;
 }
 
-/* --- Appearances --- */
+/* --- Apparences --- */
 
 .subtle {
-  background-color: var(--border-neutral-subtlest);
+  background-color: var(--divider-color-subtle);
 }
 
 .bold {
-  background-color: var(--border-neutral-bold);
+  background-color: var(--divider-color-bold);
 }
 
-/* Horizontal : ligne 1px sur toute la largeur disponible,
-   avec espacement vertical de 4px de part et d'autre (spec Figma). */
+/* Horizontal : trait sur toute la largeur disponible, marge au-dessus et au-dessous. */
 .horizontal {
-  block-size: var(--size0125);
-  /* inline-size: 100%; */
-  margin-block: var(--size050);
+  block-size: var(--divider-size-thickness);
+  margin-block: var(--divider-spacing-margin);
 }
 
-/* Vertical : ligne 1px sur toute la hauteur disponible,
-   avec espacement horizontal de 4px de part et d'autre (spec Figma). */
+/* Vertical : trait sur la hauteur que lui donne son conteneur (flex ou grid), marge à gauche et à
+   droite. */
 .vertical {
-  inline-size: var(--size0125);
-  /* block-size: 100%; */
-  margin-inline: var(--size050);
+  inline-size: var(--divider-size-thickness);
+  align-self: stretch;
+  margin-inline: var(--divider-spacing-margin);
 }

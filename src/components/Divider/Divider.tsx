@@ -27,9 +27,9 @@ export interface DividerProps {
 /**
  * Divider — Comète Design System
  *
- * Trait qui sépare deux groupes de contenu, horizontal ou vertical, sans ajouter de poids. Pas
- * pour encadrer un bloc : utiliser Card. Pas d’empilement de traits pour créer de l’espace :
- * utiliser Stack.
+ * Divider sépare deux groupes de contenu par un trait horizontal ou vertical.
+ *
+ * Pour encadrer un bloc, utiliser Card. Pour espacer des éléments sans trait, utiliser Stack.
  *
  * ```tsx
  * import { Divider } from "@aexae/comete-design-system";
@@ -40,6 +40,8 @@ export interface DividerProps {
  * // Vertical — dans un conteneur flex/grid avec hauteur définie
  * <Divider orientation="vertical" />
  * ```
+ *
+ * @keywords séparateur, separator, trait, filet, ligne, hr, rule, délimiter
  */
 export function Divider({
   orientation = "horizontal",

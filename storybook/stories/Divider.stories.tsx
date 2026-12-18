@@ -18,25 +18,31 @@ const meta = {
     docs: {
       description: {
         component:
-          "Trait qui sépare deux groupes de contenu, horizontal ou vertical, sans ajouter de poids. Pas pour encadrer un bloc : utiliser Card. Pas d’empilement de traits pour créer de l’espace : utiliser Stack.",
+          "Divider sépare deux groupes de contenu par un trait horizontal ou vertical.\n\nPour encadrer un bloc, utiliser Card. Pour espacer des éléments sans trait, utiliser Stack.",
       },
       page: () => (
         <DocsTabsPage
           guidelines={
             <GuidelinesFlat
               when={[
-                "Séparer visuellement deux groupes de contenu (sections d'une liste, blocs d'un formulaire).",
-                "orientation horizontal (entre blocs empilés) ou vertical (entre éléments d'une ligne).",
+                "`subtle` (par défaut) entre les éléments d’une liste, d’un menu, d’un panneau.",
+                "`bold` entre deux grandes sections d’une page.",
+                "`horizontal` entre des blocs empilés, `vertical` entre des éléments d’une même ligne, comme une barre d’outils.",
               ]}
-              avoid={["Encadrer un bloc → une bordure (Card)."]}
+              avoid={[
+                "Encadrer un bloc → Card.",
+                "Espacer des éléments sans trait → Stack ou Cluster, avec leur `gap`.",
+                "Structurer une page en parties → Heading.",
+              ]}
               best={[
-                "Utiliser avec parcimonie ; préférer l'espacement quand une séparation implicite suffit.",
-                "orientation cohérente avec la direction du contenu voisin.",
-                "Créer de l'espace : utiliser le `gap` d'un Stack/Cluster plutôt qu'un Divider.",
+                "Préférer l’espacement quand il suffit : trop de traits alourdissent l’interface.",
+                "Orienter le trait comme le contenu voisin.",
+                "Ne pas empiler deux Divider : pour plus d’espace, augmenter le `gap` du conteneur.",
               ]}
               accessibility={[
-                'Décoratif par défaut (aria-hidden) ; un séparateur porteur de sens prend role="separator".',
-                "Ne pas remplacer une structure de titres par des dividers.",
+                'Le Divider porte role="separator" : les lecteurs d’écran l’annoncent comme un séparateur.',
+                "`aria-orientation` suit la prop `orientation`, posé tout seul pour un Divider vertical.",
+                "Il ne remplace pas les titres : la structure d’une page passe par Heading.",
               ]}
             />
           }
@@ -50,11 +56,20 @@ const meta = {
     orientation: {
       control: "inline-radio",
       options: ["horizontal", "vertical"],
+      description: "Orientation du trait.",
+      table: { defaultValue: { summary: "horizontal" } },
+    },
+    appearance: {
+      control: "inline-radio",
+      options: ["subtle", "bold"],
+      description: "`subtle` entre éléments d’un même groupe, `bold` entre grandes sections.",
+      table: { defaultValue: { summary: "subtle" } },
     },
     className: { control: "text" },
   },
   args: {
     orientation: "horizontal",
+    appearance: "subtle",
   },
 } satisfies Meta<typeof Divider>;
 
@@ -74,7 +89,7 @@ export const Horizontal: Story = {
   ),
 };
 
-/** Séparateur vertical — doit être placé dans un conteneur avec une hauteur définie. */
+/** Séparateur vertical, placé dans un conteneur flex ou grid qui lui donne sa hauteur. */
 export const Vertical: Story = {
   args: { orientation: "vertical" },
   parameters: { design: { type: "figma", url: figmaUrl("197:962") } },
@@ -86,6 +101,17 @@ export const Vertical: Story = {
         blockSize: "60px",
       }}
     >
+      <Divider {...args} />
+    </div>
+  ),
+};
+
+/** Apparence bold, pour une séparation plus marquée. */
+export const Bold: Story = {
+  args: { appearance: "bold" },
+  parameters: { design: { type: "figma", url: figmaUrl("22859:809") } },
+  render: (args) => (
+    <div style={{ inlineSize: "240px" }}>
       <Divider {...args} />
     </div>
   ),
