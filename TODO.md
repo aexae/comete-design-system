@@ -1,5 +1,18 @@
 # TODO
 
+- **Figma, variables Atlassian encore liées (2026-12-18)** : le fichier du DS lie encore des
+  couleurs à des variables de la bibliothèque Atlassian (syntaxe de code `token('…')`), héritées du
+  modèle de départ. `elevation/surface/default` est corrigée (252 liaisons sur 71 pages, reliées à
+  `surface/default`). Restent notamment `color/border/default` (environ 370 liaisons, dont 142
+  dans ❖ TableTree et 95 dans ◆ Variables), `color/text/subtlest` (environ 120, dont 42 dans
+  ❖ Logo), `color/text/default` (20, surtout 🔒 Internal Parts), `color/border/accent/purple`
+  (cadres de spécification), `elevation/surface/sunken/default` (◆ Slot), `color/border/focused`
+  (❖ Tabs), et quelques fonds `color/background/*` (❖ Tooltip, ◆ Browser and devices previews,
+  🔒 Internal Parts). Effets : couleur et mode sombre qui ne suivent pas les tokens Comète,
+  dépendance à une bibliothèque externe, code inspecté en `token('…')`. À relier aux variables
+  `semantics` équivalentes, table de correspondance à valider. La variable `icon/neutral/bold` est
+  aussi importée d'une autre bibliothèque Comète au lieu de la locale (❖ Select, ❖ Table,
+  ❖ TimePicker, ❖ PageBar, ❖ PageToolbar, ❖ TextField).
 - **pnpm 12 (2026-12-17)** :
   - `Dockerfile.dev` n'a aucun accès au registre `@aexae` (ni `.npmrc` ni jeton copiés) : l'image
     ne peut pas s'installer. Passer le jeton en secret de build (`--mount=type=secret`), jamais en
