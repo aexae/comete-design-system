@@ -9,7 +9,7 @@ entre versions alpha.
 
 ## [Unreleased]
 
-### Modifié (alpha.277)
+### Modifié (alpha.279)
 
 - **Storybook** : RangeCalendar, WeekCalendar, MonthCalendar, YearCalendar et TimeList passent sous
   `Components/Calendar`, comme sur la page Figma ❖ Calendar. Les identifiants de stories changent

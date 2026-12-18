@@ -24,7 +24,7 @@
 - **Accessibilité** : description et erreur hors du `<label>`, reliées par `aria-describedby`.
   `label` accepte un `ReactNode` pour un lien vers des conditions.
 
-## 2026-12-18 : Calendar, structure Figma alignée sur le code (alpha.277)
+## 2026-12-18 : Calendar, structure Figma alignée sur le code (alpha.279)
 
 - **Décision** (Axel) : les parts Figma du Calendar prennent les noms du code (`<WeekdayHeader>`,
   `<DateRow>`, `<WeekRow>`, `<MonthRow>`, `<YearRow>`, `<MonthGrid>`, `<YearGrid>`,
