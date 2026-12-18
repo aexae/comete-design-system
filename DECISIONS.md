@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : fond des sections de page Figma sur surface/default
+
+- **Décision** (Axel) : les sections des pages Figma (Guidance, Parts, Components, Stickers, du
+  gabarit ❖ _Template et de toutes les pages qui en sont issues) prennent `surface/default` de la
+  collection `semantics`, et non plus `elevation/surface/default` de la bibliothèque Atlassian.
+- **Raison** : la variable Atlassian ne suit ni les tokens Comète ni leur mode sombre, crée une
+  dépendance externe et donne `token('elevation.surface')` à l'inspection au lieu de
+  `var(--surface-default)`. 252 liaisons reliées sur 71 pages, aucune dans une instance. Les autres
+  variables Atlassian restantes sont listées dans TODO.md.
+
 ## 2026-12-18 : Publication, jeton commun à setup-node et pnpm (alpha.278)
 
 - **Décision** : `NODE_AUTH_TOKEN` et `NPM_AUTH_TOKEN` posés au niveau du job `Publish`, tous deux
