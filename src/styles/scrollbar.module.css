@@ -225,10 +225,11 @@
  * LONGUEUR DU FONDU : --space250, et non --space125. Ce n'est pas la
  * profondeur du gris qui faisait « barre », c'est sa pente : la même encre
  * étalée sur 20px au lieu de 10 se lit comme une ombre. Le masque reste plus
- * long (--space300) que l'ombre, sinon il ne la couvrirait plus en bout de
- * course et elle resterait imprimée au repos. Il reste 4px de marge : le
- * résidu calculé au pire point est de 3 niveaux RVB, hors de portée de
- * l'œil. Allonger encore le fondu suppose d'allonger le masque d'autant.
+ * long (--space300) que l'ombre, et OPAQUE sur 85 % de sa hauteur, donc sur
+ * toute celle de l'ombre : au repos, rien ne transparaît. Opaque sur 30 %
+ * seulement, il laissait une trace floue visible sous l'en-tête et au-dessus
+ * du pied de la SideNav (relevé le 2026-12-18). Allonger le fondu suppose
+ * d'allonger le masque d'autant.
  *
  * Pas de plancher WCAG 1.4.11 ici : l'ombre ne porte aucune information à
  * elle seule, elle redouble le pouce, qui tient 3:1.
@@ -242,9 +243,9 @@
   );
 
   background:
-    linear-gradient(var(--scroll-shadow-surface, var(--surface-default)) 30%, transparent) center
+    linear-gradient(var(--scroll-shadow-surface, var(--surface-default)) 85%, transparent) center
       top,
-    linear-gradient(transparent, var(--scroll-shadow-surface, var(--surface-default)) 70%) center
+    linear-gradient(transparent, var(--scroll-shadow-surface, var(--surface-default)) 15%) center
       bottom,
     radial-gradient(farthest-side at 50% 0, var(--_scroll-shadow-ink), transparent) center top,
     radial-gradient(farthest-side at 50% 100%, var(--_scroll-shadow-ink), transparent) center bottom;
