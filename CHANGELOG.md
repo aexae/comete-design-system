@@ -9,6 +9,16 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.280)
+
+- **Divider** : lit sa famille de tokens (`--divider-color-subtle`, `--divider-color-bold`,
+  `--divider-size-thickness`, `--divider-spacing-margin`, tokens 0.97.0, peer `>=0.97.0`). Rendu
+  inchangé. Un Divider vertical prend la hauteur de son conteneur flex ou grid (`align-self:
+stretch`), il restait à hauteur nulle dans un conteneur aligné au centre.
+- **Divider, docs** : description au format du 2026-12-13 (`@keywords`), guidelines réécrites
+  (l’accessibilité annonçait à tort un trait décoratif masqué, il porte `role="separator"`), story
+  `Bold` et contrôle `appearance`.
+
 ### Modifié (alpha.279)
 
 - **Storybook** : RangeCalendar, WeekCalendar, MonthCalendar, YearCalendar et TimeList passent sous

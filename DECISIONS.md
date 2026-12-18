@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Divider, famille de tokens et alignement Figma (alpha.280)
+
+- **Décision** (Axel) : famille `divider.*` créée (tokens 0.97.0) pour que la page ❖ Divider puisse
+  passer « Ready for dev ».
+- **Décision** (Axel, le code fait foi) : deux apparences, `subtle` par défaut et `bold`. Le ❖ Divider
+  Figma prend les propriétés `orientation` (au lieu de `state`) et `appearance`. Ses instances passent
+  en `subtle`, comme le code par défaut (elles affichaient le trait `bold`).
+- Un Divider vertical s’étire sur la hauteur de son conteneur (`align-self: stretch`) : sans hauteur
+  explicite, il restait invisible dans un conteneur aligné au centre. Aucun usage vertical dans le DS.
+
 ## 2026-12-18 : variables Atlassian du fichier Figma reliées aux variables Comète
 
 - **Décision** (Axel) : toutes les variables de la bibliothèque Atlassian liées dans le fichier du
