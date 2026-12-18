@@ -255,4 +255,25 @@ describe("Menu", () => {
     const trigger = screen.getByRole("menuitem", { name: "Plus" });
     expect(trigger.querySelector("svg")).toBeInTheDocument();
   });
+
+  // Sélection multiple ----------------------------------------------------
+
+  it("should render the Checkbox indicator in select-multiple mode", async () => {
+    const user = userEvent.setup();
+    render(
+      <MenuTrigger>
+        <AriaButton>Open Menu</AriaButton>
+        <MenuPopover>
+          <Menu mode="select-multiple" defaultSelectedKeys={new Set(["a"])}>
+            <MenuItem id="a">Actifs</MenuItem>
+            <MenuItem id="b">Archivés</MenuItem>
+          </Menu>
+        </MenuPopover>
+      </MenuTrigger>
+    );
+    await user.click(screen.getByRole("button", { name: "Open Menu" }));
+    const items = screen.getAllByRole("menuitemcheckbox");
+    expect(items[0]?.querySelector("[data-appearance='checked']")).toBeInTheDocument();
+    expect(items[1]?.querySelector("[data-appearance='unchecked']")).toBeInTheDocument();
+  });
 });

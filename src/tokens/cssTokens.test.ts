@@ -24,7 +24,6 @@ const RUNTIME_PROPERTIES: Record<string, string> = {
   "--sidenav-section-heading-size": "posée par SideNav.tsx",
   "--sidenav-section-heading-line": "surcharge consommateur (SideNav)",
   "--popup-padding": "surcharge consommateur (Popup, SideNav)",
-  "--checkbox-surface": "surcharge consommateur (Checkbox)",
 };
 
 const isPrivate = (name: string) => name.startsWith("--_");

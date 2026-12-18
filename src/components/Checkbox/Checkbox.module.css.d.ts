@@ -1,14 +1,18 @@
 declare const styles: {
   readonly "checkbox": string;
+  readonly "compact": string;
+  readonly "default": string;
   readonly "description": string;
   readonly "group": string;
-  readonly "iconWrapper": string;
-  readonly "indicator": string;
-  readonly "innerMark": string;
+  readonly "groupDescription": string;
+  readonly "groupLabel": string;
+  readonly "horizontal": string;
+  readonly "items": string;
   readonly "label": string;
-  readonly "labelGroup": string;
-  readonly "labelRow": string;
+  readonly "message": string;
   readonly "required": string;
+  readonly "root": string;
+  readonly "touch": string;
 };
 export = styles;
 

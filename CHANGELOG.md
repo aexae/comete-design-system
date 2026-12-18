@@ -9,6 +9,33 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.277)
+
+- **Checkbox, `--checkbox-surface` retirée** : la surcharge ad hoc du fond de la case disparaît au
+  profit de la famille de tokens `--checkbox-*` (tokens 0.95.0).
+- **Checkbox, élément racine** : `className` et `style` se posent sur une enveloppe `div`, et non
+  plus sur le `<label>`. La description et le message d'erreur sont sortis du `<label>`.
+
+### Modifié (alpha.277)
+
+- **Checkbox refondue** (Figma du 2026-12-18, page ❖ Checkbox) :
+  - tokens de composant `--checkbox-*` (case, coche, halo, zone, espacements) ;
+  - case cochée sur la famille `selected`, en erreur pleine en `critical/bold` avec une coche
+    `icon.on-dark-surface`, contour `icon/neutral/*` à 3:1 au moins sur toutes les surfaces sombres ;
+  - halo rond au survol et au clic, coche et tiret en icônes `Check` et `Remove` (plus de SVG inline) ;
+  - typographie alignée sur Field (14/20, 16/24 en `touch`, sans interlettrage négatif).
+- **Checkbox, nouvelles props** : `density` (`compact`, `default`, `touch`, héritée de
+  `DensityProvider` ou du groupe), `errorMessage`, `label` et `description` en `ReactNode` (un lien
+  dans le libellé), rendu de `isReadOnly`.
+- **Checkbox, accessibilité** : la description et l'erreur sont reliées par `aria-describedby` et
+  sortent du nom accessible, l'astérisque est masqué au lecteur d'écran.
+- **CheckboxGroup** : `label` (légende), `description`, `errorMessage`, `orientation`
+  (`vertical`, `horizontal`), `density` transmise aux cases, `isRequired` avec astérisque,
+  espacements tokenisés. JSDoc selon la règle des descriptions.
+- **Menu `select-multiple`** : la case est celle de Checkbox (`CheckboxIndicator`), et non plus les
+  icônes `CheckBox` et `CheckBoxOutlineBlank`.
+- Tokens 0.95.0 (peer `>=0.95.0`).
+
 ### Changements cassants (BREAKING) (alpha.276)
 
 - **Tokens 0.94.0** (peer `>=0.94.0`) : la famille `--calendar-time-option-*` disparaît (8 tokens).

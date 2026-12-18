@@ -41,47 +41,30 @@
 
 ## Checkbox : audit code et Figma (2026-12-18)
 
-Rapport rendu dans la conversation, comparé à Atlassian, Material 3, Carbon, Polaris, Spectrum,
-Fluent 2, Primer, GOV.UK et Ant. Rien n'est corrigé, chaque point attend un arbitrage.
+Traité par la refonte (tokens 0.95.0, DS alpha.277) : contraste du contour et du halo en sombre,
+famille de tokens `checkbox` (Figma lie `checkbox/*`, plus de `DEPRECATED-*`), couleur cochée et
+invalide alignées Figma ↔ code, halo rond, variantes focus et disabled Figma refaites (opacité,
+`isDisabled` retiré), typo alignée sur Field, description et erreur hors du nom accessible,
+astérisque masqué, CheckboxGroup complet (légende, description, erreur, orientation, densité,
+tests, JSDoc), guidelines corrigées, `label` en `ReactNode`, densités, rendu lecture seule, une seule
+case partagée avec le Menu, plus de SVG inline ni de rayon en dur.
 
-- **Contraste en thème sombre (WCAG 1.4.11)** : le contour de la case non cochée
-  (`--background-neutral-bold-default`, #596b70) fait 3,01:1 sur `--surface-default`, mais 2,68:1
-  sur `--surface-raise-default` et 2,33:1 sur `--surface-overlay-default`. Une case dans une Card,
-  un Popover, un Drawer ou une ModalDialog passe sous 3:1.
-- **Halo de survol en thème sombre** : `--background-neutral-subtle-hovered` (#49585b) contre le
-  contour (#596b70) fait 1,33:1, la case non cochée semble disparaître au survol.
-- **Pas de tokens de composant** : aucune famille `checkbox` dans les tokens. Figma lie 12
-  variables `DEPRECATED-checkbox/*` et `DEPRECATED-background/disabled/default`. La page ne peut pas
-  être ✅. `--checkbox-surface` est une surcharge ad hoc (déclarée dans `RUNTIME_PROPERTIES`).
-- **Couleur cochée Figma ≠ code** : Figma `background/comete/primary/bold/*` (#2467d1), code
-  `--background-information-bold-*` (#0076d8, règle des indicateurs Radio et Checkbox).
-- **Invalide coché** : Figma garde la case bleue avec un contour rouge, le code la remplit en rouge.
-- **Survol** : Figma grise le carré, le code pose un halo rond de 32 px (style Material).
-- **Variantes focus Figma fausses** : `focus, indeterminate, isInvalid=false` est rouge,
-  `focus, checked` et `focus, indeterminate` invalides perdent le rouge, et seules les variantes
-  non cochées ont le `❖ FocusRing`.
-- **Disabled Figma** en gris déprécié au lieu de l'opacité (déjà noté pour Checkbox plus bas), et
-  propriété `isDisabled` redondante avec `state=disabled`.
-- **Typo Figma ≠ code** : label en `line-height/ui/s` (20 px) et `letter-spacing/normal` dans
-  Figma, `--line-height-ui-xs` (18 px) et `--letter-spacing-negative-tight` dans le code.
-- **Description dans le nom accessible (à confirmer par un test)** : label, astérisque et
-  description sont dans le même `<label>`. Le lecteur d'écran lit probablement « Label étoile
-  Description » comme nom, sans `aria-describedby`. L'astérisque n'est pas masqué (`aria-hidden`).
-- **CheckboxGroup trop pauvre** : ni label visible, ni description, ni message d'erreur, ni
-  orientation horizontale, ni espacement entre les cases (`.group` sans `gap`). Aucun test unitaire.
-  JSDoc hors règle des descriptions (pas « CheckboxGroup verbe… », pas de `@keywords`). Dans Figma,
-  c'est une frame, pas un composant.
-- **Guidelines fausses** : « `isInvalid` + message pour l'erreur » alors qu'aucune prop de message
-  n'existe sur Checkbox ni CheckboxGroup.
-- **Label en `string` seulement** : impossible d'y mettre un lien (« J'accepte les CGU »).
-- **Pas de densité** : case fixe 24 px, pas de `compact` ni de `touch` (48 px), alors que les
-  champs voisins suivent `DensityContext`.
-- **`isReadOnly`** transmis à React Aria sans rendu propre.
-- **Trois rendus de case dans le DS** : Checkbox (SVG inline), Menu `select-multiple` (icônes
-  `CheckBox` et `CheckBoxOutlineBlank`), Card en groupe (Checkbox React Aria sans indicateur).
-- **Valeurs en dur** : glyphes SVG inline (rayon 2,5, trait 2) et `FocusRing borderRadius={3}`.
-- **Pistes absentes, vues ailleurs** : révélation conditionnelle d'un champ (GOV.UK), option
-  exclusive « Aucun » (GOV.UK), groupe en tableau d'options (Ant, Polaris ChoiceList).
+Correction de l'audit : CheckboxGroup était déjà un composant dans Figma (5477:30465), pas une
+frame.
+
+Reste ouvert :
+
+- **Rouge plein sur calque sombre** : `critical/bold` (#e12121) fait 2,75:1 sur
+  `--surface-overlay-default` en sombre. Choix d'Axel (bold plutôt que boldest), à revoir si une
+  case invalide apparaît dans un Popover ou une ModalDialog sombre.
+- **Radio** : ses indicateurs sont encore en `information-bold`. À aligner sur la famille `selected`
+  (tokens `radio` à créer, avec accord).
+- **Field Figma** : le libellé est en Body/S/Medium (12 px) dans Figma, 14 px dans le code
+  (`--font-size-ui-xs`). La légende de CheckboxGroup suit le code.
+- **Card en groupe** : la Card sélectionnable embarque une Checkbox React Aria sans indicateur
+  visible. À vérifier si elle doit montrer `CheckboxIndicator`.
+- **Statut Figma** : la page ❖ Checkbox remplit les conditions du ✅ et de « Ready for dev » une
+  fois cette version publiée. Le statut Dev Mode se pose à la main.
 
 ## Drawer : page décalée à l'ouverture (2026-12-15, alpha.267)
 

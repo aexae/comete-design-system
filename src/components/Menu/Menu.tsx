@@ -25,6 +25,7 @@ import {
 import type { IconName } from "@aexae/comete-icons";
 import { Icon } from "../Icon/index.js";
 import { FocusRing } from "../FocusRing/index.js";
+import { CheckboxIndicator } from "../Checkbox/CheckboxIndicator.js";
 import { Popover } from "../Popover/index.js";
 import styles from "./Menu.module.css";
 
@@ -375,24 +376,18 @@ export function MenuItem({
         const isSelectable = selectionMode !== "none";
 
         // Selection indicator replaces elemBefore in selection modes
-        const resolvedElemBefore = isSelectable ? (
+        // Sélection multiple : même case que Checkbox (rendu unique, tokens --checkbox-*).
+        const resolvedElemBefore = !isSelectable ? (
+          elemBefore
+        ) : selectionMode === "multiple" ? (
+          <CheckboxIndicator appearance={isSelected ? "checked" : "unchecked"} density="default" />
+        ) : (
           <Icon
-            icon={
-              selectionMode === "multiple"
-                ? isSelected
-                  ? "CheckBox"
-                  : "CheckBoxOutlineBlank"
-                : isSelected
-                  ? "RadioButtonChecked"
-                  : "RadioButtonUnchecked"
-            }
+            icon={isSelected ? "RadioButtonChecked" : "RadioButtonUnchecked"}
             size={24}
             color={iconColor}
           />
-        ) : (
-          elemBefore
         );
-
         return (
           <>
             <span

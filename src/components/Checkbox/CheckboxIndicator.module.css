@@ -1,0 +1,142 @@
+/* ==========================================================================
+   CheckboxIndicator — Comète Design System
+   Case, coche ou tiret, halo de survol. 100 % tokens `--checkbox-*`.
+   Les couleurs passent par des variables locales (`--_border`, `--_fill`, `--_halo`,
+   `--_mark-color`) que les états redéfinissent : un seul jeu de règles de rendu.
+   ========================================================================== */
+
+.indicator {
+  --_border: var(--checkbox-box-color-border-default);
+  --_fill: var(--checkbox-box-color-background-selected-default);
+  --_mark-color: var(--checkbox-mark-color-default);
+  --_halo: transparent;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_target);
+  height: var(--_target);
+}
+
+/* ==========================================================================
+   Densités
+   ========================================================================== */
+
+.compact {
+  --_target: var(--checkbox-target-size-compact);
+  --_box: var(--checkbox-box-size-compact);
+  --_mark: var(--checkbox-mark-size-compact);
+  --_halo-size: var(--checkbox-halo-size-compact);
+}
+
+.default {
+  --_target: var(--checkbox-target-size-default);
+  --_box: var(--checkbox-box-size-default);
+  --_mark: var(--checkbox-mark-size-default);
+  --_halo-size: var(--checkbox-halo-size-default);
+}
+
+.touch {
+  --_target: var(--checkbox-target-size-touch);
+  --_box: var(--checkbox-box-size-touch);
+  --_mark: var(--checkbox-mark-size-touch);
+  --_halo-size: var(--checkbox-halo-size-touch);
+}
+
+/* ==========================================================================
+   Rendu
+   ========================================================================== */
+
+/* Halo rond centré sur la case. Il peut déborder de la zone (compact, default) sans changer
+   la mise en page. */
+.indicator::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--_halo-size);
+  height: var(--_halo-size);
+  border-radius: var(--radius-round);
+  background-color: var(--_halo);
+  translate: -50% -50%;
+  transition-property: background-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--easing-default);
+  pointer-events: none;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_box);
+  height: var(--_box);
+  border: var(--checkbox-box-border-width) solid var(--_border);
+  border-radius: var(--checkbox-box-radius);
+}
+
+/* Case pleine : le contour prend la couleur du fond pour garder la même taille. */
+.indicator:is([data-appearance="checked"], [data-appearance="indeterminate"]) .box {
+  border-color: var(--_fill);
+  background-color: var(--_fill);
+}
+
+.mark svg {
+  width: var(--_mark);
+  height: var(--_mark);
+  color: var(--_mark-color);
+}
+
+/* ==========================================================================
+   États (ordre : survol, clic, puis erreur et lecture seule qui l'emportent)
+   ========================================================================== */
+
+.indicator[data-hovered] {
+  --_border: var(--checkbox-box-color-border-hovered);
+  --_fill: var(--checkbox-box-color-background-selected-hovered);
+  --_halo: var(--checkbox-halo-color-hovered);
+}
+
+.indicator[data-hovered]:not([data-appearance="unchecked"]) {
+  --_halo: var(--checkbox-halo-color-selected-hovered);
+}
+
+.indicator[data-pressed] {
+  --_border: var(--checkbox-box-color-border-pressed);
+  --_fill: var(--checkbox-box-color-background-selected-pressed);
+  --_halo: var(--checkbox-halo-color-pressed);
+}
+
+.indicator[data-pressed]:not([data-appearance="unchecked"]) {
+  --_halo: var(--checkbox-halo-color-selected-pressed);
+}
+
+.indicator[data-invalid] {
+  --_border: var(--checkbox-box-color-border-invalid);
+  --_fill: var(--checkbox-box-color-background-invalid-default);
+  --_mark-color: var(--checkbox-mark-color-invalid);
+}
+
+.indicator[data-invalid][data-hovered] {
+  --_fill: var(--checkbox-box-color-background-invalid-hovered);
+  --_halo: var(--checkbox-halo-color-invalid-hovered);
+}
+
+.indicator[data-invalid][data-pressed] {
+  --_fill: var(--checkbox-box-color-background-invalid-pressed);
+  --_halo: var(--checkbox-halo-color-invalid-pressed);
+}
+
+.indicator[data-readonly] {
+  --_fill: var(--checkbox-box-color-background-readonly);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator::before {
+    transition: none;
+  }
+}

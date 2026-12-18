@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Groupe de cases à cocher pour choisir plusieurs options non exclusives, validées avec le formulaire. Pas pour un choix unique (RadioGroup) ni un filtre instantané toujours visible (ToggleButtonGroup).",
+          "CheckboxGroup fait choisir plusieurs options non exclusives, validées avec le formulaire.\n\nPour un choix unique, utiliser RadioGroup. Pour filtrer tout de suite une vue, utiliser ToggleButtonGroup.",
       },
       page: () => (
         <DocsTabsPage
@@ -27,39 +27,42 @@ const meta = {
             <GuidelinesFlat
               doExample={{
                 example: (
-                  <CheckboxGroup aria-label="Notifications">
-                    <Checkbox value="email" label="E-mails" />
+                  <CheckboxGroup label="Notifications">
+                    <Checkbox value="email" label="E-mail" />
                     <Checkbox value="sms" label="SMS" />
-                    <Checkbox value="push" label="Push" />
+                    <Checkbox value="push" label="Notification push" />
                   </CheckboxGroup>
                 ),
-                caption: "Plusieurs options non exclusives, validées avec le formulaire.",
+                caption: "Une légende qui pose la question, des options non exclusives.",
               }}
               dontExample={{
                 example: (
-                  <CheckboxGroup aria-label="Accepter">
+                  <CheckboxGroup label="Accepter">
                     <Checkbox value="yes" label="Oui" />
                     <Checkbox value="no" label="Non" />
                   </CheckboxGroup>
                 ),
-                caption: "Ne pas utiliser pour un choix mutuellement exclusif.",
+                caption: "Ne pas utiliser pour un choix exclusif : RadioGroup.",
               }}
               when={[
-                "Choisir plusieurs options non exclusives dans un formulaire (préférences, filtres soumis).",
+                "Choisir plusieurs options non exclusives dans un formulaire (préférences, canaux).",
                 "Quand la sélection est validée avec le reste du formulaire.",
               ]}
               avoid={[
                 "Un seul choix exclusif → RadioGroup.",
                 "Une case unique isolée → Checkbox.",
-                "Un filtrage instantané à choix multiples visible en permanence → ToggleButtonGroup (multiple).",
+                "Filtrer tout de suite une vue → ToggleButtonGroup.",
+                "Plus de 10 options → Select.",
               ]}
               best={[
-                "Fournir un label de groupe (`aria-label` ou label visible) ; `isRequired`/`isInvalid` au niveau du groupe.",
-                "Ordonner les options logiquement (fréquence, alpha) ; éviter les listes très longues (préférer un multi-select).",
+                "Toujours une légende (`label`), ou `aria-label` si la question est déjà écrite ailleurs.",
+                "`isInvalid` avec `errorMessage` : le message s’affiche sous les cases, en texte.",
+                'Cases en colonne par défaut. `orientation="horizontal"` pour 2 ou 3 options courtes.',
+                "`density` s’applique au groupe et à ses cases.",
               ]}
               accessibility={[
-                "Le groupe porte le label ; `isRequired`/`isInvalid` s'appliquent au groupe entier.",
-                "Chaque case a un libellé explicite ; l'erreur n'est pas signalée que par la couleur.",
+                "Le groupe est nommé par sa légende, la description et l’erreur lui sont reliées.",
+                "`isRequired` et `isInvalid` s’appliquent au groupe entier. L’astérisque est masqué au lecteur d’écran.",
               ]}
             />
           }
@@ -67,15 +70,22 @@ const meta = {
       ),
     },
     layout: "centered",
-    design: { type: "figma", url: figmaUrl("11:309") },
+    design: { type: "figma", url: figmaUrl("5477:30465") },
   },
   argTypes: {
+    label: { control: "text" },
+    description: { control: "text" },
+    errorMessage: { control: "text" },
+    orientation: { control: "inline-radio", options: ["vertical", "horizontal"] },
+    density: { control: "inline-radio", options: ["compact", "default", "touch"] },
     isDisabled: { control: "boolean" },
     isInvalid: { control: "boolean" },
     isRequired: { control: "boolean" },
   },
   args: {
-    "aria-label": "Préférences",
+    label: "Notifications",
+    description: "Choisissez les canaux de contact.",
+    errorMessage: "Choisissez au moins un canal.",
     onChange: fn(),
   },
 } satisfies Meta<typeof CheckboxGroup>;
@@ -87,6 +97,7 @@ type Story = StoryObj<typeof CheckboxGroup>;
 
 /** Groupe par défaut. */
 export const Default: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("5477:30466") } },
   render: (args) => (
     <CheckboxGroup {...args}>
       <Checkbox value="a" label="Option A" />
@@ -108,8 +119,9 @@ export const WithSelection: Story = {
   ),
 };
 
-/** Groupe invalide. */
+/** Groupe invalide, avec son message. */
 export const Invalid: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22797:3992") } },
   render: (args) => (
     <CheckboxGroup {...args} isInvalid>
       <Checkbox value="a" label="Option A" />
@@ -132,8 +144,8 @@ export const Disabled: Story = {
 function ControlledDemo() {
   const [value, setValue] = useState<string[]>(["a"]);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <CheckboxGroup aria-label="Préférences" value={value} onChange={setValue}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--space200)" }}>
+      <CheckboxGroup label="Préférences" value={value} onChange={setValue}>
         <Checkbox value="a" label="Option A" />
         <Checkbox value="b" label="Option B" />
         <Checkbox value="c" label="Option C" />
@@ -144,6 +156,31 @@ function ControlledDemo() {
     </div>
   );
 }
+
+/** Cases en ligne, pour 2 ou 3 options courtes. */
+export const Horizontal: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22797:4252") } },
+  args: { orientation: "horizontal" },
+  render: (args) => (
+    <CheckboxGroup {...args}>
+      <Checkbox value="email" label="E-mail" />
+      <Checkbox value="sms" label="SMS" />
+      <Checkbox value="push" label="Notification push" />
+    </CheckboxGroup>
+  ),
+};
+
+/** Densité touch, transmise aux cases. */
+export const Touch: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22797:4044") } },
+  args: { density: "touch" },
+  render: (args) => (
+    <CheckboxGroup {...args}>
+      <Checkbox value="email" label="E-mail" />
+      <Checkbox value="sms" label="SMS" />
+    </CheckboxGroup>
+  ),
+};
 
 export const Controlled: Story = {
   render: () => <ControlledDemo />,
