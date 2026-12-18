@@ -8,6 +8,7 @@ import { Calendar } from "./Calendar.js";
 import { RangeCalendar } from "../RangeCalendar/RangeCalendar.js";
 import { WeekCalendar } from "../WeekCalendar/WeekCalendar.js";
 import { TimeList } from "../TimeList/TimeList.js";
+import { CalendarCell } from "./CalendarCell.js";
 
 // NOTE: React Aria utilise la locale du navigateur (en-US dans jsdom) pour les labels
 // des boutons de navigation — on évite de dépendre de ces strings localisées.
@@ -251,5 +252,36 @@ describe("Calendar tokens", () => {
     expect(css).not.toMatch(/var\(--background-comete/);
     expect(css).not.toMatch(/var\(--text-inverted/);
     expect(css).not.toMatch(/:\s*\d+px/);
+  });
+});
+
+describe("Calendar jour courant", () => {
+  it("should draw a round indicator behind the number when the cell is today", () => {
+    const { container } = render(<CalendarCell isToday>18</CalendarCell>);
+    const cell = container.querySelector("[data-today]");
+    expect(cell?.firstElementChild).toHaveClass("todayIndicator");
+    expect(cell?.firstElementChild).toHaveAttribute("aria-hidden", "true");
+    expect(cell).toHaveTextContent("18");
+  });
+
+  it("should not draw the indicator when the cell is not today", () => {
+    const { container } = render(<CalendarCell>17</CalendarCell>);
+    expect(container.querySelector(".todayIndicator")).toBeNull();
+  });
+
+  it("should mark the current week number with the same indicator when the week is shown", () => {
+    render(<WeekCalendar aria-label="Semaine" />);
+    const rowheaders = screen.getAllByRole("rowheader");
+    const marked = rowheaders.filter((h) => h.querySelector(".todayIndicator"));
+    expect(marked).toHaveLength(1);
+  });
+
+  it("should color the indicator by cell state when styled", () => {
+    const css = readFileSync("src/components/Calendar/CalendarCell.module.css", "utf8");
+    expect(css).toMatch(/var\(--calendar-today-color-indicator\)/);
+    expect(css).toMatch(/var\(--calendar-today-color-indicator-selected\)/);
+    expect(css).toMatch(/var\(--calendar-today-color-indicator-range\)/);
+    // Le numéro du jour courant reste en graisse normale.
+    expect(css).not.toMatch(/font-weight-semibold/);
   });
 });

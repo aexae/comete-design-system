@@ -511,7 +511,8 @@ function WeekRow({
         className={styles.weekNumberCell}
         aria-label={`Semaine ${week.weekNumber}`}
       >
-        {week.weekNumber}
+        {isCurrentWeek && <span className={styles.todayIndicator} aria-hidden="true" />}
+        <span className={styles.weekNumberText}>{week.weekNumber}</span>
       </span>
 
       {/* Séparateur visuel semaine / jours */}
@@ -531,8 +532,8 @@ function WeekRow({
             data-today={isToday || undefined}
             aria-label={formatFullDate(day, locale)}
           >
-            <span className={styles.weekDayText}>{day.day}</span>
             {isToday && <span className={styles.todayIndicator} aria-hidden="true" />}
+            <span className={styles.weekDayText}>{day.day}</span>
           </span>
         );
       })}

@@ -41,7 +41,7 @@ const meta = {
               ]}
               accessibility={[
                 "Grille navigable au clavier : flèches, Page précédente et suivante, Début et Fin.",
-                "Le jour courant et la sélection se distinguent par la forme (contour, fond plein), pas seulement par la couleur.",
+                "Le jour courant et la sélection se distinguent par la forme (pastille ronde, cellule pleine), pas seulement par la couleur.",
               ]}
             />
           }

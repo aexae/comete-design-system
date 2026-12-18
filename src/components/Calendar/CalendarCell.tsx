@@ -158,8 +158,8 @@ export function CalendarCell({
 
   const content = (
     <>
+      {isToday && <span className={styles.todayIndicator} aria-hidden="true" />}
       <span className={styles.cellText}>{children}</span>
-      {isToday && <span className={styles.todayRing} aria-hidden="true" />}
       {focusVisible && <FocusRing borderRadius={3} position="inside" />}
     </>
   );
