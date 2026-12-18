@@ -1,18 +1,20 @@
 # TODO
 
-- **Figma, variables Atlassian encore liées (2026-12-18)** : le fichier du DS lie encore des
-  couleurs à des variables de la bibliothèque Atlassian (syntaxe de code `token('…')`), héritées du
-  modèle de départ. `elevation/surface/default` est corrigée (252 liaisons sur 71 pages, reliées à
-  `surface/default`). Restent notamment `color/border/default` (environ 370 liaisons, dont 142
-  dans ❖ TableTree et 95 dans ◆ Variables), `color/text/subtlest` (environ 120, dont 42 dans
-  ❖ Logo), `color/text/default` (20, surtout 🔒 Internal Parts), `color/border/accent/purple`
-  (cadres de spécification), `elevation/surface/sunken/default` (◆ Slot), `color/border/focused`
-  (❖ Tabs), et quelques fonds `color/background/*` (❖ Tooltip, ◆ Browser and devices previews,
-  🔒 Internal Parts). Effets : couleur et mode sombre qui ne suivent pas les tokens Comète,
-  dépendance à une bibliothèque externe, code inspecté en `token('…')`. À relier aux variables
-  `semantics` équivalentes, table de correspondance à valider. La variable `icon/neutral/bold` est
-  aussi importée d'une autre bibliothèque Comète au lieu de la locale (❖ Select, ❖ Table,
-  ❖ TimePicker, ❖ PageBar, ❖ PageToolbar, ❖ TextField).
+- **Figma, restes après la reliaison des variables Atlassian (2026-12-18)** :
+  - `Globals-brand/surface-1` (ombre d'un seul nœud de « Composants à migrer ») est encore liée à
+    une bibliothèque externe, à traiter à la migration de la page.
+  - Dans ◆ Browser and devices previews, deux instances gardent `color/icon/accent/purple` et
+    `color/text/accent/purple` d'Atlassian, sans équivalent validé. `color/icon/default` (sans
+    syntaxe de code) reste dans deux instances (« Composants à migrer », 🔒 Internal Parts).
+  - Environ 900 icônes instanciées portent `icon/neutral/bold` du fichier des icônes : c'est la
+    variable de la bibliothèque Comète Icons, à garder tant que les icônes viennent de ce fichier.
+  - Des instances de ❖ Feedback, ❖ Icon, ❖ Card, ❖ Illustration, ❖ InformativeState et ❖ List
+    portent des variables d'autres bibliothèques Comète, dont des noms anciens
+    (`DEPRECATED-checkbox/color/text/primary`, `Foreground/foreground-*`, `border/critical`,
+    `icon/default`, typographie `font-size/heading/xs`…). À auditer bibliothèque par bibliothèque.
+  - Une liaison à une bibliothèque externe n’apparaît pas dans les tests du dépôt : aucune garde
+    n'empêche une nouvelle liaison Atlassian. Un contrôle périodique (script `use_figma` d'inventaire
+    des variables importées) serait à prévoir.
 - **pnpm 12 (2026-12-17)** :
   - `Dockerfile.dev` n'a aucun accès au registre `@aexae` (ni `.npmrc` ni jeton copiés) : l'image
     ne peut pas s'installer. Passer le jeton en secret de build (`--mount=type=secret`), jamais en
