@@ -149,7 +149,10 @@
   display: flex;
   align-items: center;
   gap: var(--side-nav-spacing-header-gap);
-  min-height: var(--side-nav-size-header-min-height); /* 72px */
+  /* Hauteur minimale de l'en-tête ENTIER, retraits compris, comme dans Figma :
+     sans border-box, elle s'ajoutait aux retraits (104 px au lieu de 72 en rail). */
+  box-sizing: border-box;
+  min-height: var(--side-nav-size-header-min-height);
   padding: var(--side-nav-spacing-header-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-header-padding-bottom);
   flex-shrink: 0;
@@ -170,7 +173,7 @@
      le headerContent hors de la nav (le slot est en flex-shrink: 0). */
   max-width: 60%;
   overflow: hidden;
-  transition-property: max-width, opacity, visibility;
+  transition-property: max-width, max-height, opacity, visibility;
   transition-duration: var(--_side-nav-morph-duration);
   transition-timing-function: var(--_side-nav-morph-easing);
 }
@@ -178,6 +181,9 @@
 .headerLogo > *,
 .headerLogo img,
 .headerLogo svg {
+  /* `block` : un logo en ligne (img, svg) ajoutait la hauteur de ligne sous
+     l'image, et grandissait l'en-tête de quelques pixels. */
+  display: block;
   max-height: var(--side-nav-size-header-logo);
   max-width: 100%;
   width: auto;
@@ -221,6 +227,8 @@
 /* Bouton de bascule (réduire en rail / déployer) — poussé à droite en déployé,
    centré en rail (cf. section Rail). */
 .headerToggle {
+  /* `flex` : en ligne, l'enveloppe du bouton dépassait d'un pixel de hauteur de ligne. */
+  display: flex;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -372,16 +380,16 @@
   padding: var(--side-nav-spacing-section-title-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-section-title-padding-bottom);
   font-family: var(--font-family-primary);
-  /* Taille pilotable par le consommateur via --sidenav-section-heading-size
+  /* Taille pilotable par le consommateur via --side-nav-section-heading-font-size
      (défaut --font-size-ui-xxs) — même procédé que --menu-popover-width ou
      --popup-padding. En rail, la largeur utile tombe à 80px moins les retraits :
      un intitulé de section un peu long s'y tronque (ellipsis ci-dessous). La
      variable permet de le réduire pour qu'il tienne, sans toucher au mode
      déployé ni aux autres consommateurs. `line-height` suit la même variable
      pour que l'interligne reste proportionnel. */
-  font-size: var(--sidenav-section-heading-size, var(--font-size-ui-xxs));
+  font-size: var(--side-nav-section-heading-font-size, var(--font-size-ui-xxs));
   font-weight: var(--font-weight-bold);
-  line-height: var(--sidenav-section-heading-line, var(--line-height-ui-xxs));
+  line-height: var(--side-nav-section-heading-line-height, var(--line-height-ui-xxs));
   color: var(--side-nav-color-section-title);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-normal);
@@ -472,7 +480,8 @@
   display: flex;
   align-items: center;
   gap: var(--side-nav-spacing-header-gap);
-  min-height: var(--side-nav-size-header-min-height); /* 72px */
+  box-sizing: border-box;
+  min-height: var(--side-nav-size-header-min-height);
   padding: var(--side-nav-spacing-header-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-header-padding-bottom);
 }
@@ -551,13 +560,16 @@
    libre autour du bouton. */
 .sideNav[data-mode="rail"] .header {
   gap: 0;
-  padding-inline: calc((100% - var(--button-size-default-height)) / 2);
+  padding-inline: calc((100% - var(--side-nav-size-header-toggle)) / 2);
 }
 
 .sideNav[data-mode="rail"] .headerContent,
 .sideNav[data-mode="rail"] .headerLogo {
   flex-grow: 0;
   max-width: 0;
+  /* Masqués, ils ne portent plus la hauteur : l'en-tête du rail se cale sur le
+     bouton de bascule, comme dans Figma. */
+  max-height: 0;
   opacity: 0;
   visibility: hidden;
 }
@@ -616,15 +628,15 @@
 /* Titre de section en rail : retrait réduit, et typo descendue d'un cran à
    `xxxs` (10px). Le rail ne laisse qu'une soixantaine de pixels utiles — à
    12px, un intitulé de la longueur de « MANAGER » se tronquait déjà.
-   La variable --sidenav-section-heading-size reste prioritaire : le défaut
+   La variable --side-nav-section-heading-font-size reste prioritaire : le défaut
    `xxxs` ne vaut que si le consommateur n'a rien imposé.
    S'il se tronque encore (mot long type « ADMINISTRATION », qui déborde même
    à 8px), c'est la prop `shortTitle` de `SideNav.Section` qu'il faut — on
    raccourcit le mot plutôt que de le rapetisser. */
 .sideNav[data-mode="rail"] .sectionHeading {
   padding-inline: var(--side-nav-spacing-rail-padding-x);
-  font-size: var(--sidenav-section-heading-size, var(--font-size-ui-xxxs));
-  line-height: var(--sidenav-section-heading-line, var(--line-height-ui-xxxs));
+  font-size: var(--side-nav-section-heading-font-size, var(--font-size-ui-xxxs));
+  line-height: var(--side-nav-section-heading-line-height, var(--line-height-ui-xxxs));
 }
 
 /* Séparateur : toute la largeur utile du rail. */

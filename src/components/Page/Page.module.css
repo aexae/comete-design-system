@@ -235,8 +235,8 @@
   display: flex;
   align-items: center;
   /* `nowrap` : les actions ne passent jamais sur une seconde rangée. Quand la
-     place manque, c'est la recherche qui se comprime (jusqu'à son plancher de
-     160px), pas la mise en page qui se casse. */
+     place manque, c'est la recherche qui se comprime (jusqu'à son plancher,
+     `page-toolbar.size.search.min-width`), pas la mise en page qui se casse. */
   flex-wrap: nowrap;
   gap: var(--page-toolbar-spacing-gap);
   padding-block: var(--page-toolbar-spacing-padding-y);
@@ -245,8 +245,8 @@
 }
 
 /* Slot search — rendu en tête de la toolbar (avant `start`). Le champ est
-   borné 160–240px : il se comprime jusqu'à 160px (le placeholder « Rechercher »
-   reste lisible) quand la place manque, et ne dépasse jamais 240px. Reste sur
+   borné par `page-toolbar.size.search.min-width` et `max-width` : il se comprime
+   jusqu'au minimum (le placeholder « Rechercher » reste lisible) quand la place manque, et ne dépasse jamais 240px. Reste sur
    la même ligne que les actions à toutes les largeurs — pas de passage en
    rangée séparée. Largeurs portées par les tokens de composant
    page-toolbar.size.search.* (valeurs brutes, l'échelle n'a pas ces crans). */
@@ -258,8 +258,8 @@
 
 .toolbarSearch > * {
   flex: 1 1 auto;
-  min-width: var(--page-toolbar-size-search-min-width); /* 160px */
-  max-width: var(--page-toolbar-size-search-max-width); /* 240px */
+  min-width: var(--page-toolbar-size-search-min-width);
+  max-width: var(--page-toolbar-size-search-max-width);
 }
 
 /* Slot `filters` — le bouton « Filtres » (panneau) vit sur la ligne de la

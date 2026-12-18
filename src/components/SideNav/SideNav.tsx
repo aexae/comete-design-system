@@ -157,7 +157,7 @@ export interface SideNavSectionProps {
    * **Quel levier choisir** — les deux sont complémentaires :
    * - l'intitulé dépasse de beaucoup (un mot long) → `shortTitle` ;
    * - il ne dépasse que de quelques pixels (« MANAGER ») → réduire
-   *   `--sidenav-section-heading-size`, qui laisse le libellé intact.
+   *   `--side-nav-section-heading-font-size`, qui laisse le libellé intact.
    */
   shortTitle?: string;
   children: ReactNode;
