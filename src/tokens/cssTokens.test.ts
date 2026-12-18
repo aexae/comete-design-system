@@ -21,8 +21,8 @@ const RUNTIME_PROPERTIES: Record<string, string> = {
   "--focus-ring-offset": "posée par FocusRing.tsx",
   "--menu-popover-width": "posée par Menu.tsx",
   "--qa-index": "posée par QuickActionsMenu.tsx",
-  "--sidenav-section-heading-size": "posée par SideNav.tsx",
-  "--sidenav-section-heading-line": "surcharge consommateur (SideNav)",
+  "--side-nav-section-heading-font-size": "surcharge consommateur (SideNav)",
+  "--side-nav-section-heading-line-height": "surcharge consommateur (SideNav)",
   "--popup-padding": "surcharge consommateur (Popup, SideNav)",
 };
 

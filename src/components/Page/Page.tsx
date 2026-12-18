@@ -108,8 +108,8 @@ export interface PageToolbarProps {
   /**
    * Champ de recherche de la toolbar (typiquement un `SearchField`). Slot
    * dédié pour que le layout puisse le traiter à part : rendu en tête de la
-   * toolbar (avant `start`) et borné en largeur (160–240px) — il se comprime
-   * jusqu'à 160px quand la place manque, sans tronquer son placeholder, et
+   * toolbar (avant `start`) et borné en largeur (`page-toolbar.size.search.*`) : il se
+   * comprime jusqu'au minimum quand la place manque, sans tronquer son placeholder, et
    * reste sur la même ligne que les actions. Optionnel — sans lui, la toolbar
    * se comporte comme avant.
    */
@@ -349,7 +349,7 @@ PageBar.displayName = "Page.Bar";
  * Sur une seule ligne à toutes les largeurs : recherche puis `start` à
  * gauche, `end` à droite. Sous `BREAKPOINTS.tablet` (container `page`), les boutons
  * `collapseLabel` passent en icône seule et la recherche se comprime jusqu'à
- * son plancher (160px, placeholder préservé) — sans jamais descendre sur une
+ * son plancher (`page-toolbar.size.search.min-width`, placeholder préservé) — sans jamais descendre sur une
  * seconde rangée.
  */
 function PageToolbar({ search, filters, start, end, className }: PageToolbarProps): ReactElement {
