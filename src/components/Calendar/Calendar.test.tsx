@@ -281,6 +281,8 @@ describe("Calendar jour courant", () => {
     expect(css).toMatch(/var\(--calendar-today-color-indicator\)/);
     expect(css).toMatch(/var\(--calendar-today-color-indicator-selected\)/);
     expect(css).toMatch(/var\(--calendar-today-color-indicator-range\)/);
+    // Numéro clair sur la pastille du jour choisi, dans les deux thèmes.
+    expect(css).toMatch(/var\(--calendar-today-color-text-selected\)/);
     // Le numéro du jour courant reste en graisse normale.
     expect(css).not.toMatch(/font-weight-semibold/);
   });

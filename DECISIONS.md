@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Calendar, numéro clair sur la pastille du jour choisi (alpha.275)
+
+- **Décision** (Axel, option C de la frame de démonstration Figma) : pastille
+  `--calendar-today-color-indicator-selected` (bleu Comète, identique dans les deux thèmes) et
+  numéro `--calendar-today-color-text-selected` (blanc fixe). 5,3:1 dans les deux thèmes.
+- Option écartée : `icon.selected` en pastille (4,0:1 en clair, pastille presque invisible en
+  sombre, token d'icône utilisé en fond).
+
 ## 2026-12-18 : Calendar, jour courant en pastille (alpha.274)
 
 - **Décision** (Axel, Figma fait foi) : pastille ronde derrière le numéro du jour courant, en graisse

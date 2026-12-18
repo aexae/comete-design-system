@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.275)
+
+- **Calendar, date du jour choisie** : son numéro reste clair sur la pastille du jour courant, dans
+  les deux thèmes (`--calendar-today-color-text-selected`). En sombre, il passait en texte sombre
+  sur un bleu moyen, à 2,7:1. Il atteint 5,3:1 dans les deux thèmes. Même règle dans
+  `WeekCalendar` pour le jour et le numéro de la semaine en cours quand la ligne est choisie.
+- Tokens 0.93.0 (peer `>=0.93.0`).
+
 ### Modifié (alpha.274)
 
 - **Jour courant en pastille** (Figma du 2026-12-18) : une pastille ronde derrière le numéro remplace
