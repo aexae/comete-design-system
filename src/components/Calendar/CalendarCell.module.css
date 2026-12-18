@@ -183,6 +183,16 @@ button.cell:active:not([data-disabled]) {
   background-color: var(--calendar-today-color-indicator-selected);
 }
 
+/* Son numéro reste clair dans les deux thèmes, comme la pastille qu'il recouvre. */
+/* :not([data-range-part]) porte la spécificité au niveau de la règle de la date choisie, que
+   celle-ci suit dans le fichier. */
+.cell[data-today]:is([data-selected], [data-selection-start], [data-selection-end]):not(
+    [data-range-part]
+  )
+  .cellText {
+  color: var(--calendar-today-color-text-selected);
+}
+
 /* Jour courant dans une plage : pastille posée sur la bande. */
 .cell[data-range-part] .todayIndicator {
   background-color: var(--calendar-today-color-indicator-range);

@@ -1316,11 +1316,3 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
 - [ ] **`decoration` dans une carte actionnable** : la règle « aucun élément interactif dans une
       carte actionnable » vaut aussi pour la décoration, sans garde.
 - [ ] **Composant Figma `Card`** : la prop `decoration` n'a pas d'équivalent dans Figma.
-
-- **Calendar, date du jour choisie en thème sombre (alpha.274)** : le numéro
-  (`--calendar-cell-color-text-selected`, sombre en thème sombre) sur la pastille
-  `--calendar-today-color-indicator-selected` (`background.comete.primary.bold.default`, même bleu
-  dans les deux thèmes) n’atteint que 2,7:1, sous le 4,5:1 du WCAG AA. Piste : un alias qui
-  s’éclaircit en sombre, comme `background.selected.bold.hovered`, à valider avec Axel.
-- **Calendar, numéro de semaine** : Figma le met en gras et en `text/default` dans `<Week>`, le
-  code en graisse normale, plus petit et en `muted`. Écart antérieur, à trancher.

@@ -252,6 +252,19 @@
   background-color: var(--calendar-today-color-indicator-selected);
 }
 
+/* Numéro du jour courant et de la semaine en cours sur la pastille : clair dans les deux thèmes. */
+.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
+  .weekDayCell[data-today]
+  .weekDayText,
+.weekRow[data-current-week]:is(
+    [data-state="selected"],
+    [data-state="range-start"],
+    [data-state="range-end"]
+  )
+  .weekNumberText {
+  color: var(--calendar-today-color-text-selected);
+}
+
 /* Hors du mois courant */
 .weekDayCell[data-outside-month] .weekDayText {
   color: var(--calendar-cell-color-text-muted);
