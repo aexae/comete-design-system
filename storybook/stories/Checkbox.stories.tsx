@@ -25,8 +25,37 @@ const meta = {
         <DocsTabsPage
           guidelines={
             <GuidelinesFlat
+              compare={{
+                intro: "Le bon contrôle dépend du nombre de choix et du moment où il s’applique.",
+                components: ["Checkbox", "Switch", "RadioGroup", "ToggleButtonGroup"],
+                rows: [
+                  {
+                    label: "Choix",
+                    cells: [
+                      "Plusieurs, indépendants",
+                      "Un réglage on/off",
+                      "Un seul parmi plusieurs",
+                      "Un ou plusieurs boutons",
+                    ],
+                  },
+                  {
+                    label: "Effet",
+                    cells: ["À la validation", "Immédiat", "À la validation", "Immédiat"],
+                  },
+                  { label: "Options", cells: ["1 à 10 environ", "1", "2 à 6", "2 à 5"] },
+                  {
+                    label: "Exemple",
+                    cells: [
+                      "Canaux de contact",
+                      "Activer les alertes",
+                      "Mode de livraison",
+                      "Vue liste ou grille",
+                    ],
+                  },
+                ],
+              }}
               doExample={{
-                example: <Checkbox label="J'accepte les conditions" />,
+                example: <Checkbox label="J’accepte les conditions" />,
                 caption: "Option indépendante à cocher, validée avec le formulaire.",
               }}
               dontExample={{
@@ -34,22 +63,27 @@ const meta = {
                 caption: "Ne pas utiliser pour un réglage on/off à effet immédiat.",
               }}
               when={[
-                "Activer/désactiver une option indépendante (accepter des CGU, un réglage isolé).",
-                "Représenter un état partiel avec `isIndeterminate` (case « tout sélectionner » d'une liste).",
-                "Sélectionner un ou plusieurs items dans une liste (ex. sélection de lignes).",
+                "Cocher une option indépendante, validée avec le formulaire (conditions, préférence).",
+                "Sélectionner des lignes d’un tableau, avec `isIndeterminate` sur la case « tout sélectionner ».",
+                "Plusieurs options liées : les regrouper dans un CheckboxGroup avec une légende.",
               ]}
               avoid={[
-                "Un réglage à effet immédiat sans validation → Switch.",
-                "Un choix exclusif parmi plusieurs options → Radio/RadioGroup.",
-                "Plusieurs cases liées → les regrouper dans un CheckboxGroup.",
+                "Un réglage appliqué tout de suite → Switch.",
+                "Un seul choix parmi plusieurs → RadioGroup.",
+                "Plus de 10 options → Select.",
+                "Filtrer tout de suite une vue → ToggleButtonGroup.",
               ]}
               best={[
-                "Toujours un label explicite (ou `aria-label` si visuellement absent) ; `description` pour préciser.",
-                "`isInvalid` + message pour l'erreur ; `isRequired` pour les cases obligatoires.",
+                "Libellé positif, qui dit ce qui se passe quand on coche. Il peut contenir un lien (conditions générales).",
+                "`isInvalid` avec `errorMessage` : le message s’affiche sous la case, en texte.",
+                "`isDisabled` quand l’option est indisponible, en disant pourquoi à côté. `isReadOnly` pour afficher une valeur non modifiable.",
+                "La densité suit celle du formulaire ou du tableau : `compact` dans un tableau dense, `touch` sur écran tactile.",
               ]}
               accessibility={[
-                "Toujours un `label` (ou `aria-label`) ; ne pas signaler l'erreur uniquement par la couleur.",
-                "L'état coché / indéterminé doit être annoncé aux lecteurs d'écran.",
+                "Clavier : Tab pour atteindre la case, Espace pour cocher.",
+                "Le nom accessible est le seul libellé, la description et l’erreur sont reliées à part (`aria-describedby`).",
+                "L’astérisque est masqué au lecteur d’écran, la case est marquée requise.",
+                "Contour à 3:1 au moins sur toutes les surfaces, dans les deux thèmes.",
               ]}
             />
           }
@@ -62,6 +96,9 @@ const meta = {
   argTypes: {
     label: { control: "text" },
     description: { control: "text" },
+    errorMessage: { control: "text" },
+    density: { control: "inline-radio", options: ["compact", "default", "touch"] },
+    isReadOnly: { control: "boolean" },
     isDisabled: { control: "boolean" },
     isInvalid: { control: "boolean" },
     isRequired: { control: "boolean" },
@@ -124,10 +161,59 @@ export const DisabledChecked: Story = {
   args: { isDisabled: true, defaultChecked: true },
 };
 
-/** Avec description. */
+/** Avec description, reliée à la case sans entrer dans son nom. */
 export const WithDescription: Story = {
   name: "With description",
-  args: { label: "Label", description: "Description d'aide" },
+  args: {
+    label: "Recevoir la newsletter",
+    description: "Un e-mail par mois, désinscription en un clic.",
+  },
+};
+
+/** En erreur, avec son message. */
+export const WithErrorMessage: Story = {
+  name: "With error message",
+  parameters: { design: { type: "figma", url: figmaUrl("2960:1048") } },
+  args: {
+    label: "J’accepte les conditions",
+    isRequired: true,
+    isInvalid: true,
+    errorMessage: "Acceptez les conditions pour continuer.",
+  },
+};
+
+/** Libellé avec un lien. */
+export const WithLink: Story = {
+  name: "With link",
+  render: (args) => (
+    <Checkbox
+      {...args}
+      label={
+        <>
+          J’accepte les <a href="#conditions">conditions générales</a>
+        </>
+      }
+    />
+  ),
+};
+
+/** Lecture seule : la valeur se lit mais ne se change pas. */
+export const ReadOnly: Story = {
+  name: "Read only",
+  parameters: { design: { type: "figma", url: figmaUrl("22797:1111") } },
+  args: { isReadOnly: true, defaultChecked: true },
+};
+
+/** Les trois densités. */
+export const Densities: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("22797:1139") } },
+  render: (args) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--space200)" }}>
+      <Checkbox {...args} density="compact" label="compact" defaultChecked />
+      <Checkbox {...args} density="default" label="default" defaultChecked />
+      <Checkbox {...args} density="touch" label="touch" defaultChecked />
+    </div>
+  ),
 };
 
 /** Avec required. */
@@ -220,12 +306,13 @@ export const AllStates: Story = {
       { label: "Disabled", isDisabled: true },
       { label: "Disabled checked", isDisabled: true, defaultChecked: true },
       { label: "Disabled indeterminate", isDisabled: true, isIndeterminate: true },
+      { label: "Read only", isReadOnly: true, defaultChecked: true },
       { label: "Required", isRequired: true },
-      { label: "With description", description: "Helper text" },
+      { label: "With description", description: "Texte d’aide" },
     ] as const;
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--space150)" }}>
         {states.map((props) => (
           <Checkbox key={props.label} {...props} />
         ))}

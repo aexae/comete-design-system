@@ -2,6 +2,20 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Checkbox, refonte (tokens 0.95.0, alpha.277)
+
+- **Décision** (Axel, validation Figma puis « passe au code ») : famille de tokens `checkbox`. Case
+  cochée sur `background.selected.bold`, contour non coché sur `icon.neutral.subtle` (hover `bold`,
+  pressé `boldest`), halo rond, densité touch 48 px pour une case de 20 px.
+- **Erreur** : case pleine en `critical/bold` (préférence d'Axel sur `boldest`), coche
+  `icon.on-dark-surface`. Limite consignée : 2,75:1 sur une surface de calque sombre.
+- **Règle des indicateurs** : la règle « Radio et Checkbox en `information-bold` » est remplacée
+  pour Checkbox par la famille `selected`. Radio reste à aligner (TODO).
+- **Une seule case dans le DS** : `CheckboxIndicator` (interne) sert à Checkbox et au Menu en
+  sélection multiple.
+- **Accessibilité** : description et erreur hors du `<label>`, reliées par `aria-describedby`.
+  `label` accepte un `ReactNode` pour un lien vers des conditions.
+
 ## 2026-12-18 : Calendar prêt pour le développement, derniers écarts (alpha.276)
 
 - **TimeList** (Axel) : Figma refait la liste horaire avec ❖ List. Le code suit : rendu d'un élément
