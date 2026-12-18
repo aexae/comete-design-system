@@ -9,6 +9,7 @@ declare const styles: {
   readonly "weekHeaderNum": string;
   readonly "weekHeaderRow": string;
   readonly "weekNumberCell": string;
+  readonly "weekNumberText": string;
   readonly "weekRow": string;
 };
 export = styles;

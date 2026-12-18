@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "WeekCalendar fait choisir une semaine, ou une période de semaines, dans une grille qui affiche leurs numéros.\n\nPour une semaine dans un formulaire, utiliser WeekPicker.\n\nLa ligne entière se choisit, au clic ou au clavier. La semaine en cours porte un repère neutre.",
+          "WeekCalendar fait choisir une semaine, ou une période de semaines, dans une grille qui affiche leurs numéros.\n\nPour une semaine dans un formulaire, utiliser WeekPicker.\n\nLa ligne entière se choisit, au clic ou au clavier. La semaine en cours porte une pastille sur son numéro.",
       },
       page: () => (
         <DocsTabsPage

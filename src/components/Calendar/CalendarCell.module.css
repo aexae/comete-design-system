@@ -61,6 +61,8 @@ span.cell {
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-ui-xs);
   color: var(--calendar-cell-color-text-default);
+  /* Positionné pour passer au-dessus de la pastille du jour courant. */
+  position: relative;
   pointer-events: none;
   user-select: none;
 }
@@ -69,13 +71,18 @@ span.cell {
    Indicateur "aujourd'hui"
    ========================================================================== */
 
-/* Contour neutre du jour courant, comme Material et Fluent : il ne se confond pas avec la
-   sélection, qui remplit la cellule. Tracé à l'intérieur, il ne change pas la taille. */
-.todayRing {
+/* Pastille ronde derrière le numéro du jour courant. Neutre, elle ne se confond pas avec la
+   sélection, qui remplit la cellule. Sa couleur suit l'état de la cellule (plus bas). */
+.todayIndicator {
+  /* Ronde quelle que soit la largeur de la cellule : la hauteur fixe le diamètre. */
   position: absolute;
-  inset: 0;
-  border-radius: var(--calendar-cell-radius);
-  box-shadow: inset 0 0 0 var(--border-width-default) var(--calendar-today-color-indicator);
+  top: var(--space025);
+  bottom: var(--space025);
+  left: 50%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: var(--radius-round);
+  background-color: var(--calendar-today-color-indicator);
   pointer-events: none;
 }
 
@@ -110,7 +117,6 @@ button.cell:active:not([data-disabled]) {
 
 .cell[data-today] .cellText {
   color: var(--calendar-today-color-text);
-  font-weight: var(--font-weight-semibold);
 }
 
 /* ==========================================================================
@@ -172,11 +178,14 @@ button.cell:active:not([data-disabled]) {
   color: var(--calendar-cell-color-text-range-middle);
 }
 
-/* Jour courant choisi ou borne de plage : le fond plein le marque déjà, le contour se retire. */
-.cell[data-selected] .todayRing,
-.cell[data-selection-start] .todayRing,
-.cell[data-selection-end] .todayRing {
-  display: none;
+/* Jour courant choisi ou borne de plage : pastille posée sur le fond plein. */
+.cell:is([data-selected], [data-selection-start], [data-selection-end]) .todayIndicator {
+  background-color: var(--calendar-today-color-indicator-selected);
+}
+
+/* Jour courant dans une plage : pastille posée sur la bande. */
+.cell[data-range-part] .todayIndicator {
+  background-color: var(--calendar-today-color-indicator-range);
 }
 
 /* ==========================================================================

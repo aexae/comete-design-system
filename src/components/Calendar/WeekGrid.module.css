@@ -80,11 +80,6 @@
   background-color: var(--calendar-cell-color-background-pressed);
 }
 
-/* Semaine en cours (contient aujourd'hui) */
-.weekRow[data-current-week]:not([data-state]):not([data-disabled]) {
-  background-color: var(--calendar-week-color-background-current);
-}
-
 /* Désactivé */
 .weekRow[data-disabled] {
   cursor: not-allowed;
@@ -164,21 +159,14 @@
   pointer-events: none;
 }
 
-/* Indicateur vertical — semaine en cours */
-.weekRow[data-current-week] .weekNumberCell::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 20%;
-  bottom: 20%;
-  width: var(--calendar-today-size-indicator);
-  border-radius: var(--radius-round);
-  background-color: var(--calendar-today-color-indicator);
+.weekNumberText {
+  /* Positionné pour passer au-dessus de la pastille de la semaine en cours. */
+  position: relative;
 }
 
+/* Semaine en cours : pastille derrière son numéro, comme le jour courant. */
 .weekRow[data-current-week]:not([data-state]) .weekNumberCell {
   color: var(--calendar-today-color-text);
-  font-weight: var(--font-weight-semibold);
 }
 
 /* ==========================================================================
@@ -195,11 +183,6 @@
   background-color: var(--calendar-week-color-divider);
   border-radius: var(--radius-round);
   pointer-events: none;
-}
-
-/* Semaine en cours : repère neutre, comme le contour du jour courant. */
-.weekRow[data-current-week] .weekDivider {
-  background-color: var(--calendar-today-color-indicator);
 }
 
 /* Ligne pleine (semaine choisie, début ou fin de plage) : le séparateur prend l'encre du fond. */
@@ -231,21 +214,34 @@
   pointer-events: none;
 }
 
-/* Aujourd'hui : numéro en graisse plus forte, entouré d'un contour neutre. */
+/* Aujourd'hui : pastille ronde derrière le numéro, en graisse normale. */
 .weekDayCell[data-today] .weekDayText {
   color: var(--calendar-today-color-text);
-  font-weight: var(--font-weight-semibold);
+}
+
+.weekDayText {
+  position: relative;
 }
 
 .todayIndicator {
+  /* Ronde quelle que soit la largeur de la cellule : la hauteur fixe le diamètre. */
   position: absolute;
-  inset: var(--space025);
-  border-radius: var(--calendar-cell-radius);
-  box-shadow: inset 0 0 0 var(--border-width-default) var(--calendar-today-color-indicator);
+  top: var(--space025);
+  bottom: var(--space025);
+  left: 50%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: var(--radius-round);
+  background-color: var(--calendar-today-color-indicator);
   pointer-events: none;
 }
 
-/* Ligne pleine : textes, numéro de semaine, repère et contour prennent l'encre du fond. */
+.weekRow[data-state="range-part"] .todayIndicator {
+  background-color: var(--calendar-today-color-indicator-range);
+}
+
+/* Ligne pleine : textes et numéro de semaine prennent l'encre du fond, la pastille la teinte
+   du jour courant choisi. */
 .weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
   :is(.weekDayText, .weekNumberCell) {
   color: var(--calendar-cell-color-text-range-edge);
@@ -253,12 +249,7 @@
 
 .weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
   .todayIndicator {
-  box-shadow: inset 0 0 0 var(--border-width-default) var(--calendar-cell-color-text-range-edge);
-}
-
-.weekRow:is([data-state="selected"], [data-state="range-start"], [data-state="range-end"])
-  .weekNumberCell::before {
-  background-color: var(--calendar-cell-color-text-range-edge);
+  background-color: var(--calendar-today-color-indicator-selected);
 }
 
 /* Hors du mois courant */

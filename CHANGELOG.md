@@ -9,6 +9,17 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.274)
+
+- **Jour courant en pastille** (Figma du 2026-12-18) : une pastille ronde derrière le numéro remplace
+  le contour, et le numéro passe en graisse normale. La pastille prend
+  `--calendar-today-color-indicator-selected` sur une date choisie ou une borne de plage, et
+  `--calendar-today-color-indicator-range` dans une plage.
+- **Semaine en cours** : la même pastille marque son numéro. La barre verticale, le fond de ligne
+  et le séparateur foncé disparaissent.
+- Tokens 0.91.0 (peer `>=0.91.0`). Le DS ne lit plus `--calendar-today-size-indicator` ni
+  `--calendar-week-color-background-current`, dépréciés.
+
 ### Outillage
 
 - **pnpm 12.29.0** : le jeton GitHub Packages se déclare dans le `.npmrc` utilisateur, plus dans

@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Calendar fait choisir un jour dans une grille de dates toujours visible.\n\nPour une période de jours, utiliser RangeCalendar. Pour une date dans un formulaire, utiliser DatePicker.\n\nLe titre du mois ouvre la grille des mois. Le jour courant porte un contour neutre, la date choisie un fond plein.",
+          "Calendar fait choisir un jour dans une grille de dates toujours visible.\n\nPour une période de jours, utiliser RangeCalendar. Pour une date dans un formulaire, utiliser DatePicker.\n\nLe titre du mois ouvre la grille des mois. Le jour courant porte une pastille ronde, la date choisie un fond plein.",
       },
       page: () => (
         <DocsTabsPage
@@ -42,7 +42,7 @@ const meta = {
               ]}
               accessibility={[
                 "Grille navigable au clavier : flèches, Page précédente et suivante, Début et Fin.",
-                "Le jour courant et la sélection se distinguent par la forme (contour, fond plein), pas seulement par la couleur.",
+                "Le jour courant et la sélection se distinguent par la forme (pastille ronde, cellule pleine), pas seulement par la couleur.",
                 "Donner un `aria-label` qui dit ce que l'on choisit (« Date du rendez-vous »).",
               ]}
             />
@@ -80,7 +80,7 @@ export const Default: Story = {
   render: (args) => <Calendar {...args} aria-label="Calendrier" defaultValue={april15} />,
 };
 
-/** Sans valeur : le mois du jour courant, marqué d'un contour neutre. */
+/** Sans valeur : le mois du jour courant, marqué d'une pastille ronde. */
 export const Today: Story = {
   name: "Jour courant",
   render: (args) => <Calendar {...args} aria-label="Calendrier" />,

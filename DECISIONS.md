@@ -2,6 +2,16 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Calendar, jour courant en pastille (alpha.274)
+
+- **Décision** (Axel, Figma fait foi) : pastille ronde derrière le numéro du jour courant, en graisse
+  normale, retrait de `--space025` comme dans `<CalendarCell>`. Sa teinte suit l'état de la cellule
+  (tokens `calendar.today.color.indicator`, `-selected`, `-range`, créés avec son accord).
+- La semaine en cours prend la même pastille sur son numéro, sans fond de ligne ni barre, comme la
+  variante `state=current` de `<Week>`.
+- Écart d'accessibilité signalé, design appliqué tel quel : en sombre, la date du jour choisie a
+  un contraste de 2,7:1 sur sa pastille (TODO).
+
 ## 2026-12-16 : ✅ et « Ready for dev » réservés aux composants à tokens dédiés
 
 - **Décision** (Axel) : une page `❖` porte un `✅` et sa frame `Components` le statut « Ready for
