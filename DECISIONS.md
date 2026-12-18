@@ -2,6 +2,26 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : variables Atlassian du fichier Figma reliées aux variables Comète
+
+- **Décision** (Axel) : toutes les variables de la bibliothèque Atlassian liées dans le fichier du
+  DS sont reliées à leur équivalent Comète. Espacements `space/*` vers `base/spacing` (mêmes
+  valeurs). Couleurs : `color/border/default` vers `border/neutral/subtle`, `color/text/subtlest`
+  vers `text/neutral/subtlest/default`, `color/text/default` vers `text/neutral/boldest/default`,
+  `color/icon/default` vers `icon/neutral/bold`, `color/border/accent/purple` vers
+  `border/accent/purple/bold`, `color/border/focused` vers `border/focused/default`,
+  `color/background/neutral/bold/default` vers `surface/inverted`,
+  `color/background/neutral/default` vers `background/neutral/subtlest/default`,
+  `color/background/input/default` vers `background/field/default`,
+  `elevation/surface/sunken/default` vers `surface/sunken`, accents subtlest purple, yellow et lime
+  vers `background/accent/purple/subtlest/default`, `background/warning/subtlest/default` et
+  `background/success/subtlest/default`. La copie importée de `icon/neutral/bold` est remplacée par
+  la variable locale.
+- **Raison** : mêmes motifs que le fond des sections (tokens et mode sombre Comète, aucune
+  dépendance externe, syntaxe de code `var(--…)` à l'inspection). 11 462 liaisons reliées, aucune
+  erreur. Les instances suivent leurs composants, seules les surcharges ont été reprises une à une.
+  Ce qui reste est listé dans TODO.md.
+
 ## 2026-12-18 : fond des sections de page Figma sur surface/default
 
 - **Décision** (Axel) : les sections des pages Figma (Guidance, Parts, Components, Stickers, du
