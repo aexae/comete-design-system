@@ -35,7 +35,7 @@
   regénérer `comete-illustrations`. JSDoc encore au format LEGACY.
 - ~~**Figma, statut « Ready for dev » à poser à la main**~~ FAIT par Axel le 2026-12-17 (audit du 2026-12-16, l'API ne permet pas
   de le changer). Retirer le statut de la frame `Components` des pages sans tokens dédiés :
-  Breadcrumbs, ButtonGroup, Calendar, Checkbox, Code, DatePicker, DateRangePicker,
+  Breadcrumbs, ButtonGroup, Calendar, Checkbox, Code (tokens depuis 0.96.0), DatePicker, DateRangePicker,
   DateTimePicker, FocusRing, InformativeState, Logo, Menu, MonthPicker, MonthRangePicker, Popup,
   Radio, SectionMessage, Tabs, TimePicker, ToggleButtonGroup, WeekPicker, YearRangePicker, ainsi
   que AutosaveIndicator (pas de composant React). Le poser sur Banner, BottomNav, Button, Card,
@@ -53,6 +53,26 @@
   de son contenu selon le fond, clair pour warning, sombre pour les autres, via `Theme` et un mode
   de variable par variante dans Figma. Limite : un calque ouvert depuis le Banner en hérite.
   Contournement sans changement du DS : `<Theme mode="light">` autour du bouton.
+
+## Code : refonte (2026-12-18, tokens 0.96.0, alpha.281)
+
+Traité : famille de tokens `code` (Figma lie `code/*`, plus de `DEPRECATED-code/*` sur le
+composant), rayon lié au bon token (il l'était au retrait), retrait de 3,6 px en dur remplacé par
+`code/spacing/padding-x`, variante `size` s, m, l, états cliquables, frame Guidance, Lorem ipsum
+des exemples remplacé, description selon la règle du 2026-12-13.
+
+Reste ouvert :
+
+- **Contraste pendant le clic** : texte `text.selected` sur `background.selected.subtle.pressed`
+  à 4,42:1 en clair (état bref, 4,5:1 au repos et au survol).
+- **Kbd** : composant créé dans Figma le 2026-12-18 (page ❖ Kbd, en attente de validation), à
+  créer dans le code. Ses couleurs passent encore par des variables sémantiques et son contour du
+  bas par `border-width/selected` : famille de tokens `kbd` à proposer à la validation.
+- **Pièces de documentation partagées** : l'en-tête de page (badge BETA, `DEPRECATED-tag/*`) et les
+  cellules d'en-tête de table (`_DEPRECATED-sizes/size-32`) lient encore des variables dépréciées,
+  sur toutes les pages.
+- **Statut Figma** : la page ❖ Code remplit les conditions du ✅ et de « Ready for dev » une fois
+  cette version publiée. Le statut Dev Mode se pose à la main.
 
 ## Checkbox : audit code et Figma (2026-12-18)
 

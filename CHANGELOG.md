@@ -9,6 +9,19 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.281)
+
+- **Code cliquable** (Figma du 2026-12-18, page ❖ Code) : avec `onPress`, Code devient un bouton
+  React Aria qui contient l'élément `code` (survol, clic, focus clavier par FocusRing). `isSelected`
+  marque le fragment actif, comme la rubrique en cours d'une formule, annoncé par `aria-pressed`.
+  `isDisabled` passe par l'opacité. Sans `onPress`, Code reste un élément `code` statique.
+- **Code, taille** : la taille et l'interlignage suivent le texte qui entoure le fragment (12, 14 ou
+  16 px), et non plus 14 px fixes.
+- **Code, retour à la ligne** : un identifiant long passe à la ligne au lieu de déborder, le fond
+  suit chaque morceau.
+- **Code, tokens** : famille `--code-*` (tokens 0.96.0, peer `>=0.97.0` depuis Divider). Description selon la
+  règle du 2026-12-13, avec `@keywords`.
+
 ### Modifié (alpha.280)
 
 - **Divider** : lit sa famille de tokens (`--divider-color-subtle`, `--divider-color-bold`,
