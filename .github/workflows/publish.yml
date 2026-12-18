@@ -13,6 +13,13 @@ jobs:
   publish:
     name: Lint, Test, Build & Publish
     runs-on: ubuntu-24.04
+    # REASON: `registry-url` fait écrire à setup-node sa propre ligne
+    # `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` dans le .npmrc utilisateur, avec un
+    # jeton fictif si NODE_AUTH_TOKEN est absent. pnpm 12.29 retient cette ligne plutôt que la
+    # nôtre (401 sur l'installation depuis alpha.274). Les deux variables portent le même jeton.
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -34,8 +41,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Lint
         run: pnpm lint
@@ -49,8 +54,6 @@ jobs:
       - name: Publish (pre-release)
         if: contains(github.ref_name, '-')
         run: pnpm publish --tag alpha --no-git-checks
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Fait suivre `latest` sur cette pré-release : le projet est entièrement en
       # `1.0.0-alpha.*`, on veut que les installs sans tag prennent la dernière.
@@ -58,11 +61,7 @@ jobs:
       - name: Point `latest` at this pre-release
         if: contains(github.ref_name, '-')
         run: npm dist-tag add "@aexae/comete-design-system@${GITHUB_REF_NAME#v}" latest
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish (stable)
         if: "!contains(github.ref_name, '-')"
         run: pnpm publish --no-git-checks
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
