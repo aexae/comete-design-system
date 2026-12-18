@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Calendar fait choisir un jour dans une grille de dates toujours visible.\n\nPour une période de jours, utiliser RangeCalendar. Pour une date dans un formulaire, utiliser DatePicker.\n\nLe titre du mois ouvre la grille des mois. Le jour courant porte une pastille ronde, la date choisie un fond plein.",
+          "Calendar fait choisir un jour dans une grille de dates toujours visible.\n\nPour une période de jours, utiliser RangeCalendar. Pour une date dans un formulaire, utiliser DatePicker.\n\nLe titre du mois ouvre la grille des mois. Le jour courant porte une pastille ronde, la date choisie un fond plein.\n\nMêmes noms dans Figma (parts de la page ❖ Calendar) et dans le code (`src/components/Calendar/`) : `<MainHeader>` (titre et flèches), `<DateGrid>` (en-tête `<WeekdayHeader>` et lignes `<DateRow>`), `<WeekGrid>` et `<WeekRow>` pour WeekCalendar, `<MonthGrid>` et `<MonthRow>`, `<YearGrid>` et `<YearRow>`, `<CalendarCell>` pour chaque case. Avec `panels={2}`, deux panneaux `panel1` et `panel2`.",
       },
       page: () => (
         <DocsTabsPage

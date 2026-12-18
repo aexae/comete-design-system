@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.279)
+
+- **Storybook** : RangeCalendar, WeekCalendar, MonthCalendar, YearCalendar et TimeList passent sous
+  `Components/Calendar`, comme sur la page Figma ❖ Calendar. Les identifiants de stories changent
+  (`components-monthcalendar` devient `components-calendar-monthcalendar`, etc.) : mettre à jour les
+  liens directs vers ces stories.
+- **Calendar, docs** : correspondance des noms entre les parts Figma et le code (`<MainHeader>`,
+  `<DateGrid>`, `<WeekRow>`, `<MonthGrid>`, `<YearGrid>`, `<CalendarCell>`…).
+
 ### Outillage (alpha.278)
 
 - **Publication rétablie** : depuis le passage à pnpm 12.29.0, l'installation du workflow `Publish`
