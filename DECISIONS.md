@@ -2,6 +2,14 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Publication, jeton commun à setup-node et pnpm (alpha.278)
+
+- **Décision** : `NODE_AUTH_TOKEN` et `NPM_AUTH_TOKEN` posés au niveau du job `Publish`, tous deux
+  sur `GITHUB_TOKEN`. setup-node (`registry-url`) écrit sa propre ligne de jeton, que pnpm 12.29
+  retient avant la nôtre.
+- alpha.274 à alpha.277 ne sont pas republiées : un run de tag utilise le workflow du commit tagué.
+  alpha.278 les remplace.
+
 ## 2026-12-18 : Checkbox, refonte (tokens 0.95.0, alpha.277)
 
 - **Décision** (Axel, validation Figma puis « passe au code ») : famille de tokens `checkbox`. Case

@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Outillage (alpha.278)
+
+- **Publication rétablie** : depuis le passage à pnpm 12.29.0, l'installation du workflow `Publish`
+  échouait en 401 (jeton fictif de setup-node retenu par pnpm). Les versions alpha.274 à alpha.277
+  ont été taguées sans être publiées. alpha.278 publie l'ensemble de leurs changements.
+
 ### Changements cassants (BREAKING) (alpha.277)
 
 - **Checkbox, `--checkbox-surface` retirée** : la surcharge ad hoc du fond de la case disparaît au
