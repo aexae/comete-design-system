@@ -9,6 +9,15 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.283)
+
+- **SideNav, chargement en rail** : `SideNav.Skeleton` reprend la géométrie d’un item du rail
+  (icône centrée, libellé court dessous, 50 px de haut). Il gardait la ligne du mode déployé, tassée
+  dans les 64 px du rail, et son titre de section débordait.
+- **ScrollArea, ombres de défilement** : le masque couvre l’ombre sur toute sa hauteur (opaque sur
+  85 % au lieu de 30 %). Une trace floue restait visible au repos, sous l’en-tête et au-dessus du
+  pied de la SideNav.
+
 ### Changements cassants (BREAKING) (alpha.282)
 
 - **SideNav** : les variables de surcharge du titre de section changent de nom, au format des

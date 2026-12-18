@@ -639,6 +639,42 @@
   line-height: var(--side-nav-section-heading-line-height, var(--line-height-ui-xxxs));
 }
 
+/* Chargement en rail : la silhouette reprend la géométrie d'un item du rail
+   (icône centrée en haut, libellé court dessous, même hauteur) au lieu de la
+   ligne du mode déployé, qui se tassait dans les 64 px utiles. */
+.sideNav[data-mode="rail"] .skeletonItem {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--side-nav-spacing-rail-item-gap);
+  padding: var(--side-nav-spacing-item-padding-y) var(--side-nav-spacing-rail-padding-x);
+  height: max(
+    var(--side-nav-size-rail-item-min-height),
+    calc(
+      2 * var(--side-nav-spacing-item-padding-y) + var(--side-nav-size-item-icon) +
+        var(--side-nav-spacing-rail-item-gap) + var(--line-height-ui-xxs)
+    )
+  );
+}
+
+.sideNav[data-mode="rail"] .skeletonItemContent {
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  height: var(--line-height-ui-xxs);
+}
+
+.sideNav[data-mode="rail"] .skeletonSectionTitle {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--side-nav-spacing-rail-padding-x);
+}
+
+/* La barre a une largeur fixe pensée pour le mode déployé : bornée au rail. */
+.sideNav[data-mode="rail"] .skeletonSectionTitle > * {
+  max-width: 100%;
+}
+
 /* Séparateur : toute la largeur utile du rail. */
 .sideNav[data-mode="rail"] .divider {
   margin-inline: 0;
