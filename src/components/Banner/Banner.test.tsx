@@ -7,10 +7,22 @@ import { Banner } from "./Banner";
 describe("Banner", () => {
   // Rendu de base --------------------------------------------------------
 
-  it("should render a div with role='alert'", () => {
-    render(<Banner appearance="warning">Message</Banner>);
-    expect(screen.getByRole("alert")).toBeInTheDocument();
-  });
+  it.each(["critical", "warning"] as const)(
+    "should use role='alert' when appearance is %s",
+    (appearance) => {
+      render(<Banner appearance={appearance}>Message</Banner>);
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+    }
+  );
+
+  it.each(["success", "information", "announcement"] as const)(
+    "should use role='status' when appearance is %s",
+    (appearance) => {
+      render(<Banner appearance={appearance}>Message</Banner>);
+      expect(screen.getByRole("status")).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    }
+  );
 
   it("should render children content", () => {
     render(<Banner appearance="warning">Contenu du banner</Banner>);
@@ -58,7 +70,7 @@ describe("Banner", () => {
     "should apply the %s class for that appearance",
     (appearance) => {
       render(<Banner appearance={appearance}>Message</Banner>);
-      expect(screen.getByRole("alert").className).toContain(appearance);
+      expect(screen.getByRole("status").className).toContain(appearance);
     }
   );
 

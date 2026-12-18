@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Corrigé (alpha.284)
+
+- **Banner, accessibilité** : le rôle ARIA suit l’urgence. `alert` (annonce immédiate) pour
+  `critical` et `warning`, `status` (annonce polie) pour `success`, `information` et `announcement`.
+  Tous les bandeaux étaient en `alert`, si bien qu’un bandeau permanent (session ouverte,
+  maintenance) coupait le lecteur d’écran à chaque affichage.
+
 ### Corrigé (alpha.283)
 
 - **SideNav, chargement en rail** : `SideNav.Skeleton` reprend la géométrie d’un item du rail

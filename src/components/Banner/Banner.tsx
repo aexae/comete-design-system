@@ -21,6 +21,17 @@ const DEFAULT_ICONS: Record<BannerAppearance, IconName> = {
   information: "Info",
 };
 
+// Rôle ARIA selon l’urgence : `alert` (assertif) interrompt le lecteur d’écran, à réserver à ce
+// qui empêche ou dégrade le travail. Le reste est `status` (poli) : annoncé sans couper la parole,
+// ce qui évite qu’un bandeau permanent (session ouverte, maintenance) soit crié à chaque page.
+const ROLES: Record<BannerAppearance, "alert" | "status"> = {
+  critical: "alert",
+  warning: "alert",
+  success: "status",
+  information: "status",
+  announcement: "status",
+};
+
 export interface BannerProps {
   /** Sévérité du message — détermine le fond coloré et la couleur de l'icône. */
   appearance: BannerAppearance;
@@ -56,6 +67,9 @@ export interface BannerProps {
  * (warning → success → disparition) appartient au consommateur, portée par son état (voir
  * la story « Retour en ligne »). Un seul Banner à la fois.
  *
+ * Rôle ARIA déduit de l’apparence : `alert` pour `critical` et `warning`, `status` pour
+ * `success`, `information` et `announcement`.
+ *
  * @param appearance - Nature : "warning" (orange), "critical" (rouge), "announcement"
  *                     (violet, nouveautés et mises à jour majeures), "success" (vert),
  *                     "information" (bleu). L'icône
@@ -66,7 +80,7 @@ export function Banner({ appearance, children, className, style }: BannerProps):
   return (
     <div
       className={[styles.banner, styles[appearance], className].filter(Boolean).join(" ")}
-      role="alert"
+      role={ROLES[appearance]}
       style={style}
     >
       <span className={styles.iconSlot}>

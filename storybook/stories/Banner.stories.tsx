@@ -201,7 +201,7 @@ const meta = {
                   "Un seul Banner à la fois ; la priorité et le retrait appartiennent à l’app, pas au composant (pas d’`onDismiss`, pas de minuteur).",
                 ]}
                 accessibility={[
-                  "Annoncer le message via aria-live selon l’urgence (`assertive` pour `critical`).",
+                  "Le rôle suit l’urgence : `alert` (annonce immédiate) pour `critical` et `warning`, `status` (annonce polie) pour `success`, `information` et `announcement`. Rien à poser côté application.",
                   "L’apparence sémantique ne doit pas être le seul indicateur — garder un texte explicite.",
                 ]}
               />
