@@ -34,7 +34,6 @@ const LEGACY = new Set<string>([
   "Breadcrumbs",
   "Card",
   "Cluster",
-  "Code",
   "DatePicker",
   "Drawer",
   "DropIndicator",

@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Code cliquable, taille du texte voisin (tokens 0.96.0, alpha.281)
+
+- **Décision** (Axel, arbitrage du 2026-12-18) : famille de tokens `code`. Code reprend la taille du
+  texte qui l'entoure (Figma : variante `size` s, m, l calée sur Body S, M, L). Un identifiant long
+  peut passer à la ligne. Fond au repos inchangé, discret sur blanc : la police mono signale le code.
+- **Code cliquable** : avec `onPress`, Code est un bouton (états survol, clic, focus, désactivé), pour
+  insérer une rubrique dans une formule ou copier une valeur. `isSelected` marque le fragment actif
+  sur la famille `selected` (`background.selected.subtle`, `text.selected`), comme List et Calendar,
+  annoncé par `aria-pressed`.
+- Le bouton contient l'élément `code` pour garder la sémantique du fragment.
+
 ## 2026-12-18 : Divider, famille de tokens et alignement Figma (alpha.280)
 
 - **Décision** (Axel) : famille `divider.*` créée (tokens 0.97.0) pour que la page ❖ Divider puisse

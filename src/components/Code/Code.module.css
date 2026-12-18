@@ -1,18 +1,83 @@
 /* ==========================================================================
    Code — Comète Design System
-   Fragment de code inline.
+   Fragment technique dans une phrase, statique ou cliquable.
    Toutes les valeurs proviennent de @aexae/comete-design-tokens.
    ========================================================================== */
 
+/* La taille et l'interlignage suivent le texte qui entoure le fragment (12, 14 ou 16 px). */
 .code {
   /* Repli générique : le token ne nomme que Noto Sans Mono, sans famille de secours. */
   font-family: var(--font-family-code), monospace;
-  font-size: var(--font-size-ui-xs);
-  line-height: var(--line-height-ui-xs);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-normal);
-  color: var(--text-neutral-boldest-default);
-  background-color: var(--background-neutral-subtle-default);
-  border-radius: var(--radius0375);
-  padding-inline: var(--space050);
-  white-space: nowrap;
+  color: var(--code-color-text-default);
+  background-color: var(--code-color-background-default);
+  border-radius: var(--code-radius);
+  padding-inline: var(--code-spacing-padding-x);
+  /* Un identifiant long passe à la ligne au lieu de déborder, le fond suit chaque morceau. */
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ==========================================================================
+   Cliquable (bouton React Aria)
+   ========================================================================== */
+
+.interactive {
+  position: relative;
+  display: inline;
+  margin: 0;
+  border: none;
+  padding-block: 0;
+  text-align: inherit;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--easing-default);
+}
+
+.interactive:focus-visible {
+  outline: none;
+}
+
+/* Le `<code>` intérieur garde la sémantique, le bouton porte le rendu. */
+.content {
+  font: inherit;
+  color: inherit;
+}
+
+.interactive[data-hovered] {
+  background-color: var(--code-color-background-hovered);
+}
+
+.interactive[data-pressed] {
+  background-color: var(--code-color-background-pressed);
+}
+
+.interactive[data-selected] {
+  color: var(--code-color-text-selected);
+  background-color: var(--code-color-background-selected-default);
+}
+
+.interactive[data-selected][data-hovered] {
+  background-color: var(--code-color-background-selected-hovered);
+}
+
+.interactive[data-selected][data-pressed] {
+  background-color: var(--code-color-background-selected-pressed);
+}
+
+/* Désactivé en dernier : l'opacité l'emporte, les couleurs sont conservées. */
+.interactive[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive {
+    transition: none;
+  }
 }
