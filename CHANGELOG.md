@@ -19,6 +19,9 @@ entre versions alpha.
 
 - **SideNav, rail** : le bouton de bascule de l’en-tête se centre avec `--side-nav-size-header-toggle`
   (tokens 0.99.0, peer `>=0.99.0`) au lieu d’emprunter `--button-size-default-height`. Rendu inchangé.
+- **SideNav, en-tête** : la hauteur minimale compte les retraits (104 px au lieu de 72 en rail), et
+  le logo, le nom et l’espace masqués en rail ne portent plus la hauteur. L’en-tête du rail fait
+  72 px, comme dans Figma. Marge basse de l’en-tête à 16 px (tokens 0.99.0).
 - **PageToolbar** : la recherche se comprime jusqu’à 120 px au lieu de 160
   (`--page-toolbar-size-search-min-width`, tokens 0.99.0), comme dans Figma.
 - **Figma** (2026-12-18) : SideNav, BottomNav, PageBar et PageToolbar débarrassées des valeurs non

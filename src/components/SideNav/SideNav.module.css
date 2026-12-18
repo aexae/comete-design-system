@@ -149,7 +149,10 @@
   display: flex;
   align-items: center;
   gap: var(--side-nav-spacing-header-gap);
-  min-height: var(--side-nav-size-header-min-height); /* 72px */
+  /* Hauteur minimale de l'en-tête ENTIER, retraits compris, comme dans Figma :
+     sans border-box, elle s'ajoutait aux retraits (104 px au lieu de 72 en rail). */
+  box-sizing: border-box;
+  min-height: var(--side-nav-size-header-min-height);
   padding: var(--side-nav-spacing-header-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-header-padding-bottom);
   flex-shrink: 0;
@@ -170,7 +173,7 @@
      le headerContent hors de la nav (le slot est en flex-shrink: 0). */
   max-width: 60%;
   overflow: hidden;
-  transition-property: max-width, opacity, visibility;
+  transition-property: max-width, max-height, opacity, visibility;
   transition-duration: var(--_side-nav-morph-duration);
   transition-timing-function: var(--_side-nav-morph-easing);
 }
@@ -178,6 +181,9 @@
 .headerLogo > *,
 .headerLogo img,
 .headerLogo svg {
+  /* `block` : un logo en ligne (img, svg) ajoutait la hauteur de ligne sous
+     l'image, et grandissait l'en-tête de quelques pixels. */
+  display: block;
   max-height: var(--side-nav-size-header-logo);
   max-width: 100%;
   width: auto;
@@ -221,6 +227,8 @@
 /* Bouton de bascule (réduire en rail / déployer) — poussé à droite en déployé,
    centré en rail (cf. section Rail). */
 .headerToggle {
+  /* `flex` : en ligne, l'enveloppe du bouton dépassait d'un pixel de hauteur de ligne. */
+  display: flex;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -472,7 +480,8 @@
   display: flex;
   align-items: center;
   gap: var(--side-nav-spacing-header-gap);
-  min-height: var(--side-nav-size-header-min-height); /* 72px */
+  box-sizing: border-box;
+  min-height: var(--side-nav-size-header-min-height);
   padding: var(--side-nav-spacing-header-padding-top) var(--side-nav-spacing-inset)
     var(--side-nav-spacing-header-padding-bottom);
 }
@@ -558,6 +567,9 @@
 .sideNav[data-mode="rail"] .headerLogo {
   flex-grow: 0;
   max-width: 0;
+  /* Masqués, ils ne portent plus la hauteur : l'en-tête du rail se cale sur le
+     bouton de bascule, comme dans Figma. */
+  max-height: 0;
   opacity: 0;
   visibility: hidden;
 }
