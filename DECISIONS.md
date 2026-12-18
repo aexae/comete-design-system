@@ -24,6 +24,18 @@
 - **Accessibilité** : description et erreur hors du `<label>`, reliées par `aria-describedby`.
   `label` accepte un `ReactNode` pour un lien vers des conditions.
 
+## 2026-12-18 : Calendar, structure Figma alignée sur le code (alpha.277)
+
+- **Décision** (Axel) : les parts Figma du Calendar prennent les noms du code (`<WeekdayHeader>`,
+  `<DateRow>`, `<WeekRow>`, `<MonthRow>`, `<YearRow>`, `<MonthGrid>`, `<YearGrid>`,
+  `<CalendarCell>` partout, `panel1` et `panel2`). Les variantes regroupent en-tête des jours et
+  lignes dans un cadre `<DateGrid>` ou `<WeekGrid>`, comme la grille du code : `calendar/spacing/gap`
+  se lie alors à l'écart entre `<MainHeader>` et la grille. Le DOM n'est pas reproduit au détail près
+  (balises de tableau, éléments masqués), seuls les noms et l'imbrication visibles en Dev Mode.
+- **Décision** (Axel) : les stories des variantes du Calendar et de TimeList passent sous
+  `Components/Calendar`, comme la page Figma. Les sélecteurs restent au premier niveau, comme leurs
+  pages Figma.
+
 ## 2026-12-18 : Calendar prêt pour le développement, derniers écarts (alpha.276)
 
 - **TimeList** (Axel) : Figma refait la liste horaire avec ❖ List. Le code suit : rendu d'un élément

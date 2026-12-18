@@ -10,7 +10,7 @@ const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":"
 const FIGMA_NODE = "4127:36465";
 
 const meta = {
-  title: "Components/TimeList",
+  title: "Components/Calendar/TimeList",
   component: TimeList,
   tags: ["autodocs"],
   parameters: {

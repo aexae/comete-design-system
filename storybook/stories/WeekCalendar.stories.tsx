@@ -13,7 +13,7 @@ const FIGMA_NODE = "22629:4188";
 const valueStyle = { fontFamily: "var(--font-family-code), monospace", fontSize: 13 } as const;
 
 const meta = {
-  title: "Components/WeekCalendar",
+  title: "Components/Calendar/WeekCalendar",
   component: WeekCalendar,
   tags: ["autodocs"],
   parameters: {

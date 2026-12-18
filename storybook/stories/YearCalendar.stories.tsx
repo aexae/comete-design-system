@@ -12,7 +12,7 @@ const FIGMA_NODE = "22629:4202";
 const valueStyle = { fontFamily: "var(--font-family-code), monospace", fontSize: 13 } as const;
 
 const meta = {
-  title: "Components/YearCalendar",
+  title: "Components/Calendar/YearCalendar",
   component: YearCalendar,
   tags: ["autodocs"],
   parameters: {
