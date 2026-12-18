@@ -65,9 +65,10 @@ Reste ouvert :
 
 - **Contraste pendant le clic** : texte `text.selected` sur `background.selected.subtle.pressed`
   à 4,42:1 en clair (état bref, 4,5:1 au repos et au survol).
-- **Kbd** : composant créé dans Figma le 2026-12-18 (page ❖ Kbd, en attente de validation), à
-  créer dans le code. Ses couleurs passent encore par des variables sémantiques et son contour du
-  bas par `border-width/selected` : famille de tokens `kbd` à proposer à la validation.
+- **Kbd** : livré le 2026-12-18 (tokens 0.98.0, alpha.285). Page ❖ Kbd à publier dans la
+  bibliothèque, puis ✅ et « Ready for dev » à poser à la main (les trois conditions sont remplies).
+  La taille ne suit pas le texte voisin toute seule : le rapport « un cran plus petit » n'a pas de
+  token, d'où la prop `size` à choisir d'après le texte (s pour 12 px, m pour 14, l pour 16).
 - **Pièces de documentation partagées** : l'en-tête de page (badge BETA, `DEPRECATED-tag/*`) et les
   cellules d'en-tête de table (`_DEPRECATED-sizes/size-32`) lient encore des variables dépréciées,
   sur toutes les pages.

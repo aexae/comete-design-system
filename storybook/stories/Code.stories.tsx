@@ -66,7 +66,7 @@ const meta = {
                 "Un statut ou une catégorie → Tag.",
                 "Mettre un mot en valeur → Text en gras.",
                 "Ouvrir une page → un lien.",
-                "Un raccourci clavier → Kbd (dans Figma, composant à venir dans le code).",
+                "Un raccourci clavier → Kbd.",
               ]}
               best={[
                 "Fragment court, jamais une phrase entière.",

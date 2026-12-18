@@ -2,6 +2,15 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-18 : Kbd, touche clavier (tokens 0.98.0, alpha.285)
+
+- **Décision** (Axel, aspect validé dans Figma, puis « oui » pour le code) : composant Kbd, élément
+  `kbd` non cliquable, une touche par Kbd et le + en texte entre deux touches.
+- **Taille par prop `size`** (s, m, l) et non héritée du texte voisin comme Code : la touche est un
+  cran plus petite que le texte, et ce rapport n'a pas de token. Le suivre tout seul demanderait
+  une valeur en dur (`0.85em` par exemple), interdite.
+- Famille `kbd.*` (10 tokens) liée dans Figma, relief par `kbd.border-width.bottom`.
+
 ## 2026-12-18 : Code cliquable, taille du texte voisin (tokens 0.96.0, alpha.281)
 
 - **Décision** (Axel, arbitrage du 2026-12-18) : famille de tokens `code`. Code reprend la taille du

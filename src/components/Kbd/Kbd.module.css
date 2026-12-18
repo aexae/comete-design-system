@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Kbd — Comète Design System
+   Touche ou raccourci clavier dans une phrase.
+   Toutes les valeurs proviennent de @aexae/comete-design-tokens.
+   ========================================================================== */
+
+.kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  /* Repli générique : le token ne nomme que Noto Sans Mono, sans famille de secours. */
+  font-family: var(--font-family-code), monospace;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-normal);
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: var(--kbd-color-text);
+  background-color: var(--kbd-color-background);
+  border-style: solid;
+  border-color: var(--kbd-color-border);
+  border-width: var(--kbd-border-width-default);
+  /* Relief : le contour du bas est plus épais. */
+  border-bottom-width: var(--kbd-border-width-bottom);
+  border-radius: var(--kbd-radius);
+  padding-inline: var(--kbd-spacing-padding-x);
+}
+
+/* ==========================================================================
+   Tailles : un cran sous le texte voisin (12, 14 ou 16 px)
+   ========================================================================== */
+
+.sizeS {
+  min-width: var(--kbd-size-min-width-s);
+  font-size: var(--font-size-ui-xxxs);
+  line-height: var(--line-height-ui-xxxs);
+}
+
+.sizeM {
+  min-width: var(--kbd-size-min-width-m);
+  font-size: var(--font-size-ui-xxs);
+  line-height: var(--line-height-ui-xxs);
+}
+
+.sizeL {
+  min-width: var(--kbd-size-min-width-l);
+  font-size: var(--font-size-ui-xs);
+  line-height: var(--line-height-ui-xs);
+}
