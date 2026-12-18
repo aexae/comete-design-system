@@ -34,7 +34,7 @@ const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
 
 const DOCTRINE: Record<BannerAppearance, string> = {
   warning: "Connexion instable. Vos dernières modifications ne sont pas encore enregistrées.",
-  critical: "Service indisponible. Nous rétablissons l’accès.",
+  critical: "Vous êtes hors connexion. Vos modifications ne sont pas enregistrées.",
   announcement: "Nouveau : export PDF des plannings.",
   success: "De nouveau en ligne.",
   information: "Maintenance prévue dimanche de 2h à 4h. Le service restera accessible.",
@@ -43,11 +43,11 @@ const DOCTRINE: Record<BannerAppearance, string> = {
 const APPEARANCE_CASES: { appearance: BannerAppearance; cas: string }[] = [
   {
     appearance: "warning",
-    cas: "Un mode dégradé mais non bloquant : l’utilisateur continue en le sachant (hors ligne, connexion instable, quota bientôt atteint). Pas la maintenance programmée → information.",
+    cas: "Un mode dégradé mais non bloquant : l’utilisateur continue en le sachant (connexion instable, quota bientôt atteint). La perte totale de connexion, elle, est bloquante → critical.",
   },
   {
     appearance: "critical",
-    cas: "Quelque chose est cassé au niveau de l’app, une action devient impossible (service indisponible, échec serveur).",
+    cas: "Quelque chose bloque l’usage : hors connexion (perte du réseau), service indisponible, échec serveur — une action devient impossible.",
   },
   {
     appearance: "announcement",
@@ -196,7 +196,7 @@ const meta = {
                   "Une maintenance longue ou détaillée → page dédiée, pas un Banner permanent.",
                 ]}
                 best={[
-                  "Choisir l’apparence par le sens : `warning` = dégradé non bloquant, `critical` = cassé, `success` = retour à la normale (transitoire), `information` = neutre non urgent (maintenance programmée), `announcement` = nouveauté.",
+                  "Choisir l’apparence par le sens : `warning` = dégradé non bloquant, `critical` = bloquant (hors connexion, service indisponible), `success` = retour à la normale (transitoire), `information` = neutre non urgent (maintenance programmée), `announcement` = nouveauté.",
                   "Un message concis + au plus une action.",
                   "Un seul Banner à la fois ; la priorité et le retrait appartiennent à l’app, pas au composant (pas d’`onDismiss`, pas de minuteur).",
                 ]}
@@ -288,11 +288,11 @@ export const AllAppearances: Story = {
 // -----------------------------------------------------------------------
 // « Retour en ligne » — la transition est du ressort du consommateur.
 //
-// Le Banner n’a ni onDismiss ni minuteur : la séquence hors ligne (warning) →
+// Le Banner n’a ni onDismiss ni minuteur : la séquence hors connexion (critical) →
 // reconnexion (success) → retrait vit ici, dans l’état de l’app (useState +
 // setTimeout). C’est volontaire : le composant reste un affichage pur.
 
-const RECONNECT_AFTER = 1400; // hors ligne affiché avant la reconnexion
+const RECONNECT_AFTER = 1400; // hors connexion affiché avant la reconnexion
 const SUCCESS_VISIBLE = 2400; // succès affiché avant son retrait
 const FADE_MS = 300; // doit refléter --duration-slow (300 ms)
 
@@ -317,7 +317,7 @@ function RetourEnLigneDemo() {
   const [run, setRun] = useState(0);
   const reduce = usePrefersReducedMotion();
 
-  // L’app orchestre la séquence ET son fondu : le warning s’estompe, bascule en
+  // L’app orchestre la séquence ET son fondu : le critical s’estompe, bascule en
   // success, qui apparaît, puis s’estompe avant le retrait. Le Banner, lui, ne
   // connaît ni le temps ni l’opacité — tout vit dans l’état du consommateur.
   useEffect(() => {
@@ -350,8 +350,8 @@ function RetourEnLigneDemo() {
             }}
           >
             {phase === "offline" ? (
-              <Banner appearance="warning">
-                Vous êtes hors ligne. Vos modifications sont enregistrées sur cet appareil.
+              <Banner appearance="critical">
+                Vous êtes hors connexion. Vos modifications ne sont pas enregistrées.
               </Banner>
             ) : (
               <Banner appearance="success">De nouveau en ligne.</Banner>
@@ -359,7 +359,11 @@ function RetourEnLigneDemo() {
           </div>
         )}
       </div>
-      <Button appearance="outlined" onPress={() => setRun((n) => n + 1)}>
+      <Button
+        appearance="outlined"
+        style={{ alignSelf: "flex-start" }}
+        onPress={() => setRun((n) => n + 1)}
+      >
         Rejouer la séquence
       </Button>
     </Stack>
@@ -367,8 +371,8 @@ function RetourEnLigneDemo() {
 }
 
 /**
- * **Retour en ligne** — la séquence que l’app orchestre elle-même : hors ligne
- * (`warning`) → reconnexion (`success`) → retrait du Banner après quelques
+ * **Retour en ligne** — la séquence que l’app orchestre elle-même : hors connexion
+ * (`critical`) → reconnexion (`success`) → retrait du Banner après quelques
  * secondes. Le composant `Banner` n’a ni `onDismiss` ni minuteur : toute la
  * transition vit dans l’état du consommateur (ici `useState` + `setTimeout`).
  * Le passage d’un état à l’autre se fait par un **fondu léger** (opacité + léger
@@ -384,7 +388,7 @@ export const RetourEnLigne: Story = {
   render: () => <RetourEnLigneDemo />,
 };
 
-// Test (masqué du sidebar) : vérifie la séquence warning → success →
+// Test (masqué du sidebar) : vérifie la séquence critical → success →
 // disparition, puis le rejeu. Le play observe les transitions pilotées par l’app.
 export const RetourEnLigneInteractions: Story = {
   name: "Retour en ligne (test)",
@@ -393,8 +397,8 @@ export const RetourEnLigneInteractions: Story = {
   render: () => <RetourEnLigneDemo />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // 1. Hors ligne — warning.
-    await waitFor(() => expect(canvas.getByText(/hors ligne/i)).toBeInTheDocument());
+    // 1. Hors connexion — critical.
+    await waitFor(() => expect(canvas.getByText(/hors connexion/i)).toBeInTheDocument());
     // 2. Reconnexion — success « De nouveau en ligne ».
     await waitFor(() => expect(canvas.getByText(/De nouveau en ligne/i)).toBeInTheDocument(), {
       timeout: RECONNECT_AFTER + FADE_MS + 2000,
@@ -404,8 +408,8 @@ export const RetourEnLigneInteractions: Story = {
       () => expect(canvas.queryByText(/De nouveau en ligne/i)).not.toBeInTheDocument(),
       { timeout: SUCCESS_VISIBLE + 2 * FADE_MS + 2000 }
     );
-    // 4. Rejouer — retour à l’état hors ligne.
+    // 4. Rejouer — retour à l’état hors connexion.
     await userEvent.click(canvas.getByRole("button", { name: /Rejouer la séquence/i }));
-    await waitFor(() => expect(canvas.getByText(/hors ligne/i)).toBeInTheDocument());
+    await waitFor(() => expect(canvas.getByText(/hors connexion/i)).toBeInTheDocument());
   },
 };

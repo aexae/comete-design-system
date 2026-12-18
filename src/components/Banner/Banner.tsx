@@ -54,8 +54,8 @@ export interface BannerProps {
  * (Snackbar).
  *
  * ```tsx
- * <Banner appearance="warning">Vous êtes hors ligne. Vos modifications sont enregistrées sur cet appareil.</Banner>
- * <Banner appearance="critical">Service indisponible. Nous rétablissons l’accès.</Banner>
+ * <Banner appearance="warning">Connexion instable. Vos dernières modifications ne sont pas encore enregistrées.</Banner>
+ * <Banner appearance="critical">Vous êtes hors connexion. Vos modifications ne sont pas enregistrées.</Banner>
  * <Banner appearance="announcement">Nouveau : export PDF des plannings.</Banner>
  * <Banner appearance="success">De nouveau en ligne.</Banner>
  * <Banner appearance="information">Maintenance prévue dimanche de 2h à 4h. Le service restera accessible.</Banner>
@@ -64,7 +64,7 @@ export interface BannerProps {
  * Pas d’`onDismiss` ni de minuteur : le Banner affiche ce qu’on lui passe, rien de plus.
  * L’application décide quel Banner monter et quand le retirer — par exemple le `success`
  * « De nouveau en ligne » qui laisse place au vide après quelques secondes. La transition
- * (warning → success → disparition) appartient au consommateur, portée par son état (voir
+ * (critical → success → disparition) appartient au consommateur, portée par son état (voir
  * la story « Retour en ligne »). Un seul Banner à la fois.
  *
  * Rôle ARIA déduit de l’apparence : `alert` pour `critical` et `warning`, `status` pour
