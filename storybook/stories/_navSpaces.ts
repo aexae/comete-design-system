@@ -40,7 +40,7 @@ export interface NavSpaceDef {
   mobilePlus?: NavEntry;
 }
 
-const DASHBOARD: NavEntry = { label: "Tableau de bord", icon: "Dashboard" };
+const HOME: NavEntry = { label: "Accueil", icon: "Home" };
 
 const ADMIN: NavSection = {
   title: "Administration",
@@ -66,7 +66,7 @@ export const NAV_SPACE_DEFS: Record<NavSpace, NavSpaceDef> = {
   manager: {
     label: "Espace manager",
     entries: [
-      DASHBOARD,
+      HOME,
       { label: "Agents", icon: "Group" },
       { label: "Sites", icon: "Site" },
       { label: "Pointages", icon: "Clockings" },
@@ -87,7 +87,7 @@ export const NAV_SPACE_DEFS: Record<NavSpace, NavSpaceDef> = {
   agent: {
     label: "Espace agent",
     entries: [
-      DASHBOARD,
+      HOME,
       { label: "Ma fiche", icon: "Assignment" },
       { label: "Planning", icon: "CalendarMonth" },
       { label: "Demandes", icon: "Forum" },
@@ -100,7 +100,7 @@ export const NAV_SPACE_DEFS: Record<NavSpace, NavSpaceDef> = {
   client: {
     label: "Espace client",
     entries: [
-      DASHBOARD,
+      HOME,
       { label: "Sites", icon: "Site" },
       { label: "Devis", icon: "Quote" },
       { label: "Factures", icon: "Invoices" },
@@ -113,7 +113,7 @@ export const NAV_SPACE_DEFS: Record<NavSpace, NavSpaceDef> = {
   partenaire: {
     label: "Espace partenaire",
     entries: [
-      DASHBOARD,
+      HOME,
       { label: "Plannings", icon: "CalendarMonth" },
       { label: "Agents", icon: "Group" },
       { label: "Commandes", icon: "Order" },
