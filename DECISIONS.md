@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : exemples d’ombre restaurés, textes du fichier des icônes en Noto Sans
+
+- **Décision** : dans ◆ Variables, les cellules d’exemple des tableaux « Key shadows » et « Ambiant
+  shadows » reprennent l’ombre de leur token (valeurs de `shadow-key/*` et `shadow-ambiant/*`) sur
+  un carré `background/field/default`, comme le tableau d’élévation. Les ombres restent sans
+  liaison : ces tokens sont des chaînes.
+- **Décision** : les textes du fichier Comète Icons passent sur les styles du DS (libellés de la
+  grille en `Headings/XXS/Semibold`, `Body/*` vers `Text/*`, `UI/*` vers `Headings/*`). Les textes
+  sans style prennent Noto Sans lié à `font-family/primary`.
+- **Contexte** : demande d’Axel. Les anciens styles de ce fichier étaient en Poppins.
+
 ## 2026-12-19 : Noto Sans partout dans Figma, ombres de marque retirées
 
 - **Décision** : tous les textes du fichier Figma du DS passent de Poppins à Noto Sans, liés à
