@@ -344,7 +344,7 @@ const Verdict = ({ kind, text }: { kind: "ok" | "ko"; text: string }): ReactElem
       appearance={kind === "ok" ? "success" : "critical"}
       size="xsmall"
       shape="circle"
-      aria-label={kind === "ok" ? "À faire" : "À éviter"}
+      label={kind === "ok" ? "À faire" : "À éviter"}
     />
     <Stack gap="050">
       <Text size="medium" weight="bold" color={kind === "ok" ? "success" : "critical"} as="span">

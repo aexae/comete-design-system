@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : IconTile, famille icon-tile (tokens 0.104.0, alpha.294)
+
+- **Décision** (Axel, 2026-12-19) : famille `icon-tile.*` de 34 tokens, liée dans Figma et lue par le code.
+- **Taille d’icône** 16, 20, 24 et 28 px, dans Figma comme dans le code (icône sans marge). Figma
+  posait 14, 18, 24 et 26 px avec marge, sans variable, et le code 16, 20, 24 et 24.
+- **Taille par défaut `small`** dans le code et dans Figma (variante en haut à gauche de la grille,
+  colonnes small, xsmall, medium, large).
+- La taille et la couleur de l’icône passent par le module CSS (`.iconTile svg`), plus par les props
+  de Icon.
+- Le test de BrandProvider ne retient plus que les tokens `brand` de thème : les tokens de
+  composant qui aliasent `brand` (`--icon-tile-color-brand-*`) suivent seuls.
+
 ## 2026-12-19 : DropIndicator masqué aux lecteurs d’écran (alpha.291)
 
 - **Décision** : `aria-hidden="true"` remplace `role="separator"` sur DropIndicator, validé par Axel.

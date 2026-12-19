@@ -437,6 +437,10 @@ Reste ouvert :
 
 - [x] Usages dans le front Link (`comete_webapp`, vérifié le 2026-12-07). `❖ ButtonSquare` correspond à `MActionButton` (`src/components/@material-extend/MActionBar/`, icône, libellé, pastille, coins en squircle), utilisé dans la fiche agent (`ResourceSheetActions`), `CompanyActions` et `ConnectionsToolbar`. `❖ Feedback` (une ModalDialog dans Figma) n’a aucun équivalent dans le front Link : il existe en double dans Comète SQL (Omnis), sans réutilisation (Axel, 2026-12-07).
 - [ ] Le `FIGMA_TOKEN` renouvelé n’a pas la portée `library_analytics:read` : l’usage des composants dans les autres fichiers Figma ne se lit pas par l’API (plan Enterprise).
+- [ ] **IconTile (2026-12-19, alpha.294)** : publier la bibliothèque Figma, puis poser ✅ et
+      « Ready for dev » sur ❖ IconTile (les trois conditions sont remplies). La frame Parts, masquée et
+      vide, a été supprimée. Les apparences `accent-*` et `critical` restent entre 3,5 et 4,4:1 en
+      clair, au-dessus du 3:1 exigé pour une icône.
 - [ ] `❖ ButtonSquare` déprécié : prévoir le remplacement de `MActionButton` (Button, IconTile) dans Link lors de la refonte.
 - [x] Bibliothèque Figma publiée avec les descriptions (Axel, 2026-12-07).
 
@@ -728,7 +732,7 @@ Constats d'origine :
 - **Fond de l'item, `surface` ou `background`** : `--quick-actions-menu-item-color-background-default` pointe vers `surface.default`, et les états survolé et pressé vers `background.neutral.subtlest.*`. On attend l'arbitrage d'Axel sur la doctrine (une surface n'est pas cliquable). Le point est aussi signalé dans la table de renommage des tokens.
 
 - **Épaisseur des anneaux de focus en dur** : `FocusRing` (`2px` dans `box-shadow`) et `Button` (`outline: 2px`) n'ont pas de token d'épaisseur. Créer un `border-width.focus` (accord d'Axel requis) et le lier aussi dans Figma, où les variantes `focused` sont sur `size025`.
-- **Figma, pastille de `<QuickActionsItem>`** : cadre local `tile` lié aux fonds `*/subtlest`, pas une instance d'`IconTile` comme dans le code. Instancier le composant quand il sera publié dans Figma (la page `❖ IconTile` est marquée « storybook »).
+- **Figma, pastille de `<QuickActionsItem>`** : cadre local `tile` lié aux fonds `*/subtlest`, pas une instance d'`IconTile` comme dans le code. Instancier `❖ IconTile` (`medium`, `circle`), refait le 2026-12-19, une fois la bibliothèque publiée.
 - ~~**Badge**~~ : FAIT le 2026-12-05 (`❖ Badge` sur `badge/*`). Le `<Badge>` de la BottomNav (Figma) restait sur `-DEPRECATED-badge/*` (padding, rayon, largeur minimale). Le Badge n'a pas encore de tokens de composant.
 - **Texte sur `bold` sombre** (tokens 0.45.0) : sous AA pour plusieurs familles, Button contained compris. Arbitrage d'Axel en attente côté tokens. Le DS embarque ces valeurs depuis alpha.203.
 - **Card bold comete et brand en sombre** : passées en texte inversé (encre 950 sur palier 200). Rendu à vérifier dans Storybook en thème sombre.
