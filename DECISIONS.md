@@ -2,6 +2,18 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : Noto Sans partout dans Figma, ombres de marque retirées
+
+- **Décision** : tous les textes du fichier Figma du DS passent de Poppins à Noto Sans, liés à
+  `font-family/primary`. La variable `DEPRECATED-typography/font-family-poppins` est supprimée.
+- **Décision** : les cinq variables `DEPRECATED-brand/surface-*` sont supprimées. Les ombres
+  d’exemple de ◆ Variables (tableaux « Key shadows » et « Ambiant shadows ») gardent leur couleur
+  sans liaison. Charts/HorzBars (« Composants à migrer ») prend le style `elevation/elevation-1`,
+  de même valeur.
+- **Contexte** : demande d’Axel. Poppins venait d’une ancienne variable de police. Une couleur
+  d’ombre ne peut pas être liée aux tokens `shadow-key/*` et `shadow-ambiant/*`, qui sont des
+  chaînes : le style d’élévation reste la seule source pour une ombre réelle.
+
 ## 2026-12-19 : Divider subtle plus marqué (tokens 0.101.0, alpha.287)
 
 - **Décision** (Axel, fait d'abord dans Figma) : `divider.color.subtle` aliase
@@ -65,7 +77,8 @@
   `border/critical/bold`, `surface/default`…), pour garder le thème clair et sombre. Trois choix
   approchés : `background-elevation` → `surface/raise/default`, `foreground-info` →
   `text/comete/primary/bold/default`, `border-neutral-faded` → `border/neutral/subtle`. Sans
-  équivalent, valeur brute : la police Poppins et les surfaces de marque `surface-1` à `-5`.
+  équivalent, valeur brute : la police Poppins et les surfaces de marque `surface-1` à `-5`
+  (remplacées le jour même, voir « Noto Sans partout dans Figma »).
 - **Icônes** : `icon/neutral/bold` du fichier Comète Icons est bien la variable du DS (même clé),
   aucune action.
 
