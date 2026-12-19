@@ -11,7 +11,7 @@ import styles from "./Button.module.css";
 // ----------------------------------------------------------------------
 
 export type ButtonAppearance = "contained" | "outlined" | "subtle" | "link" | "link-subtle";
-export type ButtonColor =
+type ButtonCanonicalColor =
   | "default"
   | "subtle"
   | "subtlest"
@@ -22,11 +22,32 @@ export type ButtonColor =
   | "warning"
   | "information"
   | "brand"
-  | "accent-purple"
-  | "accent-teal"
-  | "accent-turquoise"
-  | "accent-magenta"
-  | "accent-blue-grey";
+  | "accentPurple"
+  | "accentTeal"
+  | "accentTurquoise"
+  | "accentMagenta"
+  | "accentBlueGrey";
+
+/**
+ * Ancienne écriture des accents, en kebab-case.
+ * @deprecated Écrire `accentPurple`, `accentTeal`, `accentTurquoise`, `accentMagenta` ou
+ * `accentBlueGrey`, comme sur Card, Tag, Badge, Avatar, IconTile et Text.
+ */
+export type ButtonLegacyAccentColor =
+  "accent-purple" | "accent-teal" | "accent-turquoise" | "accent-magenta" | "accent-blue-grey";
+
+export type ButtonColor = ButtonCanonicalColor | ButtonLegacyAccentColor;
+
+const LEGACY_ACCENT: Record<ButtonLegacyAccentColor, ButtonCanonicalColor> = {
+  "accent-purple": "accentPurple",
+  "accent-teal": "accentTeal",
+  "accent-turquoise": "accentTurquoise",
+  "accent-magenta": "accentMagenta",
+  "accent-blue-grey": "accentBlueGrey",
+};
+
+const isLegacyAccent = (color: ButtonColor): color is ButtonLegacyAccentColor =>
+  color in LEGACY_ACCENT;
 export type ButtonShape = "round" | "square";
 /**
  * Densité — dimension + padding + radius, échelle partagée avec les champs.
@@ -46,6 +67,9 @@ export interface ButtonProps extends Omit<AriaButtonProps, "className" | "style"
    *
    * `inverted` : bouton posé sur une surface inversée (`surface.inverted`), suit le thème
    * (clair sur encre en thème clair, encre sur blanc en thème sombre).
+   *
+   * Les accents s'écrivent en camelCase (`accentPurple`), comme dans le reste du DS. L'écriture
+   * en kebab-case (`accent-purple`) reste acceptée et dépréciée.
    */
   color?: ButtonColor;
   /**
@@ -108,7 +132,7 @@ export interface ButtonProps extends Omit<AriaButtonProps, "className" | "style"
  * @param color      - Button color scheme
  * @returns The matching IconColor token
  */
-function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): IconColor {
+function resolveIconColor(appearance: ButtonAppearance, color: ButtonCanonicalColor): IconColor {
   // inverted : surface inversée, icône inversée dans toutes les apparences.
   if (color === "inverted") return "inverted";
 
@@ -127,7 +151,7 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
 
   // outlined, subtle, link, link-subtle : l'icône suit la couleur sémantique du
   // texte, comme dans Figma (le link-subtle ne force plus `subtle`).
-  const semanticColorMap: Record<ButtonColor, IconColor> = {
+  const semanticColorMap: Record<ButtonCanonicalColor, IconColor> = {
     default: "default",
     subtle: "subtle",
     subtlest: "subtlest",
@@ -138,11 +162,11 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonColor): Ico
     warning: "warning",
     information: "information",
     brand: "brand",
-    "accent-purple": "accentPurple",
-    "accent-teal": "accentTeal",
-    "accent-turquoise": "accentTurquoise",
-    "accent-magenta": "accentMagenta",
-    "accent-blue-grey": "accentBlueGrey",
+    accentPurple: "accentPurple",
+    accentTeal: "accentTeal",
+    accentTurquoise: "accentTurquoise",
+    accentMagenta: "accentMagenta",
+    accentBlueGrey: "accentBlueGrey",
   };
   return semanticColorMap[color];
 }
@@ -172,7 +196,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       appearance = "contained",
-      color = "default",
+      color: colorProp = "default",
       density,
       isInline = false,
       iconBefore,
@@ -189,6 +213,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    const color = isLegacyAccent(colorProp) ? LEGACY_ACCENT[colorProp] : colorProp;
+
     // Hériter isDisabled du InputContext si pas passé explicitement
     const inputCtx = useInputContext();
     const effectiveDisabled = ariaProps.isDisabled ?? inputCtx?.isDisabled ?? false;
@@ -204,7 +230,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const appearanceClass = appearanceClassMap[appearance];
 
     // Map color to CSS class
-    const colorClassMap: Record<ButtonColor, string> = {
+    const colorClassMap: Record<ButtonCanonicalColor, string> = {
       default: styles.default,
       subtle: styles["color-subtle"],
       subtlest: styles["color-subtlest"],
@@ -215,11 +241,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       warning: styles.warning,
       information: styles.information,
       brand: styles.brand,
-      "accent-purple": styles["accent-purple"],
-      "accent-teal": styles["accent-teal"],
-      "accent-turquoise": styles["accent-turquoise"],
-      "accent-magenta": styles["accent-magenta"],
-      "accent-blue-grey": styles["accent-blue-grey"],
+      accentPurple: styles["accent-purple"],
+      accentTeal: styles["accent-teal"],
+      accentTurquoise: styles["accent-turquoise"],
+      accentMagenta: styles["accent-magenta"],
+      accentBlueGrey: styles["accent-blue-grey"],
     };
     const colorClass = colorClassMap[color];
 

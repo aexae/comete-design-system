@@ -1,5 +1,83 @@
 # TODO
 
+## Card : audit du 2026-12-18, suites (alpha.286, tokens 0.100.0)
+
+Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et DECISIONS). Restes :
+
+- [ ] **`bold brand` survolée et pressée en sombre** : 4,03:1 puis 2,96:1 sous le texte blanc. Les
+      fonds restent sur `background.brand.bold.*`, pilotés par le BrandProvider. À corriger dans les
+      sémantiques ou dans le BrandProvider (TODO des tokens).
+- [ ] **Sémantiques sous 3:1 en clair** : `border.warning.bold`, `border.accent.turquoise.bold`,
+      `border.selected.default`. Contournés pour Card, encore utilisés par Tag, Bleed, Button
+      outlined, DropIndicator, Menu, Select, Tabs.
+- [ ] **Button `contained` en sombre** : même défaut que les cartes `bold` avant correction (fond
+      survolé plus clair sous un libellé blanc). Non traité, hors Card.
+- [ ] **Texte secondaire sur une carte `subtle` pressée** : sous 4,5:1 pour plusieurs couleurs (16
+      paires dans la baseline de contraste des tokens).
+- [ ] **Sur une carte `bold`** : seuls les textes, icônes et bordures neutres et les liens `comete`
+      sont redirigés. Un texte ou une icône de statut, un Button `outlined`, `subtle` ou `link`
+      gardent leur couleur et peuvent manquer de contraste. Règle écrite dans les guidelines, non
+      vérifiée par le code. Une vraie portée « sur fond coloré » (comme `Theme`) reste à concevoir.
+- [ ] **Texte non sélectionnable à la souris dans une carte actionnable** : le contenu laisse passer
+      le pointeur jusqu'au lien ou au bouton. Propre au motif du lien étendu, comme dans le DSFR et
+      Primer.
+- [ ] **Carte désactivée** : les contrôles internes restent atteignables par Tab (motif
+      `aria-disabled`). Leur anneau de focus s'affiche alors sur une carte estompée.
+- [ ] **Indicateur de sélection posé sur le contenu** : il occupe le coin haut de la carte sans
+      réserver de place. Un contenu qui remplit ce coin (image, Tag) doit le libérer ou passer
+      `selectionIndicator="none"`. À revoir avec l'anatomie de la carte (limitations de l'audit).
+- [ ] **Bouton radio des cartes** : il reprend les tokens `checkbox.*` en forme ronde avec une coche,
+      Radio n'ayant pas encore sa famille de tokens. À réaligner quand Radio sera refondu.
+- [ ] **Contour de sélection d'une carte `bold` en clair** : blanc, donc visible seulement sur le
+      fond de la carte, pas sur une page blanche. La case du coin porte l'état.
+- [ ] **Largeurs du squelette par défaut** (55 % et 80 %) : proportions écrites dans le composant,
+      sans token possible.
+- [ ] **`ButtonColor` en kebab-case** (`accent-purple`…) : déprécié, encore accepté. À retirer une
+      fois les applications migrées. Les classes CSS de Button gardent l'écriture kebab.
+- [ ] **Navigateurs** : rendu vérifié dans Chromium (captures claires et sombres, tests de stories).
+      WebKit et Firefox non vérifiés à l'écran pour l'action superposée et `:is()` sur le contenu.
+- [ ] **Limitations face au marché** (anatomie, `padding`, densité, `isSelected` seul, carte
+      déplaçable et cliquable, props restantes, `ref`, `as`, tailles) : non traitées, prochaine étape.
+- [ ] **Figma `❖ Card`** : reporter la surface de `outlined`, le contour de `subtle` et de `raised`,
+      les fonds survolés de `bold`, l'indicateur de sélection et les nouvelles variables.
+
+## ❖ Card : stickers refaits dans Figma (2026-12-18)
+
+Six exemples (indicateur, profil, offre tarifaire, vacation, demande à traiter, document) remplacent
+les trois cartes génériques de la frame `Stickers` (`5467:21237`). Restes :
+
+- **Aucun bouton lisible sur une carte `bold` dans les deux thèmes** : `❖ Button` `color=inverted`
+  (contained comme outlined) suit le thème de la page alors que la carte `bold brand` reste bleue.
+  En sombre, le libellé devient sombre sur fond bleu. L'exemple « Offre tarifaire » utilise
+  `contained` `default` faute de mieux. À arbitrer : variante de bouton « sur surface sombre », ou
+  règle écrite pour les actions posées sur une carte `bold`. À vérifier aussi dans le code.
+- **Stories absentes** : les six exemples n'existent que dans Figma. `Card.stories.tsx` garde ses
+  exemples génériques, à aligner pour que Storybook et Figma montrent les mêmes cas.
+- **`❖ ProgressBar` par pas de 10** : l'exemple « Indicateur » affiche 80 %, une valeur comme 78 %
+  n'est pas représentable.
+- **`❖ AvatarGroup` au contenu figé** : nombre d'avatars et compteur « +3 » non réglables depuis
+  l'instance, l'exemple « Vacation » ne peut pas montrer exactement trois agents.
+- **Variantes `media` et `form`** de `_Slot content / Card content (demo)` (lorem ipsum, « Label /
+  Placeholder ») : plus utilisées par les stickers, encore valeur par défaut du slot de `❖ Card`.
+  À garder comme gabarit neutre ou à supprimer après vérification des usages dans les autres pages.
+- **Bibliothèque à republier** pour diffuser les six nouvelles variantes de contenu.
+- **Cohérence métier des exemples à relire** (noms fictifs, « SSIAP 1 », « 29 € par agent et par
+  mois ») : textes d'illustration, à valider par le produit.
+- **Références Mobbin non consultées** : le serveur MCP Mobbin était en erreur 429, les exemples
+  s'appuient sur les motifs courants connus, sans capture de référence.
+
+- **Figma, restes après la reliaison des variables Atlassian (2026-12-18)** :
+  - `Globals-brand/surface-1` (ombre d'un seul nœud de « Composants à migrer ») est encore liée à
+    une bibliothèque externe, à traiter à la migration de la page.
+  - Dans ◆ Browser and devices previews, deux instances gardent `color/icon/accent/purple` et
+    `color/text/accent/purple` d'Atlassian, sans équivalent validé. `color/icon/default` (sans
+    syntaxe de code) reste dans deux instances (« Composants à migrer », 🔒 Internal Parts).
+  - Environ 900 icônes instanciées portent `icon/neutral/bold` du fichier des icônes : c'est la
+    variable de la bibliothèque Comète Icons, à garder tant que les icônes viennent de ce fichier.
+  - Des instances de ❖ Feedback, ❖ Icon, ❖ Card, ❖ Illustration, ❖ InformativeState et ❖ List
+    portent des variables d'autres bibliothèques Comète, dont des noms anciens
+    (`DEPRECATED-checkbox/color/text/primary`, `Foreground/foreground-*`, `border/critical`,
+    `icon/default`, typographie `font-size/heading/xs`…). À auditer bibliothèque par bibliothèque.
 - **Figma, variables d’autres bibliothèques (2026-12-19)** :
   - Les variables d’anciennes bibliothèques Comète et les variables supprimées encore liées sont
     remplacées par 29 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune

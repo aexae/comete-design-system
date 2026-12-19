@@ -6,4 +6,5 @@ export type {
   CardGroupSingleProps,
   CardGroupMultipleProps,
   CardGroupSelectionMode,
+  CardGroupSelectionIndicator,
 } from "./CardGroup.js";

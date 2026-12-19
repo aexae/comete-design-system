@@ -9,6 +9,48 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING) (alpha.286)
+
+- **Card, carte lien ou bouton** : le lien (`href`) ou le bouton (`onPress`) ne contient plus le
+  contenu. C'est un élément vide posé sur la carte, frère de la couche de contenu. `data-hovered`,
+  `data-pressed` et `data-disabled` restent sur la carte, `data-focus-visible` passe sur l'action.
+  Un sélecteur qui ciblait `a.card` ou `[role="button"].card` ne trouve plus rien.
+- **Card `raised`** : `color` est refusée par le type (erreur de compilation), elle était ignorée.
+- **Card `outlined`** : fond opaque (surface de la page). Une carte posée sur un fond coloré ne le
+  laisse plus voir. Survol et appui par le fond, plus par l'ombre.
+- **Card `subtle`** : contour de 1 px, la zone de contenu perd 2 px en largeur et en hauteur.
+- **CardGroup** : une case ou un bouton radio s'affiche dans le coin haut de chaque carte.
+  `selectionIndicator="none"` le retire.
+- **Card, chargement** : le squelette par défaut ne porte plus un `role="status"` par ligne, un
+  seul sur le bloc.
+- Peer `@aexae/comete-design-tokens` `>=0.100.0`.
+
+### Ajouté (alpha.286)
+
+- **Card** : `aria-labelledby`, `dragLabel`, `loadingLabel` (libellés à traduire), `skeleton`
+  (squelette à la forme du contenu, pour garder la taille de la carte).
+- **Card actionnable** : nommée par son premier titre quand ni `aria-label` ni `aria-labelledby`
+  ne sont fournis. Un bouton ou un lien posé dans la carte reste utilisable (action secondaire).
+- **CardGroup** : `selectionIndicator` (`corner` par défaut, `none`). Avertissement en
+  développement si une carte sélectionnable contient un élément interactif.
+- **Button** : couleurs d'accent en camelCase (`accentPurple`, `accentTeal`, `accentTurquoise`,
+  `accentMagenta`, `accentBlueGrey`), comme le reste du DS. L'écriture kebab-case est dépréciée.
+
+### Corrigé (alpha.286)
+
+- **Card, contrastes** : contours `outlined` `warning` et `accentTurquoise` au-dessus de 3:1 en
+  clair, contour de sélection à 5,34:1 (2,96:1 avant), contour de sélection lisible sur une carte
+  `bold`, fonds survolés et pressés des cartes `bold` qui foncent dans les deux thèmes (hors
+  `brand`), contour de la carte `raised` visible en sombre.
+- **Card désactivée** : les boutons et liens qu'elle contient ne s'activent plus au clavier. La
+  carte statique désactivée est un `group` `aria-disabled`.
+- **Card `bold`** : les textes neutres de niveau `bold`, les états survolés, les liens, l'icône
+  `boldest` et les bordures neutres suivent la couleur du texte de la carte.
+- **Card** : `user-select: none` retiré, anneau de focus qui suit `--card-radius`, poignée de
+  glissement à 24 px de côté au moins (16 px avant), squelette sans taille en dur.
+- **Card, doc** : le conseil « contrôles `inverted` sur une carte colorée » est remplacé par
+  « contrôles `contained` », `inverted` suivant le thème de la page.
+
 ### Ajouté (alpha.285)
 
 - **Kbd** (Figma du 2026-12-18, page ❖ Kbd) : touche ou raccourci clavier dans une phrase, élément

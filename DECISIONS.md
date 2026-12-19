@@ -2,6 +2,49 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : Card, incohérences et faiblesses de l'audit traitées (alpha.286, tokens 0.100.0)
+
+- **Demande** (Axel, après le rapport d'audit du 2026-12-18) : « traite tout sauf Limitations face
+  au marché, sans exception ».
+- **Décision** (Axel) : la carte `outlined` reçoit une surface opaque (`surface.default`).
+- **Choix de Claude, à valider par Axel** :
+  - Un seul signal de survol et d'appui pour les quatre apparences : le fond. `outlined` ne réagit
+    plus par l'ombre, invisible en sombre et sans retour à l'appui.
+  - `raised` refuse `color` au niveau du type, au lieu de l'ignorer.
+  - Carte lien ou bouton : l'action est un `a` ou un `button` posé sur la carte, à côté du contenu
+    et non autour (motif du lien étendu, DSFR et Primer). Les titres gardent leur sémantique, le nom
+    accessible est le premier titre, une action secondaire devient possible. Contrepartie : le texte
+    n'est plus sélectionnable à la souris.
+  - Carte désactivée : `role="group"` et `aria-disabled`, activations bloquées en phase de capture.
+    `inert` écarté : il retire le contenu aux lecteurs d'écran.
+  - Sélection : case ou bouton radio visible dans le coin (`CardGroup selectionIndicator`, `corner`
+    par défaut), contour de sélection à 5,34:1, contour dans la couleur du texte sur une carte `bold`.
+  - Carte `bold` : la hiérarchie par couleur est abandonnée (aucun niveau plus discret ne tient
+    4,5:1 sur ces fonds), les contrôles posés dessus sont `contained`. Le conseil « contrôles
+    `inverted` » est retiré : `inverted` suit le thème de la page, pas la carte.
+  - Carte `subtle` : contour discret `border.<rôle>.subtle`, plutôt qu'un fond neutre plus foncé qui
+    faisait tomber le texte secondaire sous 4,5:1 au survol.
+  - Couleur et sens : la couleur d'une carte classe un contenu, un message de statut relève de
+    SectionMessage. Les douze couleurs sont conservées.
+  - Nommage : le camelCase (`accentPurple`) est la règle, suivie par sept composants. C'est Button
+    qui s'aligne, l'écriture kebab-case reste acceptée et dépréciée.
+  - Anneau de focus en `outline` CSS, qui suit `--card-radius`, à la place de `FocusRing` et de ses
+    rayons recopiés. Libellés `dragLabel` et `loadingLabel`, prop `skeleton`.
+
+## 2026-12-18 : ❖ Card, stickers remplacés par six exemples métier
+
+- **Demande** (Axel) : remplacer les stickers de la page `❖ Card` par des exemples plus variés,
+  créatifs et courants dans les applications du marché.
+- **Décision** (proposée par Claude, à valider par Axel) : six cartes, une par usage répandu et par
+  apparence. Indicateur (`raised`), profil (`outlined`), offre tarifaire (`bold brand`), vacation de
+  planning (`raised`), demande à traiter (`subtle warning`), document (`outlined`). Textes français
+  tirés du métier de Comète plutôt que du lorem ipsum.
+- **Construction** : six variantes ajoutées à `_Slot content / Card content (demo)` (`kpi`,
+  `profile`, `plan`, `shift`, `request`, `document`), branchées dans le slot de `❖ Card`. Uniquement
+  des instances du DS, des styles de texte et des variables liées. Les variantes `media` et `form`
+  sont conservées, le jeu passe à la ligne pour garder sa largeur.
+- Conteneurs clair et sombre des stickers passés en retour à la ligne, largeur de la frame inchangée.
+
 ## 2026-12-19 : variables d’autres bibliothèques Comète marquées DEPRECATED dans Figma
 
 - **Décision** : dans le fichier Figma du DS, toute liaison à une variable d’une autre bibliothèque
