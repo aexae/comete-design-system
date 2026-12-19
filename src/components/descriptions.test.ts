@@ -45,7 +45,6 @@ const LEGACY = new Set<string>([
   "Illustration",
   "InformativeState",
   "InputContainer",
-  "List",
   "Menu",
   "MonthPicker",
   "Page",

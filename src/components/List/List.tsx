@@ -1,18 +1,22 @@
 // List — Comète Design System
 // Liste verticale composable (style MUI). Le composant `List` est une simple
 // coquille `<ul>` ; le contenu réel est porté par les sous-composants
-// (`ListItem`, `ListItemButton`, `ListHead`, `ListItemIcon`,
+// (`ListItem`, `ListItemButton`, `ListSection`, `ListHead`, `ListItemIcon`,
 // `ListItemText`, `ListItemAvatar`, `ListItemSecondaryAction`). Seul
 // `ListItemButton` introduit une affordance cliquable (React Aria Button).
 import {
   Children,
+  createContext,
   isValidElement,
+  useContext,
+  useId,
   type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from "react";
 import {
   Button as AriaButton,
+  Link as AriaLink,
   VisuallyHidden,
   type ButtonProps as AriaButtonProps,
 } from "react-aria-components";
@@ -96,6 +100,21 @@ export interface ListProps {
   errorState?: ReactNode;
 }
 
+export interface ListSectionProps {
+  /** Titre de la section, qui nomme aussi la sous-liste pour les lecteurs d'écran. */
+  title: ReactNode;
+  /** Lignes de la section : `ListItem`, `ListItemButton`. */
+  children: ReactNode;
+  /** Titre collant pendant le défilement de la section (voir `ListHead`). @default false */
+  isSticky?: boolean;
+  /** Annule le retrait horizontal du titre (voir `ListHead`). @default false */
+  isFlush?: boolean;
+  /** Classe CSS additionnelle. */
+  className?: string;
+  /** Styles inline additionnels. */
+  style?: CSSProperties;
+}
+
 export interface ListHeadProps {
   /** Texte du sous-titre de section. */
   children: ReactNode;
@@ -123,7 +142,8 @@ export interface ListHeadProps {
 
 export interface ListItemProps {
   /**
-   * Marque l'item comme sélectionné (état visuel). N'a aucun effet
+   * Marque l'item comme **courant** (état visuel + `aria-current`) : la page, la rubrique ou
+   * l'élément affiché à côté. Ce n'est pas une sélection à cocher. N'a aucun effet
    * d'interaction — pour un item cliquable utiliser `ListItemButton`.
    * @default false
    */
@@ -150,8 +170,22 @@ export interface ListItemButtonProps extends Omit<
   AriaButtonProps,
   "className" | "style" | "children"
 > {
-  /** Marque l'item comme sélectionné (état visuel + `aria-current`). */
+  /**
+   * Marque l'item comme **courant** (état visuel + `aria-current`) : `aria-current="page"` avec
+   * `href`, `"true"` sinon. Ce n'est pas une sélection à cocher.
+   * @default false
+   */
   isSelected?: boolean;
+  /**
+   * URL de destination. L'item est alors un **lien** (`<a>`) et non un bouton : clic du milieu,
+   * ouverture dans un nouvel onglet et annonce « lien ». À utiliser pour toute liste de
+   * navigation. La navigation côté client passe par le `RouterProvider` de React Aria.
+   */
+  href?: string;
+  /** Cible du lien (avec `href`), comme `_blank`. */
+  target?: string;
+  /** Relation du lien (avec `href`), comme `noopener noreferrer`. */
+  rel?: string;
   /**
    * Marque l'item comme **non lu** : texte principal et sous-texte en semibold (600) +
    * pastille (`Badge` information) après le contenu, en fin de ligne ; annoncé aux lecteurs d'écran
@@ -271,13 +305,27 @@ export interface ListItemTrailingProps {
 }
 
 // -----------------------------------------------------------------------
+// Contexte : les sous-listes de `ListSection` reprennent la densité, les
+// séparateurs et l'espacement de la liste qui les contient.
+
+interface ListContextValue {
+  isDense: boolean;
+  hasDividers: boolean;
+  gap?: ListGap;
+}
+
+const ListContext = createContext<ListContextValue>({ isDense: false, hasDividers: false });
+
+// -----------------------------------------------------------------------
 // Composant principal
 
 /**
  * List — Comète Design System
  *
- * Liste verticale d’éléments homogènes : entités, réglages, fichiers, navigation, avec une action
- * par ligne si besoin. Pas pour comparer plusieurs colonnes de données : utiliser Table.
+ * List aligne des éléments homogènes les uns sous les autres, comme des entités, des réglages ou des
+ * rubriques de navigation.
+ *
+ * Pour comparer plusieurs colonnes de données, utiliser Table.
  *
  * ```tsx
  * <List aria-label="Notifications">
@@ -292,6 +340,8 @@ export interface ListItemTrailingProps {
  *   </ListItemButton>
  * </List>
  * ```
+ *
+ * @keywords liste, list, lignes, rows, éléments, items, réglages, paramètres, rubriques, navigation
  */
 export function List({
   isDense = false,
@@ -328,17 +378,24 @@ export function List({
       </li>
     );
   } else if (isLoading) {
-    content = Array.from({ length: skeletonItems }, (_, i) => (
-      <li key={i} className={styles.item}>
-        <span className={styles.skeletonRow}>
-          <Skeleton shape="circle" height={40} aria-label="Chargement…" />
-          <span className={styles.skeletonText}>
-            <Skeleton height={14} width="60%" radius={4} aria-label="Chargement…" />
-            <Skeleton height={12} width="40%" radius={4} aria-label="Chargement…" />
+    // Une seule annonce « Chargement… » (statut masqué) : les lignes squelettes sont décoratives,
+    // sinon chaque squelette s'annoncerait (trois par ligne).
+    content = [
+      <VisuallyHidden key="status" elementType="li" role="presentation">
+        <span role="status">Chargement…</span>
+      </VisuallyHidden>,
+      ...Array.from({ length: skeletonItems }, (_, i) => (
+        <li key={i} className={styles.item} aria-hidden="true">
+          <span className={styles.skeletonRow}>
+            <Skeleton shape="circle" height="var(--size500)" decorative />
+            <span className={styles.skeletonText}>
+              <Skeleton height="var(--size175)" width="60%" radius="var(--radius050)" decorative />
+              <Skeleton height="var(--size150)" width="40%" radius="var(--radius050)" decorative />
+            </span>
           </span>
-        </span>
-      </li>
-    ));
+        </li>
+      )),
+    ];
   } else if (isEmpty) {
     content = (
       <li role="presentation" className={styles.stateItem}>
@@ -352,32 +409,89 @@ export function List({
   }
 
   return (
-    <ul
-      className={[styles.list, className].filter(Boolean).join(" ")}
-      style={style}
-      data-dense={isDense || undefined}
-      data-bordered={isBordered || undefined}
-      data-dividers={hasDividers || undefined}
-      data-gap={gap}
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
-    >
-      {content}
-    </ul>
+    <ListContext.Provider value={{ isDense, hasDividers, gap }}>
+      <ul
+        className={[styles.list, className].filter(Boolean).join(" ")}
+        style={style}
+        data-dense={isDense || undefined}
+        data-bordered={isBordered || undefined}
+        data-dividers={hasDividers || undefined}
+        data-gap={gap}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-busy={(isLoading && !error) || undefined}
+      >
+        {content}
+      </ul>
+    </ListContext.Provider>
   );
 }
 
 List.displayName = "List";
 
 // -----------------------------------------------------------------------
+// ListSection — section titrée (titre + sous-liste nommée)
+
+/**
+ * ListSection — regroupe des lignes sous un titre. Le titre nomme la sous-liste : un lecteur
+ * d'écran annonce « Compte, liste, 3 éléments » en y entrant. À préférer à `ListHead`, qui pose un
+ * titre visuel sans le relier à ses lignes.
+ *
+ * Rendu : `<li role="none">` > titre + `<ul aria-labelledby>`. La sous-liste reprend la densité,
+ * les séparateurs et l'espacement de la `List` parente. Le séparateur de fin de section est
+ * pleine largeur, comme avant un `ListHead`.
+ *
+ * ```tsx
+ * <List aria-label="Réglages" hasDividers>
+ *   <ListSection title="Compte">
+ *     <ListItemButton href="/profil"><ListItemText primary="Profil" /></ListItemButton>
+ *   </ListSection>
+ * </List>
+ * ```
+ */
+export function ListSection({
+  title,
+  children,
+  isSticky = false,
+  isFlush = false,
+  className,
+  style,
+}: ListSectionProps): ReactElement {
+  const titleId = useId();
+  const { isDense, hasDividers, gap } = useContext(ListContext);
+  return (
+    <li className={[styles.section, className].filter(Boolean).join(" ")} style={style} role="none">
+      <div
+        id={titleId}
+        className={[styles.head, isFlush && styles.headFlush].filter(Boolean).join(" ")}
+        data-sticky={isSticky || undefined}
+      >
+        {title}
+      </div>
+      <ul
+        className={styles.list}
+        data-dense={isDense || undefined}
+        data-dividers={hasDividers || undefined}
+        data-gap={gap}
+        aria-labelledby={titleId}
+      >
+        {children}
+      </ul>
+    </li>
+  );
+}
+
+ListSection.displayName = "ListSection";
+
+// -----------------------------------------------------------------------
 // ListHead — sous-titre de section
 
 /**
- * ListHead — en-tête de section dans une `List`.
+ * ListHead — en-tête de section dans une `List`, purement visuel.
  *
- * Rendu en `<li role="presentation">` pour ne pas casser la sémantique
- * de liste (les lecteurs d'écran annoncent les items adjacents, pas le
- * head lui-même).
+ * Rendu en `<li role="presentation">` pour ne pas compter dans les éléments de la liste. Son texte
+ * est lu au fil de la lecture, mais il ne nomme pas les lignes qui suivent : pour une section
+ * annoncée comme telle, utiliser `ListSection`.
  */
 export function ListHead({
   children,
@@ -471,17 +585,18 @@ function splitSecondaryAction(children: ReactNode): {
 // ListItemButton — item interactif
 
 /**
- * ListItemButton — un item de liste cliquable, géré via React Aria
- * (`Button` de `react-aria-components`).
+ * ListItemButton — un item de liste cliquable, géré via React Aria.
  *
- * Pourquoi `<button>` plutôt que `<a>` ? Pour un comportement uniforme
- * en SPA. Si le besoin d'un lien `href` apparaît, on peut étendre la
- * prop pour rendre un `<a>` quand `href` est défini (à la `Button`).
+ * Avec `href`, l'item est un lien (`Link` de React Aria, `<a>`) : c'est le cas de toute liste de
+ * navigation. Sans `href`, c'est un bouton (`Button`) qui déclenche `onPress`.
  */
 export function ListItemButton({
   isSelected = false,
   isUnread = false,
   isFlush = false,
+  href,
+  target,
+  rel,
   className,
   style,
   children,
@@ -491,21 +606,90 @@ export function ListItemButton({
   // afin de la rendre en sœur du `<button>` — sinon un Switch/Checkbox
   // dans l'action déclencherait aussi l'onPress du bouton parent.
   const { main, secondary } = splitSecondaryAction(children);
+  const classNames = [styles.item, styles.itemButton, isFlush && styles.itemFlush, className]
+    .filter(Boolean)
+    .join(" ");
+  const content = (
+    <>
+      {isUnread && <VisuallyHidden>Non lu</VisuallyHidden>}
+      {main}
+      {isUnread && <UnreadBadge />}
+    </>
+  );
+  if (href !== undefined) {
+    // Lien : seules les props communes au bouton et au lien sont transmises (pas de `type`,
+    // `form`, `name`, `value`, propres au bouton).
+    const {
+      onPress,
+      onPressStart,
+      onPressEnd,
+      onPressChange,
+      onPressUp,
+      onHoverStart,
+      onHoverEnd,
+      onHoverChange,
+      onFocus,
+      onBlur,
+      onKeyDown,
+      onKeyUp,
+      isDisabled,
+      autoFocus,
+      id,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      "aria-describedby": ariaDescribedBy,
+      "aria-details": ariaDetails,
+    } = ariaProps;
+    return (
+      <li className={styles.itemButtonWrapper}>
+        <AriaLink
+          {...{
+            onPress,
+            onPressStart,
+            onPressEnd,
+            onPressChange,
+            onPressUp,
+            onHoverStart,
+            onHoverEnd,
+            onHoverChange,
+            onFocus,
+            onBlur,
+            onKeyDown,
+            onKeyUp,
+            isDisabled,
+            autoFocus,
+            id,
+          }}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          aria-details={ariaDetails}
+          href={href}
+          target={target}
+          rel={rel}
+          className={classNames}
+          style={style}
+          data-selected={isSelected || undefined}
+          data-unread={isUnread || undefined}
+          aria-current={isSelected ? "page" : undefined}
+        >
+          {content}
+        </AriaLink>
+        {secondary}
+      </li>
+    );
+  }
   return (
     <li className={styles.itemButtonWrapper}>
       <AriaButton
         {...ariaProps}
-        className={[styles.item, styles.itemButton, isFlush && styles.itemFlush, className]
-          .filter(Boolean)
-          .join(" ")}
+        className={classNames}
         style={style}
         data-selected={isSelected || undefined}
         data-unread={isUnread || undefined}
         aria-current={isSelected ? "true" : undefined}
       >
-        {isUnread && <VisuallyHidden>Non lu</VisuallyHidden>}
-        {main}
-        {isUnread && <UnreadBadge />}
+        {content}
       </AriaButton>
       {secondary}
     </li>

@@ -37,7 +37,7 @@
 /* Variante encadrée : bordure subtle + coins arrondis. `overflow: hidden`
    pour clipper le fond hover/selected des items sur les coins arrondis. */
 .list[data-bordered] {
-  border: 1px solid var(--border-neutral-subtlest);
+  border: var(--border-width-default) solid var(--border-neutral-subtlest);
   border-radius: var(--radius050);
   background: var(--surface-default);
   overflow: hidden;
@@ -52,13 +52,13 @@
    `ListItemButton` (`.itemButtonWrapper`) ; les deux sont `position: relative`. */
 .list[data-dividers] > :is(.item, .itemButtonWrapper) {
   --_divider-pad: var(--space200);
-  --_divider-leading: 0px;
-  --_divider-gap: 0px;
+  --_divider-leading: var(--size0);
+  --_divider-gap: var(--size0);
 }
 
 /* Item mis à plat (`isFlush`) : pas de retrait gauche. */
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemFlush) {
-  --_divider-pad: 0px;
+  --_divider-pad: var(--size0);
 }
 
 /* Slot de tête : icône (largeur mini 24px) ou avatar (largeur = taille de l'avatar). */
@@ -111,9 +111,35 @@
   pointer-events: none;
 }
 
-/* Fin de section (avant un `ListHead`) : filet pleine largeur. */
-.list[data-dividers] > :is(.item, .itemButtonWrapper):has(+ .head)::after {
+/* Fin de section (avant un `ListHead` ou une `ListSection`) : filet pleine largeur. */
+.list[data-dividers] > :is(.item, .itemButtonWrapper):has(+ :is(.head, .section))::after {
   left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   ListSection — titre + sous-liste nommée. La sous-liste porte aussi `.list`
+   (avec les attributs de densité, séparateurs et espacement de la liste
+   parente) : toutes les règles de ligne s'y appliquent telles quelles.
+   -------------------------------------------------------------------------- */
+
+.section {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fin de section, si une autre ligne ou section suit : filet pleine largeur, comme avant un
+   `ListHead`. */
+.list[data-dividers] > .section:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--size0125);
+  background-color: var(--border-neutral-subtlest);
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
