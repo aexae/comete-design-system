@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.295)
+
+- **List et ListView** : lisent la famille de tokens `--list-*` (tokens 0.105.0, peer `>=0.105.0`)
+  au lieu des sémantiques et des primitives `--space*`, `--size*`. Le retrait des séparateurs sous un
+  avatar lit les tailles `--avatar-size-*-container`. Rendu inchangé.
+- **ListView, story** : lien Figma vers le nouveau ❖ ListView.
+
 ### Modifié (alpha.294)
 
 - **IconTile, tokens** (Figma du 2026-12-19, page ❖ IconTile) : lit sa famille `--icon-tile-*`

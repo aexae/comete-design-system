@@ -10,7 +10,8 @@
 }
 
 .listView[data-focus-visible] {
-  box-shadow: inset 0 0 0 var(--size025) var(--background-focused-default);
+  box-shadow: inset 0 0 0 var(--list-item-border-width-focus)
+    var(--list-item-color-background-focus);
 }
 
 /* Ligne : la grille gère le focus, pas de contour natif. */
@@ -28,5 +29,5 @@
 /* Séparateurs : le filet démarre après la case à cocher. Spécificité (0,4,0), au-dessus de la
    règle de base de List (0,3,0) qui remet la valeur à zéro. */
 .listView[data-dividers] > .row:has(.selection) {
-  --_divider-selection: calc(var(--checkbox-target-size-default) + var(--space150));
+  --_divider-selection: calc(var(--checkbox-target-size-default) + var(--list-item-spacing-gap));
 }
