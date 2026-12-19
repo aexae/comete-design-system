@@ -138,12 +138,15 @@ export function mobileEntries(
   return entries;
 }
 
-/** Entrées regroupées derrière « Plus » (agent, client) : MCE puis Administration, selon les accès. */
-export function plusEntries(
+/**
+ * Sections de la page « Plus » (agent, client) : MCE puis Administration, selon les accès.
+ * « Plus » est une destination qui mène à cette page, jamais un QuickActionsMenu (réservé au FAB).
+ */
+export function plusSections(
   space: NavSpace,
   { mce, admin }: { mce: boolean; admin: boolean }
-): NavEntry[] {
+): NavSection[] {
   const def = NAV_SPACE_DEFS[space];
   if (!def.mobilePlus) return [];
-  return [...(mce ? (def.mce?.entries ?? []) : []), ...(admin ? (def.admin?.entries ?? []) : [])];
+  return [...(mce && def.mce ? [def.mce] : []), ...(admin && def.admin ? [def.admin] : [])];
 }
