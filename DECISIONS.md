@@ -2,6 +2,12 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : Divider subtle plus marqué (tokens 0.101.0, alpha.287)
+
+- **Décision** (Axel, fait d'abord dans Figma) : `divider.color.subtle` aliase
+  `border.neutral.subtle` au lieu de `border.neutral.subtlest`. La story Vertical semblait vide : le
+  trait était bien rendu (1 × 60 px) mais presque invisible sur fond blanc.
+
 ## 2026-12-19 : Card, incohérences et faiblesses de l'audit traitées (alpha.286, tokens 0.100.0)
 
 - **Demande** (Axel, après le rapport d'audit du 2026-12-18) : « traite tout sauf Limitations face

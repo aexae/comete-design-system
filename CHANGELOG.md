@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.287)
+
+- **Divider, apparence `subtle`** : le trait est plus marqué (`--divider-color-subtle` aliase
+  `border.neutral.subtle`, tokens 0.101.0, peer `>=0.101.0`). Le trait précédent était presque
+  invisible sur une surface claire, surtout en vertical.
+
 ### Changements cassants (BREAKING) (alpha.286)
 
 - **Card, carte lien ou bouton** : le lien (`href`) ou le bouton (`onPress`) ne contient plus le
