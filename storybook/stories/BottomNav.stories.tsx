@@ -22,6 +22,7 @@ import { GuidelinesFlat } from "./_guidelines";
 import css from "./BottomNav.stories.module.css";
 import { QuickActionsMenuDemo } from "./_quickActionsMenuDemo";
 import { ComponentStage } from "./_stage";
+import { NAV_SPACES, mobileEntries, type NavSpace } from "./_navSpaces";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -275,6 +276,39 @@ export const FiveItems: NavStory = {
       <InteractiveBottomNav items={AGENT_ITEMS} active={args.active} />
     </NavStage>
   ),
+};
+
+interface SpaceArgs {
+  espace: NavSpace;
+  mce: boolean;
+  administration: boolean;
+}
+
+/**
+ * **Espaces de Link** — la barre réelle de chaque espace (manager, agent, client,
+ * partenaire). Le manager ajoute les entrées MCE et Admin, l'agent et le client une
+ * entrée « Plus » qui les regroupe, chacune seulement si l'utilisateur y a accès.
+ * Mêmes barres que les contenus `BottomNav / Menu / …` de Figma. Avec tous les
+ * accès, le manager, l'agent et le client dépassent les 5 entrées recommandées : écart de
+ * l'application, consigné.
+ */
+export const Spaces: StoryObj<SpaceArgs> = {
+  name: "Espaces",
+  parameters: STAGE_PARAMETERS,
+  args: { espace: "manager", mce: true, administration: true },
+  argTypes: {
+    espace: { name: "Espace", control: "radio", options: NAV_SPACES },
+    mce: { name: "Accès MCE", control: "boolean" },
+    administration: { name: "Accès Administration", control: "boolean" },
+  },
+  render: ({ espace, mce, administration }) => {
+    const items = mobileEntries(espace, { mce, admin: administration });
+    return (
+      <NavStage>
+        <InteractiveBottomNav key={espace} items={items} active={items[0]?.label ?? ""} />
+      </NavStage>
+    );
+  },
 };
 
 const LONG_LABEL_ITEMS: NavItemDef[] = [
