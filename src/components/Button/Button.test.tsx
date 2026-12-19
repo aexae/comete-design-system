@@ -100,6 +100,17 @@ describe("Button", () => {
     );
   });
 
+  it.each([
+    ["accentPurple", "accent-purple"],
+    ["accentTeal", "accent-teal"],
+    ["accentTurquoise", "accent-turquoise"],
+    ["accentMagenta", "accent-magenta"],
+    ["accentBlueGrey", "accent-blue-grey"],
+  ] as const)("should accept the camelCase accent %s like the other components", (color, cls) => {
+    render(<Button color={color}>Label</Button>);
+    expect(screen.getByRole("button")).toHaveClass(cls);
+  });
+
   it("should use the inverted focus ring token for color=inverted", () => {
     const css = readFileSync("src/components/Button/Button.module.css", "utf8");
     expect(css).toMatch(

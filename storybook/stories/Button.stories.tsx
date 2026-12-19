@@ -26,11 +26,11 @@ const BUTTON_COLORS = [
   "warning",
   "information",
   "brand",
-  "accent-purple",
-  "accent-teal",
-  "accent-turquoise",
-  "accent-magenta",
-  "accent-blue-grey",
+  "accentPurple",
+  "accentTeal",
+  "accentTurquoise",
+  "accentMagenta",
+  "accentBlueGrey",
 ] as const satisfies readonly ButtonColor[];
 
 const meta: Meta<ButtonProps> = {
@@ -231,11 +231,11 @@ export const Brand: Story = {
 };
 
 const ACCENT_COLORS = [
-  "accent-purple",
-  "accent-teal",
-  "accent-turquoise",
-  "accent-magenta",
-  "accent-blue-grey",
+  "accentPurple",
+  "accentTeal",
+  "accentTurquoise",
+  "accentMagenta",
+  "accentBlueGrey",
 ] as const satisfies readonly ButtonColor[];
 
 /** Les 5 couleurs d'accent sur les 5 apparences. */

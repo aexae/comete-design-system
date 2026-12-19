@@ -14,6 +14,7 @@ import {
   Cluster,
   Divider,
   MonthPicker,
+  Skeleton,
 } from "@aexae/comete-design-system/components";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
@@ -39,7 +40,7 @@ const ALL_COLORS: CardColor[] = [
   "accentBlueGrey",
   "brand",
 ];
-const COLORED_APPEARANCES: CardAppearance[] = ["outlined", "subtle", "bold"];
+const COLORED_APPEARANCES: Exclude<CardAppearance, "raised">[] = ["outlined", "subtle", "bold"];
 const ALL_APPEARANCES: CardAppearance[] = ["outlined", "raised", "subtle", "bold"];
 
 // -----------------------------------------------------------------------
@@ -75,7 +76,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Conteneur d’un contenu lié : résumé, aperçu, tuile. Statique, actionnable en entier, sélectionnable ou réordonnable. Pas pour une liste d’éléments homogènes (List) ni un message de statut (SectionMessage).\n\nLes cartes regroupent un contenu lié dans un conteneur délimité. Une carte neutre est une surface (`outlined`, `raised`), une carte colorée est un fond qui porte un sens (`subtle`, `bold`). Une carte est soit statique (elle peut contenir des boutons et des liens), soit actionnable en entier (`href` ou `onPress`, sans élément interactif à l'intérieur), soit sélectionnable dans un `CardGroup`, soit déplaçable par sa poignée.",
+          "Card regroupe un contenu lié dans un bloc délimité, comme un résumé, un aperçu ou une tuile.\n\nPour une suite d’éléments homogènes, utiliser List. Pour un message de statut, utiliser SectionMessage.\n\nUne carte neutre est une surface (`outlined`, `raised`), une carte colorée classe ou distingue un contenu (`subtle`, `bold`). Toutes ont un fond opaque et réagissent au survol et à l'appui par ce fond. Une carte est soit statique, soit actionnable en entier (`href` ou `onPress`), soit sélectionnable dans un `CardGroup`, soit déplaçable par sa poignée.",
       },
       page: () => (
         <DocsTabsPage
@@ -114,17 +115,22 @@ const meta = {
               avoid={[
                 "Une liste d'éléments homogènes → List.",
                 "De la mise en page générale → Grid/Stack.",
-                "Un message de statut → Banner ou SectionMessage.",
+                "Un message de statut → Banner ou SectionMessage. La couleur d'une carte classe un contenu, elle n'annonce pas un état.",
               ]}
               best={[
-                "`outlined` par défaut pour regrouper, `raised` pour une tuile cliquable neutre, `subtle` et `bold` quand la couleur porte un sens.",
-                "Dans une carte colorée, les contrôles sont `inverted` ou `outlined`.",
+                "`outlined` par défaut pour regrouper, `raised` pour une tuile cliquable neutre, `subtle` et `bold` pour classer ou distinguer un contenu.",
+                "Sur une carte `bold`, textes, icônes et séparateurs neutres prennent une seule couleur : hiérarchiser par la taille et la graisse.",
+                "Sur une carte `bold`, un contrôle porte son propre fond (`Button` `contained`, `Tag`). Un bouton `outlined`, `subtle`, `link` ou `inverted` n'y est pas lisible dans les deux thèmes.",
+                "Pendant le chargement, passer un `skeleton` à la forme du contenu pour que la carte garde sa taille.",
+                "Dans un `CardGroup`, laisser libre le coin de la carte où s'affiche la case ou le bouton radio.",
                 "Aplatir la hiérarchie : ne pas imbriquer de cartes.",
               ]}
               accessibility={[
-                "Carte actionnable : un seul élément focusable, nommé par son contenu ou par `aria-label`.",
-                "Aucun élément interactif dans une carte actionnable : sinon, carte statique avec ses boutons.",
-                "Carte sélectionnable : boutons radio (flèches) ou cases à cocher (Espace), avec une bordure de sélection distincte du focus.",
+                "Carte actionnable : le lien ou le bouton couvre la carte sans envelopper le contenu, qui garde ses titres et ses listes. Il prend le nom du premier titre, ou celui donné par `aria-label` ou `aria-labelledby`.",
+                "Une action secondaire (menu, favori) reste utilisable dans une carte actionnable. Le texte n'y est pas sélectionnable à la souris.",
+                "Carte sélectionnable : boutons radio (flèches) ou cases à cocher (Espace). L'état se lit sur la case ou le bouton radio du coin, pas sur la seule couleur du contour. Aucun élément interactif à l'intérieur.",
+                "Carte désactivée : plus rien ne s'active, au pointeur comme au clavier. Son contenu reste lisible et atteignable par Tab.",
+                "Libellés `dragLabel` et `loadingLabel` à traduire dans une application qui n'est pas en français.",
                 "Carte déplaçable : la poignée se prend au clavier (Enter), le dépôt se fait sur les zones `useDrop` de l'application.",
               ]}
             />
@@ -146,6 +152,9 @@ const meta = {
     onDragEnd: { action: "onDragEnd" },
     isDisabled: { control: "boolean" },
     isLoading: { control: "boolean" },
+    dragLabel: { control: "text" },
+    loadingLabel: { control: "text" },
+    skeleton: { control: false },
   },
   args: {
     appearance: "outlined",
@@ -161,20 +170,20 @@ type Story = StoryObj<typeof Card>;
 // -----------------------------------------------------------------------
 // Apparences
 
-/** Carte outlined statique : bordure, fond transparent. */
+/** Carte outlined statique : contour sur la surface opaque de la page. */
 export const Default: Story = {};
 
-/** Carte raised : surface surélevée neutre, ombre légère. Ignore `color`. */
+/** Carte raised : surface surélevée neutre, ombre légère. Elle n'accepte pas de `color`. */
 export const Raised: Story = {
   args: { appearance: "raised" },
 };
 
-/** Carte subtle : fond discret de la couleur. */
+/** Carte subtle : fond discret de la couleur, contour discret. */
 export const Subtle: Story = {
   args: { appearance: "subtle", color: "success" },
 };
 
-/** Carte bold : fond appuyé, texte et icônes en blanc. */
+/** Carte bold : fond appuyé, textes et icônes neutres dans une seule couleur lisible. */
 export const Bold: Story = {
   args: { appearance: "bold", color: "comete" },
 };
@@ -182,7 +191,10 @@ export const Bold: Story = {
 // -----------------------------------------------------------------------
 // Interaction
 
-/** Carte-lien : la carte entière est un lien (`href`). */
+/**
+ * Carte-lien : un lien (`href`) couvre la carte sans envelopper son contenu. Il prend le nom
+ * du premier titre de la carte.
+ */
 export const Link: Story = {
   args: { appearance: "raised", href: "#rapport" },
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
@@ -192,7 +204,7 @@ export const Link: Story = {
   },
 };
 
-/** Carte-bouton : survol, appui et anneau de focus. Vérifie l'appel de `onPress` au clic. */
+/** Carte-bouton : survol et appui par le fond, anneau de focus qui suit l'arrondi. */
 export const Actionable: Story = {
   args: { appearance: "raised", onPress: fn() },
 };
@@ -237,7 +249,71 @@ export const KeyboardNavigation: Story = {
   },
 };
 
-/** Choix unique : chaque carte est un bouton radio. Flèches pour naviguer. */
+/**
+ * Action secondaire dans une carte actionnable : le bouton reste utilisable, le reste de la
+ * carte déclenche l'action principale.
+ */
+export const SecondaryAction: Story = {
+  name: "Secondary action",
+  args: { appearance: "raised", onPress: fn() },
+  render: (args: React.ComponentProps<typeof Card>) => (
+    <Card {...args}>
+      <CC>
+        <Cluster justify="between" align="center" gap="200">
+          <Stack gap="075">
+            <Heading size="xsmall" as="h3">
+              Rapport mensuel
+            </Heading>
+            <Text size="small" as="span" color="subtlest">
+              Généré le 3 mars
+            </Text>
+          </Stack>
+          <Button appearance="subtle" iconBefore="MoreVert" aria-label="Plus d'actions" />
+        </Cluster>
+      </CC>
+    </Card>
+  ),
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const SecondaryActionTest: Story = {
+  ...SecondaryAction,
+  name: "Secondary action (test)",
+  tags: ["!dev", "!autodocs"],
+  play: async ({
+    canvasElement,
+    args,
+  }: {
+    canvasElement: HTMLElement;
+    args: { onPress?: () => void };
+  }) => {
+    const canvas = within(canvasElement);
+    // L'action principale porte le nom du titre, pas tout le texte de la carte.
+    const main = canvas.getByRole("button", { name: "Rapport mensuel" });
+    await expect(canvas.getByRole("heading", { name: "Rapport mensuel" })).toBeInTheDocument();
+    // Le bouton secondaire reçoit le clic, pas la carte.
+    await userEvent.click(canvas.getByRole("button", { name: "Plus d'actions" }));
+    await expect(args.onPress).not.toHaveBeenCalled();
+    // Le texte de la carte laisse passer le pointeur : dessous, c'est l'action principale.
+    const text = canvas.getByText("Généré le 3 mars").getBoundingClientRect();
+    await expect(
+      document.elementFromPoint(text.left + text.width / 2, text.top + text.height / 2)
+    ).toBe(main);
+    await userEvent.click(main);
+    await expect(args.onPress).toHaveBeenCalledOnce();
+    // L'anneau de focus est dessiné sur l'action, à l'arrondi de la carte.
+    main.focus();
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}{Tab}");
+    await expect(getComputedStyle(main).borderTopLeftRadius).toBe(
+      getComputedStyle(main.parentElement as HTMLElement).borderTopLeftRadius
+    );
+  },
+};
+
+/**
+ * Choix unique : chaque carte est un bouton radio. Flèches pour naviguer. Le bouton radio du
+ * coin montre l'état, en plus du contour.
+ */
 export const SelectableSingle: Story = {
   name: "Selectable (single)",
   render: () => (
@@ -272,7 +348,10 @@ export const SelectableSingleTest: Story = {
   },
 };
 
-/** Choix multiple : chaque carte est une case à cocher. Espace pour cocher. */
+/**
+ * Choix multiple : chaque carte est une case à cocher. Espace pour cocher. La case du coin
+ * montre l'état, en plus du contour.
+ */
 export const SelectableMultiple: Story = {
   name: "Selectable (multiple)",
   render: () => (
@@ -298,6 +377,31 @@ export const SelectableMultiple: Story = {
 /** Carte désactivée : couleurs conservées, carte estompée par opacité. */
 export const Disabled: Story = {
   args: { isDisabled: true, onPress: fn() },
+};
+
+/**
+ * Carte statique désactivée : les contrôles qu'elle contient ne s'activent plus, ni au
+ * pointeur ni au clavier. Ils restent atteignables par Tab et lisibles.
+ */
+export const DisabledStatic: Story = {
+  name: "Disabled (static)",
+  render: () => (
+    <Card isDisabled aria-label="Formule Entreprise, indisponible">
+      <CC>
+        <Stack gap="150">
+          <Heading size="xsmall" as="h3">
+            Entreprise
+          </Heading>
+          <Button data-testid="choisir">Choisir</Button>
+        </Stack>
+      </CC>
+    </Card>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("group")).toHaveAttribute("aria-disabled", "true");
+    await expect(getComputedStyle(canvas.getByRole("group")).pointerEvents).toBe("none");
+  },
 };
 
 /** Poignée de glissement en haut. La poignée se prend aussi au clavier (Enter). */
@@ -327,12 +431,34 @@ export const Loading: Story = {
   args: { isLoading: true },
 };
 
+/**
+ * Squelette sur mesure (`skeleton`) : il reprend la forme du contenu attendu, la carte garde
+ * sa taille à l'arrivée des données.
+ */
+export const LoadingCustomSkeleton: Story = {
+  name: "Loading (custom skeleton)",
+  args: {
+    isLoading: true,
+    skeleton: (
+      <CC>
+        <Cluster gap="150" align="center">
+          <Skeleton shape="circle" height={40} decorative />
+          <Stack gap="075">
+            <Skeleton width={120} height={16} decorative />
+            <Skeleton width={80} height={12} decorative />
+          </Stack>
+        </Cluster>
+      </CC>
+    ),
+  },
+};
+
 // -----------------------------------------------------------------------
 // Composition réaliste
 
 /**
- * Carte statique avec ses actions, et carte colorée dont les contrôles sont `inverted`
- * ou `outlined` (un bouton contained de la même couleur s'y confondrait).
+ * Carte statique avec ses actions, et carte `bold` : textes et icônes y prennent une seule
+ * couleur, et le bouton porte son propre fond (`contained`), lisible dans les deux thèmes.
  */
 export const RichContent: Story = {
   name: "Rich content",
@@ -375,7 +501,7 @@ export const RichContent: Story = {
             <Text size="small" as="span">
               Passez au plan Pro
             </Text>
-            <Button color="inverted">Découvrir</Button>
+            <Button>Découvrir</Button>
           </Stack>
         </CC>
       </Card>

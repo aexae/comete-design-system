@@ -1,4 +1,5 @@
 declare const styles: {
+  readonly "action": string;
   readonly "bold": string;
   readonly "card": string;
   readonly "color-accentBlueGrey": string;
@@ -21,6 +22,8 @@ declare const styles: {
   readonly "dragLeft": string;
   readonly "dragTop": string;
   readonly "group": string;
+  readonly "indicator": string;
+  readonly "indicatorRadio": string;
   readonly "outlined": string;
   readonly "raised": string;
   readonly "skeleton": string;
