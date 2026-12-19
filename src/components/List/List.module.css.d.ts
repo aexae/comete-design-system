@@ -14,6 +14,7 @@ declare const styles: {
   readonly "itemTextSecondary": string;
   readonly "itemTrailing": string;
   readonly "list": string;
+  readonly "section": string;
   readonly "skeletonRow": string;
   readonly "skeletonText": string;
   readonly "stateItem": string;

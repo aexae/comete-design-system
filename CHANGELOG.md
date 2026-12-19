@@ -9,6 +9,23 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.292)
+
+- **List, liens** : `ListItemButton href` rend un lien (`<a>`, `Link` de React Aria) au lieu d’un
+  bouton, avec `target` et `rel`. Une ligne de navigation s’ouvre au clic du milieu ou dans un
+  nouvel onglet, et s’annonce « lien ». Courante, elle porte `aria-current="page"`.
+- **List, `ListSection`** : section titrée dont le titre nomme la sous-liste (`<ul aria-labelledby>`).
+  Un lecteur d’écran annonce « Compte, liste, 2 éléments ». Reprend la densité, les séparateurs et
+  l’espacement de la liste. `ListHead` reste disponible, purement visuel.
+
+### Corrigé (alpha.292)
+
+- **List, chargement** : une seule annonce « Chargement… » au lieu de trois par ligne squelette.
+  La liste porte `aria-busy` et les lignes squelettes sont masquées aux lecteurs d’écran.
+- **List, valeurs en dur** : bordure de `isBordered` en `--border-width-default`, tailles des
+  squelettes en tokens.
+- **List, description** : au format du 2026-12-13 (`@keywords` compris).
+
 ### Modifié (alpha.291)
 
 - **DropIndicator** : masqué aux technologies d’assistance (`aria-hidden="true"`) au lieu de

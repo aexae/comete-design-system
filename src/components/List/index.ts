@@ -1,5 +1,6 @@
 export {
   List,
+  ListSection,
   ListHead,
   ListItem,
   ListItemButton,
@@ -12,6 +13,7 @@ export {
 export type {
   ListProps,
   ListGap,
+  ListSectionProps,
   ListHeadProps,
   ListItemProps,
   ListItemButtonProps,
