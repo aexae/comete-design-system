@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation (alpha.289)
+
+- **BottomNav, stories « Espaces »** : l’entrée « Plus » de l’agent et du client redevient une
+  destination qui mène à la page « Plus » (story « Espaces, page Plus »). `QuickActionsMenu` reste
+  réservé au bouton d’action central (FAB), comme le dit sa documentation. Corrige alpha.288.
+
 ### Modifié (alpha.288)
 
 - **SideNav, rail** : la gouttière du rail passe à 4 px (`--side-nav-spacing-rail-gutter`) et la
