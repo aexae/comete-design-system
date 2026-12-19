@@ -9,7 +9,7 @@ describe("IconTile", () => {
 
     expect(tile.tagName).toBe("SPAN");
     expect(tile.className).toContain("iconTile");
-    expect(tile.className).toContain("medium");
+    expect(tile.className.split(" ")).toContain("small");
     expect(tile.className).toContain("square");
     expect(tile.className).toContain("neutral");
     expect(tile.getAttribute("aria-hidden")).toBe("true");
@@ -103,5 +103,16 @@ describe("IconTile", () => {
 
       expect(tile.className).toContain(shape);
     }
+  });
+
+  it("should render the icon without margin when any size is set", () => {
+    const { container } = render(<IconTile icon="CalendarMonth" size="large" />);
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("viewBox")).toBe("0 0 16 16");
+  });
+
+  it("should apply the comete appearance class when appearance is comete", () => {
+    const { container } = render(<IconTile icon="CalendarMonth" appearance="comete" />);
+    expect((container.firstElementChild as HTMLElement).className.split(" ")).toContain("comete");
   });
 });

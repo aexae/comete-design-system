@@ -1,5 +1,5 @@
 // IconTile — Comète Design System
-// Icône présentée sur un fond coloré avec forme et taille configurables.
+// Icône sur une tuile colorée, de forme et de taille configurables.
 import type { ReactElement } from "react";
 import type { IconName } from "@aexae/comete-icons";
 import { Icon } from "../Icon";
@@ -31,11 +31,14 @@ export interface IconTileProps {
   icon: IconName;
   /** Apparence colorée. @default "neutral" */
   appearance?: IconTileAppearance;
-  /** Taille de la tuile. @default "medium" */
+  /** Taille de la tuile : 24, 32, 40 ou 48 px, icône de 16, 20, 24 ou 28 px. @default "small" */
   size?: IconTileSize;
   /** Forme de la tuile. @default "square" */
   shape?: IconTileShape;
-  /** Label accessible (aria-label). */
+  /**
+   * Nom accessible, quand la tuile porte seule le sens. Sans lui, la tuile est décorative et
+   * masquée aux lecteurs d’écran : le libellé voisin porte le sens.
+   */
   label?: string;
   /** Classe CSS additionnelle. */
   className?: string;
@@ -44,40 +47,14 @@ export interface IconTileProps {
 }
 
 // -----------------------------------------------------------------------
-// Mapping taille → taille icône (px)
-
-const ICON_SIZE_MAP: Record<IconTileSize, number> = {
-  xsmall: 16,
-  small: 20,
-  medium: 24,
-  large: 24,
-};
-
-// Mapping appearance → couleur icône
-const ICON_COLOR_MAP: Record<IconTileAppearance, string> = {
-  neutral: "default",
-  comete: "brand",
-  brand: "brand",
-  information: "information",
-  success: "success",
-  warning: "on-light-surface",
-  critical: "critical",
-  accentPurple: "accentPurple",
-  accentTeal: "accentTeal",
-  accentTurquoise: "accentTurquoise",
-  accentMagenta: "accentMagenta",
-  accentBlueGrey: "accentBlueGrey",
-};
-
-// -----------------------------------------------------------------------
 // Composant
 
 /**
  * IconTile — Comète Design System
  *
- * Icône sur une tuile colorée, pour donner de la présence à une catégorie, une fonctionnalité ou
- * un en-tête de carte. Pas pour une icône dans un texte ou un bouton (Icon) ni pour une personne
- * (Avatar).
+ * IconTile représente une catégorie ou une fonctionnalité par une icône sur une tuile colorée.
+ *
+ * Pour une icône dans un texte ou un bouton, utiliser Icon. Pour une personne, utiliser Avatar.
  *
  * ```tsx
  * import { IconTile } from "@aexae/comete-design-system";
@@ -85,11 +62,13 @@ const ICON_COLOR_MAP: Record<IconTileAppearance, string> = {
  * <IconTile icon="CalendarMonth" appearance="information" />
  * <IconTile icon="Warning" appearance="critical" shape="circle" size="large" />
  * ```
+ *
+ * @keywords icon tile, tuile, pastille, icône, pictogramme, catégorie, fonctionnalité, app icon, badge icône
  */
 export function IconTile({
   icon,
   appearance = "neutral",
-  size = "medium",
+  size = "small",
   shape = "square",
   label,
   className,
@@ -107,12 +86,8 @@ export function IconTile({
       aria-hidden={label ? undefined : true}
       style={style}
     >
-      <Icon
-        icon={icon}
-        size={ICON_SIZE_MAP[size]}
-        color={ICON_COLOR_MAP[appearance] as never}
-        spacing="none"
-      />
+      {/* Taille et couleur de l’icône posées par le module CSS, depuis les tokens icon-tile. */}
+      <Icon icon={icon} spacing="none" />
     </span>
   );
 }

@@ -10,6 +10,10 @@ import { iconRegistry } from "@aexae/comete-icons";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, Legend } from "./_labeled";
+import { expect } from "storybook/test";
+
+const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
+const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
 
 // -----------------------------------------------------------------------
 // Constants
@@ -18,6 +22,7 @@ const ICON_OPTIONS = Object.keys(iconRegistry) as IconName[];
 
 const APPEARANCES: IconTileAppearance[] = [
   "neutral",
+  "comete",
   "brand",
   "information",
   "success",
@@ -45,34 +50,49 @@ const meta = {
     docs: {
       description: {
         component:
-          "Icône sur une tuile colorée, pour donner de la présence à une catégorie, une fonctionnalité ou un en-tête de carte. Pas pour une icône dans un texte ou un bouton (Icon) ni pour une personne (Avatar).",
+          "IconTile représente une catégorie ou une fonctionnalité par une icône sur une tuile colorée.\n\nPour une icône dans un texte ou un bouton, utiliser Icon. Pour une personne, utiliser Avatar.",
       },
       page: () => (
         <DocsTabsPage
           guidelines={
             <GuidelinesFlat
+              compare={{
+                intro:
+                  "IconTile donne de la présence à un sujet, Icon accompagne un texte ou une action.",
+                components: ["IconTile", "Icon"],
+                rows: [
+                  { label: "Rôle", cells: ["Repérer une catégorie", "Illustrer un texte"] },
+                  { label: "Aspect", cells: ["Icône sur une tuile colorée", "Icône seule"] },
+                  { label: "Exemple", cells: ["En-tête de carte Congés", "Bouton Ajouter"] },
+                ],
+              }}
               when={[
-                "Mettre en avant une icône dans une tuile colorée (fonctionnalité, catégorie, en-tête de carte).",
-                "Quand l'icône doit avoir plus de présence qu'un simple Icon.",
+                "Repérer une catégorie ou une fonctionnalité : en-tête de carte, ligne de liste, pastille d’action.",
+                "Tailles : `xsmall` (24 px) en liste dense, `small` (32 px, défaut) en liste ou menu, `medium` (40 px) en pastille d’action ou carte, `large` (48 px) en en-tête mis en avant.",
               ]}
               avoid={[
-                "Une icône inline dans du texte ou un bouton → Icon.",
-                "Une image narrative → Illustration.",
-                "Un avatar de personne → Avatar.",
+                "Une icône dans un texte ou un bouton → Icon.",
+                "Représenter une personne → Avatar.",
+                "Signaler un statut → Tag.",
               ]}
               best={[
-                "appearance sémantique cohérente avec la catégorie ; taille selon le contexte.",
-                "Garder l'icône lisible ; associer un libellé décrivant la fonction.",
+                "Une couleur par catégorie, la même partout : la couleur devient un repère.",
+                "Accent pour une catégorie, statut pour un état : le vert reste au succès, le rouge au critique.",
+                "Même forme et même taille dans une liste.",
+                "Icône seule, sans texte dans la tuile.",
               ]}
               accessibility={[
-                "La tuile est décorative : le sens vient du libellé qui l'accompagne.",
-                "Contraste suffisant entre l'icône et le fond de la tuile.",
+                "Décorative par défaut, masquée aux lecteurs d’écran : le libellé voisin porte le sens.",
+                "`label` quand la tuile porte seule le sens.",
+                "Icône à 3:1 au moins sur sa tuile, dans les deux thèmes.",
+                "IconTile n’est pas cliquable : l’action va au conteneur.",
               ]}
             />
           }
         />
       ),
     },
+    design: { type: "figma", url: figmaUrl("19178:1004") },
     layout: "centered",
   },
   argTypes: {
@@ -97,7 +117,7 @@ const meta = {
   args: {
     icon: "CalendarMonth",
     appearance: "neutral",
-    size: "medium",
+    size: "small",
     shape: "square",
   },
 } satisfies Meta<typeof IconTile>;
@@ -109,7 +129,9 @@ type Story = StoryObj<typeof meta>;
 // Stories
 
 /** Playground avec tous les contrôles. */
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("19178:722") } },
+};
 
 /** Toutes les apparences côte à côte. */
 export const Appearances: Story = {
@@ -126,6 +148,7 @@ export const Appearances: Story = {
 
 /** Toutes les tailles côte à côte. */
 export const Sizes: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("19178:806") } },
   render: () => (
     <Cluster gap="150" align="end">
       {SIZES.map((size) => (
@@ -139,6 +162,7 @@ export const Sizes: Story = {
 
 /** Forme carrée (défaut) vs cercle. */
 export const Shapes: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("19178:725") } },
   render: () => (
     <Cluster gap="200" align="center">
       {SHAPES.map((shape) => (
@@ -156,7 +180,7 @@ export const AllCombinations: Story = {
     <Stack gap="200">
       {APPEARANCES.map((appearance) => (
         <Cluster key={appearance} gap="150" align="end">
-          <Legend style={{ width: 80 }}>{appearance}</Legend>
+          <Legend style={{ width: "var(--size1600)" }}>{appearance}</Legend>
           {SIZES.map((size) => (
             <Labeled key={size} label={size}>
               <IconTile icon="CalendarMonth" appearance={appearance} size={size} />
@@ -170,6 +194,7 @@ export const AllCombinations: Story = {
 
 /** Exemples d'utilisation typiques (KPIs, catégories). */
 export const UseCases: Story = {
+  parameters: { design: { type: "figma", url: figmaUrl("19177:13329") } },
   render: () => (
     <Cluster gap="200" align="center">
       <Stack gap="075" align="center">
@@ -204,4 +229,33 @@ export const UseCases: Story = {
       </Stack>
     </Cluster>
   ),
+};
+
+// -----------------------------------------------------------------------
+// Play functions — vérifications
+
+/** Vérifie la taille de l’icône (16, 20, 24, 28 px) et sa couleur de tuile. Jouée par Vitest seulement. */
+export const SizesTest: Story = {
+  tags: ["!dev", "!autodocs"],
+  render: () => (
+    <Cluster gap="150" align="end">
+      {SIZES.map((size) => (
+        <IconTile key={size} icon="CalendarMonth" appearance="warning" size={size} />
+      ))}
+    </Cluster>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const svgs = [...canvasElement.querySelectorAll("svg")];
+    const sizes = svgs.map((svg) => Math.round(svg.getBoundingClientRect().width));
+    const tiles = svgs.map((svg) =>
+      Math.round((svg.closest("span[class*='iconTile']") as Element).getBoundingClientRect().width)
+    );
+    await expect(tiles).toEqual([24, 32, 40, 48]);
+    await expect(sizes).toEqual([16, 20, 24, 28]);
+    const probe = document.createElement("span");
+    probe.style.color = "var(--icon-warning)";
+    canvasElement.appendChild(probe);
+    await expect(getComputedStyle(svgs[0]).color).toBe(getComputedStyle(probe).color);
+    probe.remove();
+  },
 };

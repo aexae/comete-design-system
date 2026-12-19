@@ -1,8 +1,8 @@
-/* IconTile — Comète Design System */
-
-/* -----------------------------------------------------------------------
-   Base
-   ----------------------------------------------------------------------- */
+/* ==========================================================================
+   IconTile — Comète Design System
+   Icône sur une tuile colorée.
+   Toutes les valeurs proviennent de @aexae/comete-design-tokens (famille icon-tile).
+   ========================================================================== */
 
 .iconTile {
   display: inline-flex;
@@ -10,92 +10,114 @@
   justify-content: center;
   flex-shrink: 0;
   line-height: 0;
+  width: var(--_tile-size);
+  height: var(--_tile-size);
+  background-color: var(--_tile-background);
 }
 
-/* -----------------------------------------------------------------------
-   Sizes
-   ----------------------------------------------------------------------- */
+/* La taille et la couleur de l'icône viennent de la tuile, pas des attributs du SVG. */
+.iconTile svg {
+  width: var(--_tile-icon-size);
+  height: var(--_tile-icon-size);
+  color: var(--_tile-icon-color);
+}
+
+/* ==========================================================================
+   Tailles
+   ========================================================================== */
 
 .xsmall {
-  width: var(--size300);
-  height: var(--size300);
+  --_tile-size: var(--icon-tile-size-xsmall-container);
+  --_tile-icon-size: var(--icon-tile-size-xsmall-icon);
 }
 
 .small {
-  width: var(--size400);
-  height: var(--size400);
+  --_tile-size: var(--icon-tile-size-small-container);
+  --_tile-icon-size: var(--icon-tile-size-small-icon);
 }
 
 .medium {
-  width: var(--size500);
-  height: var(--size500);
+  --_tile-size: var(--icon-tile-size-medium-container);
+  --_tile-icon-size: var(--icon-tile-size-medium-icon);
 }
 
 .large {
-  width: var(--size600);
-  height: var(--size600);
+  --_tile-size: var(--icon-tile-size-large-container);
+  --_tile-icon-size: var(--icon-tile-size-large-icon);
 }
 
-/* -----------------------------------------------------------------------
-   Shapes
-   ----------------------------------------------------------------------- */
+/* ==========================================================================
+   Formes
+   ========================================================================== */
 
 .square {
-  border-radius: var(--radius075);
+  border-radius: var(--icon-tile-radius-square);
 }
 
 .circle {
-  border-radius: var(--radius-round);
+  border-radius: var(--icon-tile-radius-circle);
 }
 
-/* -----------------------------------------------------------------------
-   Appearances
-   ----------------------------------------------------------------------- */
+/* ==========================================================================
+   Apparences
+   ========================================================================== */
 
 .neutral {
-  background-color: var(--background-neutral-subtlest-default);
+  --_tile-background: var(--icon-tile-color-neutral-background);
+  --_tile-icon-color: var(--icon-tile-color-neutral-icon);
 }
 
 .comete {
-  background-color: var(--background-comete-primary-subtlest-default);
+  --_tile-background: var(--icon-tile-color-comete-background);
+  --_tile-icon-color: var(--icon-tile-color-comete-icon);
 }
 
 .brand {
-  background-color: var(--background-brand-subtlest-default);
+  --_tile-background: var(--icon-tile-color-brand-background);
+  --_tile-icon-color: var(--icon-tile-color-brand-icon);
 }
 
 .information {
-  background-color: var(--background-information-subtlest-default);
+  --_tile-background: var(--icon-tile-color-information-background);
+  --_tile-icon-color: var(--icon-tile-color-information-icon);
 }
 
 .success {
-  background-color: var(--background-success-subtlest-default);
+  --_tile-background: var(--icon-tile-color-success-background);
+  --_tile-icon-color: var(--icon-tile-color-success-icon);
 }
 
 .warning {
-  background-color: var(--background-warning-subtlest-default);
+  --_tile-background: var(--icon-tile-color-warning-background);
+  --_tile-icon-color: var(--icon-tile-color-warning-icon);
 }
 
 .critical {
-  background-color: var(--background-critical-subtlest-default);
+  --_tile-background: var(--icon-tile-color-critical-background);
+  --_tile-icon-color: var(--icon-tile-color-critical-icon);
 }
 
 .accentPurple {
-  background-color: var(--background-accent-purple-subtlest-default);
+  --_tile-background: var(--icon-tile-color-accent-purple-background);
+  --_tile-icon-color: var(--icon-tile-color-accent-purple-icon);
 }
 
 .accentTeal {
-  background-color: var(--background-accent-teal-subtlest-default);
+  --_tile-background: var(--icon-tile-color-accent-teal-background);
+  --_tile-icon-color: var(--icon-tile-color-accent-teal-icon);
 }
 
 .accentTurquoise {
-  background-color: var(--background-accent-turquoise-subtlest-default);
+  --_tile-background: var(--icon-tile-color-accent-turquoise-background);
+  --_tile-icon-color: var(--icon-tile-color-accent-turquoise-icon);
 }
 
 .accentMagenta {
-  background-color: var(--background-accent-magenta-subtlest-default);
+  --_tile-background: var(--icon-tile-color-accent-magenta-background);
+  --_tile-icon-color: var(--icon-tile-color-accent-magenta-icon);
 }
 
 .accentBlueGrey {
-  background-color: var(--background-accent-blue-grey-subtlest-default);
+  --_tile-background: var(--icon-tile-color-accent-blue-grey-background);
+  --_tile-icon-color: var(--icon-tile-color-accent-blue-grey-icon);
 }

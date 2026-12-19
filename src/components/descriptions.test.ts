@@ -41,7 +41,6 @@ const LEGACY = new Set<string>([
   "Heading",
   "Hero",
   "Icon",
-  "IconTile",
   "Illustration",
   "InformativeState",
   "InputContainer",

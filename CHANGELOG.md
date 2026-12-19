@@ -9,6 +9,20 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.294)
+
+- **IconTile, tokens** (Figma du 2026-12-19, page ❖ IconTile) : lit sa famille `--icon-tile-*`
+  (tokens 0.104.0, peer `>=0.104.0`) pour le fond, la couleur et la taille de l’icône, le côté et
+  l’arrondi de la tuile.
+- **IconTile, taille par défaut** : `small` (32 px) au lieu de `medium` (40 px), comme dans Figma.
+  Une tuile posée sans `size` rapetisse : préciser `size="medium"` pour garder l’ancien rendu.
+- **IconTile, icône** : 16, 20, 24 et 28 px selon la taille. La tuile `large` passe de 24 à 28 px.
+- **IconTile, couleurs d’icône corrigées** : `comete` prend `icon.comete.primary` (elle prenait
+  `brand`, qui change sous BrandProvider), `warning` prend `icon.warning` (elle prenait un gris
+  foncé fixe, presque invisible sur la tuile sombre en thème sombre).
+- **IconTile, docs** : description au format du 2026-12-13 (`@keywords`), guidelines reprises de
+  la Guidance Figma, apparence `comete` ajoutée aux stories.
+
 ### Ajouté (alpha.293)
 
 - **ListView** : liste interactive sur la `GridList` de React Aria. Sélection simple ou multiple
