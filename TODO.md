@@ -38,8 +38,17 @@ Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et
       WebKit et Firefox non vérifiés à l'écran pour l'action superposée et `:is()` sur le contenu.
 - [ ] **Limitations face au marché** (anatomie, `padding`, densité, `isSelected` seul, carte
       déplaçable et cliquable, props restantes, `ref`, `as`, tailles) : non traitées, prochaine étape.
-- [ ] **Figma `❖ Card`** : reporter la surface de `outlined`, le contour de `subtle` et de `raised`,
-      les fonds survolés de `bold`, l'indicateur de sélection et les nouvelles variables.
+- [ ] **Figma `❖ Card`, restes après le report du 2026-12-19** (surface de `outlined`, contour de
+      `subtle`, contour de sélection sur `bold`, 17 variables créées, 145 variables `card` conformes
+      au JSON) :
+  - l'indicateur de sélection n'existe que sur l'état `selected` (case cochée). Pas de variante
+    « sélectionnable non cochée » ni de bouton radio pour le choix unique.
+  - les variables `card/elevation/outlined/hovered` et `pressed` sont dépréciées par leur
+    description, sans préfixe `DEPRECATED-` dans leur nom. Plus aucune variante ne les lie.
+  - en-tête de la page et frame Guidance non relus après le changement de description.
+- [ ] **Indicateur de sélection sur une carte `bold` bleue** (`comete`, `brand`, `information`) :
+      la case cochée, bleue, se détache peu du fond, en code comme dans Figma. Le contour de
+      sélection reste le signal principal sur ces cartes. À revoir avec la refonte de Radio.
 
 ## ❖ Card : stickers refaits dans Figma (2026-12-18)
 
