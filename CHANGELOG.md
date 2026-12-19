@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.293)
+
+- **ListView** : liste interactive sur la `GridList` de React Aria. Sélection simple ou multiple
+  (une case à cocher par ligne), un seul arrêt de tabulation, flèches pour passer d’une ligne à
+  l’autre, `onAction` ou `href` par ligne. Les lignes reprennent les sous-composants de List
+  (`ListItemAvatar`, `ListItemText`, `ListItemTrailing`), ses styles et ses états (chargement
+  annoncé une fois, vide). `List` reste la liste à lire ou de navigation.
+
 ### Ajouté (alpha.292)
 
 - **List, liens** : `ListItemButton href` rend un lien (`<a>`, `Link` de React Aria) au lieu d’un

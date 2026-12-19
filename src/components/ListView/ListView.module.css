@@ -1,0 +1,32 @@
+/* ==========================================================================
+   ListView — Comète Design System
+   Les lignes reprennent les classes de List (`.list`, `.item`, `.itemButton`) :
+   ce module n'ajoute que ce qui est propre à la grille.
+   ========================================================================== */
+
+/* La grille reçoit le focus quand elle est vide : anneau comme les lignes. */
+.listView {
+  outline: none;
+}
+
+.listView[data-focus-visible] {
+  box-shadow: inset 0 0 0 var(--size025) var(--background-focused-default);
+}
+
+/* Ligne : la grille gère le focus, pas de contour natif. */
+.row {
+  outline: none;
+}
+
+/* Case à cocher de sélection, en tête de ligne. */
+.selection {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Séparateurs : le filet démarre après la case à cocher. Spécificité (0,4,0), au-dessus de la
+   règle de base de List (0,3,0) qui remet la valeur à zéro. */
+.listView[data-dividers] > .row:has(.selection) {
+  --_divider-selection: calc(var(--checkbox-target-size-default) + var(--space150));
+}
