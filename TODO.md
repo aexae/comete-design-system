@@ -1,5 +1,37 @@
 # TODO
 
+## Icônes : audit du fichier Comète Icons et de ❖ Icon (2026-12-19)
+
+Rapport complet dans la conversation du 2026-12-19. Points à traiter :
+
+- [ ] **Variante d’icône inaccessible depuis ❖ Icon** : l’instance imbriquée n’est pas exposée
+      (`isExposedInstance` faux). Après un swap, `variant` et `spacing` ne se règlent qu’en entrant
+      dans le calque. L’exposer.
+- [ ] **❖ Icon small (16 px) pose `spacing=default`** mis à l’échelle, soit un glyphe d’environ
+      13 px. Le dessin 16 px (`spacing=none`) n’est utilisé nulle part sur la page. Même écart dans le
+      code : `size={16}` garde `spacing="default"` par défaut.
+- [ ] **Taille par défaut** : 16 px dans Figma, 24 px dans le code.
+- [ ] **Couleur absente de ❖ Icon** : le code a `color` (≈15 valeurs), Figma passe par une
+      surcharge du remplissage du calque `Vector`, perdue sur les icônes à plusieurs calques.
+- [ ] **Dessins 16 px non calés sur la grille** : `spacing=none` est le 24 px réduit (traits de
+      1,556 px pour Add), pas un dessin pixel-perfect. 567 calques à des positions fractionnaires.
+- [ ] **Variantes en double** : sur 421 icônes exportées, 160 ont `filled` identique à `outlined`,
+      105 ont les trois variantes de même forme, 129 `duotone` n’ont qu’une couleur.
+- [ ] **Couleur duotone figée par icône** (ex. Add en `--icon-success`) : la prop `color` ne
+      change que la couleur principale. Envisager une seconde couleur pilotable ou une opacité.
+- [ ] **Pipeline couleur par valeur hex** (`DUOTONE_COLOR_TO_TOKEN`) : les variables Figma sont
+      perdues à l’export SVG puis retrouvées par la couleur. Fragile si une valeur change ou si deux
+      tokens partagent un hex. Lire les variables liées par l’API à la place.
+- [ ] **Tags** : 644 tags distincts pour 450 icônes, la plupart utilisés une fois. `&amp;` encodé
+      dans « Visibility &amp; access » (17 icônes).
+- [ ] **Géométrie** : 70 vecteurs pivotés dans 13 icônes (ChevronRight, KeyboardArrow*…), 5 variantes
+      qui débordent de leur cadre (InvoiceStatusCheck, BillPackages, KeyboardDoubleArrowLeft 16 px).
+- [ ] **Poids du code** : `iconRegistry` importe les ≈450 icônes et chaque module embarque ses six
+      dessins. `<Icon icon="…">` charge toute la bibliothèque (dist 2,2 Mo). À traiter avant une
+      consommation réelle (import par icône ou chargement par nom).
+- [ ] **Page ❖ Icon** : description au format d’avant le 13/12, sans mots-clés, frame Guidance vide,
+      pas de tailles liées à des variables.
+
 ## Card : audit du 2026-12-18, suites (alpha.286, tokens 0.100.0)
 
 Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et DECISIONS). Restes :
