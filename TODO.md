@@ -1,20 +1,26 @@
 # TODO
 
-- **Figma, restes après la reliaison des variables Atlassian (2026-12-18)** :
-  - `Globals-brand/surface-1` (ombre d'un seul nœud de « Composants à migrer ») est encore liée à
-    une bibliothèque externe, à traiter à la migration de la page.
-  - Dans ◆ Browser and devices previews, deux instances gardent `color/icon/accent/purple` et
-    `color/text/accent/purple` d'Atlassian, sans équivalent validé. `color/icon/default` (sans
-    syntaxe de code) reste dans deux instances (« Composants à migrer », 🔒 Internal Parts).
-  - Environ 900 icônes instanciées portent `icon/neutral/bold` du fichier des icônes : c'est la
-    variable de la bibliothèque Comète Icons, à garder tant que les icônes viennent de ce fichier.
-  - Des instances de ❖ Feedback, ❖ Icon, ❖ Card, ❖ Illustration, ❖ InformativeState et ❖ List
-    portent des variables d'autres bibliothèques Comète, dont des noms anciens
-    (`DEPRECATED-checkbox/color/text/primary`, `Foreground/foreground-*`, `border/critical`,
-    `icon/default`, typographie `font-size/heading/xs`…). À auditer bibliothèque par bibliothèque.
+- **Figma, variables d’autres bibliothèques (2026-12-19)** :
+  - Les variables d’anciennes bibliothèques Comète et les variables supprimées encore liées sont
+    remplacées par 29 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune
+    disparaît quand le composant qui l’utilise reçoit ses tokens. La plus utilisée est
+    `DEPRECATED-typography/font-family-poppins` (cellules `_Cell / Master` des pages ❖), qui garde
+    Poppins au lieu de Noto Sans.
+  - `DEPRECATED-brand/surface-1` à `-5` portent une valeur brute (bleu Comète en alpha), sans
+    équivalent dans les tokens : à supprimer avec la page « Composants à migrer » et ◆ Variables.
+  - Le fichier Comète Icons lie encore des icônes à d’anciennes variables : `Foreground/foreground-*`
+    (Fax, AlternateEmail, ZoomOutMap, Edit, Error, Warning…), `color/Icon/default` (Email,
+    SimulationAdd…), `theme/icon/accent` (Component, Code, Figma…), `theme/border/critical`
+    (❖ _Icon, _IconSet). Elles se voient dans le DS sur ❖ Icon et ❖ Card. À relier dans le fichier
+    des icônes, en vérifiant l’export SVG (couleurs duotone lues par `optimize-svg.ts`).
+  - Le fichier Comète Icons lie aussi des textes à `family/FontFamilyPrimary` (Poppins, 454 textes
+    de la grille d’icônes), à `Spacing/space/*` d’Atlassian (marges des cadres) et à des variables
+    `DEPRECATED-*` du DS non publiées (couverture, illustrations, page People).
   - Une liaison à une bibliothèque externe n’apparaît pas dans les tests du dépôt : aucune garde
-    n'empêche une nouvelle liaison Atlassian. Un contrôle périodique (script `use_figma` d'inventaire
-    des variables importées) serait à prévoir.
+    n’empêche une nouvelle liaison. Un contrôle périodique (script `use_figma` d’inventaire des
+    variables importées) serait à prévoir.
+  - Une surcharge de taille dans une instance ne change pas tant que la liaison du composant n’est
+    pas d’abord retirée (`setBoundVariable(champ, null)`), à savoir pour les prochaines reprises.
 - **pnpm 12 (2026-12-17)** :
   - `Dockerfile.dev` n'a aucun accès au registre `@aexae` (ni `.npmrc` ni jeton copiés) : l'image
     ne peut pas s'installer. Passer le jeton en secret de build (`--mount=type=secret`), jamais en
