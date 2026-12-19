@@ -2,6 +2,24 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : variables d’autres bibliothèques Comète marquées DEPRECATED dans Figma
+
+- **Décision** : dans le fichier Figma du DS, toute liaison à une variable d’une autre bibliothèque
+  Comète (ou à une variable supprimée) passe par une variable `DEPRECATED-*` de la collection
+  `DEPRECATED-components` (non publiée). Ces variables disparaissent au fur et à mesure que les
+  composants reçoivent leurs tokens.
+- **Contexte** : demande d’Axel après la reliaison des variables Atlassian. Environ 1 250 liaisons
+  reliées, sur les composants, les frames et les surcharges d’instances. Seules restent six
+  liaisons dans des icônes qui viennent de la bibliothèque Comète Icons.
+- **Valeurs** : chaque variable `DEPRECATED-*` est un alias de la variable Comète de même valeur
+  (`size400`, `space150`, `radius-round`, `font-weight/medium`, `text/neutral/boldest/default`,
+  `border/critical/bold`, `surface/default`…), pour garder le thème clair et sombre. Trois choix
+  approchés : `background-elevation` → `surface/raise/default`, `foreground-info` →
+  `text/comete/primary/bold/default`, `border-neutral-faded` → `border/neutral/subtle`. Sans
+  équivalent, valeur brute : la police Poppins et les surfaces de marque `surface-1` à `-5`.
+- **Icônes** : `icon/neutral/bold` du fichier Comète Icons est bien la variable du DS (même clé),
+  aucune action.
+
 ## 2026-12-18 : Kbd, touche clavier (tokens 0.98.0, alpha.285)
 
 - **Décision** (Axel, aspect validé dans Figma, puis « oui » pour le code) : composant Kbd, élément
