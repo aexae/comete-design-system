@@ -1,5 +1,5 @@
 // DropIndicator — Comète Design System
-// Indicateur visuel de zone de dépôt pour les interactions drag & drop.
+// Trait qui montre où l’élément sera déposé pendant un glisser-déposer.
 import type { ReactElement } from "react";
 import styles from "./DropIndicator.module.css";
 
@@ -29,8 +29,10 @@ export interface DropIndicatorProps {
 /**
  * DropIndicator — Comète Design System
  *
- * Ligne qui montre où l’élément sera déposé pendant un glisser-déposer : liste, colonnes, cartes.
- * Pas pour séparer du contenu au repos : utiliser Divider.
+ * DropIndicator montre où l’élément sera déposé pendant un glisser-déposer. Il n’apparaît que
+ * pendant le geste.
+ *
+ * Pour séparer deux groupes de contenu au repos, utiliser Divider.
  *
  * ```tsx
  * import { DropIndicator } from "@aexae/comete-design-system";
@@ -38,6 +40,8 @@ export interface DropIndicatorProps {
  * <DropIndicator />
  * <DropIndicator appearance="angle" side="start" />
  * ```
+ *
+ * @keywords indicateur de dépôt, drop indicator, glisser-déposer, drag and drop, insertion, réordonner, cible
  */
 export function DropIndicator({
   orientation = "horizontal",

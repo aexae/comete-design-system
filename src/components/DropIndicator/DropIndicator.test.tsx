@@ -1,4 +1,5 @@
 // Tests unitaires pour DropIndicator
+import { readFileSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { DropIndicator } from "./DropIndicator";
@@ -82,5 +83,12 @@ describe("DropIndicator", () => {
     const { container } = render(<DropIndicator appearance="angle" side="start" />);
     expect(container.querySelectorAll(".angle")).toHaveLength(1);
     expect(container.querySelectorAll(".circle")).toHaveLength(0);
+  });
+
+  it("should read only the drop-indicator tokens when styled", () => {
+    const css = readFileSync("src/components/DropIndicator/DropIndicator.module.css", "utf8");
+    const vars = [...css.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]);
+    expect(vars.length).toBeGreaterThan(0);
+    expect(vars.every((v) => v?.startsWith("--drop-indicator-"))).toBe(true);
   });
 });

@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.290)
+
+- **DropIndicator** : lit sa famille de tokens `--drop-indicator-*` (tokens 0.103.0, peer
+  `>=0.103.0`) au lieu de `--border-selected-default` et des primitives `--size*`. Rendu inchangé.
+  Description au format du 2026-12-13 et guidelines réécrites. Le ❖ Figma prend les mêmes
+  propriétés que le code (`orientation`, `appearance`, `side`).
+
 ### Documentation (alpha.289)
 
 - **BottomNav, stories « Espaces »** : l’entrée « Plus » de l’agent et du client redevient une
