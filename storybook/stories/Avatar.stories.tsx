@@ -4,6 +4,9 @@ import type { AvatarProps } from "@aexae/comete-design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Avatar.usage";
+import usageSource from "./usage/Avatar.usage.tsx?raw";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, LabeledRow } from "./_labeled";
 
@@ -94,6 +97,7 @@ const meta: Meta<AvatarProps> = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

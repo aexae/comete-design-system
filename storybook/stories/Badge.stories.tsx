@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { BadgeAppearance, BadgeImportance } from "@aexae/comete-design-system/components";
 import { Badge } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Badge.usage";
+import usageSource from "./usage/Badge.usage.tsx?raw";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, LabeledRow, Legend } from "./_labeled";
 
@@ -24,6 +27,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

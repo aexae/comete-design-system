@@ -2124,3 +2124,18 @@ voulus débordants (pastille à cheval sur un coin) et obligeait à dessiner l'a
 `outline`. Avec une couche dédiée, le débordement devient un choix explicite et l'anneau de focus
 revient au `FocusRing` commun. Inventaire préalable : aucun enfant débordant dans une carte dans
 le design system ni dans Storybook, `comete_webapp` n'utilise pas encore `Card`.
+
+## 2026-12-19 — Storybook : onglet « Utilisation », critère du « Ready for dev »
+
+**Décision** (Axel) : chaque composant « Ready for dev » a un onglet « Utilisation » dans sa page
+de doc Storybook, et cet onglet devient la quatrième condition du statut
+(`docs/figma-mcp-rules.md`, « Statut d'une page de composant »). L'addon
+`storybook-readme-customize` est écarté.
+
+**Contexte / raison** : Axel montrait le panneau README de l'addon (texte d'usage, extraits
+d'import et de code, table des props). L'addon date de 2022, repose sur l'API de Storybook 5
+(`storiesOf`, `addDecorator`) et ne se branche pas sur Storybook 10 ni sur `DocsTabsPage`. La table
+des props existe déjà dans l'onglet Code. Les exemples sont écrits dans un vrai fichier TypeScript
+par composant plutôt qu'en chaînes de caractères : `tsc` et ESLint les vérifient, un exemple ne
+peut donc pas diverger de l'API sans casser la CI. La page en affiche le texte brut (`?raw`) et
+rend chaque fonction.

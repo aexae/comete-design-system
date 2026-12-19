@@ -1,5 +1,41 @@
 # TODO
 
+## Storybook, onglet « Utilisation » (2026-12-19)
+
+- [ ] **Pas de garde automatique du critère** : rien ne vérifie qu'un composant « Ready for dev »
+      a son fichier `stories/usage/<Nom>.usage.tsx`. Le statut vit dans Figma (`✅`, Dev Mode),
+      illisible depuis la CI. Piste : une liste des composants prêts dans le dépôt, contrôlée par
+      un test, tenue à jour au passage du statut.
+- [ ] **Composants sans onglet** : les autres composants le reçoivent à leur passage en « Ready
+      for dev ». Les guidelines de certains, comme Tag ou Select, contiennent déjà des extraits à
+      reprendre.
+- [ ] **Extraits partiels** : le code affiché est la fonction d'exemple. Une prop qui dépend d'un
+      contexte (`DensityProvider`, `BrandProvider`, `Theme`) doit figurer dans la fonction pour
+      apparaître dans l'extrait.
+- [ ] **Faiblesses relevées en écrivant les exemples** :
+  - **Popover** : le modèle documenté (JSDoc et story) passe par `DialogTrigger` et `Dialog` de
+    React Aria, que le DS n'exporte pas. Les exemples utilisent `triggerRef`, `isOpen` et
+    `onOpenChange`. Exporter un déclencheur ou documenter ce modèle.
+  - **Icône d'ouverture de la nav en Drawer** : le JSDoc de `Page.Bar` (`leading`), les guidelines
+    de PageBar et un commentaire de `SideNav.tsx` disent `LeftPanelOpen`, la règle §6, le JSDoc de
+    `SideNav.Provider` et la story disent `Menu`. Aligner sur `Menu`.
+  - **BottomNav** : le JSDoc cite `icon="Chat"`, qui n'existe pas. `BottomNavItem` prend `onClick`
+    alors que `BottomNav.Action` et `Avatar` prennent `onPress`.
+  - **Spinner** : pas de texte visible annoncé comme statut, un Spinner accompagné d'un texte est
+    lu deux fois. Une prop de libellé visible manque.
+  - **Badge** : pas de texte accessible propre, un compteur se lit « 3 » sans contexte.
+  - **AvatarGroup** : `aria-label` par défaut en anglais (« Avatar group »), libellé du menu de
+    débordement figé, `borderColor` en chaîne CSS brute (aussi sur Avatar).
+  - **CardGroup** : pas de prop de disposition, la story aligne les cartes en ligne par un style
+    en ligne.
+  - **Blanket** : ni Échap, ni piège de focus, ni fond inerte. Un calque posé dessus se positionne
+    à la main.
+  - **SideNav** : `height: 100%`, le conteneur doit recevoir une hauteur et aucun composant de mise
+    en page ne la donne.
+  - **Storybook** : les dates s'affichent en anglais (pas d'`I18nProvider` `fr-FR` dans le
+    preview). La story `ScrollableBody` du Drawer ouvre un Drawer modal permanent qui rend les
+    onglets de la page de doc inertes. Les stories SideNav utilisent `Logo entity="cafe"`, déprécié.
+
 ## Card : audit du 2026-12-18, suites (alpha.286, tokens 0.100.0)
 
 Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et DECISIONS). Restes :

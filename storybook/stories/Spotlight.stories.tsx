@@ -7,6 +7,9 @@ import {
   Text,
   type SpotlightPlacement,
 } from "@aexae/comete-design-system";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Spotlight.usage";
+import usageSource from "./usage/Spotlight.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
@@ -28,6 +31,7 @@ const meta: Meta<typeof Spotlight> = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               when={[

@@ -14,6 +14,9 @@ import {
   type DrawerMode,
 } from "@aexae/comete-design-system/components";
 import { within, userEvent, expect } from "storybook/test";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Drawer.usage";
+import usageSource from "./usage/Drawer.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
@@ -66,6 +69,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

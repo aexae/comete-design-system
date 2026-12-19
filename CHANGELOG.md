@@ -9,6 +9,14 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Documentation
+
+- **Storybook, onglet « Utilisation »** : la page de doc des 19 composants prêts pour le
+  développement montre l'import et des exemples de code courants, chacun avec son rendu. Les
+  exemples sont du vrai code (`storybook/stories/usage/<Nom>.usage.tsx`), compilé et lu par ESLint
+  avec le reste du Storybook. L'onglet devient un critère du statut « Ready for dev »
+  (`docs/figma-mcp-rules.md`).
+
 ### Modifié (alpha.287)
 
 - **Divider, apparence `subtle`** : le trait est plus marqué (`--divider-color-subtle` aliase

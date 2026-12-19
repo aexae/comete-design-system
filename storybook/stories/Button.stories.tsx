@@ -4,6 +4,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Button.usage";
+import usageSource from "./usage/Button.usage.tsx?raw";
 import { Labeled, LabeledRow } from "./_labeled";
 
 // ----------------------------------------------------------------------
@@ -101,6 +104,7 @@ const meta: Meta<ButtonProps> = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

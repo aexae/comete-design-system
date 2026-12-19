@@ -1,6 +1,9 @@
 // Spinner — stories Storybook
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, Spinner } from "@aexae/comete-design-system/components";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Spinner.usage";
+import usageSource from "./usage/Spinner.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, LabeledRow } from "./_labeled";
@@ -35,6 +38,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

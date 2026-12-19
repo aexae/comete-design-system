@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Popover } from "@aexae/comete-design-system/components";
 import { Button } from "@aexae/comete-design-system/components";
 import { DialogTrigger, Dialog } from "react-aria-components";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Popover.usage";
+import usageSource from "./usage/Popover.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 
@@ -24,6 +27,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{
