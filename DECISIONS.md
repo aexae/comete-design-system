@@ -2,6 +2,13 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : DropIndicator masqué aux lecteurs d’écran (alpha.291)
+
+- **Décision** : `aria-hidden="true"` remplace `role="separator"` sur DropIndicator, validé par Axel.
+- **Raison** : l’indicateur est temporaire et purement visuel. En separator, il était annoncé comme
+  une séparation fixe du contenu. Le déplacement s’annonce depuis la liste (région live ou
+  annonces de React Aria), pas depuis le trait.
+
 ## 2026-12-19 : DropIndicator prêt pour le dev (tokens 0.103.0, alpha.290)
 
 - **Décision** (Axel) : famille `drop-indicator` (couleur, épaisseur, pastille, triangle). La couleur

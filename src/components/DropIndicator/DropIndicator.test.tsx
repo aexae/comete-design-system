@@ -5,9 +5,10 @@ import { describe, expect, it } from "vitest";
 import { DropIndicator } from "./DropIndicator";
 
 describe("DropIndicator", () => {
-  it("should render with separator role", () => {
+  it("should be hidden from assistive technologies", () => {
     const { container } = render(<DropIndicator />);
-    expect(container.querySelector("[role='separator']")).toBeInTheDocument();
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("[role]")).toBeNull();
   });
 
   it("should have displayName set to DropIndicator", () => {
@@ -27,14 +28,14 @@ describe("DropIndicator", () => {
 
   it("should default to horizontal orientation", () => {
     const { container } = render(<DropIndicator />);
-    expect(container.firstElementChild).toHaveAttribute("aria-orientation", "horizontal");
+    expect(container.firstElementChild).toHaveAttribute("data-orientation", "horizontal");
     expect(container.firstElementChild).not.toHaveClass("vertical");
   });
 
   it("should apply vertical class when orientation is vertical", () => {
     const { container } = render(<DropIndicator orientation="vertical" />);
     expect(container.firstElementChild).toHaveClass("vertical");
-    expect(container.firstElementChild).toHaveAttribute("aria-orientation", "vertical");
+    expect(container.firstElementChild).toHaveAttribute("data-orientation", "vertical");
   });
 
   it("should apply custom className", () => {
