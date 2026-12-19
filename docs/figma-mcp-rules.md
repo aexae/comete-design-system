@@ -144,7 +144,7 @@ Puis `export * from "./<Nom>";` dans `src/components/index.ts`. Story dans
 
 ### Catalogue (≈ 60 composants)
 
-- **Typo** : `Text`, `Heading`, `Hero`, `Code` (utilitaires dans `src/styles/typography.module.css`)
+- **Typo** : `Text`, `Heading`, `Hero`, `Code`, `Kbd` (utilitaires dans `src/styles/typography.module.css`)
 - **Layout** : `Stack`, `Cluster`, `Grid`, `Bleed`, `Divider`, `Page` (+ PageBar, PageToolbar, PageBody), `ScrollArea`, `Card`
 - **Actions** : `Button`, `ButtonGroup`, `ToggleButtonGroup`, `QuickActionsMenu`, `Menu`
 - **Saisie** : `Field`, `InputContainer`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `DatePicker`, `TimePicker`, `Calendar`, `RangeCalendar`, `WeekCalendar`, `MonthCalendar`, `YearCalendar`, `TimeList`, `WeekPicker`, `MonthPicker`, `YearPicker`

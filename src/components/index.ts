@@ -14,6 +14,7 @@ export * from "./Checkbox";
 export * from "./Cluster";
 export * from "./Drawer";
 export * from "./Code";
+export * from "./Kbd";
 export * from "./DatePicker";
 export * from "./Divider";
 export * from "./DropIndicator";

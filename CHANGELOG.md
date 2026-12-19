@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.285)
+
+- **Kbd** (Figma du 2026-12-18, page ❖ Kbd) : touche ou raccourci clavier dans une phrase, élément
+  `kbd` en relief (contour du bas plus épais). Prop `size` (`s`, `m`, `l`, `m` par défaut), à
+  choisir un cran sous le texte voisin. `aria-label` pour un symbole seul comme ⌘. Famille de
+  tokens `--kbd-*` (tokens 0.98.0, peer `>=0.99.0` depuis SideNav).
+
 ### Corrigé (alpha.284)
 
 - **Banner, accessibilité** : le rôle ARIA suit l’urgence. `alert` (annonce immédiate) pour

@@ -52,6 +52,7 @@ const COMPONENT_DOC_IDS: Record<string, string> = {
   Illustration: "components-illustration",
   InformativeState: "components-informativestate",
   InputContainer: "components-inputcontainer",
+  Kbd: "components-kbd",
   List: "components-list",
   Logo: "components-logo",
   Menu: "components-menu",
