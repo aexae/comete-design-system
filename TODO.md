@@ -80,19 +80,22 @@ les trois cartes génériques de la frame `Stickers` (`5467:21237`). Restes :
     `icon/default`, typographie `font-size/heading/xs`…). À auditer bibliothèque par bibliothèque.
 - **Figma, variables d’autres bibliothèques (2026-12-19)** :
   - Les variables d’anciennes bibliothèques Comète et les variables supprimées encore liées sont
-    remplacées par 29 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune
-    disparaît quand le composant qui l’utilise reçoit ses tokens. La plus utilisée est
-    `DEPRECATED-typography/font-family-poppins` (cellules `_Cell / Master` des pages ❖), qui garde
-    Poppins au lieu de Noto Sans.
-  - `DEPRECATED-brand/surface-1` à `-5` portent une valeur brute (bleu Comète en alpha), sans
-    équivalent dans les tokens : à supprimer avec la page « Composants à migrer » et ◆ Variables.
+    remplacées par 23 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune
+    disparaît quand le composant qui l’utilise reçoit ses tokens.
+  - Police : tous les textes du fichier sont passés de Poppins à Noto Sans le 2026-12-19, liés à
+    `font-family/primary`. Noto Sans est plus large : vérifier les textes qui passent à la ligne ou
+    débordent, surtout dans ◆ Variables et les cellules `_Cell / Master`.
+  - ◆ Variables › Surfaces et élévation : la colonne Name des tableaux « Key shadows » et « Ambiant
+    shadows » ne montre aucun exemple d’ombre (cellules vides à l’écran). Les ombres d’exemple ne
+    sont liées à aucune variable : les tokens `shadow-key/*` et `shadow-ambiant/*` sont des chaînes,
+    qu’une ombre Figma ne peut pas lire.
   - Le fichier Comète Icons lie encore des icônes à d’anciennes variables : `Foreground/foreground-*`
     (Fax, AlternateEmail, ZoomOutMap, Edit, Error, Warning…), `color/Icon/default` (Email,
     SimulationAdd…), `theme/icon/accent` (Component, Code, Figma…), `theme/border/critical`
     (❖ _Icon, _IconSet). Elles se voient dans le DS sur ❖ Icon et ❖ Card. À relier dans le fichier
     des icônes, en vérifiant l’export SVG (couleurs duotone lues par `optimize-svg.ts`).
   - Le fichier Comète Icons lie aussi des textes à `family/FontFamilyPrimary` (Poppins, 454 textes
-    de la grille d’icônes), à `Spacing/space/*` d’Atlassian (marges des cadres) et à des variables
+    de la grille d’icônes, à passer en Noto Sans comme le DS), à `Spacing/space/*` d’Atlassian (marges des cadres) et à des variables
     `DEPRECATED-*` du DS non publiées (couverture, illustrations, page People).
   - Une liaison à une bibliothèque externe n’apparaît pas dans les tests du dépôt : aucune garde
     n’empêche une nouvelle liaison. Un contrôle périodique (script `use_figma` d’inventaire des
