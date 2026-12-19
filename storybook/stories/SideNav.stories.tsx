@@ -15,6 +15,7 @@ import {
   SelectableNavSection,
   type DemoNavItem,
 } from "./_appShell";
+import { NAV_SPACES, NAV_SPACE_DEFS, type NavEntry, type NavSpace } from "./_navSpaces";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -284,6 +285,82 @@ export const MobileWebInteractions: Story = {
       await waitFor(() => expect(drawer()).toBeNull());
     });
   },
+};
+
+interface SpaceArgs {
+  espace: NavSpace;
+  mode: "expanded" | "rail";
+  mce: boolean;
+  administration: boolean;
+}
+
+/** Menu d'un espace de Link, sélectionnable : un seul item actif, toutes sections confondues. */
+function SpaceNav({ espace, mce, administration }: Omit<SpaceArgs, "mode">) {
+  const def = NAV_SPACE_DEFS[espace];
+  const [selected, setSelected] = useState("main-0");
+  const items = (entries: readonly NavEntry[], key: string) =>
+    entries.map((entry, i) => (
+      <SideNav.Item
+        key={`${key}-${i}`}
+        label={entry.label}
+        iconBefore={entry.icon}
+        href={`/${key}/${i}`}
+        isSelected={selected === `${key}-${i}`}
+        onClick={() => setSelected(`${key}-${i}`)}
+      />
+    ));
+  return (
+    <>
+      <SideNav.Section>{items(def.entries, "main")}</SideNav.Section>
+      {def.mce && mce && (
+        <>
+          <SideNav.Divider />
+          <SideNav.Section title={def.mce.title} shortTitle={def.mce.shortTitle}>
+            {items(def.mce.entries, "mce")}
+          </SideNav.Section>
+        </>
+      )}
+      {def.admin && administration && (
+        <>
+          <SideNav.Divider />
+          <SideNav.Section title={def.admin.title} shortTitle={def.admin.shortTitle}>
+            {items(def.admin.entries, "admin")}
+          </SideNav.Section>
+        </>
+      )}
+    </>
+  );
+}
+
+/**
+ * **Espaces de Link** — les menus réels de l'application (manager, agent, client,
+ * partenaire), avec les sections MCE et Administration affichées selon les droits.
+ * L'espace se lit dans le sous-titre de l'en-tête, la section principale n'a pas de
+ * titre. Mêmes menus que les contenus `SideNav / Menu / …` de Figma.
+ */
+export const Spaces: StoryObj<SpaceArgs> = {
+  name: "Espaces",
+  args: { espace: "manager", mode: "expanded", mce: true, administration: true },
+  argTypes: {
+    espace: { name: "Espace", control: "radio", options: NAV_SPACES },
+    mode: { name: "Mode", control: "inline-radio", options: ["expanded", "rail"] },
+    mce: { name: "Section MCE", control: "boolean" },
+    administration: { name: "Section Administration", control: "boolean" },
+  },
+  render: ({ espace, mode, mce, administration }) => (
+    <SideNavOnly
+      key={`${espace}-${mode}`}
+      mode={mode}
+      header={
+        <SideNav.Header
+          logo={<Logo entity="cafe" format="icon" />}
+          companyName="Pro Sécurité"
+          description={NAV_SPACE_DEFS[espace].label}
+        />
+      }
+      nav={<SpaceNav espace={espace} mce={mce} administration={administration} />}
+    />
+  ),
 };
 
 /**

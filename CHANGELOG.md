@@ -9,6 +9,20 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.288)
+
+- **SideNav, rail** : la gouttière du rail passe à 4 px (`--side-nav-spacing-rail-gutter`) et la
+  marge basse de l’en-tête du rail à 24 px (`--side-nav-spacing-rail-header-padding-bottom`).
+  L’en-tête garde la même hauteur dans les deux modes : le premier item ne bouge plus quand la
+  navigation se réduit ou se déploie. Tokens 0.102.0, peer `>=0.102.0`.
+
+### Documentation (alpha.288)
+
+- **SideNav et BottomNav, stories « Espaces »** : les menus réels des espaces de Link (manager,
+  agent, client, partenaire), avec les sections MCE et Administration selon les accès, repris des
+  contenus Figma `SideNav / Menu / …` et `BottomNav / Menu / …`. Dans la BottomNav, l’entrée
+  « Plus » de l’agent et du client ouvre `QuickActionsMenu` avec les entrées qu’elle regroupe.
+
 ### Modifié (alpha.287)
 
 - **Divider, apparence `subtle`** : le trait est plus marqué (`--divider-color-subtle` aliase
