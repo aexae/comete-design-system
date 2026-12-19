@@ -54,6 +54,8 @@
   --_divider-pad: var(--space200);
   --_divider-leading: var(--size0);
   --_divider-gap: var(--size0);
+  /* Case à cocher de sélection en tête de ligne (`ListView`), sinon nulle. */
+  --_divider-selection: var(--size0);
 }
 
 /* Item mis à plat (`isFlush`) : pas de retrait gauche. */
@@ -105,7 +107,9 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  left: calc(var(--_divider-pad) + var(--_divider-leading) + var(--_divider-gap));
+  left: calc(
+    var(--_divider-pad) + var(--_divider-selection) + var(--_divider-leading) + var(--_divider-gap)
+  );
   height: var(--size0125);
   background-color: var(--border-neutral-subtlest);
   pointer-events: none;
