@@ -137,3 +137,13 @@ export function mobileEntries(
   if (def.mobilePlus && (mce || admin)) entries.push(def.mobilePlus);
   return entries;
 }
+
+/** Entrées regroupées derrière « Plus » (agent, client) : MCE puis Administration, selon les accès. */
+export function plusEntries(
+  space: NavSpace,
+  { mce, admin }: { mce: boolean; admin: boolean }
+): NavEntry[] {
+  const def = NAV_SPACE_DEFS[space];
+  if (!def.mobilePlus) return [];
+  return [...(mce ? (def.mce?.entries ?? []) : []), ...(admin ? (def.admin?.entries ?? []) : [])];
+}

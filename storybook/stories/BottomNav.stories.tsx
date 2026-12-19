@@ -14,6 +14,7 @@ import {
   ListItemText,
   ListItemTrailing,
   Page,
+  QuickActionsMenu,
 } from "@aexae/comete-design-system/components";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import type { IconName } from "@aexae/comete-icons";
@@ -22,7 +23,7 @@ import { GuidelinesFlat } from "./_guidelines";
 import css from "./BottomNav.stories.module.css";
 import { QuickActionsMenuDemo } from "./_quickActionsMenuDemo";
 import { ComponentStage } from "./_stage";
-import { NAV_SPACES, mobileEntries, type NavSpace } from "./_navSpaces";
+import { NAV_SPACES, mobileEntries, plusEntries, type NavSpace } from "./_navSpaces";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -285,29 +286,118 @@ interface SpaceArgs {
 }
 
 /**
+ * Barre d'un espace de Link, plein écran mobile. L'entrée « Plus » (agent, client) ouvre
+ * `QuickActionsMenu` avec les entrées qu'elle regroupe : MCE puis Administration.
+ */
+function SpaceBottomNav({
+  espace,
+  mce,
+  administration,
+  initialOpen = false,
+}: SpaceArgs & { initialOpen?: boolean }): ReactNode {
+  const items = mobileEntries(espace, { mce, admin: administration });
+  const plus = plusEntries(espace, { mce, admin: administration });
+  const [selected, setSelected] = useState(items[0]?.label);
+  const [open, setOpen] = useState(initialOpen && plus.length > 0);
+  return (
+    <div className={css["fullScreen"]}>
+      <BottomNav>
+        {items.map((item) =>
+          item.label === "Plus" ? (
+            <BottomNavItem
+              key={item.label}
+              label={item.label}
+              icon={item.icon}
+              isOpen={open}
+              onClick={() => setOpen((o) => !o)}
+            />
+          ) : (
+            <BottomNavItem
+              key={item.label}
+              label={item.label}
+              icon={item.icon}
+              isSelected={!open && selected === item.label}
+              onClick={() => setSelected(item.label)}
+            />
+          )
+        )}
+      </BottomNav>
+      {plus.length > 0 && (
+        <QuickActionsMenu
+          aria-label="Plus"
+          isOpen={open}
+          onOpenChange={setOpen}
+          actions={plus.map((entry) => ({
+            id: entry.label,
+            icon: entry.icon,
+            label: entry.label,
+            onPress: () => setSelected("Plus"),
+          }))}
+        />
+      )}
+    </div>
+  );
+}
+
+const SPACE_ARG_TYPES = {
+  espace: { name: "Espace", control: "radio", options: NAV_SPACES },
+  mce: { name: "Accès MCE", control: "boolean" },
+  administration: { name: "Accès Administration", control: "boolean" },
+} as const;
+
+/**
  * **Espaces de Link** — la barre réelle de chaque espace (manager, agent, client,
  * partenaire). Le manager ajoute les entrées MCE et Admin, l'agent et le client une
- * entrée « Plus » qui les regroupe, chacune seulement si l'utilisateur y a accès.
- * Mêmes barres que les contenus `BottomNav / Menu / …` de Figma. Avec tous les
- * accès, le manager, l'agent et le client dépassent les 5 entrées recommandées : écart de
- * l'application, consigné.
+ * entrée « Plus » qui ouvre `QuickActionsMenu` avec les entrées MCE et Administration,
+ * chacune seulement si l'utilisateur y a accès. Mêmes barres que les contenus
+ * `BottomNav / Menu / …` de Figma. Avec tous les accès, le manager, l'agent et le client
+ * dépassent les 5 entrées recommandées : écart de l'application, consigné.
  */
 export const Spaces: StoryObj<SpaceArgs> = {
   name: "Espaces",
-  parameters: STAGE_PARAMETERS,
+  globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
+  parameters: { layout: "fullscreen", noFrame: true },
   args: { espace: "manager", mce: true, administration: true },
+  argTypes: SPACE_ARG_TYPES,
+  render: (args) => <SpaceBottomNav key={args.espace} {...args} />,
+};
+
+/**
+ * **Espaces, « Plus » ouvert** — agent et client : les entrées MCE et Administration
+ * derrière « Plus », dans `QuickActionsMenu`.
+ */
+export const SpacesPlusOpen: StoryObj<SpaceArgs> = {
+  name: "Espaces, Plus ouvert",
+  globals: { viewport: { value: "cometeMobileAgent", isRotated: false } },
+  parameters: { layout: "fullscreen", noFrame: true },
+  args: { espace: "agent", mce: true, administration: true },
   argTypes: {
-    espace: { name: "Espace", control: "radio", options: NAV_SPACES },
-    mce: { name: "Accès MCE", control: "boolean" },
-    administration: { name: "Accès Administration", control: "boolean" },
+    ...SPACE_ARG_TYPES,
+    espace: { ...SPACE_ARG_TYPES.espace, options: ["agent", "client"] },
   },
-  render: ({ espace, mce, administration }) => {
-    const items = mobileEntries(espace, { mce, admin: administration });
-    return (
-      <NavStage>
-        <InteractiveBottomNav key={espace} items={items} active={items[0]?.label ?? ""} />
-      </NavStage>
-    );
+  render: (args) => <SpaceBottomNav key={args.espace} {...args} initialOpen />,
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const SpacesPlusTest: StoryObj<SpaceArgs> = {
+  ...Spaces,
+  name: "Espaces (test)",
+  tags: ["!dev", "!autodocs"],
+  args: { espace: "client", mce: true, administration: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const plus = canvas.getByRole("button", { name: "Plus" });
+    await userEvent.click(plus);
+    const menu = within(await within(document.body).findByRole("dialog", { name: "Plus" }));
+    const names = menu.getAllByRole("button").map((b) => b.textContent);
+    await expect(names).toEqual([
+      "Évènements",
+      "Main courante",
+      "Formulaires",
+      "Utilisateurs",
+      "Droits d’accès",
+    ]);
+    await userEvent.keyboard("{Escape}");
   },
 };
 

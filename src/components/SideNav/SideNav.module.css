@@ -30,7 +30,7 @@
 }
 
 /* Rail : largeur fixe de 80px (maquette Figma « ❖ Side navigation »). Items de
-   64px (8px de gouttière de chaque côté), icône 24px + libellé court dessous.
+   71px (gouttière du rail de 4px de chaque côté, moins la bordure), icône 24px + libellé court dessous.
    Le contenu principal occupe le reste. Le rail ne s'agrandit JAMAIS au survol
    (aucun peek en rail). */
 .container[data-mode="rail"] {
@@ -45,13 +45,15 @@
    défilante reprend à droite pour y loger son pouce (voir `.body`), et le
    retrait COMMUN (`spacing-inset`, 12px) de l'en-tête, des items, séparateurs,
    titres de section et pied, qui partagent ainsi le MÊME bord gauche (20px
-   depuis le bord de la nav). */
+   depuis le bord de la nav). En rail, la gouttière se réduit
+   (`spacing-rail-gutter`) : `--_side-nav-gutter` porte celle du mode courant. */
 .sideNav {
+  --_side-nav-gutter: var(--side-nav-spacing-gutter);
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 0 var(--side-nav-spacing-gutter);
+  padding: 0 var(--_side-nav-gutter);
   background: var(--side-nav-color-surface-background);
   border-right: var(--side-nav-border-width-surface) solid var(--side-nav-color-surface-border);
   overflow: hidden;
@@ -81,7 +83,7 @@
   /* La zone déborde dans la gouttière droite de la nav. Son pouce flotte à
      SON bord : sans ce débord il flotterait 8px en dedans, visiblement
      détaché du bord du panneau. */
-  margin-inline-end: calc(-1 * var(--side-nav-spacing-gutter));
+  margin-inline-end: calc(-1 * var(--_side-nav-gutter));
 }
 
 /* ...et le contenu rend ces 8px, pour que les items gardent EXACTEMENT leur
@@ -91,7 +93,7 @@
    voler de place au contenu. */
 .bodyContent {
   position: relative;
-  padding-inline-end: var(--side-nav-spacing-gutter);
+  padding-inline-end: var(--_side-nav-gutter);
 }
 
 /* Pastille de sélection unique (voir useSlidingIndicator) : elle glisse d'un
@@ -548,8 +550,8 @@
 /* Rail (80px) — maquette Figma « ❖ Side navigation » (17480:10191)     */
 /*
    Rail FIXE : aucun agrandissement au survol (pas de peek). Il se déploie par le
-   bouton de bascule ou Ctrl/Cmd+Shift+E. Gouttière de 8px (héritée de
-   `.sideNav`) → items de 64px dans un rail de 80px. Chaque item empile l'icône
+   bouton de bascule ou Ctrl/Cmd+Shift+E. Gouttière du rail
+   (`spacing-rail-gutter`, 4px) → items de 71px dans un rail de 80px. Chaque item empile l'icône
    (24px) et un libellé court (10px, centré) ; le titre de section reste visible
    (12px) ; le séparateur prend toute la largeur utile. */
 
@@ -558,6 +560,18 @@
    se replient en largeur et s'effacent (fondu), ce qui fait glisser le bouton
    jusqu'au centre : le retrait horizontal vaut alors la moitié de la place
    libre autour du bouton. */
+.sideNav[data-mode="rail"] {
+  --_side-nav-gutter: var(--side-nav-spacing-rail-gutter);
+}
+
+/* Marge basse propre au rail : l'en-tête garde la hauteur du mode déployé
+   (le bouton remplace le logo, plus bas que lui), et le premier item ne
+   bouge pas au changement de mode. */
+.sideNav[data-mode="rail"] .header,
+.sideNav[data-mode="rail"] .skeletonHeader {
+  padding-bottom: var(--side-nav-spacing-rail-header-padding-bottom);
+}
+
 .sideNav[data-mode="rail"] .header {
   gap: 0;
   padding-inline: calc((100% - var(--side-nav-size-header-toggle)) / 2);
@@ -579,7 +593,7 @@
 }
 
 /* Corps en rail : plus rien à neutraliser. Ce bloc masquait l'ascenseur natif
-   et annulait sa gouttière réservée, qui rognait ~11px des 64px d'un item. La
+   et annulait sa gouttière réservée, qui rognait ~11px de la largeur d'un item. La
    zone défilante est maintenant un `ScrollArea` : son pouce FLOTTE et ne
    prend aucune place, donc le motif qui justifiait de le cacher a disparu. Le
    rail montre désormais le même pouce que la nav déployée. */
