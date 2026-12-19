@@ -2,6 +2,15 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-19 : DropIndicator prêt pour le dev (tokens 0.103.0, alpha.290)
+
+- **Décision** (Axel) : famille `drop-indicator` (couleur, épaisseur, pastille, triangle). La couleur
+  aliase `border.selected.default`, celle du code, et non `border.focused.default` (focus clavier)
+  que Figma lisait par une variable `DEPRECATED`.
+- **Figma suit le code** (Axel) : le ❖ passe de `device` (pointeur de démonstration souris ou doigt)
+  à `orientation` × `appearance` × `side`, 12 variantes. Le pointeur reste dans les exemples prêts à
+  l'emploi.
+
 ## 2026-12-19 : exemples d’ombre restaurés, textes du fichier des icônes en Noto Sans
 
 - **Décision** : dans ◆ Variables, les cellules d’exemple des tableaux « Key shadows » et « Ambiant
