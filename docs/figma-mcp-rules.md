@@ -404,13 +404,20 @@ Dépôts voisins : ../comete-design-tokens, ../comete-icons, ../comete-illustrat
 ### Statut d'une page de composant (règle)
 
 Règle d'Axel du 2026-12-16. Une page `❖ Nom` prend un `✅` en fin de nom, et sa frame
-`Components` le statut Dev Mode « Ready for dev », quand les trois conditions sont réunies :
+`Components` le statut Dev Mode « Ready for dev », quand les quatre conditions sont réunies :
 
 1. le composant a sa famille de tokens dédiés (`tokens/component/<nom>/` dans
    `comete-design-tokens`), chaque token existant en variable Figma ;
 2. le composant existe dans le code et lit ses tokens ;
 3. le `❖` Figma lie ses variables de famille, sans variable `DEPRECATED-*`, et aucun écart Figma ↔
-   code n'est ouvert dans `TODO.md`.
+   code n'est ouvert dans `TODO.md` ;
+4. sa page Storybook a l'onglet « Utilisation » (critère ajouté par Axel le 2026-12-19) : un fichier
+   `storybook/stories/usage/<Nom>.usage.tsx` passé à `DocsTabsPage` par
+   `usage={<UsageExamples source={…} examples={…} />}`. Le fichier commence par l'import, puis
+   donne deux à cinq exemples courants, chacun en `export function` précédée d'un JSDoc (titre sur
+   la première ligne, description ensuite). Les exemples sont du vrai code, compilé et lu par
+   ESLint, à écrire comme une application l'écrirait : `@aexae/comete-design-system`, aucune
+   valeur en dur, aucune prop dépréciée.
 
 Sans tokens dédiés, ni `✅` ni « Ready for dev ». Le statut Dev Mode ne se pose pas par l'API
 (`devStatus` en lecture seule pour le MCP) : il se change à la main dans Figma.

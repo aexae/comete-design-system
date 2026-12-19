@@ -3,6 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Checkbox } from "@aexae/comete-design-system/components";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Checkbox.usage";
+import usageSource from "./usage/Checkbox.usage.tsx?raw";
 import { GuidelinesFlat } from "./_guidelines";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
@@ -23,6 +26,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               compare={{

@@ -8,6 +8,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { within, expect } from "storybook/test";
 import { Page, Button, Logo } from "@aexae/comete-design-system/components";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/PageBar.usage";
+import usageSource from "./usage/PageBar.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { PageGlobalActions } from "./_pageChrome";
@@ -28,6 +31,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               when={[
