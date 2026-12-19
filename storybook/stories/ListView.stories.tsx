@@ -55,7 +55,7 @@ const meta: Meta<typeof ListView> = {
   component: ListView,
   tags: ["autodocs"],
   parameters: {
-    design: { type: "figma", url: figmaUrl("20765:4632") },
+    design: { type: "figma", url: figmaUrl("23082:7605") },
     docs: {
       description: {
         component:
