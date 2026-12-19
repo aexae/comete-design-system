@@ -37,9 +37,9 @@
 /* Variante encadrée : bordure subtle + coins arrondis. `overflow: hidden`
    pour clipper le fond hover/selected des items sur les coins arrondis. */
 .list[data-bordered] {
-  border: var(--border-width-default) solid var(--border-neutral-subtlest);
-  border-radius: var(--radius050);
-  background: var(--surface-default);
+  border: var(--list-box-border-width) solid var(--list-box-color-border);
+  border-radius: var(--list-box-radius);
+  background: var(--list-box-color-surface);
   overflow: hidden;
 }
 
@@ -51,7 +51,7 @@
    après le dernier élément. `:is()` cible l'item statique (`.item`) et le wrapper de
    `ListItemButton` (`.itemButtonWrapper`) ; les deux sont `position: relative`. */
 .list[data-dividers] > :is(.item, .itemButtonWrapper) {
-  --_divider-pad: var(--space200);
+  --_divider-pad: var(--list-item-spacing-padding-x);
   --_divider-leading: var(--size0);
   --_divider-gap: var(--size0);
   /* Case à cocher de sélection en tête de ligne (`ListView`), sinon nulle. */
@@ -65,41 +65,43 @@
 
 /* Slot de tête : icône (largeur mini 24px) ou avatar (largeur = taille de l'avatar). */
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemIcon) {
-  --_divider-leading: var(--size300);
-  --_divider-gap: var(--space150);
+  --_divider-leading: var(--list-icon-size-min-width);
+  --_divider-gap: var(--list-item-spacing-gap);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar) {
-  --_divider-leading: var(--size400); /* medium (défaut) si la taille est inconnue */
-  --_divider-gap: var(--space150);
+  --_divider-leading: var(
+    --avatar-size-medium-container
+  ); /* medium (défaut) si la taille est inconnue */
+  --_divider-gap: var(--list-item-spacing-gap);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="xsmall"]) {
-  --_divider-leading: var(--size200);
+  --_divider-leading: var(--avatar-size-xsmall-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="small"]) {
-  --_divider-leading: var(--size300);
+  --_divider-leading: var(--avatar-size-small-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="medium"]) {
-  --_divider-leading: var(--size400);
+  --_divider-leading: var(--avatar-size-medium-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="large"]) {
-  --_divider-leading: var(--size500);
+  --_divider-leading: var(--avatar-size-large-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="xlarge"]) {
-  --_divider-leading: var(--size800);
+  --_divider-leading: var(--avatar-size-xlarge-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="xxlarge"]) {
-  --_divider-leading: var(--size1200);
+  --_divider-leading: var(--avatar-size-xxlarge-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):has(.itemAvatar[data-size="xxxlarge"]) {
-  --_divider-leading: var(--size1600);
+  --_divider-leading: var(--avatar-size-xxxlarge-container);
 }
 
 .list[data-dividers] > :is(.item, .itemButtonWrapper):not(:last-child)::after {
@@ -110,8 +112,8 @@
   left: calc(
     var(--_divider-pad) + var(--_divider-selection) + var(--_divider-leading) + var(--_divider-gap)
   );
-  height: var(--size0125);
-  background-color: var(--border-neutral-subtlest);
+  height: var(--list-divider-border-width);
+  background-color: var(--list-divider-color-border);
   pointer-events: none;
 }
 
@@ -141,8 +143,8 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: var(--size0125);
-  background-color: var(--border-neutral-subtlest);
+  height: var(--list-divider-border-width);
+  background-color: var(--list-divider-color-border);
   pointer-events: none;
 }
 
@@ -153,21 +155,22 @@
 .head {
   display: flex;
   align-items: center;
-  padding: var(--space150) var(--space200) var(--space050);
+  padding: var(--list-head-spacing-padding-top-default) var(--list-head-spacing-padding-x)
+    var(--list-head-spacing-padding-bottom-default);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xxs);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-ui-xxs);
   letter-spacing: var(--letter-spacing-normal);
-  color: var(--text-neutral-subtle-default);
+  color: var(--list-head-color-text);
   text-transform: uppercase;
   user-select: none;
 }
 
 /* Mode dense : padding vertical réduit. */
 .list[data-dense] .head {
-  padding-top: var(--space100);
-  padding-bottom: var(--space025);
+  padding-top: var(--list-head-spacing-padding-top-dense);
+  padding-bottom: var(--list-head-spacing-padding-bottom-dense);
 }
 
 /* Flush : annule le retrait horizontal du sous-titre (le vertical reste), pour
@@ -186,7 +189,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--surface-default);
+  background: var(--list-head-color-sticky-surface);
 }
 
 /* --------------------------------------------------------------------------
@@ -197,13 +200,13 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space150);
-  padding: var(--space125) var(--space200);
-  min-height: var(--size500);
+  gap: var(--list-item-spacing-gap);
+  padding: var(--list-item-spacing-padding-y-default) var(--list-item-spacing-padding-x);
+  min-height: var(--list-item-size-min-height-default);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-s);
   line-height: var(--line-height-ui-s);
-  color: var(--text-neutral-boldest-default);
+  color: var(--list-item-color-text-default);
 }
 
 /* Item avec une action secondaire : réserve de la place à droite pour que
@@ -213,7 +216,7 @@
    dans @aexae/comete-design-tokens : la déclaration était invalide et
    `padding-right` retombait à 0, donc le texte passait SOUS l'action. */
 .item:has(.itemSecondaryAction) {
-  padding-right: var(--space600);
+  padding-right: var(--list-secondary-action-spacing-reserve);
 }
 
 /* Flush : annule le retrait horizontal (le vertical / la cible tactile reste).
@@ -225,11 +228,13 @@
 
 /* Flush AVEC action secondaire : le `padding-right: 0` ci-dessus supprimerait
    la réserve et le texte repasserait sous l'action. On la rétablit, réduite à
-   la seule largeur de l'action (--size400) puisque le retrait de 16px saute.
+   la seule largeur de l'action (la réserve moins le retrait, qui saute).
    Spécificité (0,3,0) / (0,4,0) → gagne sur `.item.itemFlush` (0,2,0). */
 .item.itemFlush:has(.itemSecondaryAction),
 .itemButtonWrapper:has(.itemSecondaryAction) .item.itemFlush {
-  padding-right: var(--size400);
+  padding-right: calc(
+    var(--list-secondary-action-spacing-reserve) - var(--list-secondary-action-spacing-inset)
+  );
 }
 
 /* …et l'action elle-même se cale au bord, pour rester alignée avec le texte
@@ -240,15 +245,15 @@
 }
 
 .list[data-dense] .item {
-  padding-top: var(--space075);
-  padding-bottom: var(--space075);
-  min-height: var(--size400);
+  padding-top: var(--list-item-spacing-padding-y-dense);
+  padding-bottom: var(--list-item-spacing-padding-y-dense);
+  min-height: var(--list-item-size-min-height-dense);
 }
 
 /* Item sélectionné — fond information subtle. */
 .item[data-selected] {
-  background-color: var(--background-selected-subtle-default);
-  color: var(--text-selected-default);
+  background-color: var(--list-item-color-background-selected);
+  color: var(--list-item-color-text-selected);
 }
 
 /* Item non lu (prop `isUnread`) : texte principal ET sous-texte en semibold (600) + pastille
@@ -268,7 +273,7 @@
 
 /* Item désactivé — couleurs conservées, estompé par opacité. */
 .item[data-disabled] {
-  opacity: var(--opacity-disabled);
+  opacity: var(--list-item-opacity-disabled);
 }
 
 /* --------------------------------------------------------------------------
@@ -290,7 +295,7 @@
    sœur du bouton dans `ListItemButton`. Même correction que plus haut :
    `--space700` n'existe pas, la réserve était donc nulle. */
 .itemButtonWrapper:has(.itemSecondaryAction) .item {
-  padding-right: var(--space600);
+  padding-right: var(--list-secondary-action-spacing-reserve);
 }
 
 /* Reset du `<button>` natif + comportement de bloc cliquable. */
@@ -307,26 +312,27 @@
 
 /* Hover — fond neutre subtle (non-sélectionné). */
 .itemButton[data-hovered]:not([data-selected]) {
-  background-color: var(--background-neutral-subtle-hovered);
+  background-color: var(--list-item-color-background-hovered);
 }
 
 /* Pressed — fond plus saturé. */
 .itemButton[data-pressed]:not([data-selected]) {
-  background-color: var(--background-neutral-subtle-pressed);
+  background-color: var(--list-item-color-background-pressed);
 }
 
 /* Hover quand sélectionné — assombrir le fond selected. */
 .itemButton[data-selected][data-hovered] {
-  background-color: var(--background-selected-subtle-hovered);
+  background-color: var(--list-item-color-background-selected-hovered);
 }
 
 .itemButton[data-selected][data-pressed] {
-  background-color: var(--background-selected-subtle-pressed);
+  background-color: var(--list-item-color-background-selected-pressed);
 }
 
 /* Focus-visible — outline conforme aux autres composants (anneau focused). */
 .itemButton[data-focus-visible] {
-  box-shadow: inset 0 0 0 var(--size025) var(--background-focused-default);
+  box-shadow: inset 0 0 0 var(--list-item-border-width-focus)
+    var(--list-item-color-background-focus);
 }
 
 /* Disabled — déclaré en dernier pour gagner sur hover/press. */
@@ -344,8 +350,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--size300);
-  color: var(--icon-neutral-subtle);
+  min-width: var(--list-icon-size-min-width);
+  color: var(--list-icon-color-icon-default);
 }
 
 /* Icon hérite la couleur d'état du bouton parent quand applicable.
@@ -355,12 +361,12 @@
    passer `color="selected"` manuellement. */
 .item[data-selected] .itemIcon,
 .itemButton[data-selected] .itemIcon {
-  color: var(--icon-selected);
+  color: var(--list-icon-color-icon-selected);
 }
 
 .item[data-selected] .itemIcon :global(.comete-icon--default),
 .itemButton[data-selected] .itemIcon :global(.comete-icon--default) {
-  color: var(--icon-selected);
+  color: var(--list-icon-color-icon-selected);
 }
 
 /* --------------------------------------------------------------------------
@@ -374,12 +380,12 @@
    standard de l'item. */
 .itemSecondaryAction {
   position: absolute;
-  right: var(--space200);
+  right: var(--list-secondary-action-spacing-inset);
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
-  gap: var(--space100);
+  gap: var(--list-secondary-action-spacing-gap);
 }
 
 /* --------------------------------------------------------------------------
@@ -402,7 +408,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space025);
+  gap: var(--list-text-spacing-gap);
   overflow: hidden;
 }
 
@@ -415,7 +421,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-normal);
   text-transform: uppercase;
-  color: var(--text-neutral-subtle-default);
+  color: var(--list-overline-color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -435,7 +441,7 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-ui-xs);
   line-height: var(--line-height-ui-xs);
-  color: var(--text-neutral-subtle-default);
+  color: var(--list-secondary-color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -478,7 +484,7 @@
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  gap: var(--space050);
+  gap: var(--list-trailing-spacing-gap);
   /* Calé en HAUT de l'item (align-self) : quand le titre passe sur 2 lignes
      (`ListItemText lineClamp`), l'item grandit ; sans ça le trailing — centré
      par l'item (`.item` est en align-items: center) — dériverait vers le bas,
@@ -492,7 +498,7 @@
      contrepartie assumée du « sans-divider » — ne pas retirer ce min-height
      pour « simplifier », ce serait réintroduire des hauteurs de ligne inégales
      que seuls des filets masqueraient. */
-  min-height: var(--size600);
+  min-height: var(--list-trailing-size-min-height);
 }
 
 .itemTrailing[data-align="start"] {
@@ -510,14 +516,14 @@
 .skeletonRow {
   display: flex;
   align-items: center;
-  gap: var(--space200);
+  gap: var(--list-skeleton-spacing-gap);
   width: 100%;
 }
 
 .skeletonText {
   display: flex;
   flex-direction: column;
-  gap: var(--space075);
+  gap: var(--list-skeleton-spacing-text-gap);
   flex: 1;
   min-width: 0;
 }
@@ -525,5 +531,5 @@
 /* Item pleine largeur hébergeant l'état vide ou erreur (InformativeState). */
 .stateItem {
   display: block;
-  padding: var(--space400) var(--space200);
+  padding: var(--list-state-spacing-padding-y) var(--list-state-spacing-padding-x);
 }
