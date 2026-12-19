@@ -32,6 +32,11 @@ Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et
       fond de la carte, pas sur une page blanche. La case du coin porte l'état.
 - [ ] **Largeurs du squelette par défaut** (55 % et 80 %) : proportions écrites dans le composant,
       sans token possible.
+- [ ] **Carte en chargement sans largeur propre** (signalé par Axel le 2026-12-19, story Loading
+      réduite à une bande) : le squelette par défaut se dimensionne en pourcentage, donc une carte
+      `isLoading` posée dans un conteneur qui épouse son contenu (flex, inline, centré) se réduit à
+      ses marges. La story fixe maintenant une largeur. Le composant reste fragile : lui donner une
+      largeur minimale demande un token (`card.skeleton.size.min-width` par exemple), à valider.
 - [ ] **`ButtonColor` en kebab-case** (`accent-purple`…) : déprécié, encore accepté. À retirer une
       fois les applications migrées. Les classes CSS de Button gardent l'écriture kebab.
 - [ ] **Navigateurs** : rendu vérifié dans Chromium (captures claires et sombres, tests de stories).
