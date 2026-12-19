@@ -64,7 +64,7 @@ const meta = {
               ]}
               accessibility={[
                 "Le glisser-déposer a une alternative au clavier, portée par la liste (déplacer vers le haut ou le bas).",
-                "Annoncer le déplacement aux lecteurs d’écran : le trait seul n’est pas perçu.",
+                "Le trait est masqué aux lecteurs d’écran. La liste annonce elle-même le déplacement, comme « Élément déplacé en position 3 ».",
               ]}
             />
           }

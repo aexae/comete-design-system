@@ -63,7 +63,9 @@ export function DropIndicator({
   const showEnd = side === "end" || side === "both";
 
   return (
-    <div className={classNames} role="separator" aria-orientation={orientation} style={style}>
+    // REASON: indicateur temporaire, purement visuel. Un role separator l’annoncerait comme une
+    // séparation fixe du contenu. L’annonce du déplacement est portée par la liste.
+    <div className={classNames} aria-hidden="true" data-orientation={orientation} style={style}>
       {showStart && <div className={capClass} />}
       <div className={styles.line} />
       {showEnd && <div className={capClass} />}

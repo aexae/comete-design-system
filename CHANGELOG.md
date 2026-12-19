@@ -9,6 +9,12 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Modifié (alpha.291)
+
+- **DropIndicator** : masqué aux technologies d’assistance (`aria-hidden="true"`) au lieu de
+  `role="separator"`, qui l’annonçait comme une séparation fixe. L’orientation passe de
+  `aria-orientation` à `data-orientation`. L’annonce du déplacement reste à la charge de la liste.
+
 ### Modifié (alpha.290)
 
 - **DropIndicator** : lit sa famille de tokens `--drop-indicator-*` (tokens 0.103.0, peer
