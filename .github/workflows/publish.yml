@@ -9,10 +9,18 @@ permissions:
   contents: read
   packages: write
 
+# bash (Git Bash) sur le runner Windows : les étapes d'auth et de dist-tag utilisent
+# la syntaxe ${VAR:-…} / ${GITHUB_REF_NAME#v}.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   publish:
     name: Lint, Test, Build & Publish
-    runs-on: ubuntu-24.04
+    # Runner self-hosted Windows dédié aux tests (CW-22730, quota de minutes GitHub
+    # dépassé). Ne jamais utiliser les labels de déploiement (ci,web / pp1).
+    runs-on: [self-hosted, Windows, tests]
     # REASON: `registry-url` fait écrire à setup-node sa propre ligne
     # `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` dans le .npmrc utilisateur, avec un
     # jeton fictif si NODE_AUTH_TOKEN est absent. pnpm 12.29 retient cette ligne plutôt que la

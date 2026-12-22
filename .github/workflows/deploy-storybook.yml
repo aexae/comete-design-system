@@ -16,10 +16,17 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# bash (Git Bash) sur le runner Windows : l'étape d'auth utilise la syntaxe ${VAR:-…}.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   deploy:
     name: Build & Deploy Storybook
-    runs-on: ubuntu-24.04
+    # Runner self-hosted Windows dédié aux tests (CW-22730, quota de minutes GitHub
+    # dépassé). Ne jamais utiliser les labels de déploiement (ci,web / pp1).
+    runs-on: [self-hosted, Windows, tests]
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

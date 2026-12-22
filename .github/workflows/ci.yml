@@ -12,10 +12,17 @@ permissions:
   contents: read
   packages: read
 
+# bash (Git Bash) sur le runner Windows : des étapes utilisent la syntaxe ${VAR:-…}.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   ci:
     name: Lint, Test & Build
-    runs-on: ubuntu-24.04 # ubuntu-latest = 26.04, non supporté par Playwright 1.60
+    # Runner self-hosted Windows dédié aux tests (CW-22730, quota de minutes GitHub
+    # dépassé). Ne jamais utiliser les labels de déploiement (ci,web / pp1).
+    runs-on: [self-hosted, Windows, tests]
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -77,18 +84,13 @@ jobs:
       # Tests d'interaction : les stories (play functions + a11y) sont exécutées
       # en navigateur headless via @storybook/addon-vitest (@vitest/browser +
       # Playwright/Chromium). Nécessite le binaire Chromium.
-      # Les moteurs pèsent plusieurs centaines de Mo : on les garde d'une exécution à
-      # l'autre tant que le lockfile (donc la version de Playwright) ne change pas.
-      # `--with-deps` réinstalle quand même les paquets système, hors cache.
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
+      # Runner self-hosted : les navigateurs persistent sur la machine d'un run à
+      # l'autre, plus besoin du cache Actions ; `playwright install` ne retélécharge
+      # que si la version de Playwright change. `--with-deps` (paquets système Linux)
+      # n'a pas d'équivalent Windows.
       - name: Install Playwright Chromium
         working-directory: storybook
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install chromium
 
       - name: Test Storybook stories
         working-directory: storybook
@@ -100,7 +102,7 @@ jobs:
       # Voir storybook/vitest.browsers.config.ts.
       - name: Install Playwright WebKit and Firefox
         working-directory: storybook
-        run: pnpm exec playwright install --with-deps webkit firefox
+        run: pnpm exec playwright install webkit firefox
 
       - name: Test theme stories in WebKit and Firefox
         working-directory: storybook
