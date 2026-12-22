@@ -236,6 +236,27 @@
 - Option écartée : `icon.selected` en pastille (4,0:1 en clair, pastille presque invisible en
   sombre, token d'icône utilisé en fond).
 
+## 2026-12-18 : SideNav, BottomNav, PageBar, PageToolbar alignées sur le code dans Figma
+
+- **Décision** (Axel) : retirer dans Figma les valeurs non liées sans équivalent en code (padding 6
+  du contenu et 8 de la SideNav, rayons des logos et des conteneurs, gaps du pied et de l'en-tête,
+  arrondis et effet glass des items de BottomNav, `maxWidth` 402), et lier celles qui ont un token.
+- **Décision** (Axel) : le rail utilise un token de la famille side-nav. Le bouton de bascule est un
+  `Button` du DS : `--side-nav-size-header-toggle` (tokens 0.99.0) aliase `control.height.default`.
+- **Décision** (Axel) : recherche de la PageToolbar à 120 px minimum (`page-toolbar.size.search.min-width`).
+- **Décision** : `--sidenav-section-heading-*` renommées `--side-nav-section-heading-font-size` et
+  `-line-height` (préfixe de famille avec tiret, comme les tokens). Changement cassant, alpha.282.
+- ButtonGroup de PageBar et PageToolbar sans retour à la ligne dans Figma : le code ne passe jamais
+  les actions sur une seconde rangée (`flex-wrap: nowrap`).
+
+## 2026-12-18 : pas de Code Connect
+
+- **Décision** (Axel) : pas de Code Connect, ni pour les composants du DS ni pour les icônes,
+  illustrations et logos. Le plan Figma n'est ni Organization ni Enterprise, Code Connect n'est
+  donc pas disponible.
+- Le lien entre Figma et le code passe par la code syntax `WEB` des variables (tokens), les
+  descriptions des composants `❖` et `parameters.design` des stories.
+
 ## 2026-12-18 : Calendar, jour courant en pastille (alpha.274)
 
 - **Décision** (Axel, Figma fait foi) : pastille ronde derrière le numéro du jour courant, en graisse
@@ -2176,3 +2197,46 @@ voulus débordants (pastille à cheval sur un coin) et obligeait à dessiner l'a
 `outline`. Avec une couche dédiée, le débordement devient un choix explicite et l'anneau de focus
 revient au `FocusRing` commun. Inventaire préalable : aucun enfant débordant dans une carte dans
 le design system ni dans Storybook, `comete_webapp` n'utilise pas encore `Card`.
+
+## 2026-12-18 : chargement de la SideNav en rail, ombres de défilement, ❖ Skeleton
+
+- **Décision** : `SideNav.Skeleton` reprend en rail la géométrie d’un item du rail (icône centrée, libellé court dessous, même hauteur). Le masque des ombres de défilement est opaque sur 85 % de sa hauteur (au lieu de 30 %). Livré en DS 1.0.0-alpha.283 (PR #503).
+- **Figma** : `❖ Skeleton` passe de `appearance=default|subtle` à `shape=rectangle|circle`, comme la prop du code. Le variant `subtle` n’avait aucune instance et reposait sur `DEPRECATED-skeleton/subtle`. Rayons liés à `radius050` et `radius-round`, rectangle intérieur vide supprimé. La rangée Avatars des stickers passe en cercles.
+- **Contexte** : en rail, le chargement gardait la ligne du mode déployé et débordait. Une trace d’ombre restait visible au repos sous l’en-tête de la SideNav. Écart relevé aussi sur la PR comete_webapp #1919, qui copie les masques du DS.
+
+## 2026-12-18 : Banner, texte qui passe à la ligne et rôle ARIA selon l’urgence
+
+- **Décision (Axel)** : le texte d’un Banner passe à la ligne, il n’est jamais tronqué. Le code le faisait déjà. Figma est aligné : contenus d’emplacement sans troncature (renommés `Slot content / Text` et `Text with action`), variantes en hauteur ajustée au contenu, icône centrée.
+- **Décision** : rôle ARIA `alert` pour `critical` et `warning`, `status` pour `success`, `information` et `announcement` (DS 1.0.0-alpha.284). Un bandeau permanent ne coupe plus le lecteur d’écran à chaque affichage.
+- **Contexte** : revue de comete_webapp #1913, qui tronque le message du bandeau de session support et a créé une prop `action` alors que le contenu du Banner est libre (texte, lien, bouton).
+
+## 2026-12-19 : SideNav et BottomNav Figma refaits de zéro, menus des espaces en contenus
+
+- Décision : la `❖ SideNav` Figma devient une coquille neutre (axe `mode` expanded | rail) dont l'en-tête, le contenu et le pied sont des instances exposées, à échanger. Les menus des espaces de Link (manager, agent, client, partenaire) sont des composants `SideNav / Menu / …`, en expanded et en rail, avec les sections MCE et Administration en booléens. Même principe pour `❖ BottomNav` et `BottomNav / Menu / …`. Le placeholder rose « Slot » est retiré.
+- La section principale d'un menu n'a pas de titre : l'espace se lit dans le sous-titre de l'en-tête (règle des guidelines SideNav).
+- Les slots en INSTANCE_SWAP ont été écartés : une propriété d'échange est partagée par les variantes, et la variante rail reprenait l'en-tête et le menu déployés.
+- Contexte : l'ancienne SideNav Figma était devenue illisible. Tokens inchangés, rendu des modes default et rail repris du code. Stories `Espaces` ajoutées dans Storybook avec les mêmes menus (`storybook/stories/_navSpaces.ts`).
+
+## 2026-12-19 : SideNav et BottomNav refaits, remplacés dans tout le fichier Figma
+
+- Les nouvelles coquilles et pièces remplacent les anciennes sur les pages ❖ SideNav et ❖ BottomNav, dans ❖ Page, ❖ Drawer et les exemples de pages. Les anciens composants sont supprimés (point de retour : version Figma « Avant remplacement des anciennes SideNav et BottomNav »).
+- Gouttière du rail ramenée à 4 px et en-tête du rail à 80 px, comme en mode déployé : tokens `side-nav.spacing.rail.gutter` et `side-nav.spacing.rail.header-padding-bottom` (tokens 0.102.0), demandés par Axel.
+- Première entrée des menus : « Accueil » (icône Home), réglage d'Axel dans Figma, repris dans les stories.
+- L'entrée « Plus » de la BottomNav est une destination qui mène à la page « Plus » (MCE, Administration), dans les stories et les stickers. `QuickActionsMenu` reste réservé au FAB (erratum d'Axel, alpha.289, qui corrige alpha.288).
+- `SideNav.Empty` en rail : pas de correctif, le texte passe à la ligne sans déborder.
+
+## 2026-12-19 : List, audit face aux DS du marché, tout traité (alpha.292 à 295)
+
+- **Décision** (Axel, « traite tout dans l’ordre ») : `ListItemButton href` rend un lien,
+  `ListSection` nomme sa sous-liste, une seule annonce de chargement. `aria-current` réservé à la
+  rubrique courante (`"page"` pour un lien).
+- **ListView** (choix d’Axel : composant à part, comme Spectrum) : `GridList` de React Aria, sélection
+  simple ou multiple avec cases à cocher, un arrêt de tabulation et les flèches. List reste la liste à
+  lire ou de navigation.
+- **Tokens** : famille `list.*` (0.105.0, 44 tokens, enfants `box`, `divider`, `head`, `icon`, `item`,
+  `overline`, `secondary`, `secondary-action`, `skeleton`, `state`, `text`, `trailing`), valeurs
+  reprises du code.
+- **Figma aligné sur le code** : densité `isDense` (au lieu de `compact` et `dense`), `isBordered` et
+  `hasDividers` en variantes de ❖ List (16), emplacement `{children}` mort supprimé, ligne focus à
+  40 px, opacité désactivée sur la ligne entière, secondaire en 14/18, textes vide et erreur et bouton
+  « Réessayer » (comete, Autorenew) du code, ❖ ListView créé, Guidance comparant List, ListView et Table.

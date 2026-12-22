@@ -39,6 +39,20 @@ jobs:
         # Le jeton passe par le .npmrc utilisateur (celui de setup-node s'il en a créé un).
         run: echo "//npm.pkg.github.com/:_authToken=\${NPM_AUTH_TOKEN}" >> "${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
 
+      # REASON : le 04/11/2026, le tag v1.0.0-alpha.171 du design system a été posé sur un
+      # commit dont package.json disait encore alpha.170 : GitHub Packages a refusé (409)
+      # et le tag est resté orphelin. On compare donc le tag à package.json avant toute
+      # installation, pour échouer vite et avec un message clair.
+      - name: Check that the tag matches package.json version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag v${tag} does not match package.json version ${version}. Bump package.json (or delete the tag) before publishing."
+            exit 1
+          fi
+          echo "Tag v${tag} matches package.json version ${version}."
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
