@@ -9,6 +9,13 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING)
+
+- **`SideNav.Header` : prop `onClose` supprimée.** Elle ajoutait un bouton de fermeture dans
+  l'en-tête de la nav en `Drawer`, retiré par la règle du 2026-12-16 (#482). Migration : retirer
+  `onClose` et passer `showToggle={false}`. La nav se ferme par le voile, Échap ou le choix d'une
+  rubrique.
+
 ### Ajouté
 
 - **`Popover.Trigger`** : relie un déclencheur à son `Popover` sans importer React Aria. Sous

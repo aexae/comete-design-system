@@ -19,17 +19,18 @@
     gestion de dialogue » alors qu'il pose un `Dialog`. Le déprécier au profit de `Popover.Trigger`
     ou le réserver à un usage distinct.
   - ~~**Icône d'ouverture de la nav en Drawer**~~ fait (2026-12-22) : règle §6 clarifiée, `Menu`
-    partout où la nav apparaît et disparaît. Reste : `SideNav.Header onClose` ajoute encore un
-    bouton `LeftPanelClose` dans l'en-tête, alors que Ruth a retiré ce bouton du Drawer (#482) et
-    qu'aucune story ni règle ne l'utilise. Le déprécier puis le supprimer. Reste à
-    vérifier dans Figma l'icône du `❖ Page Bar` compact et des exemples de pages.
+    partout où la nav apparaît et disparaît. `SideNav.Header onClose`, reste du bouton
+    retiré par Ruth (#482), est supprimé. Figma vérifié
+    le 2026-12-22 : déjà conforme (`Menu` dans la PageBar compacte, `LeftPanel*` seulement sur
+    des écrans desktop, `Forum` pour les demandes, aucune nav en Drawer avec bouton de fermeture).
   - ~~**BottomNav** : le JSDoc citait `icon="Chat"`~~ fait (2026-12-22) : `Forum`, comme les
     demandes. Reste : `BottomNavItem` prend `onClick` alors que `BottomNav.Action` et `Avatar`
     prennent `onPress`.
   - ~~**Spinner** : région `status` sans texte, double lecture avec un texte voisin~~ fait
     (2026-12-22) : prop `label` (texte visible dans la région, dessous en `large` et `xlarge`),
-    `aria-label` posé en texte masqué. Reste : le `❖ Spinner` Figma n'a pas de texte, à ajouter
-    (propriété texte `label`) pour garder Figma et code en phase (critère 3 du « Ready for dev »).
+    `aria-label` posé en texte masqué. Figma aligné le même jour : propriétés `label` (booléen) et
+    `↳ ✏️ label` (texte) sur le `❖ Spinner`, texte `Text/M/Regular`, deux exemples dans les
+    Stickers. Reste : republier la bibliothèque.
   - **Badge** : pas de texte accessible propre, un compteur se lit « 3 » sans contexte.
   - **AvatarGroup** : `aria-label` par défaut en anglais (« Avatar group »), libellé du menu de
     débordement figé, `borderColor` en chaîne CSS brute (aussi sur Avatar).
@@ -1285,10 +1286,8 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 
 ## Navigation : icône LeftPanelOpen / LeftPanelClose (2026-11-27)
 
-- **Figma** : dessiner l'état « nav dans un Drawer » avec le bouton `LeftPanelClose` dans
-  l'en-tête (`SideNav.Header onClose` en code) ; aucun exemple ne le montre aujourd'hui.
-- **Applications** : remplacer l'icône `Menu` du bouton d'ouverture de la nav par
-  `LeftPanelOpen`, et `showToggle={false}` par `onClose` dans le Drawer.
+- ~~Obsolète~~ : remplacé par la règle du 2026-12-22 (§6 de `docs/figma-mcp-rules.md`), `Menu`
+  pour la nav en Drawer, sans bouton de fermeture. `SideNav.Header onClose` supprimé.
 
 ## Animations, stories de page, Grid (2026-11-30)
 

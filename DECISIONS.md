@@ -7,7 +7,9 @@
 - **Décision** (Axel) : `LeftPanelOpen` et `LeftPanelClose` quand la nav se réduit et s'agrandit
   (SideNav persistante), `Menu` quand elle apparaît et disparaît (nav en `Drawer`, web tablette et
   mobile). Pas de bouton de fermeture dans l'en-tête de la nav en `Drawer` (retiré par Ruth, #482) : la
-  prop `SideNav.Header onClose`, restée dans l'API, n'est plus citée par la règle.
+  prop `SideNav.Header onClose`, restée dans l'API, est supprimée (Axel, « déprécie et supprime
+  onClose »). Pas de période de dépréciation : aucun usage dans le DS ni dans les stories, et le DS
+  n'a pas encore de consommateur.
 - **Décision** (Axel) : l'icône des demandes est `Forum`, pas `Chat` (inexistante) ni `Comment`.
 - **Décision** (Axel, « corrige-le ») : le DS expose `Popover.Trigger` pour qu'aucun consommateur
   n'importe `DialogTrigger` et `Dialog` de React Aria. Le `Popover` y pose lui-même le `Dialog` et
@@ -17,6 +19,10 @@
   Raison : une région `status` est annoncée par son contenu, pas par `aria-label`, et un texte
   posé à côté était lu en plus. Le texte passe sous le spinner en `large` et `xlarge` (zone,
   écran), à droite sinon.
+- **Figma** (Axel, « aligne Figma ») : `❖ Spinner` reçoit le booléen `label` et le texte
+  `↳ ✏️ label`, sur le modèle de Checkbox. Couleur du texte : `text/neutral/subtle/default`, et
+  `text/on-dark-surface/neutral/subtle/default` en `inverted`. En code le texte prend la couleur du
+  parent : Figma montre le cas courant.
 
 ## 2026-12-19 : Divider subtle plus marqué (tokens 0.101.0, alpha.287)
 
