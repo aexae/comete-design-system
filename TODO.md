@@ -146,6 +146,34 @@ les trois cartes génériques de la frame `Stickers` (`5467:21237`). Restes :
     variables importées) serait à prévoir.
   - Une surcharge de taille dans une instance ne change pas tant que la liaison du composant n’est
     pas d’abord retirée (`setBoundVariable(champ, null)`), à savoir pour les prochaines reprises.
+
+## Navs et Page : valeurs Figma non liées à une variable (audit du 2026-12-18)
+
+Audit des composants des pages ❖ SideNav, ❖ BottomNav, ❖ PageBar, ❖ Page et ❖ PageToolbar.
+Corrigé dans Figma le 2026-12-18 (décisions d'Axel) : padding 6 du contenu, padding 8 et rayon 8
+de la SideNav déployée, gap 8 du pied et des slots admin/manager, gap 2 de l'en-tête, rayons des
+logos (SideNav, PageBar), rayon du séparateur à 0, `minWidth` du rail lié à
+`side-nav/size/rail-width`, logo d'en-tête 40 × 40 lié sur les deux axes ; BottomNav sans arrondis
+ni effet glass sur les conteneurs d'item, bordures liées (`badge/cutout/border-width`,
+`border-width/focused`), `maxWidth` 402 retiré ; ButtonGroup de PageBar et PageToolbar sans retour
+à la ligne, gap lié à `button-group/spacing/gap` ; recherche de PageToolbar liée en min et max,
+variable min à 120. Livré : tokens 0.99.0 et DS 1.0.0-alpha.282 (PR #502), en-tête du rail à 72 px
+comme Figma.
+
+Reste ouvert :
+
+- **`bottom-nav/radius/item-selected`** : plus lié nulle part dans Figma, et inutilisé en code.
+  Déprécier ?
+- **❖ PageToolbar** : `<Search>` reste une maquette locale (padding 4, gap 12, rayon 4, bordure 2 en
+  dur, couleurs `DEPRECATED-text-field/*`), ignorée à la demande d'Axel. Bordures à 1 en dur sur
+  `<Filters>` et sur une instance `❖ Button`.
+- **❖ PageBar** : `<Logo>` `maxHeight` 16 et `maxWidth` 108 à 109 en dur.
+- **❖ BottomNav** : `slider` (barre d'accueil iOS) rayon 2,5 en dur, décoratif.
+- **Instances de l'ancien `obsoleteLogo`** (composant retiré du canevas) encore présentes dans des
+  exemples, à remplacer par la variante par défaut du Header.
+- **Statut ✅** : vérifier à nouveau les trois conditions avant de reposer « Ready for dev ».
+- **Code** : `max-width: 60%` du logo de l'en-tête SideNav, sans token.
+
 - **pnpm 12 (2026-12-17)** :
   - `Dockerfile.dev` n'a aucun accès au registre `@aexae` (ni `.npmrc` ni jeton copiés) : l'image
     ne peut pas s'installer. Passer le jeton en secret de build (`--mount=type=secret`), jamais en
@@ -304,6 +332,30 @@ Reste ouvert :
 - [ ] **Extraction depuis une URL** : à faire côté serveur ou outil d’admin (CORS, SSRF, temps de
       réponse), jamais dans le DS ni au runtime du navigateur. Proposition à valider par un humain.
 - [ ] Démo `Couleur.stories.tsx` (`MarqueClient`) : `maxWidth: 720` écrit en dur.
+- [ ] **Maquettes Figma des deux écoles (2026-12-17)**, page « ◆ Exemples de pages avec des couleurs
+      client » : BSL `#402768`, Torann `#CD1417`, Seris `#4463AB`, Fiducial `#00673E`. Constats :
+      en École B, le CTA rouge de Torann se lit comme une action destructive, et en École A comme
+      en B la zone `brand subtlest` rouge entoure des badges `critical` et la verte de Fiducial des
+      badges `success` (statut et marque se confondent). Le `subtlest` de Fiducial (`#AFFFD0`) est
+      criard : la chroma du client n’est pas plafonnée sur les paliers clairs.
+- [ ] Collection Figma `_exploration/marque-client` (masquée de la publication, 5 modes, rampes
+      `rampe/50…950`) créée pour ces maquettes : à supprimer ou à transformer une fois l’école choisie.
+- [ ] `❖ BrowserPreview` : l’URL est en SF Pro, police non modifiable sans licence Apple acceptée
+      dans Figma (l’URL des maquettes affiche encore `/pro-securite`).
+- [ ] **École A, cadre de marque (modèle Slack, 2026-12-20)**, même page, cadre « École A · cadre de
+      marque » : la SideNav (desktop) et la PageBar (mobile) prennent `rampe/800` avec le thème
+      sombre posé dessus, le reste reste Comète. Constats et besoins :
+  - l’élément actif de la SideNav (bleu Comète sombre) se lit mal sur un fond de marque : prévoir
+    une pastille neutre translucide ;
+  - pour l’apparence « marque » de SideNav et PageBar (fond, texte, icône, actif, survol,
+    séparateur), il faut des tokens `--side-nav-*` / `--page-bar-*`, à valider avant création ;
+  - un fond de marque clair (jaune) demande de choisir le thème clair par calcul de contraste ;
+  - dans les maquettes, la PageBar et la SideNav ont un fond surchargé à la main (`rampe/800`) et
+    les cartes sont des cadres liés aux tokens, pas des `❖ Card` (le slot `{children}` exige un
+    composant par contenu) : à refaire proprement si l’école A est retenue ;
+  - les fonds `cycle/day` (jour) et `warning` (indisponibilité) sont tous deux jaunes et se
+    confondent dans un planning : l’indisponibilité est passée en `accent/purple` dans la maquette,
+    à arbitrer pour Link.
 
 ## Icon Explorer : icônes absentes du fichier Figma (2026-12-09)
 
@@ -1256,7 +1308,8 @@ de référence est dans SharePoint › 7-Communication › `_Marque & Charte Com
 - ~~**`CLAUDE.md` en partie périmé**~~ : FAIT (Vite + `tsup --dts-only`, arborescence `src/`
   complète, exports, MCP par défaut, priorité composant > sémantique > primitive).
 - ~~**`AGENTS.md` dérive de `CLAUDE.md`**~~ : FAIT, réduit à un renvoi vers `CLAUDE.md`.
-- **Aucun mapping Code Connect** (`*.figma.tsx`) : le MCP ne peut pas relier les
+- ~~**Aucun mapping Code Connect** (`*.figma.tsx`)~~ : ABANDONNÉ le 2026-12-18, plan Figma sans
+  Code Connect (voir `DECISIONS.md`). Ancienne note : le MCP ne peut pas relier les
   instances `❖` aux composants du code. Piste : `/figma-code-connect` sur les composants
   les plus utilisés (Button, Text, Stack, Icon, Card).
 - ~~**Breakpoints : noms et valeurs des tokens**~~ : FAIT (PR aexae/comete-design-tokens#10,
@@ -1451,3 +1504,60 @@ Demande d'Axel : couverture complète, et protection contre une modification ou 
 - [ ] **`decoration` dans une carte actionnable** : la règle « aucun élément interactif dans une
       carte actionnable » vaut aussi pour la décoration, sans garde.
 - [ ] **Composant Figma `Card`** : la prop `decoration` n'a pas d'équivalent dans Figma.
+
+- **Calendar, date du jour choisie en thème sombre (alpha.274)** : le numéro
+  (`--calendar-cell-color-text-selected`, sombre en thème sombre) sur la pastille
+  `--calendar-today-color-indicator-selected` (`background.comete.primary.bold.default`, même bleu
+  dans les deux thèmes) n’atteint que 2,7:1, sous le 4,5:1 du WCAG AA. Piste : un alias qui
+  s’éclaircit en sombre, comme `background.selected.bold.hovered`, à valider avec Axel.
+- **Calendar, numéro de semaine** : Figma le met en gras et en `text/default` dans `<Week>`, le
+  code en graisse normale, plus petit et en `muted`. Écart antérieur, à trancher.
+
+## Outillage du développeur : tokens et styles de texte (2026-12-18)
+
+- **Styles de texte sans token composite** : un style Figma (« Body/M/Medium ») n'existe en code
+  que comme classe de `src/styles/typography.module.css`, non exportée. Une application ne peut
+  l'obtenir qu'au travers de `Text`, `Heading` ou `Hero`, et un composant doit recomposer
+  taille, interligne et graisse à la main (Button, Tab, Option). Piste : tokens composites de
+  typographie dans `comete-design-tokens` ou export public des classes.
+- **Tokens de composant pour 21 composants sur ~60** : pour les autres, le développeur choisit
+  lui-même un sémantique dans `TOKENS.md`, avec un risque d'écart avec Figma. Pas de tableau
+  « composant → tokens lus » généré depuis les CSS Modules.
+
+## Code syntax WEB des variables Figma (audit du 2026-12-18, tokens 0.93.0)
+
+Audit en lecture seule (empreintes par famille). Les 1 988 variables actives portent une code syntax
+`var(--…)` bien formée, et chaque token actif a sa variable, sauf deux effets d'élévation, ce qui est
+normal (`popover-elevation`, `quick-actions-menu-item-elevation`, styles d'effet dans Figma). Reste :
+
+- **13 variables `DEPRECATED-*` dans la collection `semantics`** (`background/disabled/default`,
+  `border/disabled`, `text/disabled`, `icon/disabled`, `text/link/default`, 8 `surface/overlay/<statut
+ou accent>`) : leur code syntax renvoie vers des tokens dépréciés. À supprimer de Figma quand plus
+  aucun composant ne les lie. 4 autres (`icon/accent`, `text/accent-inverted`, `border/brand`,
+  `skeleton/subtle`) n'ont plus de code syntax.
+- ~~**Pas de contrôle automatique**~~ : FAIT le 2026-12-18, `pnpm figma:descriptions report` dans
+  `comete-design-tokens` (commit 9a519e0).
+- Collections `DEPRECATED-components` (392) et `_exploration/marque-client` (11) : sans code syntax,
+  attendu.
+
+## BottomNav : barres de Link au-delà de 5 entrées (2026-12-19)
+
+- Avec tous les accès, la barre mobile de Link compte 7 entrées pour le manager (5 destinations, MCE, Admin) et 6 pour l'agent et le client (5 destinations, Plus). Le DS recommande 5 au plus (`MAX_ITEMS`, avertissement en console). À arbitrer avec l'équipe webapp : regrouper MCE et Admin derrière « Plus » pour le manager, et réduire les destinations à 4 + « Plus » ailleurs.
+
+## List : audit de conception face aux DS du marché (2026-12-19)
+
+Traité le 2026-12-19 (alpha.292 à 295, tokens 0.105.0) : liens (`href`), `ListSection`, annonce de
+chargement unique, `ListView` (sélection, flèches), famille `list.*`, Figma aligné (variables
+`list/*`, densité `isDense`, `isBordered` et `hasDividers` sur ❖ List, focus à 40 px, opacité
+désactivée sur la ligne, textes vide et erreur du code, ❖ ListView, descriptions, Guidance).
+
+- [ ] **Statut de la page ❖ List** : les trois conditions de la règle du 2026-12-16 sont réunies.
+      À Axel de poser le `✅` et « Ready for dev » à la main (`devStatus` en lecture seule pour le MCP).
+- [ ] **Styles de texte Figma** : aucun style ne couvre le texte principal (16/20) ni le secondaire
+      (14/18) des lignes, liés variable par variable. Créer `Text/M+/Regular` et `Text/S+/Regular` ?
+- [ ] **Ligne Figma** : une seule `<ListItem>` porte les états survolé, pressé et focus, que seul
+      `ListItemButton` (ou une ligne de ListView) a dans le code. Documenté dans la description, pas séparé.
+- [ ] **Page « Plus » (BottomNav, stories)** : passer ses lignes en `ListItemButton href` et
+      `ListSection`, maintenant disponibles.
+- [ ] **ListView** : pas encore de glisser-déposer (`dragAndDropHooks` de la GridList), ni de
+      `isUnread`, ni de densité tactile.
