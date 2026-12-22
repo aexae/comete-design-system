@@ -2,6 +2,17 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-22 : icône de navigation selon le comportement de la nav, Popover.Trigger
+
+- **Décision** (Axel) : `LeftPanelOpen` et `LeftPanelClose` quand la nav se réduit et s'agrandit
+  (SideNav persistante), `Menu` quand elle apparaît et disparaît (nav en `Drawer`, web tablette et
+  mobile). Le bouton `SideNav.Header onClose` passe à `Close` pour suivre la même règle.
+- **Décision** (Axel) : l'icône des demandes est `Forum`, pas `Chat` (inexistante) ni `Comment`.
+- **Décision** (Axel, « corrige-le ») : le DS expose `Popover.Trigger` pour qu'aucun consommateur
+  n'importe `DialogTrigger` et `Dialog` de React Aria. Le `Popover` y pose lui-même le `Dialog` et
+  remet le contexte à faux pour son contenu, afin qu'un Select ou un Menu ouvert depuis ce contenu
+  garde son rôle. Hors `Popover.Trigger`, rien ne change (Select, Menu, pickers, usage existant).
+
 ## 2026-12-19 : Divider subtle plus marqué (tokens 0.101.0, alpha.287)
 
 - **Décision** (Axel, fait d'abord dans Figma) : `divider.color.subtle` aliase

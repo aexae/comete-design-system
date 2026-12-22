@@ -221,7 +221,7 @@ const AGENT_ITEMS: NavItemDef[] = [
   { label: "Accueil", icon: "Home" },
   { label: "Ma fiche", icon: "Assignment" },
   { label: "Planning", icon: "CalendarMonth" },
-  { label: "Demandes", icon: "Comment", badge: "3" },
+  { label: "Demandes", icon: "Forum", badge: "3" },
   { label: "Missions", icon: "Star" },
 ];
 

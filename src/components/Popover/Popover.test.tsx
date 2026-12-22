@@ -130,3 +130,51 @@ describe("Popover — zone défilante", () => {
     expect(css).not.toMatch(/overflow-y/);
   });
 });
+
+describe("Popover.Trigger", () => {
+  function renderTrigger(props: { onOpenChange?: (isOpen: boolean) => void } = {}) {
+    return render(
+      <Popover.Trigger {...props}>
+        <Button>Ouvrir</Button>
+        <Popover aria-label="Détails">
+          <p>Contenu</p>
+        </Popover>
+      </Popover.Trigger>
+    );
+  }
+
+  it("should open the popover as a named dialog when the trigger is pressed", async () => {
+    renderTrigger();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Ouvrir" }));
+    expect(screen.getByRole("dialog", { name: "Détails" })).toHaveTextContent("Contenu");
+  });
+
+  it("should close on Escape and call onOpenChange when the state changes", async () => {
+    const changes: boolean[] = [];
+    renderTrigger({ onOpenChange: (isOpen) => changes.push(isOpen) });
+    await userEvent.click(screen.getByRole("button", { name: "Ouvrir" }));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(changes).toEqual([true, false]);
+  });
+
+  it("should not add a dialog when the Popover is used outside Popover.Trigger", async () => {
+    render(
+      <DialogTrigger>
+        <Button>Open</Button>
+        <Popover>
+          <Dialog aria-label="Externe">
+            <p>Content</p>
+          </Dialog>
+        </Popover>
+      </DialogTrigger>
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+  });
+
+  it("should have displayName set to Popover.Trigger", () => {
+    expect(Popover.Trigger.displayName).toBe("Popover.Trigger");
+  });
+});

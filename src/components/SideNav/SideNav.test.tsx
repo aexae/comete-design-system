@@ -588,7 +588,7 @@ describe("SideNav", () => {
       expect(onModeChange).toHaveBeenLastCalledWith("expanded");
     });
 
-    it("should render a LeftPanelClose button calling onClose instead of the mode toggle (Drawer)", async () => {
+    it("should render a Close button calling onClose instead of the mode toggle (Drawer)", async () => {
       const onClose = vi.fn();
       render(
         <SideNav.Provider>

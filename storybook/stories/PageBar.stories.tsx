@@ -46,7 +46,7 @@ const meta = {
               ]}
               best={[
                 "Ne passer que `title` en usage réel ; laisser le gabarit choisir la variante selon la largeur de la Page (container query), pas celle du viewport.",
-                "Une seule affordance de navigation dans `leading` (ouverture de la nav LeftPanelOpen ou retour).",
+                "Une seule affordance de navigation dans `leading` (ouverture de la nav `Menu` ou retour).",
                 "Ne pas confondre largeur et pointeur : la barre bascule sur la largeur de la Page, alors que la mise en page tactile (cibles, densité) se décide sur le type de pointeur, jamais sur la largeur.",
               ]}
               accessibility={[
@@ -72,9 +72,7 @@ type Story = StoryObj<typeof Page>;
 // Helpers
 
 const BACK = <Button appearance="subtle" iconBefore="ChevronLeft" aria-label="Retour" />;
-const NAV_OPEN = (
-  <Button appearance="subtle" iconBefore="LeftPanelOpen" aria-label="Ouvrir la navigation" />
-);
+const NAV_OPEN = <Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir la navigation" />;
 const stickerDesign = (nodeId: string) => ({ design: { type: "figma", url: figmaUrl(nodeId) } });
 
 // -----------------------------------------------------------------------
@@ -122,7 +120,7 @@ export const WithBack: Story = {
 };
 
 /**
- * **Compacte** : barre de 56 px épinglée, titre tronqué, bouton `LeftPanelOpen` qui ouvre la
+ * **Compacte** : barre de 56 px épinglée, titre tronqué, bouton `Menu` qui ouvre la
  * navigation. Ici la variante n'est **pas forcée** : la Page fait la largeur d'un téléphone
  * (sous `BREAKPOINTS.tablet`), la barre passe d'elle-même en compacte (container query).
  */

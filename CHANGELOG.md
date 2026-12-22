@@ -9,6 +9,22 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté
+
+- **`Popover.Trigger`** : relie un déclencheur à son `Popover` sans importer React Aria. Sous
+  `Popover.Trigger`, le popover est un dialogue nommé par son `aria-label`, qui prend le focus et
+  se ferme avec Échap et au clic extérieur. L'usage existant (`DialogTrigger` et `Dialog`) reste
+  valable.
+
+### Modifié
+
+- **`SideNav.Header onClose`** : le bouton de fermeture porte l'icône `Close` au lieu de
+  `LeftPanelClose`. Les icônes de panneau sont réservées à une nav qui se réduit, la croix à une nav
+  qui disparaît (`Drawer`).
+- **Icône d'ouverture de la nav** : JSDoc de `Page.Bar` et `SideNav`, stories de Page, PageBar et
+  Recherche globale passent à `Menu` pour la nav en `Drawer` (règle §6 clarifiée). JSDoc de
+  `BottomNav` : l'exemple « Demandes » prend l'icône `Forum`.
+
 ### Documentation
 
 - **Storybook, onglet « Utilisation »** : la page de doc des 19 composants prêts pour le

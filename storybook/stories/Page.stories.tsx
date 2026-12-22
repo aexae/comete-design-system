@@ -278,9 +278,7 @@ function ListingPage({ leading }: { leading?: React.ReactNode }) {
   );
 }
 
-const NAV_OPEN = (
-  <Button appearance="subtle" iconBefore="LeftPanelOpen" aria-label="Ouvrir la navigation" />
-);
+const NAV_OPEN = <Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir la navigation" />;
 
 /**
  * **Full page — responsive.** Une seule story : changer le viewport via la
@@ -288,8 +286,8 @@ const NAV_OPEN = (
  * page — Page.Bar (`@container` : large ⇄ compacte épinglée) et
  * Page.Toolbar (une seule ligne, « Filtres » et l'action primaire en icône seule,
  * « Exporter » replié dans « ⋯ »), sous `BREAKPOINTS.tablet` de largeur de Page. Le placeholder « Rechercher » n'est jamais
- * tronqué (min-width sur le champ). Le bouton LeftPanelOpen est montré en permanence pour
- * la démo — en contexte réel, l'app ne le rend que SideNav repliée.
+ * tronqué (min-width sur le champ). Le bouton `Menu` est montré en permanence pour
+ * la démo. En contexte réel, l'app ne le rend que sous `BREAKPOINTS.laptop`, quand la nav passe en `Drawer`.
  */
 export const FullPage: Story = {
   name: "Full page",
@@ -360,13 +358,7 @@ export const StickyBarBehaviour: Story = {
       <Page.Bar
         size="compact"
         title="Agents"
-        leading={
-          <Button
-            appearance="subtle"
-            iconBefore="LeftPanelOpen"
-            aria-label="Ouvrir la navigation"
-          />
-        }
+        leading={<Button appearance="subtle" iconBefore="Menu" aria-label="Ouvrir la navigation" />}
       />
       <Page.Toolbar
         search={<SearchField aria-label="Rechercher" placeholder="Rechercher…" />}
@@ -403,7 +395,7 @@ export const StickyBarBehaviour: Story = {
 
 /**
  * **Page mobile** (viewport « Mobile agent ») : barre compacte avec le bouton
- * `LeftPanelOpen`, toolbar en **boutons sans libellé** (icône seule, `aria-label`
+ * `Menu`, toolbar en **boutons sans libellé** (icône seule, `aria-label`
  * obligatoire), comme la variante compacte de Figma : recherche, « Filtres » réduit,
  * action primaire « + » et actions secondaires `subtle`.
  */

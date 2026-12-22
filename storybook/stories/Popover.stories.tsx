@@ -1,8 +1,6 @@
 // Popover — stories Storybook
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Popover } from "@aexae/comete-design-system/components";
-import { Button } from "@aexae/comete-design-system/components";
-import { DialogTrigger, Dialog } from "react-aria-components";
+import { Button, Popover, Stack, Text } from "@aexae/comete-design-system/components";
 import { UsageExamples } from "./_usage";
 import * as usageExamples from "./usage/Popover.usage";
 import usageSource from "./usage/Popover.usage.tsx?raw";
@@ -32,57 +30,33 @@ const meta = {
             <GuidelinesFlat
               doExample={{
                 example: (
-                  <DialogTrigger>
+                  <Popover.Trigger>
                     <Button>Détails</Button>
-                    <Popover>
-                      <Dialog
-                        aria-label="Détails"
-                        style={{ padding: "var(--space200)", outline: "none", maxWidth: 240 }}
-                      >
-                        <p
-                          style={{
-                            margin: 0,
-                            fontFamily: "var(--font-family-primary)",
-                            fontSize: "var(--font-size-ui-xs)",
-                            color: "var(--text-neutral-boldest-default)",
-                          }}
-                        >
-                          Complément d&apos;information court et ciblé.
-                        </p>
-                      </Dialog>
+                    <Popover aria-label="Détails" style={{ maxWidth: 240 }}>
+                      <Stack padding="200">
+                        <Text>Complément d’information court et ciblé.</Text>
+                      </Stack>
                     </Popover>
-                  </DialogTrigger>
+                  </Popover.Trigger>
                 ),
                 caption: "Complément contextuel court, ancré au déclencheur.",
               }}
               dontExample={{
                 example: (
-                  <DialogTrigger>
+                  <Popover.Trigger>
                     <Button>Ouvrir</Button>
-                    <Popover>
-                      <Dialog
-                        aria-label="Formulaire"
-                        style={{ padding: "var(--space200)", outline: "none", maxWidth: 240 }}
-                      >
-                        <p
-                          style={{
-                            margin: 0,
-                            fontFamily: "var(--font-family-primary)",
-                            fontSize: "var(--font-size-ui-xs)",
-                            color: "var(--text-neutral-boldest-default)",
-                          }}
-                        >
-                          Un formulaire long ou une liste d&apos;actions n&apos;a pas sa place ici.
-                        </p>
-                      </Dialog>
+                    <Popover aria-label="Formulaire" style={{ maxWidth: 240 }}>
+                      <Stack padding="200">
+                        <Text>Un formulaire long ou une liste d’actions n’a pas sa place ici.</Text>
+                      </Stack>
                     </Popover>
-                  </DialogTrigger>
+                  </Popover.Trigger>
                 ),
                 caption: "Ne pas y loger un formulaire long ou une liste d'actions.",
               }}
               when={[
                 "Afficher un complément contextuel riche ancré à un déclencheur (détails, mini-formulaire, aide).",
-                "Quand le contenu peut être interactif et se ferme au clic extérieur (via DialogTrigger).",
+                "Quand le contenu peut être interactif et se ferme au clic extérieur (via Popover.Trigger).",
               ]}
               avoid={[
                 "Une liste d'actions → Menu.",
@@ -90,12 +64,12 @@ const meta = {
                 "Un simple libellé au survol → un tooltip.",
               ]}
               best={[
-                "Contenu court et focalisé ; `aria-label` sur le Dialog ; ancrer près du déclencheur.",
+                "Contenu court et focalisé ; `aria-label` sur le Popover ; ancrer près du déclencheur.",
                 "Éviter d'imbriquer des overlays ; fermer au clic extérieur et à Échap.",
               ]}
               accessibility={[
                 "Le déclencheur porte `aria-expanded` ; le focus entre dans le popover à l'ouverture.",
-                "Fermeture au clic extérieur et à Échap ; `aria-label` sur le Dialog.",
+                "Fermeture au clic extérieur et à Échap ; `aria-label` sur le Popover.",
               ]}
             />
           }
@@ -113,28 +87,18 @@ type Story = StoryObj<typeof Popover>;
 // -----------------------------------------------------------------------
 // Stories
 
-/** Popover par défaut avec DialogTrigger. */
+/** Popover par défaut, ouvert par Popover.Trigger. */
 export const Default: Story = {
   parameters: { design: { type: "figma", url: figmaUrl("3247:9516") } },
   render: () => (
-    <DialogTrigger>
+    <Popover.Trigger>
       <Button>Ouvrir le popover</Button>
-      <Popover>
-        <Dialog aria-label="Informations" style={{ padding: "var(--space200)", outline: "none" }}>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: "var(--font-family-primary)",
-              fontSize: "var(--font-size-ui-xs)",
-              lineHeight: "var(--line-height-ui-xs)",
-              color: "var(--text-neutral-boldest-default)",
-            }}
-          >
-            Contenu du popover
-          </p>
-        </Dialog>
+      <Popover aria-label="Informations">
+        <Stack padding="200">
+          <Text>Contenu du popover</Text>
+        </Stack>
       </Popover>
-    </DialogTrigger>
+    </Popover.Trigger>
   ),
 };
 
@@ -142,39 +106,14 @@ export const Default: Story = {
 export const RichContent: Story = {
   name: "Rich content",
   render: () => (
-    <DialogTrigger>
+    <Popover.Trigger>
       <Button>Détails</Button>
-      <Popover>
-        <Dialog aria-label="Détails" style={{ padding: "var(--space200)", outline: "none" }}>
-          <div
-            style={{
-              fontFamily: "var(--font-family-primary)",
-              color: "var(--text-neutral-boldest-default)",
-            }}
-          >
-            <p
-              style={{
-                margin: 0,
-                fontSize: "var(--font-size-ui-s)",
-                fontWeight: 600,
-                lineHeight: "var(--line-height-ui-s)",
-              }}
-            >
-              Titre
-            </p>
-            <p
-              style={{
-                margin: "8px 0 0",
-                fontSize: "var(--font-size-ui-xs)",
-                lineHeight: "var(--line-height-ui-xs)",
-                color: "var(--text-neutral-subtle-default)",
-              }}
-            >
-              Description détaillée du contenu affiché dans le popover.
-            </p>
-          </div>
-        </Dialog>
+      <Popover aria-label="Détails">
+        <Stack gap="100" padding="200">
+          <Text weight="bold">Titre</Text>
+          <Text color="subtle">Description détaillée du contenu affiché dans le popover.</Text>
+        </Stack>
       </Popover>
-    </DialogTrigger>
+    </Popover.Trigger>
   ),
 };

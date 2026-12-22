@@ -1,31 +1,16 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Button, ButtonGroup, Heading, Popover, Stack, Text } from "@aexae/comete-design-system";
 
 /**
  * Aide contextuelle
  * Un bouton icône ouvre une explication courte, ancrée à côté du champ ou de la donnée qu’elle
- * explique. `triggerRef` relie le popover à son déclencheur.
+ * explique. `Popover.Trigger` relie le bouton au popover, qui prend le focus et se ferme avec Échap.
  */
 export function ContextualHelp() {
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
   return (
-    <>
-      <Button
-        ref={triggerRef}
-        appearance="subtle"
-        iconBefore="Help"
-        aria-label="Aide sur le volume horaire"
-        aria-expanded={isOpen}
-        onPress={() => setIsOpen(true)}
-      />
-      <Popover
-        triggerRef={triggerRef}
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        placement="bottom start"
-        aria-label="Volume horaire"
-      >
+    <Popover.Trigger>
+      <Button appearance="subtle" iconBefore="Help" aria-label="Aide sur le volume horaire" />
+      <Popover placement="bottom start" aria-label="Volume horaire">
         <Stack gap="050" padding="200">
           <Text weight="medium">Volume horaire</Text>
           <Text color="subtle">
@@ -33,35 +18,23 @@ export function ContextualHelp() {
           </Text>
         </Stack>
       </Popover>
-    </>
+    </Popover.Trigger>
   );
 }
 
 /**
  * Détail avec actions
- * Le popover peut contenir des boutons, ce qui le distingue d’une infobulle. Il se ferme au clic
- * extérieur et avec Échap.
+ * Le popover peut contenir des boutons, ce qui le distingue d’une infobulle. En état contrôlé
+ * (`isOpen`, `onOpenChange`), une action ferme le popover une fois faite.
  */
 export function DetailWithActions() {
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <>
-      <Button
-        ref={triggerRef}
-        appearance="outlined"
-        iconBefore="Clockings"
-        aria-expanded={isOpen}
-        onPress={() => setIsOpen(true)}
-      >
+    <Popover.Trigger isOpen={isOpen} onOpenChange={setIsOpen}>
+      <Button appearance="outlined" iconBefore="Clockings">
         Pointage de 7 h 02
       </Button>
-      <Popover
-        triggerRef={triggerRef}
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        aria-label="Pointage de 7 h 02"
-      >
+      <Popover aria-label="Pointage de 7 h 02">
         <Stack gap="200" padding="200">
           <Stack gap="050">
             <Heading size="xsmall" as="h3">
@@ -79,6 +52,6 @@ export function DetailWithActions() {
           </ButtonGroup>
         </Stack>
       </Popover>
-    </>
+    </Popover.Trigger>
   );
 }

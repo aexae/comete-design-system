@@ -13,16 +13,23 @@
       contexte (`DensityProvider`, `BrandProvider`, `Theme`) doit figurer dans la fonction pour
       apparaître dans l'extrait.
 - [ ] **Faiblesses relevées en écrivant les exemples** :
-  - **Popover** : le modèle documenté (JSDoc et story) passe par `DialogTrigger` et `Dialog` de
-    React Aria, que le DS n'exporte pas. Les exemples utilisent `triggerRef`, `isOpen` et
-    `onOpenChange`. Exporter un déclencheur ou documenter ce modèle.
-  - **Icône d'ouverture de la nav en Drawer** : le JSDoc de `Page.Bar` (`leading`), les guidelines
-    de PageBar et un commentaire de `SideNav.tsx` disent `LeftPanelOpen`, la règle §6, le JSDoc de
-    `SideNav.Provider` et la story disent `Menu`. Aligner sur `Menu`.
-  - **BottomNav** : le JSDoc cite `icon="Chat"`, qui n'existe pas. `BottomNavItem` prend `onClick`
-    alors que `BottomNav.Action` et `Avatar` prennent `onPress`.
-  - **Spinner** : pas de texte visible annoncé comme statut, un Spinner accompagné d'un texte est
-    lu deux fois. Une prop de libellé visible manque.
+  - ~~**Popover** : le modèle documenté passait par `DialogTrigger` et `Dialog` de React Aria~~
+    fait (2026-12-22) : `Popover.Trigger`. Reste : `Popup` fait la même chose avec une autre API
+    (`trigger`, placements en kebab-case, marge intérieure imposée), et son JSDoc dit « sans
+    gestion de dialogue » alors qu'il pose un `Dialog`. Le déprécier au profit de `Popover.Trigger`
+    ou le réserver à un usage distinct.
+  - ~~**Icône d'ouverture de la nav en Drawer**~~ fait (2026-12-22) : règle §6 clarifiée, `Menu`
+    partout où la nav apparaît et disparaît, `Close` pour `SideNav.Header onClose`. Reste à
+    vérifier dans Figma l'icône du `❖ Page Bar` compact et des exemples de pages.
+  - ~~**BottomNav** : le JSDoc citait `icon="Chat"`~~ fait (2026-12-22) : `Forum`, comme les
+    demandes. Reste : `BottomNavItem` prend `onClick` alors que `BottomNav.Action` et `Avatar`
+    prennent `onPress`.
+  - **Spinner** : `role="status"` avec un `aria-label` et aucun texte. Une région `status` est
+    annoncée par son contenu texte, pas par son `aria-label` : selon le lecteur d'écran, le
+    chargement n'est pas annoncé du tout. Avec un texte visible à côté, le texte est lu dans le
+    flux et le libellé du spinner en plus. Correctif proposé : une prop `label` qui affiche le
+    texte dans la région `status`, le SVG restant décoratif. Sans `label`, texte masqué
+    visuellement dans la région au lieu de l'`aria-label`.
   - **Badge** : pas de texte accessible propre, un compteur se lit « 3 » sans contexte.
   - **AvatarGroup** : `aria-label` par défaut en anglais (« Avatar group »), libellé du menu de
     débordement figé, `borderColor` en chaîne CSS brute (aussi sur Avatar).
@@ -32,8 +39,9 @@
     à la main.
   - **SideNav** : `height: 100%`, le conteneur doit recevoir une hauteur et aucun composant de mise
     en page ne la donne.
-  - **Storybook** : les dates s'affichent en anglais (pas d'`I18nProvider` `fr-FR` dans le
-    preview). La story `ScrollableBody` du Drawer ouvre un Drawer modal permanent qui rend les
+  - **Storybook** : pas d'`I18nProvider` dans le preview, les dates suivent la langue du
+    navigateur. En français pour un navigateur français, en anglais pour la CI et les captures
+    Playwright (`en-US`). Poser `locale="fr-FR"` rendrait l'affichage et les tests constants. La story `ScrollableBody` du Drawer ouvre un Drawer modal permanent qui rend les
     onglets de la page de doc inertes. Les stories SideNav utilisent `Logo entity="cafe"`, déprécié.
 
 ## Card : audit du 2026-12-18, suites (alpha.286, tokens 0.100.0)

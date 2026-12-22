@@ -80,12 +80,13 @@ export interface PageBarProps {
   /**
    * Zone unique à gauche du titre. Une seule affordance de navigation à la
    * fois (jamais deux) :
-   * - **page racine** → bouton `LeftPanelOpen` (web sous `BREAKPOINTS.laptop` : ouvre la SideNav dans un `Drawer`) ;
-   * - **page de détail** → bouton retour, qui *remplace* le bouton `LeftPanelOpen`.
+   * - **page racine** → bouton `Menu` (web sous `BREAKPOINTS.laptop` : ouvre la SideNav dans un `Drawer`) ;
+   * - **page de détail** → bouton retour, qui *remplace* le bouton `Menu`.
    *
-   * La visibilité du bouton `LeftPanelOpen` est **pilotée par l'app** : elle ne le rend que
-   * lorsque la SideNav est repliée (elle gère déjà cet état via son propre
-   * breakpoint). Sur desktop, SideNav persistante ⇒ pas de bouton d'ouverture ici.
+   * La visibilité du bouton `Menu` est **pilotée par l'app** : elle ne le rend que
+   * lorsque la nav passe en `Drawer`. Dès `BREAKPOINTS.laptop`, la SideNav est
+   * persistante et se réduit par son propre bouton `LeftPanelClose` / `LeftPanelOpen` :
+   * pas de bouton d'ouverture ici.
    */
   leading?: ReactNode;
   /**
@@ -277,7 +278,7 @@ Page.displayName = "Page";
 /**
  * Page.Bar — barre de page unifiée (titre + navigation + actions globales).
  *
- * Trois zones : `leading` (une seule affordance nav — ouverture de la nav `LeftPanelOpen` OU retour),
+ * Trois zones : `leading` (une seule affordance nav — ouverture de la nav `Menu` OU retour),
  * `title` (obligatoire, rendu en `<h1>`, suivi d'un `subtitle` optionnel) et un `trailing` où le layout `Page`
  * injecte les actions globales (notifications, réglages, avatar) ; la page peut
  * y ajouter des actions spécifiques via `trailing`.
