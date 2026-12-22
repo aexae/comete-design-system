@@ -6,12 +6,17 @@
 
 - **Décision** (Axel) : `LeftPanelOpen` et `LeftPanelClose` quand la nav se réduit et s'agrandit
   (SideNav persistante), `Menu` quand elle apparaît et disparaît (nav en `Drawer`, web tablette et
-  mobile). Le bouton `SideNav.Header onClose` passe à `Close` pour suivre la même règle.
+  mobile). Pas de bouton de fermeture dans l'en-tête de la nav en `Drawer` (retiré par Ruth, #482) : la
+  prop `SideNav.Header onClose`, restée dans l'API, n'est plus citée par la règle.
 - **Décision** (Axel) : l'icône des demandes est `Forum`, pas `Chat` (inexistante) ni `Comment`.
 - **Décision** (Axel, « corrige-le ») : le DS expose `Popover.Trigger` pour qu'aucun consommateur
   n'importe `DialogTrigger` et `Dialog` de React Aria. Le `Popover` y pose lui-même le `Dialog` et
   remet le contexte à faux pour son contenu, afin qu'un Select ou un Menu ouvert depuis ce contenu
   garde son rôle. Hors `Popover.Trigger`, rien ne change (Select, Menu, pickers, usage existant).
+- **Décision** (Axel, « ok go ») : Spinner reçoit `label`, texte visible dans la région `status`.
+  Raison : une région `status` est annoncée par son contenu, pas par `aria-label`, et un texte
+  posé à côté était lu en plus. Le texte passe sous le spinner en `large` et `xlarge` (zone,
+  écran), à droite sinon.
 
 ## 2026-12-19 : Divider subtle plus marqué (tokens 0.101.0, alpha.287)
 

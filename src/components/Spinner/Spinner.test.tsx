@@ -9,9 +9,11 @@ describe("Spinner", () => {
       expect(Spinner.displayName).toBe("Spinner");
     });
 
-    it("should render a status with a default label", () => {
+    it("should render a status announced by its hidden text when no label is set", () => {
       render(<Spinner />);
-      expect(screen.getByRole("status")).toHaveAttribute("aria-label", "Chargement");
+      const status = screen.getByRole("status");
+      expect(status).toHaveTextContent("Chargement");
+      expect(status).not.toHaveAttribute("aria-label");
     });
 
     it("should render an svg hidden from assistive technologies", () => {
@@ -129,7 +131,7 @@ describe("Spinner", () => {
   describe("accessibilité", () => {
     it("should use the provided aria-label when aria-label is set", () => {
       render(<Spinner aria-label="Envoi en cours" />);
-      expect(screen.getByRole("status")).toHaveAttribute("aria-label", "Envoi en cours");
+      expect(screen.getByRole("status")).toHaveTextContent("Envoi en cours");
     });
 
     it("should be hidden without status role when decorative", () => {
@@ -145,6 +147,31 @@ describe("Spinner", () => {
       const el = screen.getByRole("status");
       expect(el).toHaveClass("spinner", "custom");
       expect(el).toHaveStyle({ margin: "4px" });
+    });
+  });
+
+  describe("label", () => {
+    it("should show the label inside the status region, read once", () => {
+      render(<Spinner label="Synchronisation des pointages…" aria-label="Ignoré" />);
+      const status = screen.getByRole("status");
+      expect(status).toHaveTextContent(/^Synchronisation des pointages…$/);
+      expect(status).toHaveClass("withLabel");
+      expect(status.querySelector(".spinner")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("should put className and style on the status region when a label is set", () => {
+      render(<Spinner label="Envoi" className="custom" style={{ margin: 1 }} size="small" />);
+      const status = screen.getByRole("status");
+      expect(status).toHaveClass("custom");
+      expect(status).toHaveStyle({ margin: "1px" });
+      expect(status.querySelector(".spinner")).toHaveClass("small");
+      expect(status.querySelector(".spinner")).not.toHaveClass("custom");
+    });
+
+    it("should ignore the label when decorative", () => {
+      render(<Spinner label="Envoi" decorative />);
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+      expect(screen.queryByText("Envoi")).not.toBeInTheDocument();
     });
   });
 });

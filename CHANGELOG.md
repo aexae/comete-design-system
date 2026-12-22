@@ -15,12 +15,15 @@ entre versions alpha.
   `Popover.Trigger`, le popover est un dialogue nommé par son `aria-label`, qui prend le focus et
   se ferme avec Échap et au clic extérieur. L'usage existant (`DialogTrigger` et `Dialog`) reste
   valable.
+- **Spinner, prop `label`** : texte d'attente visible, posé dans la région `status` et lu une seule
+  fois. À droite du spinner, dessous en `large` et `xlarge`.
 
 ### Modifié
 
-- **`SideNav.Header onClose`** : le bouton de fermeture porte l'icône `Close` au lieu de
-  `LeftPanelClose`. Les icônes de panneau sont réservées à une nav qui se réduit, la croix à une nav
-  qui disparaît (`Drawer`).
+- **Spinner, accessibilité** : `aria-label` n'est plus un attribut mais un texte masqué dans la
+  région `status`, qu'un lecteur d'écran annonce par son contenu. Même prop, même défaut
+  (« Chargement »).
+
 - **Icône d'ouverture de la nav** : JSDoc de `Page.Bar` et `SideNav`, stories de Page, PageBar et
   Recherche globale passent à `Menu` pour la nav en `Drawer` (règle §6 clarifiée). JSDoc de
   `BottomNav` : l'exemple « Demandes » prend l'icône `Forum`.

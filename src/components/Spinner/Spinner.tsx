@@ -6,6 +6,8 @@
 // fin de tour. La référence dessine sa queue avec des box-shadow disjointes : ici,
 // SVG pour une queue continue.
 import { useId, type CSSProperties, type ReactElement } from "react";
+import { VisuallyHidden } from "react-aria-components";
+import typographyStyles from "../../styles/typography.module.css";
 import styles from "./Spinner.module.css";
 
 // -----------------------------------------------------------------------
@@ -184,7 +186,17 @@ export interface SpinnerProps {
   size?: SpinnerSize;
   /** Couleur. @default "inherit" */
   appearance?: SpinnerAppearance;
-  /** Label accessible pour les lecteurs d'écran. @default "Chargement" */
+  /**
+   * Texte visible à côté du spinner, qui dit ce qui charge (« Synchronisation des pointages… »).
+   * Il est lu une seule fois par les lecteurs d’écran, comme le statut. Il prend la couleur du
+   * parent. À droite du spinner, sous lui en tailles `large` et `xlarge`.
+   */
+  label?: string;
+  /**
+   * Texte lu par les lecteurs d’écran quand il n’y a pas de `label` visible. Posé en texte masqué
+   * dans la région `status`, et non en attribut : une région `status` est annoncée par son
+   * contenu. Ignoré avec `label`. @default "Chargement"
+   */
   "aria-label"?: string;
   /**
    * Décoratif : masque le spinner aux lecteurs d'écran (`aria-hidden`), sans
@@ -215,21 +227,27 @@ export interface SpinnerProps {
  * <Spinner size="large" />
  * <Spinner size="small" appearance="inverted" />
  * <Spinner size="large" appearance="comete" />
+ * <Spinner size="small" label="Synchronisation des pointages…" />
  * ```
+ *
+ * Un texte d’attente visible passe par `label`, jamais par un texte posé à côté : le texte voisin
+ * serait lu en plus du statut.
  */
 export function Spinner({
   size = "medium",
   appearance = "inherit",
+  label,
   "aria-label": ariaLabel = "Chargement",
   decorative = false,
   className,
   style,
 }: SpinnerProps): ReactElement {
+  const hasLabel = Boolean(label) && !decorative;
   const classNames = [
     styles.spinner,
     styles[size],
     appearance === "inverted" && styles.inverted,
-    className,
+    !hasLabel && className,
   ]
     .filter(Boolean)
     .join(" ");
@@ -237,58 +255,90 @@ export function Spinner({
   const gradientId = `${useId()}comet`;
   const fill = appearance === "comete" ? `url(#${gradientId})` : "currentColor";
 
-  const a11y = decorative
-    ? { "aria-hidden": true as const }
-    : { role: "status", "aria-label": ariaLabel };
-
-  return (
-    <span className={classNames} style={style} {...a11y}>
-      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill={fill}>
-        {appearance === "comete" && (
-          <defs>
-            {/* Repère local de la comète (tête en haut, queue vers la gauche) : le
+  const comet = (
+    <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill={fill}>
+      {appearance === "comete" && (
+        <defs>
+          {/* Repère local de la comète (tête en haut, queue vers la gauche) : le
                 dégradé tourne avec elle. Arrêts repris du logo (clair → 74 % soutenu). */}
-            <linearGradient
-              id={gradientId}
-              gradientUnits="userSpaceOnUse"
-              x1="9"
-              y1="48"
-              x2="48"
-              y2="0"
-            >
-              <stop offset="0" className={styles.gradientLight} />
-              <stop offset="0.74" className={styles.gradientDark} />
-            </linearGradient>
-          </defs>
-        )}
-        <g className={styles.comet}>
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            dur={DURATION}
-            repeatCount="indefinite"
-            values={ROTATION_VALUES}
-            keyTimes={KEY_TIMES}
-          />
-          {/* Tête : vrai cercle, fixe dans le repère de la comète. Le contour animé est
+          <linearGradient
+            id={gradientId}
+            gradientUnits="userSpaceOnUse"
+            x1="9"
+            y1="48"
+            x2="48"
+            y2="0"
+          >
+            <stop offset="0" className={styles.gradientLight} />
+            <stop offset="0.74" className={styles.gradientDark} />
+          </linearGradient>
+        </defs>
+      )}
+      <g className={styles.comet}>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          dur={DURATION}
+          repeatCount="indefinite"
+          values={ROTATION_VALUES}
+          keyTimes={KEY_TIMES}
+        />
+        {/* Tête : vrai cercle, fixe dans le repère de la comète. Le contour animé est
               fait de segments (exigence de l'interpolation SMIL) : seul, il donnerait
               une tête facettée pendant la pause. La queue part tangente au cercle. */}
-          <circle cx={CENTER} cy={CENTER - ORBIT} r={HEAD} />
-          <path d={PATH_INITIAL}>
-            <animate
-              attributeName="d"
-              dur={DURATION}
-              repeatCount="indefinite"
-              values={PATH_VALUES}
-              keyTimes={KEY_TIMES}
-            />
-          </path>
-        </g>
-        <g className={styles.cometStatic}>
-          <circle cx={CENTER} cy={CENTER - ORBIT} r={HEAD} />
-          <path d={PATH_STATIC} />
-        </g>
-      </svg>
+        <circle cx={CENTER} cy={CENTER - ORBIT} r={HEAD} />
+        <path d={PATH_INITIAL}>
+          <animate
+            attributeName="d"
+            dur={DURATION}
+            repeatCount="indefinite"
+            values={PATH_VALUES}
+            keyTimes={KEY_TIMES}
+          />
+        </path>
+      </g>
+      <g className={styles.cometStatic}>
+        <circle cx={CENTER} cy={CENTER - ORBIT} r={HEAD} />
+        <path d={PATH_STATIC} />
+      </g>
+    </svg>
+  );
+
+  if (hasLabel) {
+    return (
+      <span
+        role="status"
+        className={[
+          styles.withLabel,
+          (size === "large" || size === "xlarge") && styles.labelBelow,
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        style={style}
+      >
+        <span className={classNames} aria-hidden="true">
+          {comet}
+        </span>
+        <span className={[typographyStyles["text-medium-regular"], styles.label].join(" ")}>
+          {label}
+        </span>
+      </span>
+    );
+  }
+
+  if (decorative) {
+    return (
+      <span className={classNames} style={style} aria-hidden="true">
+        {comet}
+      </span>
+    );
+  }
+
+  return (
+    <span className={classNames} style={style} role="status">
+      {comet}
+      <VisuallyHidden>{ariaLabel}</VisuallyHidden>
     </span>
   );
 }

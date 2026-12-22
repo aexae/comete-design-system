@@ -338,9 +338,8 @@ import { Icon } from "@aexae/comete-design-system";
   - **La nav apparaît et disparaît** (nav en `Drawer`, web sous `laptop`, tablette et mobile) :
     le déclencheur dans la `Page.Bar` est `Menu` (hamburger), parce que la nav s'ouvre par-dessus
     le contenu. Jamais `LeftPanelOpen` ni `LeftPanelClose`. Dans le `Drawer`, l'en-tête ne porte
-    pas de bouton de fermeture (`showToggle={false}`) : on referme par le voile, Échap, ou en
-    choisissant une rubrique. `SideNav.Header onClose` ajoute un bouton `Close`, cas particulier
-    à ne fournir que s'il est réellement voulu.
+    pas de bouton de fermeture (`showToggle={false}`, retiré par Ruth le 2026-12-16, #482) : on
+    referme par le voile, Échap, ou en choisissant une rubrique.
   - **Application sous `tablet`** : pas de déclencheur, la `BottomNav` reste toujours affichée.
 - `Page.Bar` compact et `Button collapseLabel` : sous `tablet` (container `page`).
 - Largeur de contenu : `Page contentWidth` (`full` par défaut, `wide` calé sur `laptop`, `medium`,

@@ -21,6 +21,23 @@
   height: 100%;
 }
 
+/* Avec `label` : la région `status` porte le spinner et son texte visible. */
+.withLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space100);
+}
+
+/* Grand spinner (zone, écran) : le texte passe dessous. */
+.labelBelow {
+  flex-direction: column;
+  gap: var(--space200);
+}
+
+.label {
+  color: inherit;
+}
+
 /* ==========================================================================
    Tailles
    ========================================================================== */

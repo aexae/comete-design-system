@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Cluster, Spinner, Stack, Text } from "@aexae/comete-design-system";
+import { Button, Spinner, Stack } from "@aexae/comete-design-system";
 
 /**
  * Zone en chargement
@@ -16,16 +16,11 @@ export function LoadingArea() {
 
 /**
  * Avec un texte visible
- * Pour une attente qui dure quelques secondes, un texte court à côté du spinner dit ce qui est en
- * cours.
+ * Pour une attente qui dure quelques secondes, `label` affiche un texte court qui dit ce qui est en
+ * cours. Il est lu une seule fois, comme le statut : ne pas poser de `Text` à côté du spinner.
  */
 export function WithText() {
-  return (
-    <Cluster gap="100" align="center">
-      <Spinner size="small" aria-label="Synchronisation des pointages" />
-      <Text color="subtle">Synchronisation des pointages…</Text>
-    </Cluster>
-  );
+  return <Spinner size="small" label="Synchronisation des pointages…" />;
 }
 
 /**
@@ -55,9 +50,8 @@ export function InButton() {
  */
 export function AppStart() {
   return (
-    <Stack align="center" gap="200" padding="400">
-      <Spinner size="xlarge" appearance="comete" aria-label="Ouverture de votre espace" />
-      <Text color="subtle">Ouverture de votre espace…</Text>
+    <Stack align="center" padding="400">
+      <Spinner size="xlarge" appearance="comete" label="Ouverture de votre espace…" />
     </Stack>
   );
 }

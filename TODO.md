@@ -19,17 +19,17 @@
     gestion de dialogue » alors qu'il pose un `Dialog`. Le déprécier au profit de `Popover.Trigger`
     ou le réserver à un usage distinct.
   - ~~**Icône d'ouverture de la nav en Drawer**~~ fait (2026-12-22) : règle §6 clarifiée, `Menu`
-    partout où la nav apparaît et disparaît, `Close` pour `SideNav.Header onClose`. Reste à
+    partout où la nav apparaît et disparaît. Reste : `SideNav.Header onClose` ajoute encore un
+    bouton `LeftPanelClose` dans l'en-tête, alors que Ruth a retiré ce bouton du Drawer (#482) et
+    qu'aucune story ni règle ne l'utilise. Le déprécier puis le supprimer. Reste à
     vérifier dans Figma l'icône du `❖ Page Bar` compact et des exemples de pages.
   - ~~**BottomNav** : le JSDoc citait `icon="Chat"`~~ fait (2026-12-22) : `Forum`, comme les
     demandes. Reste : `BottomNavItem` prend `onClick` alors que `BottomNav.Action` et `Avatar`
     prennent `onPress`.
-  - **Spinner** : `role="status"` avec un `aria-label` et aucun texte. Une région `status` est
-    annoncée par son contenu texte, pas par son `aria-label` : selon le lecteur d'écran, le
-    chargement n'est pas annoncé du tout. Avec un texte visible à côté, le texte est lu dans le
-    flux et le libellé du spinner en plus. Correctif proposé : une prop `label` qui affiche le
-    texte dans la région `status`, le SVG restant décoratif. Sans `label`, texte masqué
-    visuellement dans la région au lieu de l'`aria-label`.
+  - ~~**Spinner** : région `status` sans texte, double lecture avec un texte voisin~~ fait
+    (2026-12-22) : prop `label` (texte visible dans la région, dessous en `large` et `xlarge`),
+    `aria-label` posé en texte masqué. Reste : le `❖ Spinner` Figma n'a pas de texte, à ajouter
+    (propriété texte `label`) pour garder Figma et code en phase (critère 3 du « Ready for dev »).
   - **Badge** : pas de texte accessible propre, un compteur se lit « 3 » sans contexte.
   - **AvatarGroup** : `aria-label` par défaut en anglais (« Avatar group »), libellé du menu de
     débordement figé, `borderColor` en chaîne CSS brute (aussi sur Avatar).

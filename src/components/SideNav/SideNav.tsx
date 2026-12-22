@@ -112,7 +112,7 @@ export interface SideNavHeaderProps {
   showToggle?: boolean;
   /**
    * **Cas particulier**, pas le motif par défaut d'un `Drawer`. Fourni, l'en-tête
-   * affiche un bouton `Close` (« Fermer la navigation ») qui appelle
+   * affiche un bouton `LeftPanelClose` (« Fermer la navigation ») qui appelle
    * `onClose`, à la place de la bascule `expanded` ⇄ `rail`. Par défaut, une nav en
    * `Drawer` n'a **pas** de bouton de fermeture dans l'en-tête (`showToggle={false}`) :
    * la fermeture passe par le Drawer lui-même (voile, Échap) et par la navigation.
@@ -230,8 +230,7 @@ export function SideNavHeader({
   // Dans un Drawer (`onClose`), le bouton ferme la nav au lieu de la basculer.
   const showToggle = showToggleProp && (Boolean(onClose) || Boolean(setMode));
   const willExpand = !onClose && mode === "rail";
-  // Dans un Drawer, la nav disparaît : croix. Persistante, elle se réduit : panneau.
-  const toggleIcon = onClose ? "Close" : willExpand ? "LeftPanelOpen" : "LeftPanelClose";
+  const toggleIcon = willExpand ? "LeftPanelOpen" : "LeftPanelClose";
   const toggleLabel = onClose
     ? "Fermer la navigation"
     : willExpand
