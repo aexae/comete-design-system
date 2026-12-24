@@ -105,10 +105,10 @@ describe("IconTile", () => {
     }
   });
 
-  it("should render the icon without margin when any size is set", () => {
+  it("should render the icon with its default margin, like Figma", () => {
     const { container } = render(<IconTile icon="CalendarMonth" size="large" />);
     const svg = container.querySelector("svg");
-    expect(svg?.getAttribute("viewBox")).toBe("0 0 16 16");
+    expect(svg?.getAttribute("viewBox")).toBe("0 0 24 24");
   });
 
   it("should apply the comete appearance class when appearance is comete", () => {

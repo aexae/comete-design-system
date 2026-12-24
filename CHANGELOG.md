@@ -9,6 +9,24 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Ajouté (alpha.296)
+
+- **Button, couleurs `onDarkSurface` et `onLightSurface`** (tokens 0.106.0, peer `>=0.106.0`) :
+  bouton `link` posé sur un fond de couleur fixe (Banner, Card bold, image). Clair sur fond foncé,
+  foncé sur fond clair, dans les deux thèmes, contrairement à `inverted` qui suit le thème.
+  Réservées à `link` : une autre apparence retombe sur `inverted` ou `default`.
+- **Banner, prop `action`** (`{ label, onPress }`) : une action en bouton `link` à droite du
+  message, dans la couleur fixe qui convient à l’apparence (Figma « Text with action »).
+
+### Modifié (alpha.296)
+
+- **Banner, mise en page** (Figma du 2026-12-23) : l’icône est à 8 px du message au lieu de 12
+  (`--banner-spacing-gap`), et la zone de contenu fait au moins la hauteur d’un bouton. Un Banner
+  d’une ligne passe de 44 à 56 px de haut, avec ou sans action.
+- **Banner, description** au format du 2026-12-13 (`@keywords`), retiré de `LEGACY`.
+- **IconTile, icône avec sa marge** (Figma du 2026-12-23) : l’icône reprend `spacing` par défaut.
+  Le dessin rapetisse dans sa boîte de 16, 20, 24 ou 28 px.
+
 ### Modifié (alpha.295)
 
 - **List et ListView** : lisent la famille de tokens `--list-*` (tokens 0.105.0, peer `>=0.105.0`)

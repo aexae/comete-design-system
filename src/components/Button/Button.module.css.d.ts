@@ -27,6 +27,8 @@ declare const styles: {
   readonly "link": string;
   readonly "link-subtle": string;
   readonly "loading": string;
+  readonly "on-dark-surface": string;
+  readonly "on-light-surface": string;
   readonly "outlined": string;
   readonly "shapeSquare": string;
   readonly "spinner": string;

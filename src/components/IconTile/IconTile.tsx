@@ -87,7 +87,7 @@ export function IconTile({
       style={style}
     >
       {/* Taille et couleur de l’icône posées par le module CSS, depuis les tokens icon-tile. */}
-      <Icon icon={icon} spacing="none" />
+      <Icon icon={icon} />
     </span>
   );
 }

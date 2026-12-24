@@ -2,6 +2,13 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-24 : Button sur fond de couleur fixe, Banner avec action, IconTile avec marge (tokens 0.106.0, alpha.296)
+
+- **Décision** (Axel, 2026-12-24) : le bouton gagne les couleurs `onDarkSurface` et `onLightSurface`, limitées à `link` pour commencer. Elles lisent `--button-color-link-on-{dark,light}-surface-text-*`, alias des `text.on-*-surface.*` fixes.
+- **Raison** : sur un fond qui ne change pas avec le thème, `inverted` et `default` deviennent illisibles en sombre (2,6 à 3,2:1 sur les fonds foncés du Banner, 1,6:1 sur warning). Une surcharge locale dans le Banner aurait dû être refaite dans chaque conteneur. Approche du marché : couleur statique portée par le bouton (Spectrum `staticColor`, Primer `onEmphasis`, Fluent `StaticInverted`, Carbon `text-on-color`), même vocabulaire que les couleurs `on-*-surface` d’Icon.
+- **Banner** : prop `action={{ label, onPress }}`, rendue en `link` à droite, couleur choisie par le Banner (`onLightSurface` sur warning, `onDarkSurface` ailleurs). Contenu d’au moins `--control-height-default`, message décalé de `--space075` pour s’aligner sur le bouton, `--space100` entre message et action (aucun token de composant pour cet écart). Pas de `href` : le Button n’en gère pas.
+- **Banner, gap** à 8 px et **IconTile, icône avec marge** : ajustements faits par Axel dans Figma le 2026-12-23, reportés tels quels.
+
 ## 2026-12-19 : IconTile, famille icon-tile (tokens 0.104.0, alpha.294)
 
 - **Décision** (Axel, 2026-12-19) : famille `icon-tile.*` de 34 tokens, liée dans Figma et lue par le code.

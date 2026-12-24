@@ -111,6 +111,41 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveClass(cls);
   });
 
+  describe("couleurs fixes (fond de couleur qui ne suit pas le thème)", () => {
+    it.each([
+      ["onDarkSurface", "on-dark-surface"],
+      ["onLightSurface", "on-light-surface"],
+    ] as const)("should apply class %s when appearance=link and color=%s", (color, cls) => {
+      render(
+        <Button appearance="link" color={color}>
+          En savoir plus
+        </Button>
+      );
+      expect(screen.getByRole("button")).toHaveClass("link", cls);
+    });
+
+    it.each([
+      ["onDarkSurface", "inverted"],
+      ["onLightSurface", "default"],
+    ] as const)("should fall back when color=%s is used outside link", (color, cls) => {
+      render(
+        <Button appearance="outlined" color={color}>
+          Label
+        </Button>
+      );
+      expect(screen.getByRole("button")).toHaveClass(cls);
+    });
+
+    it("should read the fixed link tokens with their states", () => {
+      const css = readFileSync("src/components/Button/Button.module.css", "utf8");
+      for (const surface of ["on-dark-surface", "on-light-surface"]) {
+        for (const state of ["default", "hovered", "pressed"]) {
+          expect(css).toContain(`var(--button-color-link-${surface}-text-${state})`);
+        }
+      }
+    });
+  });
+
   it("should use the inverted focus ring token for color=inverted", () => {
     const css = readFileSync("src/components/Button/Button.module.css", "utf8");
     expect(css).toMatch(
@@ -133,6 +168,8 @@ describe("Button", () => {
       ["link-subtle", "inverted", "inverted"],
       ["link-subtle", "accent-magenta", "accentMagenta"],
       ["link-subtle", "default", "default"],
+      ["link", "onDarkSurface", "on-dark-surface"],
+      ["link", "onLightSurface", "on-light-surface"],
     ] as const)("should color the icon %s/%s with %s", (appearance, color, iconColor) => {
       const { container } = render(
         <Button appearance={appearance} color={color} iconBefore="Add">
