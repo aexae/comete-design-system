@@ -2,6 +2,64 @@
 
 > Journal des décisions (date, décision, contexte / raison).
 
+## 2026-12-24 : Button sur fond de couleur fixe, Banner avec action, IconTile avec marge (tokens 0.106.0, alpha.296)
+
+- **Décision** (Axel, 2026-12-24) : le bouton gagne les couleurs `onDarkSurface` et `onLightSurface`, limitées à `link` pour commencer. Elles lisent `--button-color-link-on-{dark,light}-surface-text-*`, alias des `text.on-*-surface.*` fixes.
+- **Raison** : sur un fond qui ne change pas avec le thème, `inverted` et `default` deviennent illisibles en sombre (2,6 à 3,2:1 sur les fonds foncés du Banner, 1,6:1 sur warning). Une surcharge locale dans le Banner aurait dû être refaite dans chaque conteneur. Approche du marché : couleur statique portée par le bouton (Spectrum `staticColor`, Primer `onEmphasis`, Fluent `StaticInverted`, Carbon `text-on-color`), même vocabulaire que les couleurs `on-*-surface` d’Icon.
+- **Banner** : prop `action={{ label, onPress }}`, rendue en `link` à droite, couleur choisie par le Banner (`onLightSurface` sur warning, `onDarkSurface` ailleurs). Contenu d’au moins `--control-height-default`, message décalé de `--space075` pour s’aligner sur le bouton, `--space100` entre message et action (aucun token de composant pour cet écart). Pas de `href` : le Button n’en gère pas.
+- **Banner, gap** à 8 px et **IconTile, icône avec marge** : ajustements faits par Axel dans Figma le 2026-12-23, reportés tels quels.
+
+## 2026-12-19 : IconTile, famille icon-tile (tokens 0.104.0, alpha.294)
+
+- **Décision** (Axel, 2026-12-19) : famille `icon-tile.*` de 34 tokens, liée dans Figma et lue par le code.
+- **Taille d’icône** 16, 20, 24 et 28 px, dans Figma comme dans le code (icône sans marge). Figma
+  posait 14, 18, 24 et 26 px avec marge, sans variable, et le code 16, 20, 24 et 24.
+- **Taille par défaut `small`** dans le code et dans Figma (variante en haut à gauche de la grille,
+  colonnes small, xsmall, medium, large).
+- La taille et la couleur de l’icône passent par le module CSS (`.iconTile svg`), plus par les props
+  de Icon.
+- Le test de BrandProvider ne retient plus que les tokens `brand` de thème : les tokens de
+  composant qui aliasent `brand` (`--icon-tile-color-brand-*`) suivent seuls.
+
+## 2026-12-19 : DropIndicator masqué aux lecteurs d’écran (alpha.291)
+
+- **Décision** : `aria-hidden="true"` remplace `role="separator"` sur DropIndicator, validé par Axel.
+- **Raison** : l’indicateur est temporaire et purement visuel. En separator, il était annoncé comme
+  une séparation fixe du contenu. Le déplacement s’annonce depuis la liste (région live ou
+  annonces de React Aria), pas depuis le trait.
+
+## 2026-12-19 : DropIndicator prêt pour le dev (tokens 0.103.0, alpha.290)
+
+- **Décision** (Axel) : famille `drop-indicator` (couleur, épaisseur, pastille, triangle). La couleur
+  aliase `border.selected.default`, celle du code, et non `border.focused.default` (focus clavier)
+  que Figma lisait par une variable `DEPRECATED`.
+- **Figma suit le code** (Axel) : le ❖ passe de `device` (pointeur de démonstration souris ou doigt)
+  à `orientation` × `appearance` × `side`, 12 variantes. Le pointeur reste dans les exemples prêts à
+  l'emploi.
+
+## 2026-12-19 : exemples d’ombre restaurés, textes du fichier des icônes en Noto Sans
+
+- **Décision** : dans ◆ Variables, les cellules d’exemple des tableaux « Key shadows » et « Ambiant
+  shadows » reprennent l’ombre de leur token (valeurs de `shadow-key/*` et `shadow-ambiant/*`) sur
+  un carré `background/field/default`, comme le tableau d’élévation. Les ombres restent sans
+  liaison : ces tokens sont des chaînes.
+- **Décision** : les textes du fichier Comète Icons passent sur les styles du DS (libellés de la
+  grille en `Headings/XXS/Semibold`, `Body/*` vers `Text/*`, `UI/*` vers `Headings/*`). Les textes
+  sans style prennent Noto Sans lié à `font-family/primary`.
+- **Contexte** : demande d’Axel. Les anciens styles de ce fichier étaient en Poppins.
+
+## 2026-12-19 : Noto Sans partout dans Figma, ombres de marque retirées
+
+- **Décision** : tous les textes du fichier Figma du DS passent de Poppins à Noto Sans, liés à
+  `font-family/primary`. La variable `DEPRECATED-typography/font-family-poppins` est supprimée.
+- **Décision** : les cinq variables `DEPRECATED-brand/surface-*` sont supprimées. Les ombres
+  d’exemple de ◆ Variables (tableaux « Key shadows » et « Ambiant shadows ») gardent leur couleur
+  sans liaison. Charts/HorzBars (« Composants à migrer ») prend le style `elevation/elevation-1`,
+  de même valeur.
+- **Contexte** : demande d’Axel. Poppins venait d’une ancienne variable de police. Une couleur
+  d’ombre ne peut pas être liée aux tokens `shadow-key/*` et `shadow-ambiant/*`, qui sont des
+  chaînes : le style d’élévation reste la seule source pour une ombre réelle.
+
 ## 2026-12-22 : icône de navigation selon le comportement de la nav, Popover.Trigger
 
 - **Décision** (Axel) : `LeftPanelOpen` et `LeftPanelClose` quand la nav se réduit et s'agrandit
@@ -87,7 +145,8 @@
   `border/critical/bold`, `surface/default`…), pour garder le thème clair et sombre. Trois choix
   approchés : `background-elevation` → `surface/raise/default`, `foreground-info` →
   `text/comete/primary/bold/default`, `border-neutral-faded` → `border/neutral/subtle`. Sans
-  équivalent, valeur brute : la police Poppins et les surfaces de marque `surface-1` à `-5`.
+  équivalent, valeur brute : la police Poppins et les surfaces de marque `surface-1` à `-5`
+  (remplacées le jour même, voir « Noto Sans partout dans Figma »).
 - **Icônes** : `icon/neutral/bold` du fichier Comète Icons est bien la variable du DS (même clé),
   aucune action.
 

@@ -6,6 +6,7 @@ import { Avatar } from "../Avatar";
 import {
   List,
   ListHead,
+  ListSection,
   ListItem,
   ListItemAvatar,
   ListItemButton,
@@ -485,7 +486,23 @@ describe("List", () => {
 describe("List — états natifs", () => {
   it("should render skeleton items when isLoading", () => {
     const { container } = render(<List aria-label="l" isLoading skeletonItems={3} />);
-    expect(container.querySelectorAll("ul > li")).toHaveLength(3);
+    expect(container.querySelectorAll('ul > li[aria-hidden="true"]')).toHaveLength(3);
+  });
+
+  it("should announce loading once when isLoading", () => {
+    render(<List aria-label="l" isLoading skeletonItems={4} />);
+    expect(screen.getAllByRole("status")).toHaveLength(1);
+    expect(screen.getByRole("status")).toHaveTextContent("Chargement…");
+    expect(screen.getByRole("list", { hidden: true })).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("should not mark the list busy when not loading", () => {
+    render(
+      <List aria-label="l">
+        <ListItem>Item</ListItem>
+      </List>
+    );
+    expect(screen.getByRole("list")).not.toHaveAttribute("aria-busy");
   });
 
   it("should render the empty state when isEmpty", () => {
@@ -590,5 +607,100 @@ describe("List — boîte (isBordered)", () => {
     const root = /\.list\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
     expect(root).toMatch(/width:\s*100%/);
     expect(root).toMatch(/box-sizing:\s*border-box/);
+  });
+});
+
+describe("ListItemButton — lien (href)", () => {
+  it("should render a link when href is set", () => {
+    render(
+      <List aria-label="l">
+        <ListItemButton href="/profil">
+          <ListItemText primary="Profil" />
+        </ListItemButton>
+      </List>
+    );
+    const link = screen.getByRole("link", { name: "Profil" });
+    expect(link).toHaveAttribute("href", "/profil");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("should set aria-current=page on a selected link", () => {
+    render(
+      <List aria-label="l">
+        <ListItemButton href="/profil" isSelected>
+          <ListItemText primary="Profil" />
+        </ListItemButton>
+      </List>
+    );
+    expect(screen.getByRole("link")).toHaveAttribute("aria-current", "page");
+  });
+
+  it("should forward target and rel to the link", () => {
+    render(
+      <List aria-label="l">
+        <ListItemButton href="https://exemple.fr" target="_blank" rel="noopener noreferrer">
+          <ListItemText primary="Aide" />
+        </ListItemButton>
+      </List>
+    );
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("should keep the secondary action outside the link", () => {
+    render(
+      <List aria-label="l">
+        <ListItemButton href="/notifications">
+          <ListItemText primary="Notifications" />
+          <ListItemSecondaryAction>
+            <button type="button">Action</button>
+          </ListItemSecondaryAction>
+        </ListItemButton>
+      </List>
+    );
+    const link = screen.getByRole("link");
+    expect(link).not.toContainElement(screen.getByRole("button", { name: "Action" }));
+  });
+});
+
+describe("ListSection", () => {
+  it("should name the nested list with its title", () => {
+    render(
+      <List aria-label="Réglages">
+        <ListSection title="Compte">
+          <ListItem>Profil</ListItem>
+          <ListItem>Sécurité</ListItem>
+        </ListSection>
+      </List>
+    );
+    const section = screen.getByRole("list", { name: "Compte" });
+    expect(section.querySelectorAll(":scope > li")).toHaveLength(2);
+  });
+
+  it("should inherit density, dividers and gap from the parent list", () => {
+    render(
+      <List aria-label="Réglages" isDense hasDividers gap="100">
+        <ListSection title="Compte">
+          <ListItem>Profil</ListItem>
+        </ListSection>
+      </List>
+    );
+    const section = screen.getByRole("list", { name: "Compte" });
+    expect(section).toHaveAttribute("data-dense", "true");
+    expect(section).toHaveAttribute("data-dividers", "true");
+    expect(section).toHaveAttribute("data-gap", "100");
+    expect(section).not.toHaveAttribute("data-bordered");
+  });
+
+  it("should make the title sticky when isSticky", () => {
+    render(
+      <List aria-label="Réglages">
+        <ListSection title="Compte" isSticky>
+          <ListItem>Profil</ListItem>
+        </ListSection>
+      </List>
+    );
+    expect(screen.getByText("Compte")).toHaveAttribute("data-sticky", "true");
   });
 });

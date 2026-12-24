@@ -43,27 +43,28 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ligne qui montre où l’élément sera déposé pendant un glisser-déposer : liste, colonnes, cartes. Pas pour séparer du contenu au repos : utiliser Divider.",
+          "DropIndicator montre où l’élément sera déposé pendant un glisser-déposer. Il n’apparaît que pendant le geste.\n\nPour séparer deux groupes de contenu au repos, utiliser Divider.",
       },
       page: () => (
         <DocsTabsPage
           guidelines={
             <GuidelinesFlat
               when={[
-                "Signaler la position d'insertion pendant un glisser-déposer (réordonnancement de liste/colonnes).",
-                "orientation/side selon le sens du drop.",
+                "Montrer la position d’insertion pendant un glisser-déposer : lignes d’une liste ou d’une Table, colonnes, cartes.",
+                "orientation suit le sens de la liste : horizontal entre deux lignes, vertical entre deux colonnes.",
+                "appearance angle quand des pastilles gêneraient la lecture, side pour un trait collé à un bord.",
               ]}
               avoid={[
-                "Un séparateur statique → Divider.",
-                "Un état de survol simple → un style hover.",
+                "Séparer deux groupes de contenu au repos : utiliser Divider.",
+                "Signaler un survol ou une sélection : c’est l’état de l’élément, pas un DropIndicator.",
               ]}
               best={[
-                "Afficher uniquement pendant le drag, à la cible d'insertion réelle ; orientation cohérente avec la liste.",
-                "Rester discret mais visible ; gérer l'accessibilité du DnD au niveau de la liste.",
+                "Ne l’afficher que pendant le geste, à l’endroit exact où l’élément sera inséré.",
+                "Un seul DropIndicator à la fois, sur toute la largeur (ou hauteur) de la cible.",
               ]}
               accessibility={[
-                "Le drag & drop doit avoir une alternative clavier gérée par la liste.",
-                "L'indicateur signale la cible ; annoncer le déplacement aux lecteurs d'écran.",
+                "Le glisser-déposer a une alternative au clavier, portée par la liste (déplacer vers le haut ou le bas).",
+                "Le trait est masqué aux lecteurs d’écran. La liste annonce elle-même le déplacement, comme « Élément déplacé en position 3 ».",
               ]}
             />
           }
@@ -71,7 +72,7 @@ const meta = {
       ),
     },
     layout: "centered",
-    design: { type: "figma", url: figmaUrl("6284:794") },
+    design: { type: "figma", url: figmaUrl("6290:1351") },
   },
 } satisfies Meta<typeof DropIndicator>;
 
@@ -94,6 +95,7 @@ export const Default: Story = {
 /** Indicateur avec triangles rentrants. */
 export const Angle: Story = {
   args: { appearance: "angle" },
+  parameters: { design: { type: "figma", url: figmaUrl("23055:924") } },
   render: (args) => (
     <div style={{ width: 120 }}>
       <DropIndicator {...args} />
@@ -105,6 +107,7 @@ export const Angle: Story = {
 export const AngleStart: Story = {
   name: "Angle — start only",
   args: { appearance: "angle", side: "start" },
+  parameters: { design: { type: "figma", url: figmaUrl("23055:928") } },
   render: (args) => (
     <div style={{ width: 120 }}>
       <DropIndicator {...args} />
@@ -116,6 +119,7 @@ export const AngleStart: Story = {
 export const RoundEnd: Story = {
   name: "Round — end only",
   args: { side: "end" },
+  parameters: { design: { type: "figma", url: figmaUrl("23055:921") } },
   render: (args) => (
     <div style={{ width: 120 }}>
       <DropIndicator {...args} />
@@ -126,6 +130,7 @@ export const RoundEnd: Story = {
 /** Indicateur vertical. */
 export const Vertical: Story = {
   args: { orientation: "vertical" },
+  parameters: { design: { type: "figma", url: figmaUrl("23055:934") } },
   render: (args) => (
     <div style={{ height: 120 }}>
       <DropIndicator {...args} />
@@ -137,6 +142,7 @@ export const Vertical: Story = {
 export const VerticalAngle: Story = {
   name: "Vertical angle",
   args: { orientation: "vertical", appearance: "angle" },
+  parameters: { design: { type: "figma", url: figmaUrl("23055:944") } },
   render: (args) => (
     <div style={{ height: 120 }}>
       <DropIndicator {...args} />

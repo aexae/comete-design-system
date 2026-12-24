@@ -37,6 +37,7 @@ export * from "./Illustration";
 export * from "./InformativeState";
 export * from "./InputContainer";
 export * from "./List";
+export * from "./ListView";
 export * from "./Logo";
 export * from "./Menu";
 export * from "./ModalDialog";

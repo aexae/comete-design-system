@@ -45,6 +45,38 @@
     Playwright (`en-US`). Poser `locale="fr-FR"` rendrait l'affichage et les tests constants. La story `ScrollableBody` du Drawer ouvre un Drawer modal permanent qui rend les
     onglets de la page de doc inertes. Les stories SideNav utilisent `Logo entity="cafe"`, déprécié.
 
+## Icônes : audit du fichier Comète Icons et de ❖ Icon (2026-12-19)
+
+Rapport complet dans la conversation du 2026-12-19. Points à traiter :
+
+- [ ] **Variante d’icône inaccessible depuis ❖ Icon** : l’instance imbriquée n’est pas exposée
+      (`isExposedInstance` faux). Après un swap, `variant` et `spacing` ne se règlent qu’en entrant
+      dans le calque. L’exposer.
+- [ ] **❖ Icon small (16 px) pose `spacing=default`** mis à l’échelle, soit un glyphe d’environ
+      13 px. Le dessin 16 px (`spacing=none`) n’est utilisé nulle part sur la page. Même écart dans le
+      code : `size={16}` garde `spacing="default"` par défaut.
+- [ ] **Taille par défaut** : 16 px dans Figma, 24 px dans le code.
+- [ ] **Couleur absente de ❖ Icon** : le code a `color` (≈15 valeurs), Figma passe par une
+      surcharge du remplissage du calque `Vector`, perdue sur les icônes à plusieurs calques.
+- [ ] **Dessins 16 px non calés sur la grille** : `spacing=none` est le 24 px réduit (traits de
+      1,556 px pour Add), pas un dessin pixel-perfect. 567 calques à des positions fractionnaires.
+- [ ] **Variantes en double** : sur 421 icônes exportées, 160 ont `filled` identique à `outlined`,
+      105 ont les trois variantes de même forme, 129 `duotone` n’ont qu’une couleur.
+- [ ] **Couleur duotone figée par icône** (ex. Add en `--icon-success`) : la prop `color` ne
+      change que la couleur principale. Envisager une seconde couleur pilotable ou une opacité.
+- [ ] **Pipeline couleur par valeur hex** (`DUOTONE_COLOR_TO_TOKEN`) : les variables Figma sont
+      perdues à l’export SVG puis retrouvées par la couleur. Fragile si une valeur change ou si deux
+      tokens partagent un hex. Lire les variables liées par l’API à la place.
+- [ ] **Tags** : 644 tags distincts pour 450 icônes, la plupart utilisés une fois. `&amp;` encodé
+      dans « Visibility &amp; access » (17 icônes).
+- [ ] **Géométrie** : 70 vecteurs pivotés dans 13 icônes (ChevronRight, KeyboardArrow*…), 5 variantes
+      qui débordent de leur cadre (InvoiceStatusCheck, BillPackages, KeyboardDoubleArrowLeft 16 px).
+- [ ] **Poids du code** : `iconRegistry` importe les ≈450 icônes et chaque module embarque ses six
+      dessins. `<Icon icon="…">` charge toute la bibliothèque (dist 2,2 Mo). À traiter avant une
+      consommation réelle (import par icône ou chargement par nom).
+- [ ] **Page ❖ Icon** : description au format d’avant le 13/12, sans mots-clés, frame Guidance vide,
+      pas de tailles liées à des variables.
+
 ## Card : audit du 2026-12-18, suites (alpha.286, tokens 0.100.0)
 
 Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et DECISIONS). Restes :
@@ -77,14 +109,28 @@ Incohérences et faiblesses de l'audit traitées en alpha.286 (voir CHANGELOG et
       fond de la carte, pas sur une page blanche. La case du coin porte l'état.
 - [ ] **Largeurs du squelette par défaut** (55 % et 80 %) : proportions écrites dans le composant,
       sans token possible.
+- [ ] **Carte en chargement sans largeur propre** (signalé par Axel le 2026-12-19, story Loading
+      réduite à une bande) : le squelette par défaut se dimensionne en pourcentage, donc une carte
+      `isLoading` posée dans un conteneur qui épouse son contenu (flex, inline, centré) se réduit à
+      ses marges. La story fixe maintenant une largeur. Le composant reste fragile : lui donner une
+      largeur minimale demande un token (`card.skeleton.size.min-width` par exemple), à valider.
 - [ ] **`ButtonColor` en kebab-case** (`accent-purple`…) : déprécié, encore accepté. À retirer une
       fois les applications migrées. Les classes CSS de Button gardent l'écriture kebab.
 - [ ] **Navigateurs** : rendu vérifié dans Chromium (captures claires et sombres, tests de stories).
       WebKit et Firefox non vérifiés à l'écran pour l'action superposée et `:is()` sur le contenu.
 - [ ] **Limitations face au marché** (anatomie, `padding`, densité, `isSelected` seul, carte
       déplaçable et cliquable, props restantes, `ref`, `as`, tailles) : non traitées, prochaine étape.
-- [ ] **Figma `❖ Card`** : reporter la surface de `outlined`, le contour de `subtle` et de `raised`,
-      les fonds survolés de `bold`, l'indicateur de sélection et les nouvelles variables.
+- [ ] **Figma `❖ Card`, restes après le report du 2026-12-19** (surface de `outlined`, contour de
+      `subtle`, contour de sélection sur `bold`, 17 variables créées, 145 variables `card` conformes
+      au JSON) :
+  - l'indicateur de sélection n'existe que sur l'état `selected` (case cochée). Pas de variante
+    « sélectionnable non cochée » ni de bouton radio pour le choix unique.
+  - les variables `card/elevation/outlined/hovered` et `pressed` sont dépréciées par leur
+    description, sans préfixe `DEPRECATED-` dans leur nom. Plus aucune variante ne les lie.
+  - en-tête de la page et frame Guidance non relus après le changement de description.
+- [ ] **Indicateur de sélection sur une carte `bold` bleue** (`comete`, `brand`, `information`) :
+      la case cochée, bleue, se détache peu du fond, en code comme dans Figma. Le contour de
+      sélection reste le signal principal sur ces cartes. À revoir avec la refonte de Radio.
 
 ## ❖ Card : stickers refaits dans Figma (2026-12-18)
 
@@ -125,20 +171,21 @@ les trois cartes génériques de la frame `Stickers` (`5467:21237`). Restes :
     `icon/default`, typographie `font-size/heading/xs`…). À auditer bibliothèque par bibliothèque.
 - **Figma, variables d’autres bibliothèques (2026-12-19)** :
   - Les variables d’anciennes bibliothèques Comète et les variables supprimées encore liées sont
-    remplacées par 29 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune
-    disparaît quand le composant qui l’utilise reçoit ses tokens. La plus utilisée est
-    `DEPRECATED-typography/font-family-poppins` (cellules `_Cell / Master` des pages ❖), qui garde
-    Poppins au lieu de Noto Sans.
-  - `DEPRECATED-brand/surface-1` à `-5` portent une valeur brute (bleu Comète en alpha), sans
-    équivalent dans les tokens : à supprimer avec la page « Composants à migrer » et ◆ Variables.
+    remplacées par 23 variables `DEPRECATED-*` de la collection `DEPRECATED-components`. Chacune
+    disparaît quand le composant qui l’utilise reçoit ses tokens.
+  - Police : tous les textes du fichier sont passés de Poppins à Noto Sans le 2026-12-19, liés à
+    `font-family/primary`. Noto Sans est plus large : vérifier les textes qui passent à la ligne ou
+    débordent, surtout dans ◆ Variables et les cellules `_Cell / Master`.
   - Le fichier Comète Icons lie encore des icônes à d’anciennes variables : `Foreground/foreground-*`
     (Fax, AlternateEmail, ZoomOutMap, Edit, Error, Warning…), `color/Icon/default` (Email,
     SimulationAdd…), `theme/icon/accent` (Component, Code, Figma…), `theme/border/critical`
     (❖ _Icon, _IconSet). Elles se voient dans le DS sur ❖ Icon et ❖ Card. À relier dans le fichier
     des icônes, en vérifiant l’export SVG (couleurs duotone lues par `optimize-svg.ts`).
-  - Le fichier Comète Icons lie aussi des textes à `family/FontFamilyPrimary` (Poppins, 454 textes
-    de la grille d’icônes), à `Spacing/space/*` d’Atlassian (marges des cadres) et à des variables
-    `DEPRECATED-*` du DS non publiées (couverture, illustrations, page People).
+  - Le fichier Comète Icons lie encore les marges de ses cadres à `Spacing/space/*` d’Atlassian, et
+    garde des variables `DEPRECATED-*` du DS non publiées (couverture, illustrations, page People).
+    Ses textes sont passés sur les styles du DS en Noto Sans le 2026-12-19, sauf 18 textes
+    d’instances DS de la couverture (❖ Badge, BottomNav/Item), qui suivront la mise à jour de la
+    bibliothèque.
   - Une liaison à une bibliothèque externe n’apparaît pas dans les tests du dépôt : aucune garde
     n’empêche une nouvelle liaison. Un contrôle périodique (script `use_figma` d’inventaire des
     variables importées) serait à prévoir.
@@ -435,6 +482,18 @@ Reste ouvert :
 
 - [x] Usages dans le front Link (`comete_webapp`, vérifié le 2026-12-07). `❖ ButtonSquare` correspond à `MActionButton` (`src/components/@material-extend/MActionBar/`, icône, libellé, pastille, coins en squircle), utilisé dans la fiche agent (`ResourceSheetActions`), `CompanyActions` et `ConnectionsToolbar`. `❖ Feedback` (une ModalDialog dans Figma) n’a aucun équivalent dans le front Link : il existe en double dans Comète SQL (Omnis), sans réutilisation (Axel, 2026-12-07).
 - [ ] Le `FIGMA_TOKEN` renouvelé n’a pas la portée `library_analytics:read` : l’usage des composants dans les autres fichiers Figma ne se lit pas par l’API (plan Enterprise).
+- [ ] **IconTile (2026-12-19, alpha.294)** : publier la bibliothèque Figma, puis poser ✅ et
+      « Ready for dev » sur ❖ IconTile (les trois conditions sont remplies). La frame Parts, masquée et
+      vide, a été supprimée. Les apparences `accent-*` et `critical` restent entre 3,5 et 4,4:1 en
+      clair, au-dessus du 3:1 exigé pour une icône.
+- [ ] **Anneau de focus sur fond de couleur fixe (2026-12-24)** : l’anneau du Button
+      (`--button-color-focus-border`) n’atteint pas 3:1 sur les fonds du Banner (1,1 à 2,6:1 selon
+      le fond et le thème). Jugé non critique par Axel le 2026-12-24, laissé en l’état. Piste si
+      besoin : `button.color.focus.border-on-dark-surface` et `-on-light-surface`, fixes.
+- [ ] **Button `onDarkSurface` / `onLightSurface` hors `link`** : étendre à `subtle` et
+      `outlined` quand un besoin apparaît (Card bold, image), tokens à concevoir.
+- [ ] **Banner, Figma** : publier la bibliothèque après la variante `color` du `❖ Button`
+      (`onDarkSurface`, `onLightSurface`) et la Guidance corrigée (rôle `alert` ou `status`).
 - [ ] `❖ ButtonSquare` déprécié : prévoir le remplacement de `MActionButton` (Button, IconTile) dans Link lors de la refonte.
 - [x] Bibliothèque Figma publiée avec les descriptions (Axel, 2026-12-07).
 
@@ -726,7 +785,7 @@ Constats d'origine :
 - **Fond de l'item, `surface` ou `background`** : `--quick-actions-menu-item-color-background-default` pointe vers `surface.default`, et les états survolé et pressé vers `background.neutral.subtlest.*`. On attend l'arbitrage d'Axel sur la doctrine (une surface n'est pas cliquable). Le point est aussi signalé dans la table de renommage des tokens.
 
 - **Épaisseur des anneaux de focus en dur** : `FocusRing` (`2px` dans `box-shadow`) et `Button` (`outline: 2px`) n'ont pas de token d'épaisseur. Créer un `border-width.focus` (accord d'Axel requis) et le lier aussi dans Figma, où les variantes `focused` sont sur `size025`.
-- **Figma, pastille de `<QuickActionsItem>`** : cadre local `tile` lié aux fonds `*/subtlest`, pas une instance d'`IconTile` comme dans le code. Instancier le composant quand il sera publié dans Figma (la page `❖ IconTile` est marquée « storybook »).
+- **Figma, pastille de `<QuickActionsItem>`** : cadre local `tile` lié aux fonds `*/subtlest`, pas une instance d'`IconTile` comme dans le code. Instancier `❖ IconTile` (`medium`, `circle`), refait le 2026-12-19, une fois la bibliothèque publiée.
 - ~~**Badge**~~ : FAIT le 2026-12-05 (`❖ Badge` sur `badge/*`). Le `<Badge>` de la BottomNav (Figma) restait sur `-DEPRECATED-badge/*` (padding, rayon, largeur minimale). Le Badge n'a pas encore de tokens de composant.
 - **Texte sur `bold` sombre** (tokens 0.45.0) : sous AA pour plusieurs familles, Button contained compris. Arbitrage d'Axel en attente côté tokens. Le DS embarque ces valeurs depuis alpha.203.
 - **Card bold comete et brand en sombre** : passées en texte inversé (encre 950 sur palier 200). Rendu à vérifier dans Storybook en thème sombre.

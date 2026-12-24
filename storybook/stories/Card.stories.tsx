@@ -433,6 +433,23 @@ export const DragLeft: Story = {
  */
 export const Loading: Story = {
   args: { isLoading: true },
+  // REASON: le squelette par défaut se dimensionne en pourcentage de la carte. Sans largeur
+  // donnée par le contexte (grille, colonne), la carte se réduit à ses marges.
+  decorators: [
+    (StoryFn) => (
+      <div style={{ width: 280 }}>
+        <StoryFn />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const status = within(canvasElement).getByRole("status");
+    const bars = Array.from(status.children) as HTMLElement[];
+    await expect(bars).toHaveLength(3);
+    for (const bar of bars) {
+      await expect(bar.getBoundingClientRect().width).toBeGreaterThan(40);
+    }
+  },
 };
 
 /**

@@ -9,7 +9,7 @@ import {
   contrastRatio,
   generateBrandTheme,
 } from "./generateBrandTheme";
-import { readDeprecatedTokens, readTokenValues } from "../../tokens/cssTokens.testUtils";
+import { readTokens, readTokenValues } from "../../tokens/cssTokens.testUtils";
 
 const HEX = /^#[0-9a-f]{6}$/;
 const lightnessOf = (hex: string): number => rgbToOklch(hexToRgb(hex)).l;
@@ -39,10 +39,12 @@ describe("generateBrandTheme", () => {
     // Miroir de la famille brand publiée par comete-design-tokens : un token brand
     // oublié resterait bleu Comète sous BrandProvider, un token déprécié serait un
     // nouvel usage interdit.
-    const deprecated = readDeprecatedTokens();
-    const published = [...readTokenValues().keys()]
+    // Tokens de thème seulement : un token de composant comme --icon-tile-color-brand-icon
+    // aliase un token brand et suit donc seul.
+    const published = readTokens()
+      .filter((token) => token.tier === "theme" && token.deprecated === null)
+      .map((token) => token.css)
       .filter((name) => /^--(background|border|icon|text)-(.+-)?brand(-|$)/.test(name))
-      .filter((name) => !deprecated.has(name))
       .sort();
     const theme = generateBrandTheme("#1e3661");
     expect(published.length).toBeGreaterThan(0);

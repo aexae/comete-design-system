@@ -9,24 +9,42 @@
 .banner {
   display: flex;
   align-items: center;
-  gap: var(--banner-spacing-gap); /* 12px */
-  padding: var(--banner-spacing-padding); /* 12px */
+  gap: var(--banner-spacing-gap);
+  padding: var(--banner-spacing-padding);
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Zone contenu — hérite de la couleur du banner parent */
+/* Zone contenu : le message, puis l'action à droite. Au moins la hauteur d'un bouton, pour
+   qu'un Banner garde la même hauteur avec ou sans action. */
 
 .content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space100);
+  flex: 1;
+  min-width: 0; /* empêche le débordement en flex */
+  min-height: var(--control-height-default);
+}
+
+/* Message, hérite de la couleur du banner parent. Le décalage vertical aligne la première
+   ligne sur le libellé du bouton. */
+
+.message {
   display: flex;
   flex-flow: row wrap;
   align-items: center;
   flex: 1;
-  min-width: 0; /* empêche le débordement en flex */
+  min-width: 0;
+  padding-block: var(--space075);
   font-family: var(--font-family-primary);
-  font-size: var(--font-size-ui-xs); /* 14px */
-  font-weight: var(--font-weight-medium); /* 500 */
-  line-height: var(--line-height-ui-xs); /* 20px */
+  font-size: var(--font-size-ui-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-ui-xs);
+}
+
+.action {
+  flex-shrink: 0;
 }
 
 /* Emplacement de l'icône contextuelle */
@@ -37,7 +55,7 @@
 }
 
 .iconSlot :global(svg) {
-  width: var(--banner-size-icon); /* 24px */
+  width: var(--banner-size-icon);
   height: var(--banner-size-icon);
 }
 

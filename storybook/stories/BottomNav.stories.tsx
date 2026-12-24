@@ -25,6 +25,7 @@ import { GuidelinesFlat } from "./_guidelines";
 import css from "./BottomNav.stories.module.css";
 import { QuickActionsMenuDemo } from "./_quickActionsMenuDemo";
 import { ComponentStage } from "./_stage";
+import { NAV_SPACES, mobileEntries, plusSections, type NavSpace } from "./_navSpaces";
 
 const FIGMA_FILE = "https://www.figma.com/design/YO9cW75K8aLcM5BbojZAqB/Com%C3%A8te-Design-System";
 const figmaUrl = (nodeId: string) => `${FIGMA_FILE}?node-id=${nodeId.replace(":", "-")}`;
@@ -279,6 +280,126 @@ export const FiveItems: NavStory = {
       <InteractiveBottomNav items={AGENT_ITEMS} active={args.active} />
     </NavStage>
   ),
+};
+
+interface SpaceArgs {
+  espace: NavSpace;
+  mce: boolean;
+  administration: boolean;
+}
+
+const SPACE_ARG_TYPES = {
+  espace: { name: "Espace", control: "radio", options: NAV_SPACES },
+  mce: { name: "Accès MCE", control: "boolean" },
+  administration: { name: "Accès Administration", control: "boolean" },
+} as const;
+
+/**
+ * **Espaces de Link** — la barre réelle de chaque espace (manager, agent, client,
+ * partenaire). Le manager ajoute les entrées MCE et Admin, l'agent et le client une
+ * entrée « Plus », destination qui mène à la page « Plus » (voir la story suivante),
+ * chacune seulement si l'utilisateur y a accès. Mêmes barres que les contenus
+ * `BottomNav / Menu / …` de Figma. Avec tous les accès, le manager, l'agent et le client
+ * dépassent les 5 entrées recommandées : écart de l'application, consigné.
+ */
+export const Spaces: StoryObj<SpaceArgs> = {
+  name: "Espaces",
+  parameters: { ...STAGE_PARAMETERS, controls: { include: ["espace", "mce", "administration"] } },
+  args: { espace: "manager", mce: true, administration: true },
+  argTypes: SPACE_ARG_TYPES,
+  render: ({ espace, mce, administration }) => {
+    const items = mobileEntries(espace, { mce, admin: administration });
+    return (
+      <NavStage>
+        <InteractiveBottomNav key={espace} items={items} active={items[0]?.label ?? ""} />
+      </NavStage>
+    );
+  },
+};
+
+/** Page « Plus » d'un espace : barre de page avec retour, entrées par section, « Plus » sélectionné. */
+function SpacePlusPage({ espace, mce, administration }: SpaceArgs): ReactNode {
+  const access = { mce, admin: administration };
+  return (
+    <PhoneScreen>
+      <div className={css["pageFill"]}>
+        <Page globalActions={null}>
+          <Page.Bar
+            size="compact"
+            title="Plus"
+            leading={<Button appearance="subtle" iconBefore="ChevronLeft" aria-label="Retour" />}
+          />
+          <Page.Body>
+            <List aria-label="Plus">
+              {plusSections(espace, access).flatMap((section) => [
+                <ListHead key={`head-${section.title}`}>{section.title}</ListHead>,
+                ...section.entries.map((entry) => (
+                  <ListItemButton key={`${section.title}-${entry.label}`}>
+                    <ListItemIcon>
+                      <Icon icon={entry.icon} size={24} color="subtle" />
+                    </ListItemIcon>
+                    <ListItemText primary={entry.label} />
+                    <ListItemTrailing>
+                      <Icon icon="ChevronRight" size={24} color="subtlest" />
+                    </ListItemTrailing>
+                  </ListItemButton>
+                )),
+              ])}
+            </List>
+          </Page.Body>
+        </Page>
+      </div>
+      <BottomNav>
+        {mobileEntries(espace, access).map((item) => (
+          <BottomNavItem
+            key={item.label}
+            label={item.label}
+            icon={item.icon}
+            isSelected={item.label === "Plus"}
+          />
+        ))}
+      </BottomNav>
+    </PhoneScreen>
+  );
+}
+
+/**
+ * **Espaces, page « Plus »** — agent et client : « Plus » est une destination. Il mène à
+ * une page qui liste les entrées MCE et Administration, et reste sélectionné dans la barre.
+ * `QuickActionsMenu` est réservé au bouton d'action central (FAB).
+ */
+export const SpacesPlusPage: StoryObj<SpaceArgs> = {
+  name: "Espaces, page Plus",
+  parameters: { layout: "centered", noFrame: true },
+  args: { espace: "agent", mce: true, administration: true },
+  argTypes: {
+    ...SPACE_ARG_TYPES,
+    espace: { ...SPACE_ARG_TYPES.espace, options: ["agent", "client"] },
+  },
+  render: (args) => <SpacePlusPage {...args} />,
+};
+
+// Test : jouée par Vitest seulement, absente du menu et de la doc.
+export const SpacesPlusPageTest: StoryObj<SpaceArgs> = {
+  ...SpacesPlusPage,
+  name: "Espaces, page Plus (test)",
+  tags: ["!dev", "!autodocs"],
+  args: { espace: "client", mce: true, administration: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const plus = within(canvas.getByRole("navigation")).getByRole("button", { name: "Plus" });
+    await expect(plus).toHaveAttribute("aria-current");
+    await expect(plus).not.toHaveAttribute("aria-expanded");
+    const list = within(canvas.getByRole("list", { name: "Plus" }));
+    const names = list.getAllByRole("button").map((b) => b.textContent);
+    await expect(names).toEqual([
+      "Évènements",
+      "Main courante",
+      "Formulaires",
+      "Utilisateurs",
+      "Droits d’accès",
+    ]);
+  },
 };
 
 const LONG_LABEL_ITEMS: NavItemDef[] = [

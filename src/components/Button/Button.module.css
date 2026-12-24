@@ -733,6 +733,28 @@
   color: var(--button-color-link-inverted-text-pressed);
 }
 
+/* on-dark-surface / on-light-surface : fond de couleur fixe (Banner, Card bold, image), la
+   couleur ne suit pas le thème. */
+.link.on-dark-surface {
+  color: var(--button-color-link-on-dark-surface-text-default);
+}
+.link.on-dark-surface:not([data-disabled])[data-hovered] {
+  color: var(--button-color-link-on-dark-surface-text-hovered);
+}
+.link.on-dark-surface:not([data-disabled])[data-pressed] {
+  color: var(--button-color-link-on-dark-surface-text-pressed);
+}
+
+.link.on-light-surface {
+  color: var(--button-color-link-on-light-surface-text-default);
+}
+.link.on-light-surface:not([data-disabled])[data-hovered] {
+  color: var(--button-color-link-on-light-surface-text-hovered);
+}
+.link.on-light-surface:not([data-disabled])[data-pressed] {
+  color: var(--button-color-link-on-light-surface-text-pressed);
+}
+
 .link.comete {
   color: var(--button-color-link-comete-text-default);
 }

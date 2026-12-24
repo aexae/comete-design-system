@@ -43,6 +43,103 @@ entre versions alpha.
   avec le reste du Storybook. L'onglet devient un critère du statut « Ready for dev »
   (`docs/figma-mcp-rules.md`).
 
+### Ajouté (alpha.296)
+
+- **Button, couleurs `onDarkSurface` et `onLightSurface`** (tokens 0.106.0, peer `>=0.106.0`) :
+  bouton `link` posé sur un fond de couleur fixe (Banner, Card bold, image). Clair sur fond foncé,
+  foncé sur fond clair, dans les deux thèmes, contrairement à `inverted` qui suit le thème.
+  Réservées à `link` : une autre apparence retombe sur `inverted` ou `default`.
+- **Banner, prop `action`** (`{ label, onPress }`) : une action en bouton `link` à droite du
+  message, dans la couleur fixe qui convient à l’apparence (Figma « Text with action »).
+
+### Modifié (alpha.296)
+
+- **Banner, mise en page** (Figma du 2026-12-23) : l’icône est à 8 px du message au lieu de 12
+  (`--banner-spacing-gap`), et la zone de contenu fait au moins la hauteur d’un bouton. Un Banner
+  d’une ligne passe de 44 à 56 px de haut, avec ou sans action.
+- **Banner, description** au format du 2026-12-13 (`@keywords`), retiré de `LEGACY`.
+- **IconTile, icône avec sa marge** (Figma du 2026-12-23) : l’icône reprend `spacing` par défaut.
+  Le dessin rapetisse dans sa boîte de 16, 20, 24 ou 28 px.
+
+### Modifié (alpha.295)
+
+- **List et ListView** : lisent la famille de tokens `--list-*` (tokens 0.105.0, peer `>=0.105.0`)
+  au lieu des sémantiques et des primitives `--space*`, `--size*`. Le retrait des séparateurs sous un
+  avatar lit les tailles `--avatar-size-*-container`. Rendu inchangé.
+- **ListView, story** : lien Figma vers le nouveau ❖ ListView.
+
+### Modifié (alpha.294)
+
+- **IconTile, tokens** (Figma du 2026-12-19, page ❖ IconTile) : lit sa famille `--icon-tile-*`
+  (tokens 0.104.0, peer `>=0.104.0`) pour le fond, la couleur et la taille de l’icône, le côté et
+  l’arrondi de la tuile.
+- **IconTile, taille par défaut** : `small` (32 px) au lieu de `medium` (40 px), comme dans Figma.
+  Une tuile posée sans `size` rapetisse : préciser `size="medium"` pour garder l’ancien rendu.
+- **IconTile, icône** : 16, 20, 24 et 28 px selon la taille. La tuile `large` passe de 24 à 28 px.
+- **IconTile, couleurs d’icône corrigées** : `comete` prend `icon.comete.primary` (elle prenait
+  `brand`, qui change sous BrandProvider), `warning` prend `icon.warning` (elle prenait un gris
+  foncé fixe, presque invisible sur la tuile sombre en thème sombre).
+- **IconTile, docs** : description au format du 2026-12-13 (`@keywords`), guidelines reprises de
+  la Guidance Figma, apparence `comete` ajoutée aux stories.
+
+### Ajouté (alpha.293)
+
+- **ListView** : liste interactive sur la `GridList` de React Aria. Sélection simple ou multiple
+  (une case à cocher par ligne), un seul arrêt de tabulation, flèches pour passer d’une ligne à
+  l’autre, `onAction` ou `href` par ligne. Les lignes reprennent les sous-composants de List
+  (`ListItemAvatar`, `ListItemText`, `ListItemTrailing`), ses styles et ses états (chargement
+  annoncé une fois, vide). `List` reste la liste à lire ou de navigation.
+
+### Ajouté (alpha.292)
+
+- **List, liens** : `ListItemButton href` rend un lien (`<a>`, `Link` de React Aria) au lieu d’un
+  bouton, avec `target` et `rel`. Une ligne de navigation s’ouvre au clic du milieu ou dans un
+  nouvel onglet, et s’annonce « lien ». Courante, elle porte `aria-current="page"`.
+- **List, `ListSection`** : section titrée dont le titre nomme la sous-liste (`<ul aria-labelledby>`).
+  Un lecteur d’écran annonce « Compte, liste, 2 éléments ». Reprend la densité, les séparateurs et
+  l’espacement de la liste. `ListHead` reste disponible, purement visuel.
+
+### Corrigé (alpha.292)
+
+- **List, chargement** : une seule annonce « Chargement… » au lieu de trois par ligne squelette.
+  La liste porte `aria-busy` et les lignes squelettes sont masquées aux lecteurs d’écran.
+- **List, valeurs en dur** : bordure de `isBordered` en `--border-width-default`, tailles des
+  squelettes en tokens.
+- **List, description** : au format du 2026-12-13 (`@keywords` compris).
+
+### Modifié (alpha.291)
+
+- **DropIndicator** : masqué aux technologies d’assistance (`aria-hidden="true"`) au lieu de
+  `role="separator"`, qui l’annonçait comme une séparation fixe. L’orientation passe de
+  `aria-orientation` à `data-orientation`. L’annonce du déplacement reste à la charge de la liste.
+
+### Modifié (alpha.290)
+
+- **DropIndicator** : lit sa famille de tokens `--drop-indicator-*` (tokens 0.103.0, peer
+  `>=0.103.0`) au lieu de `--border-selected-default` et des primitives `--size*`. Rendu inchangé.
+  Description au format du 2026-12-13 et guidelines réécrites. Le ❖ Figma prend les mêmes
+  propriétés que le code (`orientation`, `appearance`, `side`).
+
+### Documentation (alpha.289)
+
+- **BottomNav, stories « Espaces »** : l’entrée « Plus » de l’agent et du client redevient une
+  destination qui mène à la page « Plus » (story « Espaces, page Plus »). `QuickActionsMenu` reste
+  réservé au bouton d’action central (FAB), comme le dit sa documentation. Corrige alpha.288.
+
+### Modifié (alpha.288)
+
+- **SideNav, rail** : la gouttière du rail passe à 4 px (`--side-nav-spacing-rail-gutter`) et la
+  marge basse de l’en-tête du rail à 24 px (`--side-nav-spacing-rail-header-padding-bottom`).
+  L’en-tête garde la même hauteur dans les deux modes : le premier item ne bouge plus quand la
+  navigation se réduit ou se déploie. Tokens 0.102.0, peer `>=0.102.0`.
+
+### Documentation (alpha.288)
+
+- **SideNav et BottomNav, stories « Espaces »** : les menus réels des espaces de Link (manager,
+  agent, client, partenaire), avec les sections MCE et Administration selon les accès, repris des
+  contenus Figma `SideNav / Menu / …` et `BottomNav / Menu / …`. Dans la BottomNav, l’entrée
+  « Plus » de l’agent et du client ouvre `QuickActionsMenu` avec les entrées qu’elle regroupe.
+
 ### Modifié (alpha.287)
 
 - **Divider, apparence `subtle`** : le trait est plus marqué (`--divider-color-subtle` aliase

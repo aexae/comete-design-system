@@ -1,5 +1,7 @@
 // Banner — barre de notification pleine largeur
 import type { ReactElement, ReactNode } from "react";
+import { Button } from "../Button/index.js";
+import type { ButtonColor } from "../Button/index.js";
 import { Icon } from "../Icon/index.js";
 import type { IconName } from "../Icon/index.js";
 import styles from "./Banner.module.css";
@@ -32,11 +34,33 @@ const ROLES: Record<BannerAppearance, "alert" | "status"> = {
   announcement: "status",
 };
 
+// Couleur de l'action : fixe comme le fond. Foncée sur le jaune de warning, claire ailleurs.
+const ACTION_COLORS: Record<BannerAppearance, ButtonColor> = {
+  warning: "onLightSurface",
+  critical: "onDarkSurface",
+  success: "onDarkSurface",
+  information: "onDarkSurface",
+  announcement: "onDarkSurface",
+};
+
+/** Action unique du Banner, rendue en bouton `link` à droite du message. */
+export interface BannerAction {
+  /** Libellé du bouton, un verbe court comme « En savoir plus » ou « Réessayer ». */
+  label: string;
+  /** Appelée à l’activation du bouton. */
+  onPress: () => void;
+}
+
 export interface BannerProps {
   /** Sévérité du message — détermine le fond coloré et la couleur de l'icône. */
   appearance: BannerAppearance;
   /** Contenu affiché dans la zone message (texte, liens, boutons…). */
   children: ReactNode;
+  /**
+   * Action unique, rendue en bouton `link` à droite du message. Le Banner choisit sa couleur
+   * selon l’apparence, lisible dans les deux thèmes.
+   */
+  action?: BannerAction;
   /** Classe CSS additionnelle. */
   className?: string;
   /** Styles inline additionnels. */
@@ -49,14 +73,18 @@ export interface BannerProps {
 /**
  * Banner — Comète Design System
  *
- * Message pleine largeur en haut de l’écran, qui concerne toute l’application : maintenance,
- * quota, alerte système. Pas pour une section précise (SectionMessage) ni un retour après action
- * (Snackbar).
+ * Banner signale un état qui concerne toute l’application, comme une maintenance ou une perte de
+ * connexion.
+ *
+ * Pour un message lié à une section, utiliser SectionMessage. Pour confirmer une action, utiliser
+ * Snackbar.
  *
  * ```tsx
  * <Banner appearance="warning">Connexion instable. Vos dernières modifications ne sont pas encore enregistrées.</Banner>
  * <Banner appearance="critical">Vous êtes hors connexion. Vos modifications ne sont pas enregistrées.</Banner>
- * <Banner appearance="announcement">Nouveau : export PDF des plannings.</Banner>
+ * <Banner appearance="announcement" action={{ label: "En savoir plus", onPress: openNews }}>
+ *   Nouveau : export PDF des plannings.
+ * </Banner>
  * <Banner appearance="success">De nouveau en ligne.</Banner>
  * <Banner appearance="information">Maintenance prévue dimanche de 2h à 4h. Le service restera accessible.</Banner>
  * ```
@@ -75,8 +103,17 @@ export interface BannerProps {
  *                     "information" (bleu). L'icône
  *                     est résolue automatiquement selon l'apparence.
  * @param children   - Contenu du message
+ * @param action     - Action unique, en bouton `link` à droite du message
+ *
+ * @keywords bannière, bandeau, banner, alerte, message système, maintenance, hors connexion, annonce, notification globale
  */
-export function Banner({ appearance, children, className, style }: BannerProps): ReactElement {
+export function Banner({
+  appearance,
+  children,
+  action,
+  className,
+  style,
+}: BannerProps): ReactElement {
   return (
     <div
       className={[styles.banner, styles[appearance], className].filter(Boolean).join(" ")}
@@ -100,7 +137,19 @@ export function Banner({ appearance, children, className, style }: BannerProps):
           }
         />
       </span>
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>
+        <div className={styles.message}>{children}</div>
+        {action && (
+          <Button
+            appearance="link"
+            color={ACTION_COLORS[appearance]}
+            onPress={action.onPress}
+            className={styles.action}
+          >
+            {action.label}
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

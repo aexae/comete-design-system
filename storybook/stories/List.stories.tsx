@@ -15,6 +15,7 @@ import {
   ListItemIcon,
   ListItemText,
   ListItemTrailing,
+  ListSection,
   SectionMessage,
   Stack,
   Tag,
@@ -100,7 +101,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Liste verticale d’éléments homogènes : entités, réglages, fichiers, navigation, avec une action par ligne si besoin. Pas pour comparer plusieurs colonnes de données : utiliser Table.",
+          "List aligne des éléments homogènes les uns sous les autres, comme des entités, des réglages ou des rubriques de navigation.\n\nPour comparer plusieurs colonnes de données, utiliser Table.",
       },
       page: () => (
         <DocsTabsPage
@@ -191,6 +192,9 @@ const meta = {
                 accessibility={[
                   "`List` porte un `aria-label` ; chaque item est une entité cohérente.",
                   "Action principale via ListItemButton ; ne pas imbriquer d'interactifs.",
+                  "Navigation : `href` sur ListItemButton, la ligne devient un lien. `isSelected` marque la rubrique courante (`aria-current`), ce n'est pas une sélection à cocher.",
+                  "Sections : `ListSection` plutôt que `ListHead`. Son titre nomme la sous-liste pour les lecteurs d'écran.",
+                  "Chargement : une seule annonce « Chargement… », les lignes squelettes sont masquées aux lecteurs d'écran.",
                 ]}
               />
               <LeadingTrailingDoc />
@@ -411,39 +415,91 @@ export const UnreadInteractions: Story = {
   },
 };
 
-/** Sections multiples séparées par des `ListHead`. */
+/**
+ * Sections titrées (`ListSection`) : chaque titre nomme sa sous-liste, qu'un lecteur d'écran
+ * annonce « Compte, liste, 2 éléments ».
+ */
 export const WithSections: Story = {
-  name: "With section heads",
+  name: "With sections",
   render: (args) => (
     <List {...args} aria-label="Paramètres">
-      <ListHead>Compte</ListHead>
-      <ListItemButton>
-        <ListItemIcon>
-          <Icon icon="Person" />
-        </ListItemIcon>
-        <ListItemText primary="Profil" secondary="Nom, email, photo" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemIcon>
-          <Icon icon="Lock" />
-        </ListItemIcon>
-        <ListItemText primary="Sécurité" secondary="Mot de passe, 2FA" />
-      </ListItemButton>
-      <ListHead>Notifications</ListHead>
-      <ListItemButton>
-        <ListItemIcon>
-          <Icon icon="Email" />
-        </ListItemIcon>
-        <ListItemText primary="Email" secondary="Daily digest activé" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemIcon>
-          <Icon icon="Notifications" />
-        </ListItemIcon>
-        <ListItemText primary="Push" secondary="Désactivé" />
-      </ListItemButton>
+      <ListSection title="Compte">
+        <ListItemButton>
+          <ListItemIcon>
+            <Icon icon="Person" />
+          </ListItemIcon>
+          <ListItemText primary="Profil" secondary="Nom, email, photo" />
+        </ListItemButton>
+        <ListItemButton>
+          <ListItemIcon>
+            <Icon icon="Lock" />
+          </ListItemIcon>
+          <ListItemText primary="Sécurité" secondary="Mot de passe, 2FA" />
+        </ListItemButton>
+      </ListSection>
+      <ListSection title="Notifications">
+        <ListItemButton>
+          <ListItemIcon>
+            <Icon icon="Email" />
+          </ListItemIcon>
+          <ListItemText primary="Email" secondary="Daily digest activé" />
+        </ListItemButton>
+        <ListItemButton>
+          <ListItemIcon>
+            <Icon icon="Notifications" />
+          </ListItemIcon>
+          <ListItemText primary="Push" secondary="Désactivé" />
+        </ListItemButton>
+      </ListSection>
     </List>
   ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const compte = canvas.getByRole("list", { name: "Compte" });
+    await expect(within(compte).getAllByRole("button")).toHaveLength(2);
+  },
+};
+
+/**
+ * Liste de navigation : avec `href`, chaque ligne est un lien. La rubrique courante porte
+ * `isSelected`, annoncée « page courante » (`aria-current="page"`).
+ */
+export const NavigationLinks: Story = {
+  name: "Navigation (liens)",
+  render: (args) => (
+    <List {...args} aria-label="Plus">
+      <ListSection title="MCE">
+        <ListItemButton href="#evenements" isSelected>
+          <ListItemIcon>
+            <Icon icon="Campaign" />
+          </ListItemIcon>
+          <ListItemText primary="Évènements" />
+        </ListItemButton>
+        <ListItemButton href="#main-courante">
+          <ListItemIcon>
+            <Icon icon="FormEdit" />
+          </ListItemIcon>
+          <ListItemText primary="Main courante" />
+        </ListItemButton>
+      </ListSection>
+      <ListSection title="Administration">
+        <ListItemButton href="#utilisateurs">
+          <ListItemIcon>
+            <Icon icon="Group" />
+          </ListItemIcon>
+          <ListItemText primary="Utilisateurs" />
+        </ListItemButton>
+      </ListSection>
+    </List>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole("link")).toHaveLength(3);
+    await expect(canvas.getByRole("link", { name: "Évènements" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+  },
 };
 
 /** Items avec éléments à droite (badge, tag, action). */

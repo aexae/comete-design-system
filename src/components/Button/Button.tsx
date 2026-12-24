@@ -26,7 +26,15 @@ type ButtonCanonicalColor =
   | "accentTeal"
   | "accentTurquoise"
   | "accentMagenta"
-  | "accentBlueGrey";
+  | "accentBlueGrey"
+  | "onDarkSurface"
+  | "onLightSurface";
+
+/** Couleurs fixes, pour un fond de couleur qui ne change pas avec le thème. Réservées à `link`. */
+const SURFACE_COLORS: Partial<Record<ButtonCanonicalColor, ButtonCanonicalColor>> = {
+  onDarkSurface: "inverted",
+  onLightSurface: "default",
+};
 
 /**
  * Ancienne écriture des accents, en kebab-case.
@@ -67,6 +75,11 @@ export interface ButtonProps extends Omit<AriaButtonProps, "className" | "style"
    *
    * `inverted` : bouton posé sur une surface inversée (`surface.inverted`), suit le thème
    * (clair sur encre en thème clair, encre sur blanc en thème sombre).
+   *
+   * `onDarkSurface` et `onLightSurface` : bouton `link` posé sur un fond de couleur fixe, qui ne
+   * change pas avec le thème (Banner, Card bold, image). Clair sur fond foncé, foncé sur fond
+   * clair, dans les deux thèmes. Réservées à `appearance="link"` : une autre apparence retombe
+   * sur `inverted` ou `default`.
    *
    * Les accents s'écrivent en camelCase (`accentPurple`), comme dans le reste du DS. L'écriture
    * en kebab-case (`accent-purple`) reste acceptée et dépréciée.
@@ -135,6 +148,9 @@ export interface ButtonProps extends Omit<AriaButtonProps, "className" | "style"
 function resolveIconColor(appearance: ButtonAppearance, color: ButtonCanonicalColor): IconColor {
   // inverted : surface inversée, icône inversée dans toutes les apparences.
   if (color === "inverted") return "inverted";
+  // Fond de couleur fixe : l'icône reste fixe, comme le texte.
+  if (color === "onDarkSurface") return "on-dark-surface";
+  if (color === "onLightSurface") return "on-light-surface";
 
   if (appearance === "contained") {
     if (color === "subtle" || color === "subtlest") return color;
@@ -167,6 +183,8 @@ function resolveIconColor(appearance: ButtonAppearance, color: ButtonCanonicalCo
     accentTurquoise: "accentTurquoise",
     accentMagenta: "accentMagenta",
     accentBlueGrey: "accentBlueGrey",
+    onDarkSurface: "on-dark-surface",
+    onLightSurface: "on-light-surface",
   };
   return semanticColorMap[color];
 }
@@ -213,7 +231,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const color = isLegacyAccent(colorProp) ? LEGACY_ACCENT[colorProp] : colorProp;
+    const canonicalColor = isLegacyAccent(colorProp) ? LEGACY_ACCENT[colorProp] : colorProp;
+    // Les couleurs fixes n'ont de tokens que pour `link`.
+    const color =
+      appearance !== "link" && SURFACE_COLORS[canonicalColor]
+        ? (SURFACE_COLORS[canonicalColor] ?? canonicalColor)
+        : canonicalColor;
 
     // Hériter isDisabled du InputContext si pas passé explicitement
     const inputCtx = useInputContext();
@@ -246,6 +269,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       accentTurquoise: styles["accent-turquoise"],
       accentMagenta: styles["accent-magenta"],
       accentBlueGrey: styles["accent-blue-grey"],
+      onDarkSurface: styles["on-dark-surface"],
+      onLightSurface: styles["on-light-surface"],
     };
     const colorClass = colorClassMap[color];
 

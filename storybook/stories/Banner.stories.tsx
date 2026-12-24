@@ -13,6 +13,7 @@ import {
   TableHeaderCell,
   TableRow,
   Text,
+  Theme,
 } from "@aexae/comete-design-system/components";
 import type { BannerAppearance } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
@@ -168,7 +169,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Message pleine largeur en haut de l’écran, qui concerne toute l’application : maintenance, quota, alerte système. Pas pour une section précise (SectionMessage) ni un retour après action (Snackbar).",
+          "Banner signale un état qui concerne toute l’application, comme une maintenance ou une perte de connexion.\n\nPour un message lié à une section, utiliser SectionMessage. Pour confirmer une action, utiliser Snackbar.",
       },
       page: () => (
         <DocsTabsPage
@@ -287,6 +288,64 @@ export const AllAppearances: Story = {
       )}
     </div>
   ),
+};
+
+const ACTION_APPEARANCES = [
+  "warning",
+  "critical",
+  "announcement",
+  "success",
+  "information",
+] as const;
+
+function ActionBanners() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      {ACTION_APPEARANCES.map((appearance) => (
+        <Labeled key={appearance} label={appearance} align="stretch">
+          <Banner
+            appearance={appearance}
+            action={{ label: "En savoir plus", onPress: () => undefined }}
+          >
+            {DOCTRINE[appearance]}
+          </Banner>
+        </Labeled>
+      ))}
+    </div>
+  );
+}
+
+/** Vérifie que l'action a la couleur du message : fixe, quel que soit le thème. */
+async function expectActionLikeMessage(canvasElement: HTMLElement) {
+  const buttons = within(canvasElement).getAllByRole("button", { name: "En savoir plus" });
+  await expect(buttons).toHaveLength(ACTION_APPEARANCES.length * 2);
+  for (const button of buttons) {
+    const banner = button.closest("[role]") as HTMLElement;
+    await expect(getComputedStyle(button).color).toBe(getComputedStyle(banner).color);
+  }
+}
+
+/**
+ * **Avec action** : une seule action, en bouton `link` à droite du message (`action`). Sa
+ * couleur est fixe comme le fond : foncée sur `warning`, claire ailleurs, dans les deux thèmes
+ * (`Button color="onLightSurface"` ou `"onDarkSurface"`).
+ */
+export const WithAction: Story = {
+  name: "Avec action",
+  parameters: { design: { type: "figma", url: figmaUrl("4559-5335") } },
+  render: () => (
+    <Stack gap="300">
+      <ActionBanners />
+      <Theme mode="dark">
+        <div style={{ padding: "var(--space200)", background: "var(--surface-default)" }}>
+          <ActionBanners />
+        </div>
+      </Theme>
+    </Stack>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await expectActionLikeMessage(canvasElement);
+  },
 };
 
 // -----------------------------------------------------------------------
