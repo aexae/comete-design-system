@@ -330,16 +330,17 @@ import { Icon } from "@aexae/comete-design-system";
 - Règles de navigation (décidées par l'application, pas par le DS) : application
   `BottomNav` sous `tablet`, `SideNav` dès `tablet` ; web `Drawer` sous `laptop`, `SideNav`
   persistante dès `laptop`.
-- Icône de navigation, selon que la nav est un **panneau** ou un **calque** :
-  - **SideNav persistante** (panneau/rail, web ≥ `laptop`, application ≥ `tablet`) : `LeftPanelOpen`
-    quand la nav est masquée ou en rail, `LeftPanelClose` quand elle est déployée. Jamais
-    `Menu`/hamburger : on déploie un panneau, on ne l'« ouvre » pas.
-  - **Nav en `Drawer`** (web sous `laptop`) : le déclencheur dans la `Page.Bar` est l'icône
-    `Menu` (hamburger) — c'est un calque qui s'ouvre par-dessus le contenu, pas un panneau qu'on
-    déploie. Dans le `Drawer`, l'en-tête ne porte pas de bouton de fermeture
-    (`showToggle={false}`) : on referme par le voile, Échap, ou en choisissant une rubrique.
-    `SideNav.Header onClose` (bouton `LeftPanelClose` dans l'en-tête) reste un cas particulier,
-    à ne fournir que s'il est réellement voulu.
+- Icône de navigation : elle dit ce que fait la nav, **se réduire** ou **disparaître**. Règle
+  d'Axel du 2026-12-22.
+  - **La nav se réduit et s'agrandit** (SideNav persistante, déployée ⇄ rail, web dès `laptop`,
+    application dès `tablet`) : `LeftPanelOpen` pour l'agrandir, `LeftPanelClose` pour la réduire.
+    Jamais `Menu` : la nav reste à l'écran, elle change seulement de largeur.
+  - **La nav apparaît et disparaît** (nav en `Drawer`, web sous `laptop`, tablette et mobile) :
+    le déclencheur dans la `Page.Bar` est `Menu` (hamburger), parce que la nav s'ouvre par-dessus
+    le contenu. Jamais `LeftPanelOpen` ni `LeftPanelClose`. Dans le `Drawer`, l'en-tête ne porte
+    pas de bouton de fermeture (`showToggle={false}`, retiré par Ruth le 2026-12-16, #482) : on
+    referme par le voile, Échap, ou en choisissant une rubrique.
+  - **Application sous `tablet`** : pas de déclencheur, la `BottomNav` reste toujours affichée.
 - `Page.Bar` compact et `Button collapseLabel` : sous `tablet` (container `page`).
 - Largeur de contenu : `Page contentWidth` (`full` par défaut, `wide` calé sur `laptop`, `medium`,
   `narrow`), jamais de `max-width` posé à la main sur une section. Variante `contentWidth` de `❖ Page`.
@@ -404,13 +405,20 @@ Dépôts voisins : ../comete-design-tokens, ../comete-icons, ../comete-illustrat
 ### Statut d'une page de composant (règle)
 
 Règle d'Axel du 2026-12-16. Une page `❖ Nom` prend un `✅` en fin de nom, et sa frame
-`Components` le statut Dev Mode « Ready for dev », quand les trois conditions sont réunies :
+`Components` le statut Dev Mode « Ready for dev », quand les quatre conditions sont réunies :
 
 1. le composant a sa famille de tokens dédiés (`tokens/component/<nom>/` dans
    `comete-design-tokens`), chaque token existant en variable Figma ;
 2. le composant existe dans le code et lit ses tokens ;
 3. le `❖` Figma lie ses variables de famille, sans variable `DEPRECATED-*`, et aucun écart Figma ↔
-   code n'est ouvert dans `TODO.md`.
+   code n'est ouvert dans `TODO.md` ;
+4. sa page Storybook a l'onglet « Utilisation » (critère ajouté par Axel le 2026-12-19) : un fichier
+   `storybook/stories/usage/<Nom>.usage.tsx` passé à `DocsTabsPage` par
+   `usage={<UsageExamples source={…} examples={…} />}`. Le fichier commence par l'import, puis
+   donne deux à cinq exemples courants, chacun en `export function` précédée d'un JSDoc (titre sur
+   la première ligne, description ensuite). Les exemples sont du vrai code, compilé et lu par
+   ESLint, à écrire comme une application l'écrirait : `@aexae/comete-design-system`, aucune
+   valeur en dur, aucune prop dépréciée.
 
 Sans tokens dédiés, ni `✅` ni « Ready for dev ». Le statut Dev Mode ne se pose pas par l'API
 (`devStatus` en lecture seule pour le MCP) : il se change à la main dans Figma.

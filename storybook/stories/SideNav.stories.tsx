@@ -4,6 +4,9 @@ import { useState } from "react";
 import { within, userEvent, expect, waitFor } from "storybook/test";
 import { SideNav, Logo, Page, Button, Drawer } from "@aexae/comete-design-system/components";
 import { BREAKPOINTS } from "@aexae/comete-design-system";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/SideNav.usage";
+import usageSource from "./usage/SideNav.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import {
@@ -40,6 +43,7 @@ const meta: Meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               when={[

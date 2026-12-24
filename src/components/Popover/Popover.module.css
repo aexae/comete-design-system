@@ -51,3 +51,9 @@
 .matchTriggerWidth {
   width: var(--trigger-width);
 }
+
+/* Dialogue posé par Popover.Trigger : le focus va au dialogue à l'ouverture,
+   sans anneau (l'anneau reste pour les éléments du contenu). */
+.dialog {
+  outline: none;
+}

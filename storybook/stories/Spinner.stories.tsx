@@ -1,6 +1,9 @@
 // Spinner — stories Storybook
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, Spinner } from "@aexae/comete-design-system/components";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Spinner.usage";
+import usageSource from "./usage/Spinner.usage.tsx?raw";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
 import { GuidelinesFlat } from "./_guidelines";
 import { Labeled, LabeledRow } from "./_labeled";
@@ -21,6 +24,7 @@ const meta = {
     size: { control: "select", options: [...SIZES, "fill"] },
     appearance: { control: "select", options: ["inherit", "inverted", "comete"] },
     "aria-label": { control: "text" },
+    label: { control: "text" },
     decorative: { control: "boolean" },
   },
   args: {
@@ -35,6 +39,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{
@@ -58,7 +63,8 @@ const meta = {
                 '`appearance="inverted"` sur fond foncé.',
               ]}
               accessibility={[
-                "Le spinner est une région `status` annoncée avec son `aria-label` (« Chargement » par défaut).",
+                "Le spinner est une région `status` annoncée par son texte : `label` visible, sinon `aria-label` en texte masqué (« Chargement » par défaut).",
+                "Un texte d'attente visible passe par `label`, jamais par un texte posé à côté, qui serait lu deux fois.",
                 "`decorative` le masque quand le parent annonce déjà l'état.",
                 "Avec `prefers-reduced-motion`, la rotation ralentit sans s'arrêter.",
               ]}
@@ -157,4 +163,10 @@ export const InButton: Story = {
       ))}
     </LabeledRow>
   ),
+};
+
+/** Avec un texte visible : `label` l'affiche dans la région `status`, lu une seule fois. */
+export const WithLabel: Story = {
+  name: "With label",
+  args: { size: "small", label: "Synchronisation des pointages…" },
 };

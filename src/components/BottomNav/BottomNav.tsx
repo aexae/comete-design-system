@@ -54,7 +54,7 @@ export interface BottomNavProps {
  *   <BottomNavItem label="Accueil" icon="Home" isSelected />
  *   <BottomNavItem label="Recherche" icon="Search" />
  *   <BottomNav.Action icon="Add" aria-label="Créer" onPress={…} />
- *   <BottomNavItem label="Messages" icon="Chat" badge="3" />
+ *   <BottomNavItem label="Demandes" icon="Forum" badge="3" />
  *   <BottomNavItem label="Profil" icon="Person" />
  * </BottomNav>
  * ```

@@ -18,6 +18,9 @@ import {
 import { BREAKPOINTS } from "@aexae/comete-design-system";
 import type { IconName } from "@aexae/comete-icons";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/BottomNav.usage";
+import usageSource from "./usage/BottomNav.usage.tsx?raw";
 import { GuidelinesFlat } from "./_guidelines";
 import css from "./BottomNav.stories.module.css";
 import { QuickActionsMenuDemo } from "./_quickActionsMenuDemo";
@@ -43,6 +46,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               when={[
@@ -218,7 +222,7 @@ const AGENT_ITEMS: NavItemDef[] = [
   { label: "Accueil", icon: "Home" },
   { label: "Ma fiche", icon: "Assignment" },
   { label: "Planning", icon: "CalendarMonth" },
-  { label: "Demandes", icon: "Comment", badge: "3" },
+  { label: "Demandes", icon: "Forum", badge: "3" },
   { label: "Missions", icon: "Star" },
 ];
 

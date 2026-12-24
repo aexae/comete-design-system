@@ -4,6 +4,9 @@ import type { AvatarGroupProps, AvatarGroupItem } from "@aexae/comete-design-sys
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/AvatarGroup.usage";
+import usageSource from "./usage/AvatarGroup.usage.tsx?raw";
 import { GuidelinesFlat } from "./_guidelines";
 import { Legend } from "./_labeled";
 
@@ -62,6 +65,7 @@ const meta: Meta<AvatarGroupProps> = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <GuidelinesFlat
               doExample={{

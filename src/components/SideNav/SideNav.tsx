@@ -43,7 +43,8 @@ declare const process: { env: { NODE_ENV?: string } };
  *
  * **Sur le web sous `BREAKPOINTS.laptop` (tablette comprise), il n'y a pas de nav
  * permanente** : la nav s'affiche dans un `Drawer` (`placement="left"`), par-dessus
- * le contenu, ouverte par un bouton `LeftPanelOpen`. Dans l'**application** sous `BREAKPOINTS.tablet`, il
+ * le contenu, ouverte par un bouton `Menu` : la nav apparaît et disparaît, elle ne se
+ * réduit pas. Dans l'**application** sous `BREAKPOINTS.tablet`, il
  * n'y a pas de SideNav : la `BottomNav` porte seule la navigation.
  */
 export type SideNavMode = "expanded" | "rail";
@@ -109,16 +110,6 @@ export interface SideNavHeaderProps {
    * dans un `Drawer` sur mobile web. @default true
    */
   showToggle?: boolean;
-  /**
-   * **Cas particulier**, pas le motif par défaut d'un `Drawer`. Fourni, l'en-tête
-   * affiche un bouton `LeftPanelClose` (« Fermer la navigation ») qui appelle
-   * `onClose`, à la place de la bascule `expanded` ⇄ `rail`. Par défaut, une nav en
-   * `Drawer` n'a **pas** de bouton de fermeture dans l'en-tête (`showToggle={false}`) :
-   * la fermeture passe par le Drawer lui-même (voile, Échap) et par la navigation.
-   * Ne fournir `onClose` que si un bouton de fermeture explicite dans l'en-tête est
-   * réellement voulu.
-   */
-  onClose?: () => void;
 }
 
 export interface SideNavItemProps {
@@ -220,22 +211,18 @@ export function SideNavHeader({
   description,
   className,
   showToggle: showToggleProp = true,
-  onClose,
 }: SideNavHeaderProps): ReactElement {
   const { mode, setMode } = useContext(SideNavContext);
   // Le bouton de bascule vit DANS la nav (décision produit). Rendu seulement sous
   // un `SideNav.Provider` (setMode disponible) et si `showToggle` n'est pas
-  // désactivé. En rail, il déploie ; en expanded, il réduit en rail.
-  // Dans un Drawer (`onClose`), le bouton ferme la nav au lieu de la basculer.
-  const showToggle = showToggleProp && (Boolean(onClose) || Boolean(setMode));
-  const willExpand = !onClose && mode === "rail";
+  // désactivé. En rail, il déploie ; en expanded, il réduit en rail. Dans un
+  // Drawer, pas de bouton (`showToggle={false}`) : la nav se ferme par le voile,
+  // Échap ou le choix d'une rubrique.
+  const showToggle = showToggleProp && Boolean(setMode);
+  const willExpand = mode === "rail";
   const toggleIcon = willExpand ? "LeftPanelOpen" : "LeftPanelClose";
-  const toggleLabel = onClose
-    ? "Fermer la navigation"
-    : willExpand
-      ? "Déployer la navigation"
-      : "Réduire la navigation";
-  const toggleShortcut = onClose ? "" : " (Ctrl+Shift+E)";
+  const toggleLabel = willExpand ? "Déployer la navigation" : "Réduire la navigation";
+  const toggleShortcut = " (Ctrl+Shift+E)";
 
   return (
     <div className={[styles.header, className].filter(Boolean).join(" ")}>
@@ -254,7 +241,7 @@ export function SideNavHeader({
             appearance="subtle"
             color="subtlest"
             iconBefore={toggleIcon}
-            onPress={() => (onClose ? onClose() : setMode?.(willExpand ? "expanded" : "rail"))}
+            onPress={() => setMode?.(willExpand ? "expanded" : "rail")}
             aria-label={toggleLabel}
           />
         </span>

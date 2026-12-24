@@ -1,7 +1,10 @@
 // Popover — Comète Design System
 // Overlay flottant positionné relativement à un trigger.
+import { createContext, useContext } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import {
+  Dialog as AriaDialog,
+  DialogTrigger as AriaDialogTrigger,
   Popover as AriaPopover,
   PopoverContext as AriaPopoverContext,
   useSlottedContext,
@@ -40,6 +43,25 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "className" | "styl
   isScrollable?: boolean;
 }
 
+export interface PopoverTriggerProps {
+  /** Le déclencheur (un `Button`), puis le `Popover`. */
+  children: ReactNode;
+  /** État ouvert contrôlé. */
+  isOpen?: boolean;
+  /** État ouvert initial, non contrôlé. @default false */
+  defaultOpen?: boolean;
+  /** Appelé à l’ouverture et à la fermeture. */
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+// -----------------------------------------------------------------------
+// Contexte : un Popover posé dans Popover.Trigger est un dialogue
+
+// Vrai sous Popover.Trigger : le Popover pose alors lui-même le `Dialog` React
+// Aria (rôle, focus, fermeture). Remis à faux dans le contenu du Popover, pour
+// qu'un Select ou un Menu ouvert depuis ce contenu garde son propre rôle.
+const PopoverDialogContext = createContext(false);
+
 // -----------------------------------------------------------------------
 // Composant
 
@@ -51,16 +73,17 @@ export interface PopoverProps extends Omit<AriaPopoverProps, "className" | "styl
  * (ModalDialog).
  *
  * ```tsx
- * import { Popover } from "@aexae/comete-design-system";
- * import { DialogTrigger, Dialog } from "react-aria-components";
+ * import { Button, Popover } from "@aexae/comete-design-system";
  *
- * <DialogTrigger>
+ * <Popover.Trigger>
  *   <Button>Ouvrir</Button>
- *   <Popover>
- *     <Dialog>Contenu du popover</Dialog>
- *   </Popover>
- * </DialogTrigger>
+ *   <Popover aria-label="Détails">Contenu du popover</Popover>
+ * </Popover.Trigger>
  * ```
+ *
+ * Sous `Popover.Trigger`, le popover est un dialogue : il prend le focus à l’ouverture, se ferme
+ * avec Échap et au clic extérieur, et rend le focus au déclencheur. Son `aria-label` (ou
+ * `aria-labelledby`) nomme ce dialogue.
  *
  * Le contenu est posé dans un `ScrollArea` : le plafond de hauteur du popover
  * est une sécurité (un overlay ne dépasse jamais du viewport), et c'est la
@@ -82,13 +105,22 @@ export function Popover({
   // Rendu dans <body>, hors du bloc qui l'ouvre : le popover reprend le thème et
   // la marque de ce bloc par contexte (voir ThemeScopeContext).
   const themeScope = useThemeScopeProps();
+  const isDialog = useContext(PopoverDialogContext);
+  const { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...popoverProps } = ariaProps;
+  const content = isDialog ? (
+    <AriaDialog aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} className={styles.dialog}>
+      {children}
+    </AriaDialog>
+  ) : (
+    children
+  );
   // Le déclencheur vient de la prop ou du contexte posé par DialogTrigger, MenuTrigger, Select.
   const contextTriggerRef = useSlottedContext(AriaPopoverContext)?.triggerRef;
   useThemeScopeWarning(ariaProps.triggerRef ?? contextTriggerRef, "Popover");
 
   return (
     <AriaPopover
-      {...ariaProps}
+      {...(isDialog ? popoverProps : ariaProps)}
       {...themeScope.attributes}
       className={[
         styles.popover,
@@ -116,15 +148,34 @@ export function Popover({
           `ScrollArea`, comme partout ailleurs dans le DS. Son pouce flotte
           au-dessus du contenu au lieu de lui prendre un couloir de 8px, et
           les ombres de débordement portent le signal quand il s'est estompé. */}
-      {isScrollable ? (
-        <ScrollArea visibility="auto" hasOverflowShadows className={styles.scroll}>
-          {children}
-        </ScrollArea>
-      ) : (
-        children
-      )}
+      <PopoverDialogContext.Provider value={false}>
+        {isScrollable ? (
+          <ScrollArea visibility="auto" hasOverflowShadows className={styles.scroll}>
+            {content}
+          </ScrollArea>
+        ) : (
+          content
+        )}
+      </PopoverDialogContext.Provider>
     </AriaPopover>
   );
 }
 
 Popover.displayName = "Popover";
+
+/**
+ * Popover.Trigger — relie un déclencheur à son `Popover`.
+ *
+ * Premier enfant : le déclencheur (un `Button`), qui ouvre et ferme le popover. Second enfant :
+ * le `Popover`, rendu comme un dialogue. Ouvert ou non contrôlé, au choix.
+ */
+function PopoverTrigger({ children, ...props }: PopoverTriggerProps): ReactElement {
+  return (
+    <AriaDialogTrigger {...props}>
+      <PopoverDialogContext.Provider value>{children}</PopoverDialogContext.Provider>
+    </AriaDialogTrigger>
+  );
+}
+
+PopoverTrigger.displayName = "Popover.Trigger";
+Popover.Trigger = PopoverTrigger;

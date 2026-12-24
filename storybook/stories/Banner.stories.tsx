@@ -17,6 +17,9 @@ import {
 } from "@aexae/comete-design-system/components";
 import type { BannerAppearance } from "@aexae/comete-design-system/components";
 import { DocsTabsPage } from "../.storybook/DocsTabsPage";
+import { UsageExamples } from "./_usage";
+import * as usageExamples from "./usage/Banner.usage";
+import usageSource from "./usage/Banner.usage.tsx?raw";
 import { GuidelinesFlat, SectionHeading } from "./_guidelines";
 import { Labeled } from "./_labeled";
 
@@ -170,6 +173,7 @@ const meta = {
       },
       page: () => (
         <DocsTabsPage
+          usage={<UsageExamples source={usageSource} examples={usageExamples} />}
           guidelines={
             <>
               <GuidelinesFlat

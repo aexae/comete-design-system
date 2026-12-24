@@ -1,5 +1,50 @@
 # TODO
 
+## Storybook, onglet « Utilisation » (2026-12-19)
+
+- [ ] **Pas de garde automatique du critère** : rien ne vérifie qu'un composant « Ready for dev »
+      a son fichier `stories/usage/<Nom>.usage.tsx`. Le statut vit dans Figma (`✅`, Dev Mode),
+      illisible depuis la CI. Piste : une liste des composants prêts dans le dépôt, contrôlée par
+      un test, tenue à jour au passage du statut.
+- [ ] **Composants sans onglet** : les autres composants le reçoivent à leur passage en « Ready
+      for dev ». Les guidelines de certains, comme Tag ou Select, contiennent déjà des extraits à
+      reprendre.
+- [ ] **Extraits partiels** : le code affiché est la fonction d'exemple. Une prop qui dépend d'un
+      contexte (`DensityProvider`, `BrandProvider`, `Theme`) doit figurer dans la fonction pour
+      apparaître dans l'extrait.
+- [ ] **Faiblesses relevées en écrivant les exemples** :
+  - ~~**Popover** : le modèle documenté passait par `DialogTrigger` et `Dialog` de React Aria~~
+    fait (2026-12-22) : `Popover.Trigger`. Reste : `Popup` fait la même chose avec une autre API
+    (`trigger`, placements en kebab-case, marge intérieure imposée), et son JSDoc dit « sans
+    gestion de dialogue » alors qu'il pose un `Dialog`. Le déprécier au profit de `Popover.Trigger`
+    ou le réserver à un usage distinct.
+  - ~~**Icône d'ouverture de la nav en Drawer**~~ fait (2026-12-22) : règle §6 clarifiée, `Menu`
+    partout où la nav apparaît et disparaît. `SideNav.Header onClose`, reste du bouton
+    retiré par Ruth (#482), est supprimé. Figma vérifié
+    le 2026-12-22 : déjà conforme (`Menu` dans la PageBar compacte, `LeftPanel*` seulement sur
+    des écrans desktop, `Forum` pour les demandes, aucune nav en Drawer avec bouton de fermeture).
+  - ~~**BottomNav** : le JSDoc citait `icon="Chat"`~~ fait (2026-12-22) : `Forum`, comme les
+    demandes. Reste : `BottomNavItem` prend `onClick` alors que `BottomNav.Action` et `Avatar`
+    prennent `onPress`.
+  - ~~**Spinner** : région `status` sans texte, double lecture avec un texte voisin~~ fait
+    (2026-12-22) : prop `label` (texte visible dans la région, dessous en `large` et `xlarge`),
+    `aria-label` posé en texte masqué. Figma aligné le même jour : propriétés `label` (booléen) et
+    `↳ ✏️ label` (texte) sur le `❖ Spinner`, texte `Text/M/Regular`, deux exemples dans les
+    Stickers. Reste : republier la bibliothèque.
+  - **Badge** : pas de texte accessible propre, un compteur se lit « 3 » sans contexte.
+  - **AvatarGroup** : `aria-label` par défaut en anglais (« Avatar group »), libellé du menu de
+    débordement figé, `borderColor` en chaîne CSS brute (aussi sur Avatar).
+  - **CardGroup** : pas de prop de disposition, la story aligne les cartes en ligne par un style
+    en ligne.
+  - **Blanket** : ni Échap, ni piège de focus, ni fond inerte. Un calque posé dessus se positionne
+    à la main.
+  - **SideNav** : `height: 100%`, le conteneur doit recevoir une hauteur et aucun composant de mise
+    en page ne la donne.
+  - **Storybook** : pas d'`I18nProvider` dans le preview, les dates suivent la langue du
+    navigateur. En français pour un navigateur français, en anglais pour la CI et les captures
+    Playwright (`en-US`). Poser `locale="fr-FR"` rendrait l'affichage et les tests constants. La story `ScrollableBody` du Drawer ouvre un Drawer modal permanent qui rend les
+    onglets de la page de doc inertes. Les stories SideNav utilisent `Logo entity="cafe"`, déprécié.
+
 ## Icônes : audit du fichier Comète Icons et de ❖ Icon (2026-12-19)
 
 Rapport complet dans la conversation du 2026-12-19. Points à traiter :
@@ -1300,10 +1345,8 @@ faite par la session principale, sur l'échelle `watch` 0 · `mobile` 280 · `ta
 
 ## Navigation : icône LeftPanelOpen / LeftPanelClose (2026-11-27)
 
-- **Figma** : dessiner l'état « nav dans un Drawer » avec le bouton `LeftPanelClose` dans
-  l'en-tête (`SideNav.Header onClose` en code) ; aucun exemple ne le montre aujourd'hui.
-- **Applications** : remplacer l'icône `Menu` du bouton d'ouverture de la nav par
-  `LeftPanelOpen`, et `showToggle={false}` par `onClose` dans le Drawer.
+- ~~Obsolète~~ : remplacé par la règle du 2026-12-22 (§6 de `docs/figma-mcp-rules.md`), `Menu`
+  pour la nav en Drawer, sans bouton de fermeture. `SideNav.Header onClose` supprimé.
 
 ## Animations, stories de page, Grid (2026-11-30)
 

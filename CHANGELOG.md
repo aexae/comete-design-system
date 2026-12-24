@@ -9,6 +9,40 @@ entre versions alpha.
 
 ## [Unreleased]
 
+### Changements cassants (BREAKING)
+
+- **`SideNav.Header` : prop `onClose` supprimée.** Elle ajoutait un bouton de fermeture dans
+  l'en-tête de la nav en `Drawer`, retiré par la règle du 2026-12-16 (#482). Migration : retirer
+  `onClose` et passer `showToggle={false}`. La nav se ferme par le voile, Échap ou le choix d'une
+  rubrique.
+
+### Ajouté
+
+- **`Popover.Trigger`** : relie un déclencheur à son `Popover` sans importer React Aria. Sous
+  `Popover.Trigger`, le popover est un dialogue nommé par son `aria-label`, qui prend le focus et
+  se ferme avec Échap et au clic extérieur. L'usage existant (`DialogTrigger` et `Dialog`) reste
+  valable.
+- **Spinner, prop `label`** : texte d'attente visible, posé dans la région `status` et lu une seule
+  fois. À droite du spinner, dessous en `large` et `xlarge`.
+
+### Modifié
+
+- **Spinner, accessibilité** : `aria-label` n'est plus un attribut mais un texte masqué dans la
+  région `status`, qu'un lecteur d'écran annonce par son contenu. Même prop, même défaut
+  (« Chargement »).
+
+- **Icône d'ouverture de la nav** : JSDoc de `Page.Bar` et `SideNav`, stories de Page, PageBar et
+  Recherche globale passent à `Menu` pour la nav en `Drawer` (règle §6 clarifiée). JSDoc de
+  `BottomNav` : l'exemple « Demandes » prend l'icône `Forum`.
+
+### Documentation
+
+- **Storybook, onglet « Utilisation »** : la page de doc des 19 composants prêts pour le
+  développement montre l'import et des exemples de code courants, chacun avec son rendu. Les
+  exemples sont du vrai code (`storybook/stories/usage/<Nom>.usage.tsx`), compilé et lu par ESLint
+  avec le reste du Storybook. L'onglet devient un critère du statut « Ready for dev »
+  (`docs/figma-mcp-rules.md`).
+
 ### Ajouté (alpha.296)
 
 - **Button, couleurs `onDarkSurface` et `onLightSurface`** (tokens 0.106.0, peer `>=0.106.0`) :
