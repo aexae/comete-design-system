@@ -441,6 +441,14 @@ Reste ouvert :
       « Ready for dev » sur ❖ IconTile (les trois conditions sont remplies). La frame Parts, masquée et
       vide, a été supprimée. Les apparences `accent-*` et `critical` restent entre 3,5 et 4,4:1 en
       clair, au-dessus du 3:1 exigé pour une icône.
+- [ ] **Anneau de focus sur fond de couleur fixe (2026-12-24)** : l’anneau du Button
+      (`--button-color-focus-border`) n’atteint pas 3:1 sur les fonds du Banner (1,1 à 2,6:1 selon
+      le fond et le thème). Jugé non critique par Axel le 2026-12-24, laissé en l’état. Piste si
+      besoin : `button.color.focus.border-on-dark-surface` et `-on-light-surface`, fixes.
+- [ ] **Button `onDarkSurface` / `onLightSurface` hors `link`** : étendre à `subtle` et
+      `outlined` quand un besoin apparaît (Card bold, image), tokens à concevoir.
+- [ ] **Banner, Figma** : publier la bibliothèque après la variante `color` du `❖ Button`
+      (`onDarkSurface`, `onLightSurface`) et la Guidance corrigée (rôle `alert` ou `status`).
 - [ ] `❖ ButtonSquare` déprécié : prévoir le remplacement de `MActionButton` (Button, IconTile) dans Link lors de la refonte.
 - [x] Bibliothèque Figma publiée avec les descriptions (Axel, 2026-12-07).
 

@@ -27,7 +27,6 @@ const LEGACY = new Set<string>([
   "Accordion",
   "AvatarGroup",
   "Badge",
-  "Banner",
   "Blanket",
   "Bleed",
   "BottomNav",

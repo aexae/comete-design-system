@@ -1,4 +1,4 @@
-import { Button, DensityProvider } from "@aexae/comete-design-system";
+import { Button, DensityProvider, Theme } from "@aexae/comete-design-system";
 import type { ButtonColor, ButtonProps } from "@aexae/comete-design-system";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
@@ -308,6 +308,72 @@ export const Inverted: Story = {
       ))}
     </div>
   ),
+};
+
+const FIXED_SURFACES = [
+  { background: "var(--banner-color-warning-background)", color: "onLightSurface" },
+  { background: "var(--banner-color-critical-background)", color: "onDarkSurface" },
+  { background: "var(--banner-color-information-background)", color: "onDarkSurface" },
+  { background: "var(--banner-color-announcement-background)", color: "onDarkSurface" },
+] as const;
+
+function FixedSurfaceLinks() {
+  return (
+    <div style={{ display: "grid", gap: "var(--space100)" }}>
+      {FIXED_SURFACES.map(({ background, color }) => (
+        <div
+          key={background}
+          style={{
+            display: "flex",
+            gap: "var(--space200)",
+            alignItems: "center",
+            padding: "var(--space150)",
+            background,
+          }}
+        >
+          <Button appearance="link" color={color}>
+            {color}
+          </Button>
+          <Button appearance="link" color={color} iconBefore="OpenInNew">
+            Avec icône
+          </Button>
+          <Button appearance="link" color={color} isDisabled>
+            disabled
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * `onDarkSurface` et `onLightSurface` : bouton `link` posé sur un fond de couleur fixe, qui ne
+ * change pas avec le thème (Banner, Card bold, image). Contrairement à `inverted`, la couleur
+ * reste la même en thème clair et en thème sombre. Réservées à `link`.
+ */
+export const OnFixedSurface: Story = {
+  name: "Sur fond de couleur fixe",
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--space300)" }}>
+      <FixedSurfaceLinks />
+      <Theme mode="dark">
+        <div style={{ padding: "var(--space200)", background: "var(--surface-default)" }}>
+          <FixedSurfaceLinks />
+        </div>
+      </Theme>
+    </div>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const dark = canvas.getAllByRole("button", { name: "onDarkSurface" });
+    const light = canvas.getAllByRole("button", { name: "onLightSurface" });
+    // Même couleur dans le bloc clair et dans le bloc sombre.
+    for (const group of [dark, light]) {
+      const colors = new Set(group.map((button) => getComputedStyle(button).color));
+      await expect(colors.size).toBe(1);
+    }
+    await expect(getComputedStyle(dark[0]).color).toBe("rgb(255, 255, 255)");
+  },
 };
 
 // ----------------------------------------------------------------------
